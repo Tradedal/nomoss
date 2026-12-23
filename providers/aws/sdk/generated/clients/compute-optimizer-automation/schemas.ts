@@ -3,47 +3,47 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]{1,64}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]{1,64}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-\\s@\\.]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-\\s@\\.]*$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:compute-optimizer::[0-9]{12}:automation-rule\\/[a-zA-Z0-9_-]+$",
       "u",
@@ -52,11 +52,11 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z]{16}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z]{16}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{0,12}:[a-zA-Z0-9/_.-]+$",
       "u",
@@ -65,37 +65,42 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9+/=]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+/=]+$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\s\\.\\-:\\/=\\+@]+$", "u")),
+  isPattern(
+    new globalThis.RegExp(
+      "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$",
+      "u",
+    ),
+  ),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\s\\.\\-:\\/=\\+@]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\s\\.\\-:\\/=\\+@]+$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-zA-Z0-9\\-_\\.\\*\\?\\s]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[\\w\\s\\.\\-:\\/=\\+@]*$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[\\w\\s\\.\\-:\\/=\\+@\\*\\?]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_\\.\\*\\?\\s]+$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[\\w\\s\\.\\-:\\/=\\+@\\*\\?]+$", "u")),
 );
 
 export const InvalidParameterValueException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      message: Schema_optionalKey(Schema_String),
+    Struct({
+      message: optionalKey(Schema_String),
     }),
 );
 
@@ -152,10 +157,12 @@ export const ResourceNotFoundException = InvalidParameterValueException;
 
 export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
+export const ConflictException = InvalidParameterValueException;
+
+export type ConflictException = typeof ConflictException.Type;
+
 export const GetEnrollmentConfigurationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(Schema_String, Schema_Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type GetEnrollmentConfigurationRequest =
   typeof GetEnrollmentConfigurationRequest.Type;
@@ -174,8 +181,8 @@ export type ClientToken = typeof ClientToken.Type;
 
 export const RuleName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(128),
+    isMinCodePoints(0),
+    isMaxCodePoints(128),
     schemaPattern_3.annotate({ identifier: "RuleName" }),
   ),
 );
@@ -184,8 +191,8 @@ export type RuleName = typeof RuleName.Type;
 
 export const RuleDescription = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern_4.annotate({ identifier: "RuleDescription" }),
   ),
 );
@@ -193,34 +200,33 @@ export const RuleDescription = /* @__PURE__ */ initializeSchema(() =>
 export type RuleDescription = typeof RuleDescription.Type;
 
 export const RuleType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OrganizationRule"),
-    Schema_Literal("AccountRule"),
-  ]).annotate({ identifier: "RuleType" }),
+  Union([Literal("OrganizationRule"), Literal("AccountRule")]).annotate({
+    identifier: "RuleType",
+  }),
 );
 
 export type RuleType = typeof RuleType.Type;
 
 export const RecommendedActionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SnapshotAndDeleteUnattachedEbsVolume"),
-    Schema_Literal("UpgradeEbsVolumeType"),
+  Union([
+    Literal("SnapshotAndDeleteUnattachedEbsVolume"),
+    Literal("UpgradeEbsVolumeType"),
   ]).annotate({ identifier: "RecommendedActionType" }),
 );
 
 export type RecommendedActionType = typeof RecommendedActionType.Type;
 
 export const Schedule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    scheduleExpression: Schema_optionalKey(Schema_String),
-    scheduleExpressionTimezone: Schema_optionalKey(Schema_String),
-    executionWindowInMinutes: Schema_optionalKey(
+  Struct({
+    scheduleExpression: optionalKey(Schema_String),
+    scheduleExpressionTimezone: optionalKey(Schema_String),
+    executionWindowInMinutes: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(1440).annotate({
+        isLessThanOrEqualTo(1440).annotate({
           expected: "a value less than or equal to 1440",
         }),
       ),
@@ -231,9 +237,9 @@ export const Schedule = /* @__PURE__ */ initializeSchema(() =>
 export type Schedule = typeof Schedule.Type;
 
 export const RuleStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("Active"), Schema_Literal("Inactive")]).annotate(
-    { identifier: "RuleStatus" },
-  ),
+  Union([Literal("Active"), Literal("Inactive")]).annotate({
+    identifier: "RuleStatus",
+  }),
 );
 
 export type RuleStatus = typeof RuleStatus.Type;
@@ -250,6 +256,16 @@ export const RuleId = /* @__PURE__ */ initializeSchema(() =>
 
 export type RuleId = typeof RuleId.Type;
 
+export const OrganizationEnrollmentConfigurationType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Literal("OrganizationRuleMode").annotate({
+      identifier: "OrganizationEnrollmentConfigurationType",
+    }),
+  );
+
+export type OrganizationEnrollmentConfigurationType =
+  typeof OrganizationEnrollmentConfigurationType.Type;
+
 export const EventId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern_6.annotate({ identifier: "EventId" })),
 );
@@ -257,25 +273,25 @@ export const EventId = /* @__PURE__ */ initializeSchema(() =>
 export type EventId = typeof EventId.Type;
 
 export const EventType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SnapshotAndDeleteUnattachedEbsVolume"),
-    Schema_Literal("UpgradeEbsVolumeType"),
+  Union([
+    Literal("SnapshotAndDeleteUnattachedEbsVolume"),
+    Literal("UpgradeEbsVolumeType"),
   ]).annotate({ identifier: "EventType" }),
 );
 
 export type EventType = typeof EventType.Type;
 
 export const EventStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Ready"),
-    Schema_Literal("InProgress"),
-    Schema_Literal("Complete"),
-    Schema_Literal("Failed"),
-    Schema_Literal("Cancelled"),
-    Schema_Literal("RollbackReady"),
-    Schema_Literal("RollbackInProgress"),
-    Schema_Literal("RollbackComplete"),
-    Schema_Literal("RollbackFailed"),
+  Union([
+    Literal("Ready"),
+    Literal("InProgress"),
+    Literal("Complete"),
+    Literal("Failed"),
+    Literal("Cancelled"),
+    Literal("RollbackReady"),
+    Literal("RollbackInProgress"),
+    Literal("RollbackComplete"),
+    Literal("RollbackFailed"),
   ]).annotate({ identifier: "EventStatus" }),
 );
 
@@ -289,8 +305,8 @@ export type ResourceArn = typeof ResourceArn.Type;
 
 export const ResourceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_8.annotate({ identifier: "ResourceId" }),
   ),
 );
@@ -306,30 +322,39 @@ export const RecommendedActionId = /* @__PURE__ */ initializeSchema(() =>
 export type RecommendedActionId = typeof RecommendedActionId.Type;
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("EbsVolume").annotate({ identifier: "ResourceType" }),
+  Literal("EbsVolume").annotate({ identifier: "ResourceType" }),
 );
 
 export type ResourceType = typeof ResourceType.Type;
 
 export const EnrollmentStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Active"),
-    Schema_Literal("Inactive"),
-    Schema_Literal("Pending"),
-    Schema_Literal("Failed"),
+  Union([
+    Literal("Active"),
+    Literal("Inactive"),
+    Literal("Pending"),
+    Literal("Failed"),
   ]).annotate({ identifier: "EnrollmentStatus" }),
 );
 
 export type EnrollmentStatus = typeof EnrollmentStatus.Type;
 
 export const OrganizationRuleMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AnyAllowed"),
-    Schema_Literal("NoneAllowed"),
-  ]).annotate({ identifier: "OrganizationRuleMode" }),
+  Union([Literal("AnyAllowed"), Literal("NoneAllowed")]).annotate({
+    identifier: "OrganizationRuleMode",
+  }),
 );
 
 export type OrganizationRuleMode = typeof OrganizationRuleMode.Type;
+
+export const OrganizationEnrollmentConfigurationStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("Active"), Literal("Inactive")]).annotate({
+      identifier: "OrganizationEnrollmentConfigurationStatus",
+    }),
+  );
+
+export type OrganizationEnrollmentConfigurationStatus =
+  typeof OrganizationEnrollmentConfigurationStatus.Type;
 
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern_9.annotate({ identifier: "NextToken" })),
@@ -337,20 +362,37 @@ export const NextToken = /* @__PURE__ */ initializeSchema(() =>
 
 export type NextToken = typeof NextToken.Type;
 
+export const OrganizationalUnitId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(68),
+    schemaPattern_10.annotate({ identifier: "OrganizationalUnitId" }),
+  ),
+);
+
+export type OrganizationalUnitId = typeof OrganizationalUnitId.Type;
+
+export const OrganizationTargetType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("Account"), Literal("OrganizationalUnit")]).annotate({
+    identifier: "OrganizationTargetType",
+  }),
+);
+
+export type OrganizationTargetType = typeof OrganizationTargetType.Type;
+
 export const RuleApplyOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BeforeAccountRules"),
-    Schema_Literal("AfterAccountRules"),
-  ]).annotate({ identifier: "RuleApplyOrder" }),
+  Union([Literal("BeforeAccountRules"), Literal("AfterAccountRules")]).annotate(
+    { identifier: "RuleApplyOrder" },
+  ),
 );
 
 export type RuleApplyOrder = typeof RuleApplyOrder.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
-    schemaPattern_10.annotate({ identifier: "TagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_11.annotate({ identifier: "TagKey" }),
   ),
 );
 
@@ -358,18 +400,17 @@ export type TagKey = typeof TagKey.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(256),
-    schemaPattern_11.annotate({ identifier: "TagValue" }),
+    isMaxCodePoints(256),
+    schemaPattern_12.annotate({ identifier: "TagValue" }),
   ),
 );
 
 export type TagValue = typeof TagValue.Type;
 
 export const SavingsEstimationMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BeforeDiscount"),
-    Schema_Literal("AfterDiscount"),
-  ]).annotate({ identifier: "SavingsEstimationMode" }),
+  Union([Literal("BeforeDiscount"), Literal("AfterDiscount")]).annotate({
+    identifier: "SavingsEstimationMode",
+  }),
 );
 
 export type SavingsEstimationMode = typeof SavingsEstimationMode.Type;
@@ -381,33 +422,33 @@ export const StepId = /* @__PURE__ */ initializeSchema(() =>
 export type StepId = typeof StepId.Type;
 
 export const StepType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CreateEbsSnapshot"),
-    Schema_Literal("DeleteEbsVolume"),
-    Schema_Literal("ModifyEbsVolume"),
-    Schema_Literal("CreateEbsVolume"),
+  Union([
+    Literal("CreateEbsSnapshot"),
+    Literal("DeleteEbsVolume"),
+    Literal("ModifyEbsVolume"),
+    Literal("CreateEbsVolume"),
   ]).annotate({ identifier: "StepType" }),
 );
 
 export type StepType = typeof StepType.Type;
 
 export const StepStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Ready"),
-    Schema_Literal("InProgress"),
-    Schema_Literal("Complete"),
-    Schema_Literal("Failed"),
+  Union([
+    Literal("Ready"),
+    Literal("InProgress"),
+    Literal("Complete"),
+    Literal("Failed"),
   ]).annotate({ identifier: "StepStatus" }),
 );
 
 export type StepStatus = typeof StepStatus.Type;
 
 export const AutomationEventFilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AccountId"),
-    Schema_Literal("ResourceType"),
-    Schema_Literal("EventType"),
-    Schema_Literal("EventStatus"),
+  Union([
+    Literal("AccountId"),
+    Literal("ResourceType"),
+    Literal("EventType"),
+    Literal("EventStatus"),
   ]).annotate({ identifier: "AutomationEventFilterName" }),
 );
 
@@ -415,20 +456,20 @@ export type AutomationEventFilterName = typeof AutomationEventFilterName.Type;
 
 export const FilterValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
-    schemaPattern_12.annotate({ identifier: "FilterValue" }),
+    isMinLength(1),
+    isMaxCodePoints(255),
+    schemaPattern_13.annotate({ identifier: "FilterValue" }),
   ),
 );
 
 export type FilterValue = typeof FilterValue.Type;
 
 export const TimePeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    startTimeInclusive: Schema_optionalKey(
+  Struct({
+    startTimeInclusive: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    endTimeExclusive: Schema_optionalKey(
+    endTimeExclusive: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TimePeriod" }),
@@ -437,30 +478,38 @@ export const TimePeriod = /* @__PURE__ */ initializeSchema(() =>
 export type TimePeriod = typeof TimePeriod.Type;
 
 export const AutomationRuleFilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Name"),
-    Schema_Literal("RecommendedActionType"),
-    Schema_Literal("Status"),
-    Schema_Literal("RuleType"),
-    Schema_Literal("OrganizationConfigurationRuleApplyOrder"),
-    Schema_Literal("AccountId"),
+  Union([
+    Literal("Name"),
+    Literal("RecommendedActionType"),
+    Literal("Status"),
+    Literal("RuleType"),
+    Literal("OrganizationConfigurationRuleApplyOrder"),
+    Literal("AccountId"),
   ]).annotate({ identifier: "AutomationRuleFilterName" }),
 );
 
 export type AutomationRuleFilterName = typeof AutomationRuleFilterName.Type;
 
+export const AutoEnrollMemberAccounts = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("All"), Literal("None")]).annotate({
+    identifier: "AutoEnrollMemberAccounts",
+  }),
+);
+
+export type AutoEnrollMemberAccounts = typeof AutoEnrollMemberAccounts.Type;
+
 export const RecommendedActionFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("ResourceType"),
-      Schema_Literal("RecommendedActionType"),
-      Schema_Literal("ResourceId"),
-      Schema_Literal("LookBackPeriodInDays"),
-      Schema_Literal("CurrentResourceDetailsEbsVolumeType"),
-      Schema_Literal("ResourceTagsKey"),
-      Schema_Literal("ResourceTagsValue"),
-      Schema_Literal("AccountId"),
-      Schema_Literal("RestartNeeded"),
+    Union([
+      Literal("ResourceType"),
+      Literal("RecommendedActionType"),
+      Literal("ResourceId"),
+      Literal("LookBackPeriodInDays"),
+      Literal("CurrentResourceDetailsEbsVolumeType"),
+      Literal("ResourceTagsKey"),
+      Literal("ResourceTagsValue"),
+      Literal("AccountId"),
+      Literal("RestartNeeded"),
     ]).annotate({ identifier: "RecommendedActionFilterName" }),
 );
 
@@ -468,31 +517,31 @@ export type RecommendedActionFilterName =
   typeof RecommendedActionFilterName.Type;
 
 export const ComparisonOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("StringEquals"),
-    Schema_Literal("StringNotEquals"),
-    Schema_Literal("StringEqualsIgnoreCase"),
-    Schema_Literal("StringNotEqualsIgnoreCase"),
-    Schema_Literal("StringLike"),
-    Schema_Literal("StringNotLike"),
-    Schema_Literal("NumericEquals"),
-    Schema_Literal("NumericNotEquals"),
-    Schema_Literal("NumericLessThan"),
-    Schema_Literal("NumericLessThanEquals"),
-    Schema_Literal("NumericGreaterThan"),
-    Schema_Literal("NumericGreaterThanEquals"),
-    Schema_Literal("StringEqualsIfExists"),
-    Schema_Literal("StringNotEqualsIfExists"),
-    Schema_Literal("StringEqualsIgnoreCaseIfExists"),
-    Schema_Literal("StringNotEqualsIgnoreCaseIfExists"),
-    Schema_Literal("StringLikeIfExists"),
-    Schema_Literal("StringNotLikeIfExists"),
-    Schema_Literal("NumericEqualsIfExists"),
-    Schema_Literal("NumericNotEqualsIfExists"),
-    Schema_Literal("NumericLessThanIfExists"),
-    Schema_Literal("NumericLessThanEqualsIfExists"),
-    Schema_Literal("NumericGreaterThanIfExists"),
-    Schema_Literal("NumericGreaterThanEqualsIfExists"),
+  Union([
+    Literal("StringEquals"),
+    Literal("StringNotEquals"),
+    Literal("StringEqualsIgnoreCase"),
+    Literal("StringNotEqualsIgnoreCase"),
+    Literal("StringLike"),
+    Literal("StringNotLike"),
+    Literal("NumericEquals"),
+    Literal("NumericNotEquals"),
+    Literal("NumericLessThan"),
+    Literal("NumericLessThanEquals"),
+    Literal("NumericGreaterThan"),
+    Literal("NumericGreaterThanEquals"),
+    Literal("StringEqualsIfExists"),
+    Literal("StringNotEqualsIfExists"),
+    Literal("StringEqualsIgnoreCaseIfExists"),
+    Literal("StringNotEqualsIgnoreCaseIfExists"),
+    Literal("StringLikeIfExists"),
+    Literal("StringNotLikeIfExists"),
+    Literal("NumericEqualsIfExists"),
+    Literal("NumericNotEqualsIfExists"),
+    Literal("NumericLessThanIfExists"),
+    Literal("NumericLessThanEqualsIfExists"),
+    Literal("NumericGreaterThanIfExists"),
+    Literal("NumericGreaterThanEqualsIfExists"),
   ]).annotate({ identifier: "ComparisonOperator" }),
 );
 
@@ -500,31 +549,44 @@ export type ComparisonOperator = typeof ComparisonOperator.Type;
 
 export const StringCriteriaValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(512),
-    schemaPattern_13.annotate({ identifier: "StringCriteriaValue" }),
+    isMinLength(1),
+    isMaxCodePoints(512),
+    schemaPattern_14.annotate({ identifier: "StringCriteriaValue" }),
   ),
 );
 
 export type StringCriteriaValue = typeof StringCriteriaValue.Type;
 
+export const OrganizationRuleModeSourceType = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("Applied"),
+      Literal("Inherited"),
+      Literal("Direct"),
+      Literal("Default"),
+    ]).annotate({ identifier: "OrganizationRuleModeSourceType" }),
+);
+
+export type OrganizationRuleModeSourceType =
+  typeof OrganizationRuleModeSourceType.Type;
+
 export const SummaryDimensionKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("EventStatus").annotate({ identifier: "SummaryDimensionKey" }),
+  Literal("EventStatus").annotate({ identifier: "SummaryDimensionKey" }),
 );
 
 export type SummaryDimensionKey = typeof SummaryDimensionKey.Type;
 
 export const EbsVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(Schema_String),
-    sizeInGib: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    type: optionalKey(Schema_String),
+    sizeInGib: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    iops: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    iops: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    throughput: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    throughput: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "EbsVolumeConfiguration" }),
 );
@@ -532,9 +594,9 @@ export const EbsVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type EbsVolumeConfiguration = typeof EbsVolumeConfiguration.Type;
 
 export const AssociateAccountsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accountIds: Schema_optionalKey(Schema_Array(AccountId)),
-    errors: Schema_optionalKey(Schema_Array(Schema_String)),
+  Struct({
+    accountIds: optionalKey(Schema_Array(AccountId)),
+    errors: optionalKey(Schema_Array(Schema_String)),
   }),
 );
 
@@ -545,23 +607,10 @@ export const DisassociateAccountsResponse = AssociateAccountsResponse;
 export type DisassociateAccountsResponse =
   typeof DisassociateAccountsResponse.Type;
 
-export const OrganizationScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accountIds: Schema_optionalKey(
-      Schema_Array(AccountId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(50),
-      ),
-    ),
-  }).annotate({ identifier: "OrganizationScope" }),
-);
-
-export type OrganizationScope = typeof OrganizationScope.Type;
-
 export const AssociateAccountsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     accountIds: Schema_Array(AccountId),
-    clientToken: Schema_optionalKey(ClientToken),
+    clientToken: optionalKey(ClientToken),
   }),
 );
 
@@ -574,12 +623,10 @@ export type DisassociateAccountsRequest =
 
 export const DeleteAutomationRuleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ruleArn: RuleArn,
-      ruleRevision: Schema_Number.annotate({ format: "int64" }).check(
-        Schema_isInt(),
-      ),
-      clientToken: Schema_optionalKey(ClientToken),
+      ruleRevision: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+      clientToken: optionalKey(ClientToken),
     }),
 );
 
@@ -587,7 +634,7 @@ export type DeleteAutomationRuleRequest =
   typeof DeleteAutomationRuleRequest.Type;
 
 export const GetAutomationRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ruleArn: RuleArn,
   }),
 );
@@ -595,7 +642,7 @@ export const GetAutomationRuleRequest = /* @__PURE__ */ initializeSchema(() =>
 export type GetAutomationRuleRequest = typeof GetAutomationRuleRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: RuleArn,
   }),
 );
@@ -603,20 +650,18 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: RuleArn,
-    ruleRevision: Schema_Number.annotate({ format: "int64" }).check(
-      Schema_isInt(),
-    ),
+    ruleRevision: Schema_Number.annotate({ format: "int64" }).check(isInt()),
     tagKeys: Schema_Array(Schema_String),
-    clientToken: Schema_optionalKey(ClientToken),
+    clientToken: optionalKey(ClientToken),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const GetAutomationEventRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     eventId: EventId,
   }),
 );
@@ -625,9 +670,9 @@ export type GetAutomationEventRequest = typeof GetAutomationEventRequest.Type;
 
 export const RollbackAutomationEventRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       eventId: EventId,
-      clientToken: Schema_optionalKey(ClientToken),
+      clientToken: optionalKey(ClientToken),
     }),
 );
 
@@ -636,9 +681,9 @@ export type RollbackAutomationEventRequest =
 
 export const RollbackAutomationEventResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      eventId: Schema_optionalKey(EventId),
-      eventStatus: Schema_optionalKey(EventStatus),
+    Struct({
+      eventId: optionalKey(EventId),
+      eventStatus: optionalKey(EventStatus),
     }),
 );
 
@@ -647,9 +692,9 @@ export type RollbackAutomationEventResponse =
 
 export const StartAutomationEventRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       recommendedActionId: RecommendedActionId,
-      clientToken: Schema_optionalKey(ClientToken),
+      clientToken: optionalKey(ClientToken),
     }),
 );
 
@@ -658,10 +703,10 @@ export type StartAutomationEventRequest =
 
 export const StartAutomationEventResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      recommendedActionId: Schema_optionalKey(RecommendedActionId),
-      eventId: Schema_optionalKey(EventId),
-      eventStatus: Schema_optionalKey(EventStatus),
+    Struct({
+      recommendedActionId: optionalKey(RecommendedActionId),
+      eventId: optionalKey(EventId),
+      eventStatus: optionalKey(EventStatus),
     }),
 );
 
@@ -670,9 +715,9 @@ export type StartAutomationEventResponse =
 
 export const UpdateEnrollmentConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       status: EnrollmentStatus,
-      clientToken: Schema_optionalKey(ClientToken),
+      clientToken: optionalKey(ClientToken),
     }),
   );
 
@@ -681,9 +726,9 @@ export type UpdateEnrollmentConfigurationRequest =
 
 export const UpdateEnrollmentConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       status: EnrollmentStatus,
-      statusReason: Schema_optionalKey(Schema_String),
+      statusReason: optionalKey(Schema_String),
       lastUpdatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
@@ -695,12 +740,15 @@ export type UpdateEnrollmentConfigurationResponse =
 
 export const GetEnrollmentConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       status: EnrollmentStatus,
-      statusReason: Schema_optionalKey(Schema_String),
-      organizationRuleMode: Schema_optionalKey(OrganizationRuleMode),
-      lastUpdatedTimestamp: Schema_optionalKey(
+      statusReason: optionalKey(Schema_String),
+      organizationRuleMode: optionalKey(OrganizationRuleMode),
+      lastUpdatedTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      organizationEnrollmentConfigurationStatus: optionalKey(
+        OrganizationEnrollmentConfigurationStatus,
       ),
     }),
   );
@@ -708,34 +756,20 @@ export const GetEnrollmentConfigurationResponse =
 export type GetEnrollmentConfigurationResponse =
   typeof GetEnrollmentConfigurationResponse.Type;
 
-export const AccountInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accountId: AccountId,
-    status: EnrollmentStatus,
-    organizationRuleMode: OrganizationRuleMode,
-    statusReason: Schema_optionalKey(Schema_String),
-    lastUpdatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
-      Schema_isFinite(),
-    ),
-  }).annotate({ identifier: "AccountInfo" }),
-);
-
-export type AccountInfo = typeof AccountInfo.Type;
-
 export const ListAccountsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    nextToken: Schema_optionalKey(NextToken),
+    nextToken: optionalKey(NextToken),
   }),
 );
 
@@ -743,34 +777,150 @@ export type ListAccountsRequest = typeof ListAccountsRequest.Type;
 
 export const ListAutomationEventStepsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       eventId: EventId,
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
 );
 
 export type ListAutomationEventStepsRequest =
   typeof ListAutomationEventStepsRequest.Type;
 
-export const OrganizationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ruleApplyOrder: Schema_optionalKey(RuleApplyOrder),
-    accountIds: Schema_optionalKey(
-      Schema_Array(AccountId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(50),
+export const ListOrganizationalUnitsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      organizationalUnitIds: optionalKey(
+        Schema_Array(OrganizationalUnitId).check(
+          isMinLength(1),
+          isMaxLength(50),
+        ),
       ),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      nextToken: optionalKey(NextToken),
+    }),
+);
+
+export type ListOrganizationalUnitsRequest =
+  typeof ListOrganizationalUnitsRequest.Type;
+
+export const OrganizationTarget = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        accountId: AccountId,
+      }).annotate({ title: "accountId" }),
+      Struct({
+        organizationalUnitId: OrganizationalUnitId,
+      }).annotate({ title: "organizationalUnitId" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "OrganizationTarget" }),
+);
+
+export type OrganizationTarget = typeof OrganizationTarget.Type;
+
+export const OrganizationScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    accountIds: optionalKey(
+      Schema_Array(AccountId).check(isMinLength(1), isMaxLength(50)),
+    ),
+    organizationalUnitIds: optionalKey(
+      Schema_Array(OrganizationalUnitId).check(
+        isMinLength(1),
+        isMaxLength(150),
+      ),
+    ),
+    excludedOrganizationalUnitIds: optionalKey(
+      Schema_Array(OrganizationalUnitId).check(
+        isMinLength(1),
+        isMaxLength(150),
+      ),
+    ),
+    excludedAccountIds: optionalKey(
+      Schema_Array(AccountId).check(isMinLength(1), isMaxLength(50)),
+    ),
+  }).annotate({ identifier: "OrganizationScope" }),
+);
+
+export type OrganizationScope = typeof OrganizationScope.Type;
+
+export const ListOrganizationEnrollmentConfigurationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      targetType: optionalKey(OrganizationTargetType),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      nextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type ListOrganizationEnrollmentConfigurationsRequest =
+  typeof ListOrganizationEnrollmentConfigurationsRequest.Type;
+
+export const OrganizationEnrollmentConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      targetId: Schema_String,
+      targetType: OrganizationTargetType,
+      organizationRuleMode: optionalKey(OrganizationRuleMode),
+    }).annotate({ identifier: "OrganizationEnrollmentConfiguration" }),
+  );
+
+export type OrganizationEnrollmentConfiguration =
+  typeof OrganizationEnrollmentConfiguration.Type;
+
+export const OrganizationConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ruleApplyOrder: optionalKey(RuleApplyOrder),
+    accountIds: optionalKey(
+      Schema_Array(AccountId).check(isMinLength(1), isMaxLength(50)),
+    ),
+    organizationalUnitIds: optionalKey(
+      Schema_Array(OrganizationalUnitId).check(
+        isMinLength(1),
+        isMaxLength(150),
+      ),
+    ),
+    excludedOrganizationalUnitIds: optionalKey(
+      Schema_Array(OrganizationalUnitId).check(
+        isMinLength(1),
+        isMaxLength(150),
+      ),
+    ),
+    excludedAccountIds: optionalKey(
+      Schema_Array(AccountId).check(isMinLength(1), isMaxLength(50)),
     ),
   }).annotate({ identifier: "OrganizationConfiguration" }),
 );
@@ -778,7 +928,7 @@ export const OrganizationConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type OrganizationConfiguration = typeof OrganizationConfiguration.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: TagKey,
     value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -787,7 +937,7 @@ export const Tag = /* @__PURE__ */ initializeSchema(() =>
 export type Tag = typeof Tag.Type;
 
 export const EstimatedMonthlySavings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     currency: Schema_String,
     beforeDiscountSavings: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
@@ -802,7 +952,7 @@ export const EstimatedMonthlySavings = /* @__PURE__ */ initializeSchema(() =>
 export type EstimatedMonthlySavings = typeof EstimatedMonthlySavings.Type;
 
 export const AutomationEventFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: AutomationEventFilterName,
     values: Schema_Array(FilterValue),
   }).annotate({ identifier: "AutomationEventFilter" }),
@@ -811,7 +961,7 @@ export const AutomationEventFilter = /* @__PURE__ */ initializeSchema(() =>
 export type AutomationEventFilter = typeof AutomationEventFilter.Type;
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: AutomationRuleFilterName,
     values: Schema_Array(FilterValue),
   }).annotate({ identifier: "Filter" }),
@@ -820,7 +970,7 @@ export const Filter = /* @__PURE__ */ initializeSchema(() =>
 export type Filter = typeof Filter.Type;
 
 export const RecommendedActionFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: RecommendedActionFilterName,
     values: Schema_Array(FilterValue),
   }).annotate({ identifier: "RecommendedActionFilter" }),
@@ -829,12 +979,10 @@ export const RecommendedActionFilter = /* @__PURE__ */ initializeSchema(() =>
 export type RecommendedActionFilter = typeof RecommendedActionFilter.Type;
 
 export const IntegerCriteriaCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    comparison: Schema_optionalKey(ComparisonOperator),
-    values: Schema_optionalKey(
-      Schema_Array(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
+  Struct({
+    comparison: optionalKey(ComparisonOperator),
+    values: optionalKey(
+      Schema_Array(Schema_Number.annotate({ format: "int32" }).check(isInt())),
     ),
   }).annotate({ identifier: "IntegerCriteriaCondition" }),
 );
@@ -842,9 +990,9 @@ export const IntegerCriteriaCondition = /* @__PURE__ */ initializeSchema(() =>
 export type IntegerCriteriaCondition = typeof IntegerCriteriaCondition.Type;
 
 export const DoubleCriteriaCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    comparison: Schema_optionalKey(ComparisonOperator),
-    values: Schema_optionalKey(
+  Struct({
+    comparison: optionalKey(ComparisonOperator),
+    values: optionalKey(
       Schema_Array(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -855,9 +1003,9 @@ export const DoubleCriteriaCondition = /* @__PURE__ */ initializeSchema(() =>
 export type DoubleCriteriaCondition = typeof DoubleCriteriaCondition.Type;
 
 export const StringCriteriaCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    comparison: Schema_optionalKey(ComparisonOperator),
-    values: Schema_optionalKey(Schema_Array(StringCriteriaValue)),
+  Struct({
+    comparison: optionalKey(ComparisonOperator),
+    values: optionalKey(Schema_Array(StringCriteriaValue)),
   }).annotate({ identifier: "StringCriteriaCondition" }),
 );
 
@@ -865,18 +1013,27 @@ export type StringCriteriaCondition = typeof StringCriteriaCondition.Type;
 
 export const ResourceTagsCriteriaCondition = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      comparison: Schema_optionalKey(ComparisonOperator),
-      key: Schema_optionalKey(StringCriteriaValue),
-      values: Schema_optionalKey(Schema_Array(StringCriteriaValue)),
+    Struct({
+      comparison: optionalKey(ComparisonOperator),
+      key: optionalKey(StringCriteriaValue),
+      values: optionalKey(Schema_Array(StringCriteriaValue)),
     }).annotate({ identifier: "ResourceTagsCriteriaCondition" }),
 );
 
 export type ResourceTagsCriteriaCondition =
   typeof ResourceTagsCriteriaCondition.Type;
 
+export const OrganizationRuleModeSource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sourceType: OrganizationRuleModeSourceType,
+    sourceTargetId: optionalKey(Schema_String),
+  }).annotate({ identifier: "OrganizationRuleModeSource" }),
+);
+
+export type OrganizationRuleModeSource = typeof OrganizationRuleModeSource.Type;
+
 export const SummaryDimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: SummaryDimensionKey,
     value: Schema_String,
   }).annotate({ identifier: "SummaryDimension" }),
@@ -885,44 +1042,72 @@ export const SummaryDimension = /* @__PURE__ */ initializeSchema(() =>
 export type SummaryDimension = typeof SummaryDimension.Type;
 
 export const EbsVolume = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    configuration: Schema_optionalKey(EbsVolumeConfiguration),
+  Struct({
+    configuration: optionalKey(EbsVolumeConfiguration),
   }).annotate({ identifier: "EbsVolume" }),
 );
 
 export type EbsVolume = typeof EbsVolume.Type;
 
-export const ListAccountsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accounts: Schema_Array(AccountInfo),
-    nextToken: Schema_optionalKey(NextToken),
-  }),
-);
+export const DeleteOrganizationEnrollmentConfigurationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      target: OrganizationTarget,
+      configurationTypes: Schema_Array(
+        OrganizationEnrollmentConfigurationType,
+      ).check(isMinLength(1), isMaxLength(1)),
+      clientToken: optionalKey(ClientToken),
+    }),
+  );
 
-export type ListAccountsResponse = typeof ListAccountsResponse.Type;
+export type DeleteOrganizationEnrollmentConfigurationRequest =
+  typeof DeleteOrganizationEnrollmentConfigurationRequest.Type;
+
+export const PutOrganizationEnrollmentConfigurationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      target: OrganizationTarget,
+      organizationRuleMode: optionalKey(OrganizationRuleMode),
+      clientToken: optionalKey(ClientToken),
+    }),
+  );
+
+export type PutOrganizationEnrollmentConfigurationRequest =
+  typeof PutOrganizationEnrollmentConfigurationRequest.Type;
+
+export const ListOrganizationEnrollmentConfigurationsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      organizationEnrollmentConfigurations: Schema_Array(
+        OrganizationEnrollmentConfiguration,
+      ),
+      nextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type ListOrganizationEnrollmentConfigurationsResponse =
+  typeof ListOrganizationEnrollmentConfigurationsResponse.Type;
 
 export const AutomationRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ruleArn: Schema_optionalKey(RuleArn),
-    ruleId: Schema_optionalKey(RuleId),
-    name: Schema_optionalKey(RuleName),
-    description: Schema_optionalKey(Schema_String),
-    ruleType: Schema_optionalKey(RuleType),
-    ruleRevision: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    ruleArn: optionalKey(RuleArn),
+    ruleId: optionalKey(RuleId),
+    name: optionalKey(RuleName),
+    description: optionalKey(Schema_String),
+    ruleType: optionalKey(RuleType),
+    ruleRevision: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    accountId: Schema_optionalKey(AccountId),
-    organizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-    priority: Schema_optionalKey(Schema_String),
-    recommendedActionTypes: Schema_optionalKey(
-      Schema_Array(RecommendedActionType),
-    ),
-    schedule: Schema_optionalKey(Schedule),
-    status: Schema_optionalKey(RuleStatus),
-    createdTimestamp: Schema_optionalKey(
+    accountId: optionalKey(AccountId),
+    organizationConfiguration: optionalKey(OrganizationConfiguration),
+    priority: optionalKey(Schema_String),
+    recommendedActionTypes: optionalKey(Schema_Array(RecommendedActionType)),
+    schedule: optionalKey(Schedule),
+    status: optionalKey(RuleStatus),
+    createdTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastUpdatedTimestamp: Schema_optionalKey(
+    lastUpdatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AutomationRule" }),
@@ -932,10 +1117,8 @@ export type AutomationRule = typeof AutomationRule.Type;
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      tags: Schema_optionalKey(
-        Schema_Array(Tag).check(Schema_isMaxLength(200)),
-      ),
+    Struct({
+      tags: optionalKey(Schema_Array(Tag).check(isMaxLength(200))),
     }),
 );
 
@@ -943,104 +1126,102 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: RuleArn,
-    ruleRevision: Schema_Number.annotate({ format: "int64" }).check(
-      Schema_isInt(),
-    ),
-    tags: Schema_Array(Tag).check(Schema_isMaxLength(200)),
-    clientToken: Schema_optionalKey(ClientToken),
+    ruleRevision: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    tags: Schema_Array(Tag).check(isMaxLength(200)),
+    clientToken: optionalKey(ClientToken),
   }),
 );
 
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const GetAutomationEventResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventId: Schema_optionalKey(EventId),
-    eventDescription: Schema_optionalKey(Schema_String),
-    eventType: Schema_optionalKey(EventType),
-    eventStatus: Schema_optionalKey(EventStatus),
-    eventStatusReason: Schema_optionalKey(Schema_String),
-    resourceArn: Schema_optionalKey(ResourceArn),
-    resourceId: Schema_optionalKey(ResourceId),
-    recommendedActionId: Schema_optionalKey(RecommendedActionId),
-    accountId: Schema_optionalKey(AccountId),
-    region: Schema_optionalKey(Schema_String),
-    ruleId: Schema_optionalKey(RuleId),
-    resourceType: Schema_optionalKey(ResourceType),
-    createdTimestamp: Schema_optionalKey(
+  Struct({
+    eventId: optionalKey(EventId),
+    eventDescription: optionalKey(Schema_String),
+    eventType: optionalKey(EventType),
+    eventStatus: optionalKey(EventStatus),
+    eventStatusReason: optionalKey(Schema_String),
+    resourceArn: optionalKey(ResourceArn),
+    resourceId: optionalKey(ResourceId),
+    recommendedActionId: optionalKey(RecommendedActionId),
+    accountId: optionalKey(AccountId),
+    region: optionalKey(Schema_String),
+    ruleId: optionalKey(RuleId),
+    resourceType: optionalKey(ResourceType),
+    createdTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    completedTimestamp: Schema_optionalKey(
+    completedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    estimatedMonthlySavings: Schema_optionalKey(EstimatedMonthlySavings),
+    estimatedMonthlySavings: optionalKey(EstimatedMonthlySavings),
   }),
 );
 
 export type GetAutomationEventResponse = typeof GetAutomationEventResponse.Type;
 
 export const AutomationEventStep = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventId: Schema_optionalKey(EventId),
-    stepId: Schema_optionalKey(StepId),
-    stepType: Schema_optionalKey(StepType),
-    stepStatus: Schema_optionalKey(StepStatus),
-    resourceId: Schema_optionalKey(ResourceId),
-    startTimestamp: Schema_optionalKey(
+  Struct({
+    eventId: optionalKey(EventId),
+    stepId: optionalKey(StepId),
+    stepType: optionalKey(StepType),
+    stepStatus: optionalKey(StepStatus),
+    resourceId: optionalKey(ResourceId),
+    startTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    completedTimestamp: Schema_optionalKey(
+    completedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    estimatedMonthlySavings: Schema_optionalKey(EstimatedMonthlySavings),
+    estimatedMonthlySavings: optionalKey(EstimatedMonthlySavings),
   }).annotate({ identifier: "AutomationEventStep" }),
 );
 
 export type AutomationEventStep = typeof AutomationEventStep.Type;
 
 export const AutomationEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventId: Schema_optionalKey(EventId),
-    eventDescription: Schema_optionalKey(Schema_String),
-    eventType: Schema_optionalKey(EventType),
-    eventStatus: Schema_optionalKey(EventStatus),
-    eventStatusReason: Schema_optionalKey(Schema_String),
-    resourceArn: Schema_optionalKey(ResourceArn),
-    resourceId: Schema_optionalKey(ResourceId),
-    recommendedActionId: Schema_optionalKey(RecommendedActionId),
-    accountId: Schema_optionalKey(AccountId),
-    region: Schema_optionalKey(Schema_String),
-    ruleId: Schema_optionalKey(RuleId),
-    resourceType: Schema_optionalKey(ResourceType),
-    createdTimestamp: Schema_optionalKey(
+  Struct({
+    eventId: optionalKey(EventId),
+    eventDescription: optionalKey(Schema_String),
+    eventType: optionalKey(EventType),
+    eventStatus: optionalKey(EventStatus),
+    eventStatusReason: optionalKey(Schema_String),
+    resourceArn: optionalKey(ResourceArn),
+    resourceId: optionalKey(ResourceId),
+    recommendedActionId: optionalKey(RecommendedActionId),
+    accountId: optionalKey(AccountId),
+    region: optionalKey(Schema_String),
+    ruleId: optionalKey(RuleId),
+    resourceType: optionalKey(ResourceType),
+    createdTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    completedTimestamp: Schema_optionalKey(
+    completedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    estimatedMonthlySavings: Schema_optionalKey(EstimatedMonthlySavings),
+    estimatedMonthlySavings: optionalKey(EstimatedMonthlySavings),
   }).annotate({ identifier: "AutomationEvent" }),
 );
 
 export type AutomationEvent = typeof AutomationEvent.Type;
 
 export const SummaryTotals = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    automationEventCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    automationEventCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    estimatedMonthlySavings: Schema_optionalKey(EstimatedMonthlySavings),
+    estimatedMonthlySavings: optionalKey(EstimatedMonthlySavings),
   }).annotate({ identifier: "SummaryTotals" }),
 );
 
 export type SummaryTotals = typeof SummaryTotals.Type;
 
 export const RulePreviewTotal = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     recommendedActionCount: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
+      isInt(),
     ),
     estimatedMonthlySavings: EstimatedMonthlySavings,
   }).annotate({ identifier: "RulePreviewTotal" }),
@@ -1049,9 +1230,9 @@ export const RulePreviewTotal = /* @__PURE__ */ initializeSchema(() =>
 export type RulePreviewTotal = typeof RulePreviewTotal.Type;
 
 export const RecommendedActionTotal = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     recommendedActionCount: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
+      isInt(),
     ),
     estimatedMonthlySavings: EstimatedMonthlySavings,
   }).annotate({ identifier: "RecommendedActionTotal" }),
@@ -1061,22 +1242,28 @@ export type RecommendedActionTotal = typeof RecommendedActionTotal.Type;
 
 export const ListAutomationEventSummariesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      filters: Schema_optionalKey(Schema_Array(AutomationEventFilter)),
-      startDateInclusive: Schema_optionalKey(Schema_String),
-      endDateExclusive: Schema_optionalKey(Schema_String),
-      maxResults: Schema_optionalKey(
+    Struct({
+      filters: optionalKey(Schema_Array(AutomationEventFilter)),
+      organizationalUnitIds: optionalKey(
+        Schema_Array(OrganizationalUnitId).check(
+          isMinLength(1),
+          isMaxLength(50),
+        ),
+      ),
+      startDateInclusive: optionalKey(Schema_String),
+      endDateExclusive: optionalKey(Schema_String),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1085,26 +1272,32 @@ export type ListAutomationEventSummariesRequest =
 
 export const ListAutomationEventsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      filters: Schema_optionalKey(Schema_Array(AutomationEventFilter)),
-      startTimeInclusive: Schema_optionalKey(
+    Struct({
+      filters: optionalKey(Schema_Array(AutomationEventFilter)),
+      organizationalUnitIds: optionalKey(
+        Schema_Array(OrganizationalUnitId).check(
+          isMinLength(1),
+          isMaxLength(50),
+        ),
+      ),
+      startTimeInclusive: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      endTimeExclusive: Schema_optionalKey(
+      endTimeExclusive: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
 );
 
@@ -1112,20 +1305,20 @@ export type ListAutomationEventsRequest =
   typeof ListAutomationEventsRequest.Type;
 
 export const ListAutomationRulesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filters: Schema_optionalKey(Schema_Array(Filter)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    filters: optionalKey(Schema_Array(Filter)),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    nextToken: Schema_optionalKey(NextToken),
+    nextToken: optionalKey(NextToken),
   }),
 );
 
@@ -1133,20 +1326,26 @@ export type ListAutomationRulesRequest = typeof ListAutomationRulesRequest.Type;
 
 export const ListRecommendedActionSummariesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      filters: Schema_optionalKey(Schema_Array(RecommendedActionFilter)),
-      maxResults: Schema_optionalKey(
+    Struct({
+      filters: optionalKey(Schema_Array(RecommendedActionFilter)),
+      organizationalUnitIds: optionalKey(
+        Schema_Array(OrganizationalUnitId).check(
+          isMinLength(1),
+          isMaxLength(50),
+        ),
+      ),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1160,32 +1359,50 @@ export type ListRecommendedActionsRequest =
   typeof ListRecommendedActionsRequest.Type;
 
 export const Criteria = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    region: Schema_optionalKey(Schema_Array(StringCriteriaCondition)),
-    resourceArn: Schema_optionalKey(Schema_Array(StringCriteriaCondition)),
-    ebsVolumeType: Schema_optionalKey(Schema_Array(StringCriteriaCondition)),
-    ebsVolumeSizeInGib: Schema_optionalKey(
-      Schema_Array(IntegerCriteriaCondition),
-    ),
-    estimatedMonthlySavings: Schema_optionalKey(
-      Schema_Array(DoubleCriteriaCondition),
-    ),
-    resourceTag: Schema_optionalKey(
-      Schema_Array(ResourceTagsCriteriaCondition),
-    ),
-    lookBackPeriodInDays: Schema_optionalKey(
-      Schema_Array(IntegerCriteriaCondition),
-    ),
-    restartNeeded: Schema_optionalKey(Schema_Array(StringCriteriaCondition)),
+  Struct({
+    region: optionalKey(Schema_Array(StringCriteriaCondition)),
+    resourceArn: optionalKey(Schema_Array(StringCriteriaCondition)),
+    ebsVolumeType: optionalKey(Schema_Array(StringCriteriaCondition)),
+    ebsVolumeSizeInGib: optionalKey(Schema_Array(IntegerCriteriaCondition)),
+    estimatedMonthlySavings: optionalKey(Schema_Array(DoubleCriteriaCondition)),
+    resourceTag: optionalKey(Schema_Array(ResourceTagsCriteriaCondition)),
+    lookBackPeriodInDays: optionalKey(Schema_Array(IntegerCriteriaCondition)),
+    restartNeeded: optionalKey(Schema_Array(StringCriteriaCondition)),
   }).annotate({ identifier: "Criteria" }),
 );
 
 export type Criteria = typeof Criteria.Type;
 
+export const AccountInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    accountId: AccountId,
+    status: EnrollmentStatus,
+    organizationRuleMode: OrganizationRuleMode,
+    organizationRuleModeSource: optionalKey(OrganizationRuleModeSource),
+    statusReason: optionalKey(Schema_String),
+    lastUpdatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "AccountInfo" }),
+);
+
+export type AccountInfo = typeof AccountInfo.Type;
+
+export const OrganizationalUnitInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    organizationalUnitId: OrganizationalUnitId,
+    autoEnrollMemberAccounts: AutoEnrollMemberAccounts,
+    organizationRuleMode: OrganizationRuleMode,
+    organizationRuleModeSource: OrganizationRuleModeSource,
+  }).annotate({ identifier: "OrganizationalUnitInfo" }),
+);
+
+export type OrganizationalUnitInfo = typeof OrganizationalUnitInfo.Type;
+
 export const ResourceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         ebsVolume: EbsVolume,
       }).annotate({ title: "ebsVolume" }),
     ],
@@ -1199,9 +1416,9 @@ export type ResourceDetails = typeof ResourceDetails.Type;
 
 export const ListAutomationRulesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      automationRules: Schema_optionalKey(Schema_Array(AutomationRule)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      automationRules: optionalKey(Schema_Array(AutomationRule)),
+      nextToken: optionalKey(NextToken),
     }),
 );
 
@@ -1210,11 +1427,9 @@ export type ListAutomationRulesResponse =
 
 export const ListAutomationEventStepsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      automationEventSteps: Schema_optionalKey(
-        Schema_Array(AutomationEventStep),
-      ),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      automationEventSteps: optionalKey(Schema_Array(AutomationEventStep)),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1223,9 +1438,9 @@ export type ListAutomationEventStepsResponse =
 
 export const ListAutomationEventsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      automationEvents: Schema_optionalKey(Schema_Array(AutomationEvent)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      automationEvents: optionalKey(Schema_Array(AutomationEvent)),
+      nextToken: optionalKey(NextToken),
     }),
 );
 
@@ -1233,18 +1448,18 @@ export type ListAutomationEventsResponse =
   typeof ListAutomationEventsResponse.Type;
 
 export const AutomationEventSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    key: Schema_optionalKey(Schema_String),
-    dimensions: Schema_optionalKey(Schema_Array(SummaryDimension)),
-    timePeriod: Schema_optionalKey(TimePeriod),
-    total: Schema_optionalKey(SummaryTotals),
+  Struct({
+    key: optionalKey(Schema_String),
+    dimensions: optionalKey(Schema_Array(SummaryDimension)),
+    timePeriod: optionalKey(TimePeriod),
+    total: optionalKey(SummaryTotals),
   }).annotate({ identifier: "AutomationEventSummary" }),
 );
 
 export type AutomationEventSummary = typeof AutomationEventSummary.Type;
 
 export const PreviewResultSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: Schema_String,
     total: RulePreviewTotal,
   }).annotate({ identifier: "PreviewResultSummary" }),
@@ -1253,7 +1468,7 @@ export const PreviewResultSummary = /* @__PURE__ */ initializeSchema(() =>
 export type PreviewResultSummary = typeof PreviewResultSummary.Type;
 
 export const RecommendedActionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: Schema_String,
     total: RecommendedActionTotal,
   }).annotate({ identifier: "RecommendedActionSummary" }),
@@ -1263,20 +1478,18 @@ export type RecommendedActionSummary = typeof RecommendedActionSummary.Type;
 
 export const CreateAutomationRuleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: RuleName,
-      description: Schema_optionalKey(RuleDescription),
+      description: optionalKey(RuleDescription),
       ruleType: RuleType,
-      organizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-      priority: Schema_optionalKey(Schema_String),
+      organizationConfiguration: optionalKey(OrganizationConfiguration),
+      priority: optionalKey(Schema_String),
       recommendedActionTypes: Schema_Array(RecommendedActionType),
-      criteria: Schema_optionalKey(Criteria),
+      criteria: optionalKey(Criteria),
       schedule: Schedule,
       status: RuleStatus,
-      tags: Schema_optionalKey(
-        Schema_Array(Tag).check(Schema_isMaxLength(200)),
-      ),
-      clientToken: Schema_optionalKey(ClientToken),
+      tags: optionalKey(Schema_Array(Tag).check(isMaxLength(200))),
+      clientToken: optionalKey(ClientToken),
     }),
 );
 
@@ -1285,27 +1498,23 @@ export type CreateAutomationRuleRequest =
 
 export const CreateAutomationRuleResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ruleArn: Schema_optionalKey(RuleArn),
-      ruleId: Schema_optionalKey(RuleId),
-      name: Schema_optionalKey(RuleName),
-      description: Schema_optionalKey(Schema_String),
-      ruleType: Schema_optionalKey(RuleType),
-      ruleRevision: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    Struct({
+      ruleArn: optionalKey(RuleArn),
+      ruleId: optionalKey(RuleId),
+      name: optionalKey(RuleName),
+      description: optionalKey(Schema_String),
+      ruleType: optionalKey(RuleType),
+      ruleRevision: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      organizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-      priority: Schema_optionalKey(Schema_String),
-      recommendedActionTypes: Schema_optionalKey(
-        Schema_Array(RecommendedActionType),
-      ),
-      criteria: Schema_optionalKey(Criteria),
-      schedule: Schema_optionalKey(Schedule),
-      status: Schema_optionalKey(RuleStatus),
-      tags: Schema_optionalKey(
-        Schema_Array(Tag).check(Schema_isMaxLength(200)),
-      ),
-      createdTimestamp: Schema_optionalKey(
+      organizationConfiguration: optionalKey(OrganizationConfiguration),
+      priority: optionalKey(Schema_String),
+      recommendedActionTypes: optionalKey(Schema_Array(RecommendedActionType)),
+      criteria: optionalKey(Criteria),
+      schedule: optionalKey(Schedule),
+      status: optionalKey(RuleStatus),
+      tags: optionalKey(Schema_Array(Tag).check(isMaxLength(200))),
+      createdTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
@@ -1315,29 +1524,27 @@ export type CreateAutomationRuleResponse =
   typeof CreateAutomationRuleResponse.Type;
 
 export const GetAutomationRuleResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ruleArn: Schema_optionalKey(RuleArn),
-    ruleId: Schema_optionalKey(RuleId),
-    name: Schema_optionalKey(RuleName),
-    description: Schema_optionalKey(Schema_String),
-    ruleType: Schema_optionalKey(RuleType),
-    ruleRevision: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    ruleArn: optionalKey(RuleArn),
+    ruleId: optionalKey(RuleId),
+    name: optionalKey(RuleName),
+    description: optionalKey(Schema_String),
+    ruleType: optionalKey(RuleType),
+    ruleRevision: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    accountId: Schema_optionalKey(AccountId),
-    organizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-    priority: Schema_optionalKey(Schema_String),
-    recommendedActionTypes: Schema_optionalKey(
-      Schema_Array(RecommendedActionType),
-    ),
-    criteria: Schema_optionalKey(Criteria),
-    schedule: Schema_optionalKey(Schedule),
-    status: Schema_optionalKey(RuleStatus),
-    tags: Schema_optionalKey(Schema_Array(Tag).check(Schema_isMaxLength(200))),
-    createdTimestamp: Schema_optionalKey(
+    accountId: optionalKey(AccountId),
+    organizationConfiguration: optionalKey(OrganizationConfiguration),
+    priority: optionalKey(Schema_String),
+    recommendedActionTypes: optionalKey(Schema_Array(RecommendedActionType)),
+    criteria: optionalKey(Criteria),
+    schedule: optionalKey(Schedule),
+    status: optionalKey(RuleStatus),
+    tags: optionalKey(Schema_Array(Tag).check(isMaxLength(200))),
+    createdTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastUpdatedTimestamp: Schema_optionalKey(
+    lastUpdatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -1347,23 +1554,23 @@ export type GetAutomationRuleResponse = typeof GetAutomationRuleResponse.Type;
 
 export const ListAutomationRulePreviewRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ruleType: RuleType,
-      organizationScope: Schema_optionalKey(OrganizationScope),
+      organizationScope: optionalKey(OrganizationScope),
       recommendedActionTypes: Schema_Array(RecommendedActionType),
-      criteria: Schema_optionalKey(Criteria),
-      maxResults: Schema_optionalKey(
+      criteria: optionalKey(Criteria),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1378,23 +1585,19 @@ export type ListAutomationRulePreviewSummariesRequest =
 
 export const UpdateAutomationRuleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ruleArn: RuleArn,
-      ruleRevision: Schema_Number.annotate({ format: "int64" }).check(
-        Schema_isInt(),
-      ),
-      name: Schema_optionalKey(RuleName),
-      description: Schema_optionalKey(RuleDescription),
-      ruleType: Schema_optionalKey(RuleType),
-      organizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-      priority: Schema_optionalKey(Schema_String),
-      recommendedActionTypes: Schema_optionalKey(
-        Schema_Array(RecommendedActionType),
-      ),
-      criteria: Schema_optionalKey(Criteria),
-      schedule: Schema_optionalKey(Schedule),
-      status: Schema_optionalKey(RuleStatus),
-      clientToken: Schema_optionalKey(ClientToken),
+      ruleRevision: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+      name: optionalKey(RuleName),
+      description: optionalKey(RuleDescription),
+      ruleType: optionalKey(RuleType),
+      organizationConfiguration: optionalKey(OrganizationConfiguration),
+      priority: optionalKey(Schema_String),
+      recommendedActionTypes: optionalKey(Schema_Array(RecommendedActionType)),
+      criteria: optionalKey(Criteria),
+      schedule: optionalKey(Schedule),
+      status: optionalKey(RuleStatus),
+      clientToken: optionalKey(ClientToken),
     }),
 );
 
@@ -1403,26 +1606,24 @@ export type UpdateAutomationRuleRequest =
 
 export const UpdateAutomationRuleResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ruleArn: Schema_optionalKey(RuleArn),
-      ruleRevision: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    Struct({
+      ruleArn: optionalKey(RuleArn),
+      ruleRevision: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      name: Schema_optionalKey(RuleName),
-      description: Schema_optionalKey(Schema_String),
-      ruleType: Schema_optionalKey(RuleType),
-      organizationConfiguration: Schema_optionalKey(OrganizationConfiguration),
-      priority: Schema_optionalKey(Schema_String),
-      recommendedActionTypes: Schema_optionalKey(
-        Schema_Array(RecommendedActionType),
-      ),
-      criteria: Schema_optionalKey(Criteria),
-      schedule: Schema_optionalKey(Schedule),
-      status: Schema_optionalKey(RuleStatus),
-      createdTimestamp: Schema_optionalKey(
+      name: optionalKey(RuleName),
+      description: optionalKey(Schema_String),
+      ruleType: optionalKey(RuleType),
+      organizationConfiguration: optionalKey(OrganizationConfiguration),
+      priority: optionalKey(Schema_String),
+      recommendedActionTypes: optionalKey(Schema_Array(RecommendedActionType)),
+      criteria: optionalKey(Criteria),
+      schedule: optionalKey(Schedule),
+      status: optionalKey(RuleStatus),
+      createdTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      lastUpdatedTimestamp: Schema_optionalKey(
+      lastUpdatedTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
@@ -1431,53 +1632,69 @@ export const UpdateAutomationRuleResponse = /* @__PURE__ */ initializeSchema(
 export type UpdateAutomationRuleResponse =
   typeof UpdateAutomationRuleResponse.Type;
 
+export const ListAccountsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    accounts: Schema_Array(AccountInfo),
+    nextToken: optionalKey(NextToken),
+  }),
+);
+
+export type ListAccountsResponse = typeof ListAccountsResponse.Type;
+
+export const ListOrganizationalUnitsResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      organizationalUnits: Schema_Array(OrganizationalUnitInfo),
+      nextToken: optionalKey(NextToken),
+    }),
+);
+
+export type ListOrganizationalUnitsResponse =
+  typeof ListOrganizationalUnitsResponse.Type;
+
 export const PreviewResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    recommendedActionId: Schema_optionalKey(RecommendedActionId),
-    resourceArn: Schema_optionalKey(ResourceArn),
-    resourceId: Schema_optionalKey(ResourceId),
-    accountId: Schema_optionalKey(AccountId),
-    region: Schema_optionalKey(Schema_String),
-    resourceType: Schema_optionalKey(ResourceType),
-    lookBackPeriodInDays: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    recommendedActionId: optionalKey(RecommendedActionId),
+    resourceArn: optionalKey(ResourceArn),
+    resourceId: optionalKey(ResourceId),
+    accountId: optionalKey(AccountId),
+    region: optionalKey(Schema_String),
+    resourceType: optionalKey(ResourceType),
+    lookBackPeriodInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    recommendedActionType: Schema_optionalKey(RecommendedActionType),
-    currentResourceSummary: Schema_optionalKey(Schema_String),
-    currentResourceDetails: Schema_optionalKey(ResourceDetails),
-    recommendedResourceSummary: Schema_optionalKey(Schema_String),
-    recommendedResourceDetails: Schema_optionalKey(ResourceDetails),
-    restartNeeded: Schema_optionalKey(Schema_Boolean),
-    estimatedMonthlySavings: Schema_optionalKey(EstimatedMonthlySavings),
-    resourceTags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMaxLength(200)),
-    ),
+    recommendedActionType: optionalKey(RecommendedActionType),
+    currentResourceSummary: optionalKey(Schema_String),
+    currentResourceDetails: optionalKey(ResourceDetails),
+    recommendedResourceSummary: optionalKey(Schema_String),
+    recommendedResourceDetails: optionalKey(ResourceDetails),
+    restartNeeded: optionalKey(Schema_Boolean),
+    estimatedMonthlySavings: optionalKey(EstimatedMonthlySavings),
+    resourceTags: optionalKey(Schema_Array(Tag).check(isMaxLength(200))),
   }).annotate({ identifier: "PreviewResult" }),
 );
 
 export type PreviewResult = typeof PreviewResult.Type;
 
 export const RecommendedAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    recommendedActionId: Schema_optionalKey(RecommendedActionId),
-    resourceArn: Schema_optionalKey(ResourceArn),
-    resourceId: Schema_optionalKey(ResourceId),
-    accountId: Schema_optionalKey(AccountId),
-    region: Schema_optionalKey(Schema_String),
-    resourceType: Schema_optionalKey(ResourceType),
-    lookBackPeriodInDays: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    recommendedActionId: optionalKey(RecommendedActionId),
+    resourceArn: optionalKey(ResourceArn),
+    resourceId: optionalKey(ResourceId),
+    accountId: optionalKey(AccountId),
+    region: optionalKey(Schema_String),
+    resourceType: optionalKey(ResourceType),
+    lookBackPeriodInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    recommendedActionType: Schema_optionalKey(RecommendedActionType),
-    currentResourceSummary: Schema_optionalKey(Schema_String),
-    currentResourceDetails: Schema_optionalKey(ResourceDetails),
-    recommendedResourceSummary: Schema_optionalKey(Schema_String),
-    recommendedResourceDetails: Schema_optionalKey(ResourceDetails),
-    restartNeeded: Schema_optionalKey(Schema_Boolean),
-    estimatedMonthlySavings: Schema_optionalKey(EstimatedMonthlySavings),
-    resourceTags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMaxLength(200)),
-    ),
+    recommendedActionType: optionalKey(RecommendedActionType),
+    currentResourceSummary: optionalKey(Schema_String),
+    currentResourceDetails: optionalKey(ResourceDetails),
+    recommendedResourceSummary: optionalKey(Schema_String),
+    recommendedResourceDetails: optionalKey(ResourceDetails),
+    restartNeeded: optionalKey(Schema_Boolean),
+    estimatedMonthlySavings: optionalKey(EstimatedMonthlySavings),
+    resourceTags: optionalKey(Schema_Array(Tag).check(isMaxLength(200))),
   }).annotate({ identifier: "RecommendedAction" }),
 );
 
@@ -1485,11 +1702,11 @@ export type RecommendedAction = typeof RecommendedAction.Type;
 
 export const ListAutomationEventSummariesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      automationEventSummaries: Schema_optionalKey(
+    Struct({
+      automationEventSummaries: optionalKey(
         Schema_Array(AutomationEventSummary),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1498,11 +1715,9 @@ export type ListAutomationEventSummariesResponse =
 
 export const ListAutomationRulePreviewSummariesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      previewResultSummaries: Schema_optionalKey(
-        Schema_Array(PreviewResultSummary),
-      ),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      previewResultSummaries: optionalKey(Schema_Array(PreviewResultSummary)),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1511,11 +1726,11 @@ export type ListAutomationRulePreviewSummariesResponse =
 
 export const ListRecommendedActionSummariesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      recommendedActionSummaries: Schema_optionalKey(
+    Struct({
+      recommendedActionSummaries: optionalKey(
         Schema_Array(RecommendedActionSummary),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1524,9 +1739,9 @@ export type ListRecommendedActionSummariesResponse =
 
 export const ListAutomationRulePreviewResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      previewResults: Schema_optionalKey(Schema_Array(PreviewResult)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      previewResults: optionalKey(Schema_Array(PreviewResult)),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1535,9 +1750,9 @@ export type ListAutomationRulePreviewResponse =
 
 export const ListRecommendedActionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      recommendedActions: Schema_optionalKey(Schema_Array(RecommendedAction)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      recommendedActions: optionalKey(Schema_Array(RecommendedAction)),
+      nextToken: optionalKey(NextToken),
     }),
 );
 

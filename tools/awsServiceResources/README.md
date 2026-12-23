@@ -83,5 +83,3 @@ When a change introduces new lifecycle behavior, follow the [resource management
 ## Credential exchange clients
 
 Run `yarn generate:aws-credential-clients` from the repository root after you change the [pinned credential models](sources/credentials.json). The command publishes every operation in each of the AWS Sign-In, STS, SSO, and SSO OIDC models. It also writes the [partition lookup used to resolve AWS addresses](../../providers/aws/sdk/client-core/generated/partitions.ts). The [credential package](../../providers/aws/sdk/credentials/) imports the operations it needs to obtain or renew credentials.
-
-The Sign-In model comes from the AWS SDK for JavaScript repository. Place `codegen/sdk-codegen/aws-models/signin.json` from the revision in the credential manifest under `refs/aws-sdk-js-v3/`. Generation checks its SHA-256 before it reads the model.

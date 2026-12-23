@@ -788,7 +788,7 @@ it.effect(
             },
           "https://reports-123456789012.op-01234567890123456.s3-outposts.us-west-2.amazonaws.com/inventory.csv":
             {
-              scope: "/us-west-2/s3-outposts/aws4_request",
+              scope: "/s3-outposts/aws4_request",
               body: revisedReport,
             },
         };

@@ -69,7 +69,9 @@ export class AwsOperationDefinition extends Context.Service<AwsOperationDefiniti
             operation.headers,
             (headers) => !Record.isEmptyRecord(headers),
           ).pipe(Option.getOrUndefined),
-          requestChecksum: operation.restXml?.requestChecksum,
+          requestChecksum:
+            operation.rest?.requestChecksum ??
+            operation.restXml?.requestChecksum,
           idempotencyTokens: Option.liftPredicate(
             operation.idempotencyTokens,
             Arr.isReadonlyArrayNonEmpty,

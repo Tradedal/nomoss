@@ -1,339 +1,349 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AccountSetupInProgressException as Schemas_AccountSetupInProgressException,
-  AllocateStaticIpRequest as Schemas_AllocateStaticIpRequest,
-  AllocateStaticIpResult as Schemas_AllocateStaticIpResult,
-  AttachCertificateToDistributionRequest as Schemas_AttachCertificateToDistributionRequest,
-  AttachCertificateToDistributionResult as Schemas_AttachCertificateToDistributionResult,
-  AttachDiskRequest as Schemas_AttachDiskRequest,
-  AttachDiskResult as Schemas_AttachDiskResult,
-  AttachInstancesToLoadBalancerRequest as Schemas_AttachInstancesToLoadBalancerRequest,
-  AttachInstancesToLoadBalancerResult as Schemas_AttachInstancesToLoadBalancerResult,
-  AttachLoadBalancerTlsCertificateRequest as Schemas_AttachLoadBalancerTlsCertificateRequest,
-  AttachLoadBalancerTlsCertificateResult as Schemas_AttachLoadBalancerTlsCertificateResult,
-  AttachStaticIpRequest as Schemas_AttachStaticIpRequest,
-  AttachStaticIpResult as Schemas_AttachStaticIpResult,
-  CloseInstancePublicPortsRequest as Schemas_CloseInstancePublicPortsRequest,
-  CloseInstancePublicPortsResult as Schemas_CloseInstancePublicPortsResult,
-  ContainerServicesListResult as Schemas_ContainerServicesListResult,
-  CopySnapshotRequest as Schemas_CopySnapshotRequest,
-  CopySnapshotResult as Schemas_CopySnapshotResult,
-  CreateBucketAccessKeyRequest as Schemas_CreateBucketAccessKeyRequest,
-  CreateBucketAccessKeyResult as Schemas_CreateBucketAccessKeyResult,
-  CreateBucketRequest as Schemas_CreateBucketRequest,
-  CreateBucketResult as Schemas_CreateBucketResult,
-  CreateCertificateRequest as Schemas_CreateCertificateRequest,
-  CreateCertificateResult as Schemas_CreateCertificateResult,
-  CreateCloudFormationStackRequest as Schemas_CreateCloudFormationStackRequest,
-  CreateCloudFormationStackResult as Schemas_CreateCloudFormationStackResult,
-  CreateContactMethodRequest as Schemas_CreateContactMethodRequest,
-  CreateContactMethodResult as Schemas_CreateContactMethodResult,
-  CreateContainerServiceDeploymentRequest as Schemas_CreateContainerServiceDeploymentRequest,
-  CreateContainerServiceDeploymentResult as Schemas_CreateContainerServiceDeploymentResult,
-  CreateContainerServiceRegistryLoginRequest as Schemas_CreateContainerServiceRegistryLoginRequest,
-  CreateContainerServiceRegistryLoginResult as Schemas_CreateContainerServiceRegistryLoginResult,
-  CreateContainerServiceRequest as Schemas_CreateContainerServiceRequest,
-  CreateContainerServiceResult as Schemas_CreateContainerServiceResult,
-  CreateDiskFromSnapshotRequest as Schemas_CreateDiskFromSnapshotRequest,
-  CreateDiskFromSnapshotResult as Schemas_CreateDiskFromSnapshotResult,
-  CreateDiskRequest as Schemas_CreateDiskRequest,
-  CreateDiskResult as Schemas_CreateDiskResult,
-  CreateDiskSnapshotRequest as Schemas_CreateDiskSnapshotRequest,
-  CreateDiskSnapshotResult as Schemas_CreateDiskSnapshotResult,
-  CreateDistributionRequest as Schemas_CreateDistributionRequest,
-  CreateDistributionResult as Schemas_CreateDistributionResult,
-  CreateDomainEntryRequest as Schemas_CreateDomainEntryRequest,
-  CreateDomainEntryResult as Schemas_CreateDomainEntryResult,
-  CreateDomainRequest as Schemas_CreateDomainRequest,
-  CreateDomainResult as Schemas_CreateDomainResult,
-  CreateGUISessionAccessDetailsRequest as Schemas_CreateGUISessionAccessDetailsRequest,
-  CreateGUISessionAccessDetailsResult as Schemas_CreateGUISessionAccessDetailsResult,
-  CreateInstanceSnapshotRequest as Schemas_CreateInstanceSnapshotRequest,
-  CreateInstanceSnapshotResult as Schemas_CreateInstanceSnapshotResult,
-  CreateInstancesFromSnapshotRequest as Schemas_CreateInstancesFromSnapshotRequest,
-  CreateInstancesFromSnapshotResult as Schemas_CreateInstancesFromSnapshotResult,
-  CreateInstancesRequest as Schemas_CreateInstancesRequest,
-  CreateInstancesResult as Schemas_CreateInstancesResult,
-  CreateKeyPairRequest as Schemas_CreateKeyPairRequest,
-  CreateKeyPairResult as Schemas_CreateKeyPairResult,
-  CreateLoadBalancerRequest as Schemas_CreateLoadBalancerRequest,
-  CreateLoadBalancerResult as Schemas_CreateLoadBalancerResult,
-  CreateLoadBalancerTlsCertificateRequest as Schemas_CreateLoadBalancerTlsCertificateRequest,
-  CreateLoadBalancerTlsCertificateResult as Schemas_CreateLoadBalancerTlsCertificateResult,
-  CreateRelationalDatabaseFromSnapshotRequest as Schemas_CreateRelationalDatabaseFromSnapshotRequest,
-  CreateRelationalDatabaseFromSnapshotResult as Schemas_CreateRelationalDatabaseFromSnapshotResult,
-  CreateRelationalDatabaseRequest as Schemas_CreateRelationalDatabaseRequest,
-  CreateRelationalDatabaseResult as Schemas_CreateRelationalDatabaseResult,
-  CreateRelationalDatabaseSnapshotRequest as Schemas_CreateRelationalDatabaseSnapshotRequest,
-  CreateRelationalDatabaseSnapshotResult as Schemas_CreateRelationalDatabaseSnapshotResult,
-  DeleteAlarmRequest as Schemas_DeleteAlarmRequest,
-  DeleteAlarmResult as Schemas_DeleteAlarmResult,
-  DeleteAutoSnapshotRequest as Schemas_DeleteAutoSnapshotRequest,
-  DeleteAutoSnapshotResult as Schemas_DeleteAutoSnapshotResult,
-  DeleteBucketAccessKeyRequest as Schemas_DeleteBucketAccessKeyRequest,
-  DeleteBucketAccessKeyResult as Schemas_DeleteBucketAccessKeyResult,
-  DeleteBucketRequest as Schemas_DeleteBucketRequest,
-  DeleteBucketResult as Schemas_DeleteBucketResult,
-  DeleteCertificateRequest as Schemas_DeleteCertificateRequest,
-  DeleteCertificateResult as Schemas_DeleteCertificateResult,
-  DeleteContactMethodRequest as Schemas_DeleteContactMethodRequest,
-  DeleteContactMethodResult as Schemas_DeleteContactMethodResult,
-  DeleteContainerImageRequest as Schemas_DeleteContainerImageRequest,
-  DeleteContainerServiceRequest as Schemas_DeleteContainerServiceRequest,
-  DeleteDiskRequest as Schemas_DeleteDiskRequest,
-  DeleteDiskResult as Schemas_DeleteDiskResult,
-  DeleteDiskSnapshotRequest as Schemas_DeleteDiskSnapshotRequest,
-  DeleteDiskSnapshotResult as Schemas_DeleteDiskSnapshotResult,
-  DeleteDistributionRequest as Schemas_DeleteDistributionRequest,
-  DeleteDistributionResult as Schemas_DeleteDistributionResult,
-  DeleteDomainEntryRequest as Schemas_DeleteDomainEntryRequest,
-  DeleteDomainEntryResult as Schemas_DeleteDomainEntryResult,
-  DeleteDomainRequest as Schemas_DeleteDomainRequest,
-  DeleteDomainResult as Schemas_DeleteDomainResult,
-  DeleteInstanceRequest as Schemas_DeleteInstanceRequest,
-  DeleteInstanceResult as Schemas_DeleteInstanceResult,
-  DeleteInstanceSnapshotRequest as Schemas_DeleteInstanceSnapshotRequest,
-  DeleteInstanceSnapshotResult as Schemas_DeleteInstanceSnapshotResult,
-  DeleteKeyPairRequest as Schemas_DeleteKeyPairRequest,
-  DeleteKeyPairResult as Schemas_DeleteKeyPairResult,
-  DeleteKnownHostKeysRequest as Schemas_DeleteKnownHostKeysRequest,
-  DeleteKnownHostKeysResult as Schemas_DeleteKnownHostKeysResult,
-  DeleteLoadBalancerRequest as Schemas_DeleteLoadBalancerRequest,
-  DeleteLoadBalancerResult as Schemas_DeleteLoadBalancerResult,
-  DeleteLoadBalancerTlsCertificateRequest as Schemas_DeleteLoadBalancerTlsCertificateRequest,
-  DeleteLoadBalancerTlsCertificateResult as Schemas_DeleteLoadBalancerTlsCertificateResult,
-  DeleteRelationalDatabaseRequest as Schemas_DeleteRelationalDatabaseRequest,
-  DeleteRelationalDatabaseResult as Schemas_DeleteRelationalDatabaseResult,
-  DeleteRelationalDatabaseSnapshotRequest as Schemas_DeleteRelationalDatabaseSnapshotRequest,
-  DeleteRelationalDatabaseSnapshotResult as Schemas_DeleteRelationalDatabaseSnapshotResult,
-  DetachCertificateFromDistributionRequest as Schemas_DetachCertificateFromDistributionRequest,
-  DetachCertificateFromDistributionResult as Schemas_DetachCertificateFromDistributionResult,
-  DetachDiskRequest as Schemas_DetachDiskRequest,
-  DetachDiskResult as Schemas_DetachDiskResult,
-  DetachInstancesFromLoadBalancerRequest as Schemas_DetachInstancesFromLoadBalancerRequest,
-  DetachInstancesFromLoadBalancerResult as Schemas_DetachInstancesFromLoadBalancerResult,
-  DetachStaticIpRequest as Schemas_DetachStaticIpRequest,
-  DetachStaticIpResult as Schemas_DetachStaticIpResult,
-  DisableAddOnRequest as Schemas_DisableAddOnRequest,
-  DisableAddOnResult as Schemas_DisableAddOnResult,
-  DownloadDefaultKeyPairRequest as Schemas_DownloadDefaultKeyPairRequest,
-  DownloadDefaultKeyPairResult as Schemas_DownloadDefaultKeyPairResult,
-  EnableAddOnRequest as Schemas_EnableAddOnRequest,
-  EnableAddOnResult as Schemas_EnableAddOnResult,
-  ExportSnapshotRequest as Schemas_ExportSnapshotRequest,
-  ExportSnapshotResult as Schemas_ExportSnapshotResult,
-  GetActiveNamesRequest as Schemas_GetActiveNamesRequest,
-  GetActiveNamesResult as Schemas_GetActiveNamesResult,
-  GetAlarmsRequest as Schemas_GetAlarmsRequest,
-  GetAlarmsResult as Schemas_GetAlarmsResult,
-  GetAutoSnapshotsRequest as Schemas_GetAutoSnapshotsRequest,
-  GetAutoSnapshotsResult as Schemas_GetAutoSnapshotsResult,
-  GetBlueprintsRequest as Schemas_GetBlueprintsRequest,
-  GetBlueprintsResult as Schemas_GetBlueprintsResult,
-  GetBucketAccessKeysRequest as Schemas_GetBucketAccessKeysRequest,
-  GetBucketAccessKeysResult as Schemas_GetBucketAccessKeysResult,
-  GetBucketBundlesRequest as Schemas_GetBucketBundlesRequest,
-  GetBucketBundlesResult as Schemas_GetBucketBundlesResult,
-  GetBucketMetricDataRequest as Schemas_GetBucketMetricDataRequest,
-  GetBucketMetricDataResult as Schemas_GetBucketMetricDataResult,
-  GetBucketsRequest as Schemas_GetBucketsRequest,
-  GetBucketsResult as Schemas_GetBucketsResult,
-  GetBundlesRequest as Schemas_GetBundlesRequest,
-  GetBundlesResult as Schemas_GetBundlesResult,
-  GetCertificatesRequest as Schemas_GetCertificatesRequest,
-  GetCertificatesResult as Schemas_GetCertificatesResult,
-  GetCloudFormationStackRecordsRequest as Schemas_GetCloudFormationStackRecordsRequest,
-  GetCloudFormationStackRecordsResult as Schemas_GetCloudFormationStackRecordsResult,
-  GetContactMethodsRequest as Schemas_GetContactMethodsRequest,
-  GetContactMethodsResult as Schemas_GetContactMethodsResult,
-  GetContainerAPIMetadataRequest as Schemas_GetContainerAPIMetadataRequest,
-  GetContainerAPIMetadataResult as Schemas_GetContainerAPIMetadataResult,
-  GetContainerImagesRequest as Schemas_GetContainerImagesRequest,
-  GetContainerImagesResult as Schemas_GetContainerImagesResult,
-  GetContainerLogRequest as Schemas_GetContainerLogRequest,
-  GetContainerLogResult as Schemas_GetContainerLogResult,
-  GetContainerServiceDeploymentsRequest as Schemas_GetContainerServiceDeploymentsRequest,
-  GetContainerServiceDeploymentsResult as Schemas_GetContainerServiceDeploymentsResult,
-  GetContainerServiceMetricDataRequest as Schemas_GetContainerServiceMetricDataRequest,
-  GetContainerServiceMetricDataResult as Schemas_GetContainerServiceMetricDataResult,
-  GetContainerServicePowersRequest as Schemas_GetContainerServicePowersRequest,
-  GetContainerServicePowersResult as Schemas_GetContainerServicePowersResult,
-  GetContainerServicesRequest as Schemas_GetContainerServicesRequest,
-  GetCostEstimateRequest as Schemas_GetCostEstimateRequest,
-  GetCostEstimateResult as Schemas_GetCostEstimateResult,
-  GetDiskRequest as Schemas_GetDiskRequest,
-  GetDiskResult as Schemas_GetDiskResult,
-  GetDiskSnapshotRequest as Schemas_GetDiskSnapshotRequest,
-  GetDiskSnapshotResult as Schemas_GetDiskSnapshotResult,
-  GetDiskSnapshotsRequest as Schemas_GetDiskSnapshotsRequest,
-  GetDiskSnapshotsResult as Schemas_GetDiskSnapshotsResult,
-  GetDisksRequest as Schemas_GetDisksRequest,
-  GetDisksResult as Schemas_GetDisksResult,
-  GetDistributionBundlesRequest as Schemas_GetDistributionBundlesRequest,
-  GetDistributionBundlesResult as Schemas_GetDistributionBundlesResult,
-  GetDistributionLatestCacheResetRequest as Schemas_GetDistributionLatestCacheResetRequest,
-  GetDistributionLatestCacheResetResult as Schemas_GetDistributionLatestCacheResetResult,
-  GetDistributionMetricDataRequest as Schemas_GetDistributionMetricDataRequest,
-  GetDistributionMetricDataResult as Schemas_GetDistributionMetricDataResult,
-  GetDistributionsRequest as Schemas_GetDistributionsRequest,
-  GetDistributionsResult as Schemas_GetDistributionsResult,
-  GetDomainRequest as Schemas_GetDomainRequest,
-  GetDomainResult as Schemas_GetDomainResult,
-  GetDomainsRequest as Schemas_GetDomainsRequest,
-  GetDomainsResult as Schemas_GetDomainsResult,
-  GetExportSnapshotRecordsRequest as Schemas_GetExportSnapshotRecordsRequest,
-  GetExportSnapshotRecordsResult as Schemas_GetExportSnapshotRecordsResult,
-  GetInstanceAccessDetailsRequest as Schemas_GetInstanceAccessDetailsRequest,
-  GetInstanceAccessDetailsResult as Schemas_GetInstanceAccessDetailsResult,
-  GetInstanceMetricDataRequest as Schemas_GetInstanceMetricDataRequest,
-  GetInstanceMetricDataResult as Schemas_GetInstanceMetricDataResult,
-  GetInstancePortStatesRequest as Schemas_GetInstancePortStatesRequest,
-  GetInstancePortStatesResult as Schemas_GetInstancePortStatesResult,
-  GetInstanceRequest as Schemas_GetInstanceRequest,
-  GetInstanceResult as Schemas_GetInstanceResult,
-  GetInstanceSnapshotRequest as Schemas_GetInstanceSnapshotRequest,
-  GetInstanceSnapshotResult as Schemas_GetInstanceSnapshotResult,
-  GetInstanceSnapshotsRequest as Schemas_GetInstanceSnapshotsRequest,
-  GetInstanceSnapshotsResult as Schemas_GetInstanceSnapshotsResult,
-  GetInstanceStateRequest as Schemas_GetInstanceStateRequest,
-  GetInstanceStateResult as Schemas_GetInstanceStateResult,
-  GetInstancesRequest as Schemas_GetInstancesRequest,
-  GetInstancesResult as Schemas_GetInstancesResult,
-  GetKeyPairRequest as Schemas_GetKeyPairRequest,
-  GetKeyPairResult as Schemas_GetKeyPairResult,
-  GetKeyPairsRequest as Schemas_GetKeyPairsRequest,
-  GetKeyPairsResult as Schemas_GetKeyPairsResult,
-  GetLoadBalancerMetricDataRequest as Schemas_GetLoadBalancerMetricDataRequest,
-  GetLoadBalancerMetricDataResult as Schemas_GetLoadBalancerMetricDataResult,
-  GetLoadBalancerRequest as Schemas_GetLoadBalancerRequest,
-  GetLoadBalancerResult as Schemas_GetLoadBalancerResult,
-  GetLoadBalancersRequest as Schemas_GetLoadBalancersRequest,
-  GetLoadBalancersResult as Schemas_GetLoadBalancersResult,
-  GetLoadBalancerTlsCertificatesRequest as Schemas_GetLoadBalancerTlsCertificatesRequest,
-  GetLoadBalancerTlsCertificatesResult as Schemas_GetLoadBalancerTlsCertificatesResult,
-  GetLoadBalancerTlsPoliciesRequest as Schemas_GetLoadBalancerTlsPoliciesRequest,
-  GetLoadBalancerTlsPoliciesResult as Schemas_GetLoadBalancerTlsPoliciesResult,
-  GetOperationRequest as Schemas_GetOperationRequest,
-  GetOperationResult as Schemas_GetOperationResult,
-  GetOperationsForResourceRequest as Schemas_GetOperationsForResourceRequest,
-  GetOperationsForResourceResult as Schemas_GetOperationsForResourceResult,
-  GetOperationsRequest as Schemas_GetOperationsRequest,
-  GetOperationsResult as Schemas_GetOperationsResult,
-  GetProfileRequest as Schemas_GetProfileRequest,
-  GetProfileResult as Schemas_GetProfileResult,
-  GetRegionsRequest as Schemas_GetRegionsRequest,
-  GetRegionsResult as Schemas_GetRegionsResult,
-  GetRelationalDatabaseBlueprintsRequest as Schemas_GetRelationalDatabaseBlueprintsRequest,
-  GetRelationalDatabaseBlueprintsResult as Schemas_GetRelationalDatabaseBlueprintsResult,
-  GetRelationalDatabaseBundlesRequest as Schemas_GetRelationalDatabaseBundlesRequest,
-  GetRelationalDatabaseBundlesResult as Schemas_GetRelationalDatabaseBundlesResult,
-  GetRelationalDatabaseEventsRequest as Schemas_GetRelationalDatabaseEventsRequest,
-  GetRelationalDatabaseEventsResult as Schemas_GetRelationalDatabaseEventsResult,
-  GetRelationalDatabaseLogEventsRequest as Schemas_GetRelationalDatabaseLogEventsRequest,
-  GetRelationalDatabaseLogEventsResult as Schemas_GetRelationalDatabaseLogEventsResult,
-  GetRelationalDatabaseLogStreamsRequest as Schemas_GetRelationalDatabaseLogStreamsRequest,
-  GetRelationalDatabaseLogStreamsResult as Schemas_GetRelationalDatabaseLogStreamsResult,
-  GetRelationalDatabaseMasterUserPasswordRequest as Schemas_GetRelationalDatabaseMasterUserPasswordRequest,
-  GetRelationalDatabaseMasterUserPasswordResult as Schemas_GetRelationalDatabaseMasterUserPasswordResult,
-  GetRelationalDatabaseMetricDataRequest as Schemas_GetRelationalDatabaseMetricDataRequest,
-  GetRelationalDatabaseMetricDataResult as Schemas_GetRelationalDatabaseMetricDataResult,
-  GetRelationalDatabaseParametersRequest as Schemas_GetRelationalDatabaseParametersRequest,
-  GetRelationalDatabaseParametersResult as Schemas_GetRelationalDatabaseParametersResult,
-  GetRelationalDatabaseRequest as Schemas_GetRelationalDatabaseRequest,
-  GetRelationalDatabaseResult as Schemas_GetRelationalDatabaseResult,
-  GetRelationalDatabaseSnapshotRequest as Schemas_GetRelationalDatabaseSnapshotRequest,
-  GetRelationalDatabaseSnapshotResult as Schemas_GetRelationalDatabaseSnapshotResult,
-  GetRelationalDatabaseSnapshotsRequest as Schemas_GetRelationalDatabaseSnapshotsRequest,
-  GetRelationalDatabaseSnapshotsResult as Schemas_GetRelationalDatabaseSnapshotsResult,
-  GetRelationalDatabasesRequest as Schemas_GetRelationalDatabasesRequest,
-  GetRelationalDatabasesResult as Schemas_GetRelationalDatabasesResult,
-  GetSetupHistoryRequest as Schemas_GetSetupHistoryRequest,
-  GetSetupHistoryResult as Schemas_GetSetupHistoryResult,
-  GetStaticIpRequest as Schemas_GetStaticIpRequest,
-  GetStaticIpResult as Schemas_GetStaticIpResult,
-  GetStaticIpsRequest as Schemas_GetStaticIpsRequest,
-  GetStaticIpsResult as Schemas_GetStaticIpsResult,
-  ImportKeyPairRequest as Schemas_ImportKeyPairRequest,
-  ImportKeyPairResult as Schemas_ImportKeyPairResult,
-  InvalidInputException as Schemas_InvalidInputException,
-  IsVpcPeeredRequest as Schemas_IsVpcPeeredRequest,
-  IsVpcPeeredResult as Schemas_IsVpcPeeredResult,
-  NotFoundException as Schemas_NotFoundException,
-  OpenInstancePublicPortsRequest as Schemas_OpenInstancePublicPortsRequest,
-  OpenInstancePublicPortsResult as Schemas_OpenInstancePublicPortsResult,
-  OperationFailureException as Schemas_OperationFailureException,
-  PeerVpcRequest as Schemas_PeerVpcRequest,
-  PeerVpcResult as Schemas_PeerVpcResult,
-  PutAlarmRequest as Schemas_PutAlarmRequest,
-  PutAlarmResult as Schemas_PutAlarmResult,
-  PutInstancePublicPortsRequest as Schemas_PutInstancePublicPortsRequest,
-  PutInstancePublicPortsResult as Schemas_PutInstancePublicPortsResult,
-  RebootInstanceRequest as Schemas_RebootInstanceRequest,
-  RebootInstanceResult as Schemas_RebootInstanceResult,
-  RebootRelationalDatabaseRequest as Schemas_RebootRelationalDatabaseRequest,
-  RebootRelationalDatabaseResult as Schemas_RebootRelationalDatabaseResult,
-  RegionSetupInProgressException as Schemas_RegionSetupInProgressException,
-  RegisterContainerImageRequest as Schemas_RegisterContainerImageRequest,
-  RegisterContainerImageResult as Schemas_RegisterContainerImageResult,
-  ReleaseStaticIpRequest as Schemas_ReleaseStaticIpRequest,
-  ReleaseStaticIpResult as Schemas_ReleaseStaticIpResult,
-  ResetDistributionCacheRequest as Schemas_ResetDistributionCacheRequest,
-  ResetDistributionCacheResult as Schemas_ResetDistributionCacheResult,
-  SendContactMethodVerificationRequest as Schemas_SendContactMethodVerificationRequest,
-  SendContactMethodVerificationResult as Schemas_SendContactMethodVerificationResult,
-  ServiceException as Schemas_ServiceException,
-  SetIpAddressTypeRequest as Schemas_SetIpAddressTypeRequest,
-  SetIpAddressTypeResult as Schemas_SetIpAddressTypeResult,
-  SetResourceAccessForBucketRequest as Schemas_SetResourceAccessForBucketRequest,
-  SetResourceAccessForBucketResult as Schemas_SetResourceAccessForBucketResult,
-  SetupInstanceHttpsRequest as Schemas_SetupInstanceHttpsRequest,
-  SetupInstanceHttpsResult as Schemas_SetupInstanceHttpsResult,
-  StartGUISessionRequest as Schemas_StartGUISessionRequest,
-  StartGUISessionResult as Schemas_StartGUISessionResult,
-  StartInstanceRequest as Schemas_StartInstanceRequest,
-  StartInstanceResult as Schemas_StartInstanceResult,
-  StartRelationalDatabaseRequest as Schemas_StartRelationalDatabaseRequest,
-  StartRelationalDatabaseResult as Schemas_StartRelationalDatabaseResult,
-  StopGUISessionRequest as Schemas_StopGUISessionRequest,
-  StopGUISessionResult as Schemas_StopGUISessionResult,
-  StopInstanceRequest as Schemas_StopInstanceRequest,
-  StopInstanceResult as Schemas_StopInstanceResult,
-  StopRelationalDatabaseRequest as Schemas_StopRelationalDatabaseRequest,
-  StopRelationalDatabaseResult as Schemas_StopRelationalDatabaseResult,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TagResourceResult as Schemas_TagResourceResult,
-  TestAlarmRequest as Schemas_TestAlarmRequest,
-  TestAlarmResult as Schemas_TestAlarmResult,
-  UnauthenticatedException as Schemas_UnauthenticatedException,
-  UnpeerVpcRequest as Schemas_UnpeerVpcRequest,
-  UnpeerVpcResult as Schemas_UnpeerVpcResult,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UntagResourceResult as Schemas_UntagResourceResult,
-  UpdateBucketBundleRequest as Schemas_UpdateBucketBundleRequest,
-  UpdateBucketBundleResult as Schemas_UpdateBucketBundleResult,
-  UpdateBucketRequest as Schemas_UpdateBucketRequest,
-  UpdateBucketResult as Schemas_UpdateBucketResult,
-  UpdateContainerServiceRequest as Schemas_UpdateContainerServiceRequest,
-  UpdateContainerServiceResult as Schemas_UpdateContainerServiceResult,
-  UpdateDistributionBundleRequest as Schemas_UpdateDistributionBundleRequest,
-  UpdateDistributionBundleResult as Schemas_UpdateDistributionBundleResult,
-  UpdateDistributionRequest as Schemas_UpdateDistributionRequest,
-  UpdateDistributionResult as Schemas_UpdateDistributionResult,
-  UpdateDomainEntryRequest as Schemas_UpdateDomainEntryRequest,
-  UpdateDomainEntryResult as Schemas_UpdateDomainEntryResult,
-  UpdateInstanceMetadataOptionsRequest as Schemas_UpdateInstanceMetadataOptionsRequest,
-  UpdateInstanceMetadataOptionsResult as Schemas_UpdateInstanceMetadataOptionsResult,
-  UpdateLoadBalancerAttributeRequest as Schemas_UpdateLoadBalancerAttributeRequest,
-  UpdateLoadBalancerAttributeResult as Schemas_UpdateLoadBalancerAttributeResult,
-  UpdateRelationalDatabaseParametersRequest as Schemas_UpdateRelationalDatabaseParametersRequest,
-  UpdateRelationalDatabaseParametersResult as Schemas_UpdateRelationalDatabaseParametersResult,
-  UpdateRelationalDatabaseRequest as Schemas_UpdateRelationalDatabaseRequest,
-  UpdateRelationalDatabaseResult as Schemas_UpdateRelationalDatabaseResult,
+  AccessDeniedException,
+  AccountSetupInProgressException,
+  AllocateStaticIpRequest,
+  AllocateStaticIpResult,
+  AttachCertificateToDistributionRequest,
+  AttachCertificateToDistributionResult,
+  AttachDiskRequest,
+  AttachDiskResult,
+  AttachInstancesToLoadBalancerRequest,
+  AttachInstancesToLoadBalancerResult,
+  AttachLoadBalancerTlsCertificateRequest,
+  AttachLoadBalancerTlsCertificateResult,
+  AttachStaticIpRequest,
+  AttachStaticIpResult,
+  CheckSubdomainAvailabilityRequest,
+  CheckSubdomainAvailabilityResult,
+  CloseInstancePublicPortsRequest,
+  CloseInstancePublicPortsResult,
+  ContainerServicesListResult,
+  CopySnapshotRequest,
+  CopySnapshotResult,
+  CreateBucketAccessKeyRequest,
+  CreateBucketAccessKeyResult,
+  CreateBucketRequest,
+  CreateBucketResult,
+  CreateCertificateRequest,
+  CreateCertificateResult,
+  CreateCloudFormationStackRequest,
+  CreateCloudFormationStackResult,
+  CreateContactMethodRequest,
+  CreateContactMethodResult,
+  CreateContainerServiceDeploymentRequest,
+  CreateContainerServiceDeploymentResult,
+  CreateContainerServiceRegistryLoginRequest,
+  CreateContainerServiceRegistryLoginResult,
+  CreateContainerServiceRequest,
+  CreateContainerServiceResult,
+  CreateDiskFromSnapshotRequest,
+  CreateDiskFromSnapshotResult,
+  CreateDiskRequest,
+  CreateDiskResult,
+  CreateDiskSnapshotRequest,
+  CreateDiskSnapshotResult,
+  CreateDistributionRequest,
+  CreateDistributionResult,
+  CreateDomainEntryRequest,
+  CreateDomainEntryResult,
+  CreateDomainRequest,
+  CreateDomainResult,
+  CreateGUISessionAccessDetailsRequest,
+  CreateGUISessionAccessDetailsResult,
+  CreateInstanceSnapshotRequest,
+  CreateInstanceSnapshotResult,
+  CreateInstancesFromSnapshotRequest,
+  CreateInstancesFromSnapshotResult,
+  CreateInstancesRequest,
+  CreateInstancesResult,
+  CreateKeyPairRequest,
+  CreateKeyPairResult,
+  CreateLoadBalancerRequest,
+  CreateLoadBalancerResult,
+  CreateLoadBalancerTlsCertificateRequest,
+  CreateLoadBalancerTlsCertificateResult,
+  CreateRelationalDatabaseFromSnapshotRequest,
+  CreateRelationalDatabaseFromSnapshotResult,
+  CreateRelationalDatabaseRequest,
+  CreateRelationalDatabaseResult,
+  CreateRelationalDatabaseSnapshotRequest,
+  CreateRelationalDatabaseSnapshotResult,
+  CreateSubdomainRequest,
+  CreateSubdomainResult,
+  DeleteAlarmRequest,
+  DeleteAlarmResult,
+  DeleteAutoSnapshotRequest,
+  DeleteAutoSnapshotResult,
+  DeleteBucketAccessKeyRequest,
+  DeleteBucketAccessKeyResult,
+  DeleteBucketRequest,
+  DeleteBucketResult,
+  DeleteCertificateRequest,
+  DeleteCertificateResult,
+  DeleteContactMethodRequest,
+  DeleteContactMethodResult,
+  DeleteContainerImageRequest,
+  DeleteContainerServiceRequest,
+  DeleteDiskRequest,
+  DeleteDiskResult,
+  DeleteDiskSnapshotRequest,
+  DeleteDiskSnapshotResult,
+  DeleteDistributionRequest,
+  DeleteDistributionResult,
+  DeleteDomainEntryRequest,
+  DeleteDomainEntryResult,
+  DeleteDomainRequest,
+  DeleteDomainResult,
+  DeleteInstanceRequest,
+  DeleteInstanceResult,
+  DeleteInstanceSnapshotRequest,
+  DeleteInstanceSnapshotResult,
+  DeleteKeyPairRequest,
+  DeleteKeyPairResult,
+  DeleteKnownHostKeysRequest,
+  DeleteKnownHostKeysResult,
+  DeleteLoadBalancerRequest,
+  DeleteLoadBalancerResult,
+  DeleteLoadBalancerTlsCertificateRequest,
+  DeleteLoadBalancerTlsCertificateResult,
+  DeleteRelationalDatabaseRequest,
+  DeleteRelationalDatabaseResult,
+  DeleteRelationalDatabaseSnapshotRequest,
+  DeleteRelationalDatabaseSnapshotResult,
+  DeleteSubdomainRequest,
+  DeleteSubdomainResult,
+  DetachCertificateFromDistributionRequest,
+  DetachCertificateFromDistributionResult,
+  DetachDiskRequest,
+  DetachDiskResult,
+  DetachInstancesFromLoadBalancerRequest,
+  DetachInstancesFromLoadBalancerResult,
+  DetachStaticIpRequest,
+  DetachStaticIpResult,
+  DisableAddOnRequest,
+  DisableAddOnResult,
+  DownloadDefaultKeyPairRequest,
+  DownloadDefaultKeyPairResult,
+  EnableAddOnRequest,
+  EnableAddOnResult,
+  ExportSnapshotRequest,
+  ExportSnapshotResult,
+  GetActiveNamesRequest,
+  GetActiveNamesResult,
+  GetAlarmsRequest,
+  GetAlarmsResult,
+  GetAutoSnapshotsRequest,
+  GetAutoSnapshotsResult,
+  GetBlueprintsRequest,
+  GetBlueprintsResult,
+  GetBucketAccessKeysRequest,
+  GetBucketAccessKeysResult,
+  GetBucketBundlesRequest,
+  GetBucketBundlesResult,
+  GetBucketMetricDataRequest,
+  GetBucketMetricDataResult,
+  GetBucketsRequest,
+  GetBucketsResult,
+  GetBundlesRequest,
+  GetBundlesResult,
+  GetCertificatesRequest,
+  GetCertificatesResult,
+  GetCloudFormationStackRecordsRequest,
+  GetCloudFormationStackRecordsResult,
+  GetContactMethodsRequest,
+  GetContactMethodsResult,
+  GetContainerAPIMetadataRequest,
+  GetContainerAPIMetadataResult,
+  GetContainerImagesRequest,
+  GetContainerImagesResult,
+  GetContainerLogRequest,
+  GetContainerLogResult,
+  GetContainerServiceDeploymentsRequest,
+  GetContainerServiceDeploymentsResult,
+  GetContainerServiceMetricDataRequest,
+  GetContainerServiceMetricDataResult,
+  GetContainerServicePowersRequest,
+  GetContainerServicePowersResult,
+  GetContainerServicesRequest,
+  GetCostEstimateRequest,
+  GetCostEstimateResult,
+  GetDiskRequest,
+  GetDiskResult,
+  GetDiskSnapshotRequest,
+  GetDiskSnapshotResult,
+  GetDiskSnapshotsRequest,
+  GetDiskSnapshotsResult,
+  GetDisksRequest,
+  GetDisksResult,
+  GetDistributionBundlesRequest,
+  GetDistributionBundlesResult,
+  GetDistributionLatestCacheResetRequest,
+  GetDistributionLatestCacheResetResult,
+  GetDistributionMetricDataRequest,
+  GetDistributionMetricDataResult,
+  GetDistributionsRequest,
+  GetDistributionsResult,
+  GetDomainRequest,
+  GetDomainResult,
+  GetDomainsRequest,
+  GetDomainsResult,
+  GetExportSnapshotRecordsRequest,
+  GetExportSnapshotRecordsResult,
+  GetInstanceAccessDetailsRequest,
+  GetInstanceAccessDetailsResult,
+  GetInstanceMetricDataRequest,
+  GetInstanceMetricDataResult,
+  GetInstancePortStatesRequest,
+  GetInstancePortStatesResult,
+  GetInstanceRequest,
+  GetInstanceResult,
+  GetInstanceSnapshotRequest,
+  GetInstanceSnapshotResult,
+  GetInstanceSnapshotsRequest,
+  GetInstanceSnapshotsResult,
+  GetInstanceStateRequest,
+  GetInstanceStateResult,
+  GetInstancesRequest,
+  GetInstancesResult,
+  GetKeyPairRequest,
+  GetKeyPairResult,
+  GetKeyPairsRequest,
+  GetKeyPairsResult,
+  GetLoadBalancerMetricDataRequest,
+  GetLoadBalancerMetricDataResult,
+  GetLoadBalancerRequest,
+  GetLoadBalancerResult,
+  GetLoadBalancersRequest,
+  GetLoadBalancersResult,
+  GetLoadBalancerTlsCertificatesRequest,
+  GetLoadBalancerTlsCertificatesResult,
+  GetLoadBalancerTlsPoliciesRequest,
+  GetLoadBalancerTlsPoliciesResult,
+  GetOperationRequest,
+  GetOperationResult,
+  GetOperationsForResourceRequest,
+  GetOperationsForResourceResult,
+  GetOperationsRequest,
+  GetOperationsResult,
+  GetProfileRequest,
+  GetProfileResult,
+  GetRegionsRequest,
+  GetRegionsResult,
+  GetRelationalDatabaseBlueprintsRequest,
+  GetRelationalDatabaseBlueprintsResult,
+  GetRelationalDatabaseBundlesRequest,
+  GetRelationalDatabaseBundlesResult,
+  GetRelationalDatabaseEventsRequest,
+  GetRelationalDatabaseEventsResult,
+  GetRelationalDatabaseLogEventsRequest,
+  GetRelationalDatabaseLogEventsResult,
+  GetRelationalDatabaseLogStreamsRequest,
+  GetRelationalDatabaseLogStreamsResult,
+  GetRelationalDatabaseMasterUserPasswordRequest,
+  GetRelationalDatabaseMasterUserPasswordResult,
+  GetRelationalDatabaseMetricDataRequest,
+  GetRelationalDatabaseMetricDataResult,
+  GetRelationalDatabaseParametersRequest,
+  GetRelationalDatabaseParametersResult,
+  GetRelationalDatabaseRequest,
+  GetRelationalDatabaseResult,
+  GetRelationalDatabaseSnapshotRequest,
+  GetRelationalDatabaseSnapshotResult,
+  GetRelationalDatabaseSnapshotsRequest,
+  GetRelationalDatabaseSnapshotsResult,
+  GetRelationalDatabasesRequest,
+  GetRelationalDatabasesResult,
+  GetSetupHistoryRequest,
+  GetSetupHistoryResult,
+  GetStaticIpRequest,
+  GetStaticIpResult,
+  GetStaticIpsRequest,
+  GetStaticIpsResult,
+  GetSubdomainsRequest,
+  GetSubdomainsResult,
+  ImportKeyPairRequest,
+  ImportKeyPairResult,
+  InvalidInputException,
+  IsVpcPeeredRequest,
+  IsVpcPeeredResult,
+  NotFoundException,
+  OpenInstancePublicPortsRequest,
+  OpenInstancePublicPortsResult,
+  OperationFailureException,
+  PeerVpcRequest,
+  PeerVpcResult,
+  PutAlarmRequest,
+  PutAlarmResult,
+  PutInstancePublicPortsRequest,
+  PutInstancePublicPortsResult,
+  RebootInstanceRequest,
+  RebootInstanceResult,
+  RebootRelationalDatabaseRequest,
+  RebootRelationalDatabaseResult,
+  RegionSetupInProgressException,
+  RegisterContainerImageRequest,
+  RegisterContainerImageResult,
+  ReleaseStaticIpRequest,
+  ReleaseStaticIpResult,
+  ResetDistributionCacheRequest,
+  ResetDistributionCacheResult,
+  SendContactMethodVerificationRequest,
+  SendContactMethodVerificationResult,
+  ServiceException,
+  SetIpAddressTypeRequest,
+  SetIpAddressTypeResult,
+  SetResourceAccessForBucketRequest,
+  SetResourceAccessForBucketResult,
+  SetupInstanceHttpsRequest,
+  SetupInstanceHttpsResult,
+  StartGUISessionRequest,
+  StartGUISessionResult,
+  StartInstanceRequest,
+  StartInstanceResult,
+  StartRelationalDatabaseRequest,
+  StartRelationalDatabaseResult,
+  StopGUISessionRequest,
+  StopGUISessionResult,
+  StopInstanceRequest,
+  StopInstanceResult,
+  StopRelationalDatabaseRequest,
+  StopRelationalDatabaseResult,
+  TagResourceRequest,
+  TagResourceResult,
+  TestAlarmRequest,
+  TestAlarmResult,
+  UnauthenticatedException,
+  UnpeerVpcRequest,
+  UnpeerVpcResult,
+  UntagResourceRequest,
+  UntagResourceResult,
+  UpdateBucketBundleRequest,
+  UpdateBucketBundleResult,
+  UpdateBucketRequest,
+  UpdateBucketResult,
+  UpdateContainerServiceRequest,
+  UpdateContainerServiceResult,
+  UpdateDistributionBundleRequest,
+  UpdateDistributionBundleResult,
+  UpdateDistributionRequest,
+  UpdateDistributionResult,
+  UpdateDomainEntryRequest,
+  UpdateDomainEntryResult,
+  UpdateInstanceMetadataOptionsRequest,
+  UpdateInstanceMetadataOptionsResult,
+  UpdateLoadBalancerAttributeRequest,
+  UpdateLoadBalancerAttributeResult,
+  UpdateRelationalDatabaseParametersRequest,
+  UpdateRelationalDatabaseParametersResult,
+  UpdateRelationalDatabaseRequest,
+  UpdateRelationalDatabaseResult,
+  UpdateSubdomainAssociationRequest,
+  UpdateSubdomainAssociationResult,
 } from "./schemas.js";
 
 export const lightsailService: AwsServiceDefinition = {
@@ -466,49 +476,49 @@ export const lightsailService: AwsServiceDefinition = {
 const lightsailErrorInvalidInputException = {
   name: "InvalidInputException",
   retryable: null,
-  schema: Schemas_InvalidInputException,
+  schema: InvalidInputException,
 };
 
 const lightsailErrorOperationFailureException = {
   name: "OperationFailureException",
   retryable: null,
-  schema: Schemas_OperationFailureException,
+  schema: OperationFailureException,
 };
 
 const lightsailErrorUnauthenticatedException = {
   name: "UnauthenticatedException",
   retryable: null,
-  schema: Schemas_UnauthenticatedException,
+  schema: UnauthenticatedException,
 };
 
 const lightsailErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const lightsailErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas_NotFoundException,
+  schema: NotFoundException,
 };
 
 const lightsailErrorAccountSetupInProgressException = {
   name: "AccountSetupInProgressException",
   retryable: null,
-  schema: Schemas_AccountSetupInProgressException,
+  schema: AccountSetupInProgressException,
 };
 
 const lightsailErrorRegionSetupInProgressException = {
   name: "RegionSetupInProgressException",
   retryable: null,
-  schema: Schemas_RegionSetupInProgressException,
+  schema: RegionSetupInProgressException,
 };
 
 const lightsailErrorServiceException = {
   name: "ServiceException",
   retryable: null,
-  schema: Schemas_ServiceException,
+  schema: ServiceException,
 };
 
 const allocateStaticIpOperation = () =>
@@ -521,14 +531,14 @@ const allocateStaticIpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AllocateStaticIpRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AllocateStaticIpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AllocateStaticIpRequest,
-    output: Schemas_AllocateStaticIpResult,
+    input: AllocateStaticIpRequest,
+    output: AllocateStaticIpResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -551,14 +561,14 @@ const attachCertificateToDistributionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AttachCertificateToDistributionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AttachCertificateToDistributionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AttachCertificateToDistributionRequest,
-    output: Schemas_AttachCertificateToDistributionResult,
+    input: AttachCertificateToDistributionRequest,
+    output: AttachCertificateToDistributionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -579,14 +589,14 @@ const attachDiskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AttachDiskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AttachDiskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AttachDiskRequest,
-    output: Schemas_AttachDiskResult,
+    input: AttachDiskRequest,
+    output: AttachDiskResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -609,14 +619,14 @@ const attachInstancesToLoadBalancerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AttachInstancesToLoadBalancerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AttachInstancesToLoadBalancerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AttachInstancesToLoadBalancerRequest,
-    output: Schemas_AttachInstancesToLoadBalancerResult,
+    input: AttachInstancesToLoadBalancerRequest,
+    output: AttachInstancesToLoadBalancerResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -639,14 +649,14 @@ const attachLoadBalancerTlsCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AttachLoadBalancerTlsCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AttachLoadBalancerTlsCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AttachLoadBalancerTlsCertificateRequest,
-    output: Schemas_AttachLoadBalancerTlsCertificateResult,
+    input: AttachLoadBalancerTlsCertificateRequest,
+    output: AttachLoadBalancerTlsCertificateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -669,14 +679,14 @@ const attachStaticIpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AttachStaticIpRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AttachStaticIpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AttachStaticIpRequest,
-    output: Schemas_AttachStaticIpResult,
+    input: AttachStaticIpRequest,
+    output: AttachStaticIpResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -685,6 +695,33 @@ const attachStaticIpOperation = () =>
       lightsailErrorNotFoundException,
       lightsailErrorAccountSetupInProgressException,
       lightsailErrorRegionSetupInProgressException,
+      lightsailErrorServiceException,
+    ],
+  }) as const;
+
+const checkSubdomainAvailabilityOperation = () =>
+  ({
+    name: "CheckSubdomainAvailability",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Lightsail_20161128.CheckSubdomainAvailability",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CheckSubdomainAvailabilityRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CheckSubdomainAvailabilityRequest,
+    output: CheckSubdomainAvailabilityResult,
+    errors: [
+      lightsailErrorInvalidInputException,
+      lightsailErrorOperationFailureException,
+      lightsailErrorUnauthenticatedException,
+      lightsailErrorAccessDeniedException,
       lightsailErrorServiceException,
     ],
   }) as const;
@@ -699,14 +736,14 @@ const closeInstancePublicPortsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CloseInstancePublicPortsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CloseInstancePublicPortsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CloseInstancePublicPortsRequest,
-    output: Schemas_CloseInstancePublicPortsResult,
+    input: CloseInstancePublicPortsRequest,
+    output: CloseInstancePublicPortsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -729,14 +766,14 @@ const copySnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CopySnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CopySnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CopySnapshotRequest,
-    output: Schemas_CopySnapshotResult,
+    input: CopySnapshotRequest,
+    output: CopySnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -759,14 +796,14 @@ const createBucketOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateBucketRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBucketRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateBucketRequest,
-    output: Schemas_CreateBucketResult,
+    input: CreateBucketRequest,
+    output: CreateBucketResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -786,14 +823,14 @@ const createBucketAccessKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateBucketAccessKeyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBucketAccessKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateBucketAccessKeyRequest,
-    output: Schemas_CreateBucketAccessKeyResult,
+    input: CreateBucketAccessKeyRequest,
+    output: CreateBucketAccessKeyResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -814,14 +851,14 @@ const createCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCertificateRequest,
-    output: Schemas_CreateCertificateResult,
+    input: CreateCertificateRequest,
+    output: CreateCertificateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -842,14 +879,14 @@ const createCloudFormationStackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateCloudFormationStackRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCloudFormationStackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCloudFormationStackRequest,
-    output: Schemas_CreateCloudFormationStackResult,
+    input: CreateCloudFormationStackRequest,
+    output: CreateCloudFormationStackResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -872,14 +909,14 @@ const createContactMethodOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateContactMethodRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContactMethodRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateContactMethodRequest,
-    output: Schemas_CreateContactMethodResult,
+    input: CreateContactMethodRequest,
+    output: CreateContactMethodResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -901,14 +938,14 @@ const createContainerServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateContainerServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContainerServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateContainerServiceRequest,
-    output: Schemas_CreateContainerServiceResult,
+    input: CreateContainerServiceRequest,
+    output: CreateContainerServiceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -929,14 +966,14 @@ const createContainerServiceDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateContainerServiceDeploymentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContainerServiceDeploymentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateContainerServiceDeploymentRequest,
-    output: Schemas_CreateContainerServiceDeploymentResult,
+    input: CreateContainerServiceDeploymentRequest,
+    output: CreateContainerServiceDeploymentResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -957,14 +994,14 @@ const createContainerServiceRegistryLoginOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateContainerServiceRegistryLoginRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContainerServiceRegistryLoginRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateContainerServiceRegistryLoginRequest,
-    output: Schemas_CreateContainerServiceRegistryLoginResult,
+    input: CreateContainerServiceRegistryLoginRequest,
+    output: CreateContainerServiceRegistryLoginResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -985,14 +1022,14 @@ const createDiskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDiskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDiskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDiskRequest,
-    output: Schemas_CreateDiskResult,
+    input: CreateDiskRequest,
+    output: CreateDiskResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1015,14 +1052,14 @@ const createDiskFromSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDiskFromSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDiskFromSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDiskFromSnapshotRequest,
-    output: Schemas_CreateDiskFromSnapshotResult,
+    input: CreateDiskFromSnapshotRequest,
+    output: CreateDiskFromSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1045,14 +1082,14 @@ const createDiskSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDiskSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDiskSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDiskSnapshotRequest,
-    output: Schemas_CreateDiskSnapshotResult,
+    input: CreateDiskSnapshotRequest,
+    output: CreateDiskSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1075,14 +1112,14 @@ const createDistributionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDistributionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDistributionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDistributionRequest,
-    output: Schemas_CreateDistributionResult,
+    input: CreateDistributionRequest,
+    output: CreateDistributionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1103,14 +1140,14 @@ const createDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDomainRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDomainRequest,
-    output: Schemas_CreateDomainResult,
+    input: CreateDomainRequest,
+    output: CreateDomainResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1133,14 +1170,14 @@ const createDomainEntryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDomainEntryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDomainEntryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDomainEntryRequest,
-    output: Schemas_CreateDomainEntryResult,
+    input: CreateDomainEntryRequest,
+    output: CreateDomainEntryResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1163,14 +1200,14 @@ const createGUISessionAccessDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateGUISessionAccessDetailsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateGUISessionAccessDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateGUISessionAccessDetailsRequest,
-    output: Schemas_CreateGUISessionAccessDetailsResult,
+    input: CreateGUISessionAccessDetailsRequest,
+    output: CreateGUISessionAccessDetailsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -1191,14 +1228,14 @@ const createInstanceSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateInstanceSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateInstanceSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateInstanceSnapshotRequest,
-    output: Schemas_CreateInstanceSnapshotResult,
+    input: CreateInstanceSnapshotRequest,
+    output: CreateInstanceSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1221,14 +1258,14 @@ const createInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateInstancesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateInstancesRequest,
-    output: Schemas_CreateInstancesResult,
+    input: CreateInstancesRequest,
+    output: CreateInstancesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1251,14 +1288,14 @@ const createInstancesFromSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateInstancesFromSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateInstancesFromSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateInstancesFromSnapshotRequest,
-    output: Schemas_CreateInstancesFromSnapshotResult,
+    input: CreateInstancesFromSnapshotRequest,
+    output: CreateInstancesFromSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1281,14 +1318,14 @@ const createKeyPairOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateKeyPairRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateKeyPairRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateKeyPairRequest,
-    output: Schemas_CreateKeyPairResult,
+    input: CreateKeyPairRequest,
+    output: CreateKeyPairResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1311,14 +1348,14 @@ const createLoadBalancerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLoadBalancerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLoadBalancerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLoadBalancerRequest,
-    output: Schemas_CreateLoadBalancerResult,
+    input: CreateLoadBalancerRequest,
+    output: CreateLoadBalancerResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1341,14 +1378,14 @@ const createLoadBalancerTlsCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLoadBalancerTlsCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLoadBalancerTlsCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLoadBalancerTlsCertificateRequest,
-    output: Schemas_CreateLoadBalancerTlsCertificateResult,
+    input: CreateLoadBalancerTlsCertificateRequest,
+    output: CreateLoadBalancerTlsCertificateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1371,14 +1408,14 @@ const createRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateRelationalDatabaseRequest,
-    output: Schemas_CreateRelationalDatabaseResult,
+    input: CreateRelationalDatabaseRequest,
+    output: CreateRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1401,14 +1438,14 @@ const createRelationalDatabaseFromSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateRelationalDatabaseFromSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRelationalDatabaseFromSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateRelationalDatabaseFromSnapshotRequest,
-    output: Schemas_CreateRelationalDatabaseFromSnapshotResult,
+    input: CreateRelationalDatabaseFromSnapshotRequest,
+    output: CreateRelationalDatabaseFromSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1431,14 +1468,14 @@ const createRelationalDatabaseSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateRelationalDatabaseSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRelationalDatabaseSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateRelationalDatabaseSnapshotRequest,
-    output: Schemas_CreateRelationalDatabaseSnapshotResult,
+    input: CreateRelationalDatabaseSnapshotRequest,
+    output: CreateRelationalDatabaseSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1447,6 +1484,34 @@ const createRelationalDatabaseSnapshotOperation = () =>
       lightsailErrorNotFoundException,
       lightsailErrorAccountSetupInProgressException,
       lightsailErrorRegionSetupInProgressException,
+      lightsailErrorServiceException,
+    ],
+  }) as const;
+
+const createSubdomainOperation = () =>
+  ({
+    name: "CreateSubdomain",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Lightsail_20161128.CreateSubdomain",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CreateSubdomainRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateSubdomainRequest,
+    output: CreateSubdomainResult,
+    errors: [
+      lightsailErrorInvalidInputException,
+      lightsailErrorOperationFailureException,
+      lightsailErrorUnauthenticatedException,
+      lightsailErrorAccessDeniedException,
+      lightsailErrorNotFoundException,
       lightsailErrorServiceException,
     ],
   }) as const;
@@ -1461,14 +1526,14 @@ const deleteAlarmOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAlarmRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAlarmRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAlarmRequest,
-    output: Schemas_DeleteAlarmResult,
+    input: DeleteAlarmRequest,
+    output: DeleteAlarmResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1490,14 +1555,14 @@ const deleteAutoSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAutoSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAutoSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAutoSnapshotRequest,
-    output: Schemas_DeleteAutoSnapshotResult,
+    input: DeleteAutoSnapshotRequest,
+    output: DeleteAutoSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1519,14 +1584,14 @@ const deleteBucketOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteBucketRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBucketRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteBucketRequest,
-    output: Schemas_DeleteBucketResult,
+    input: DeleteBucketRequest,
+    output: DeleteBucketResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -1547,14 +1612,14 @@ const deleteBucketAccessKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteBucketAccessKeyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBucketAccessKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteBucketAccessKeyRequest,
-    output: Schemas_DeleteBucketAccessKeyResult,
+    input: DeleteBucketAccessKeyRequest,
+    output: DeleteBucketAccessKeyResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -1575,14 +1640,14 @@ const deleteCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCertificateRequest,
-    output: Schemas_DeleteCertificateResult,
+    input: DeleteCertificateRequest,
+    output: DeleteCertificateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -1603,14 +1668,14 @@ const deleteContactMethodOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteContactMethodRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteContactMethodRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteContactMethodRequest,
-    output: Schemas_DeleteContactMethodResult,
+    input: DeleteContactMethodRequest,
+    output: DeleteContactMethodResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1632,13 +1697,13 @@ const deleteContainerImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteContainerImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteContainerImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteContainerImageRequest,
+    input: DeleteContainerImageRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       lightsailErrorInvalidInputException,
@@ -1660,13 +1725,13 @@ const deleteContainerServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteContainerServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteContainerServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteContainerServiceRequest,
+    input: DeleteContainerServiceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       lightsailErrorInvalidInputException,
@@ -1688,14 +1753,14 @@ const deleteDiskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDiskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDiskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDiskRequest,
-    output: Schemas_DeleteDiskResult,
+    input: DeleteDiskRequest,
+    output: DeleteDiskResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1718,14 +1783,14 @@ const deleteDiskSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDiskSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDiskSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDiskSnapshotRequest,
-    output: Schemas_DeleteDiskSnapshotResult,
+    input: DeleteDiskSnapshotRequest,
+    output: DeleteDiskSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1748,14 +1813,14 @@ const deleteDistributionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDistributionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDistributionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDistributionRequest,
-    output: Schemas_DeleteDistributionResult,
+    input: DeleteDistributionRequest,
+    output: DeleteDistributionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1776,14 +1841,14 @@ const deleteDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDomainRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDomainRequest,
-    output: Schemas_DeleteDomainResult,
+    input: DeleteDomainRequest,
+    output: DeleteDomainResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1806,14 +1871,14 @@ const deleteDomainEntryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDomainEntryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDomainEntryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDomainEntryRequest,
-    output: Schemas_DeleteDomainEntryResult,
+    input: DeleteDomainEntryRequest,
+    output: DeleteDomainEntryResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1836,14 +1901,14 @@ const deleteInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteInstanceRequest,
-    output: Schemas_DeleteInstanceResult,
+    input: DeleteInstanceRequest,
+    output: DeleteInstanceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1866,14 +1931,14 @@ const deleteInstanceSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteInstanceSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteInstanceSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteInstanceSnapshotRequest,
-    output: Schemas_DeleteInstanceSnapshotResult,
+    input: DeleteInstanceSnapshotRequest,
+    output: DeleteInstanceSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1896,14 +1961,14 @@ const deleteKeyPairOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteKeyPairRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteKeyPairRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteKeyPairRequest,
-    output: Schemas_DeleteKeyPairResult,
+    input: DeleteKeyPairRequest,
+    output: DeleteKeyPairResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1926,14 +1991,14 @@ const deleteKnownHostKeysOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteKnownHostKeysRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteKnownHostKeysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteKnownHostKeysRequest,
-    output: Schemas_DeleteKnownHostKeysResult,
+    input: DeleteKnownHostKeysRequest,
+    output: DeleteKnownHostKeysResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1956,14 +2021,14 @@ const deleteLoadBalancerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLoadBalancerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLoadBalancerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLoadBalancerRequest,
-    output: Schemas_DeleteLoadBalancerResult,
+    input: DeleteLoadBalancerRequest,
+    output: DeleteLoadBalancerResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -1986,14 +2051,14 @@ const deleteLoadBalancerTlsCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLoadBalancerTlsCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLoadBalancerTlsCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLoadBalancerTlsCertificateRequest,
-    output: Schemas_DeleteLoadBalancerTlsCertificateResult,
+    input: DeleteLoadBalancerTlsCertificateRequest,
+    output: DeleteLoadBalancerTlsCertificateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2016,14 +2081,14 @@ const deleteRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteRelationalDatabaseRequest,
-    output: Schemas_DeleteRelationalDatabaseResult,
+    input: DeleteRelationalDatabaseRequest,
+    output: DeleteRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2046,14 +2111,14 @@ const deleteRelationalDatabaseSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteRelationalDatabaseSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRelationalDatabaseSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteRelationalDatabaseSnapshotRequest,
-    output: Schemas_DeleteRelationalDatabaseSnapshotResult,
+    input: DeleteRelationalDatabaseSnapshotRequest,
+    output: DeleteRelationalDatabaseSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2062,6 +2127,34 @@ const deleteRelationalDatabaseSnapshotOperation = () =>
       lightsailErrorNotFoundException,
       lightsailErrorAccountSetupInProgressException,
       lightsailErrorRegionSetupInProgressException,
+      lightsailErrorServiceException,
+    ],
+  }) as const;
+
+const deleteSubdomainOperation = () =>
+  ({
+    name: "DeleteSubdomain",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Lightsail_20161128.DeleteSubdomain",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteSubdomainRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteSubdomainRequest,
+    output: DeleteSubdomainResult,
+    errors: [
+      lightsailErrorInvalidInputException,
+      lightsailErrorOperationFailureException,
+      lightsailErrorUnauthenticatedException,
+      lightsailErrorAccessDeniedException,
+      lightsailErrorNotFoundException,
       lightsailErrorServiceException,
     ],
   }) as const;
@@ -2076,14 +2169,14 @@ const detachCertificateFromDistributionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetachCertificateFromDistributionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetachCertificateFromDistributionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetachCertificateFromDistributionRequest,
-    output: Schemas_DetachCertificateFromDistributionResult,
+    input: DetachCertificateFromDistributionRequest,
+    output: DetachCertificateFromDistributionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2104,14 +2197,14 @@ const detachDiskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetachDiskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetachDiskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetachDiskRequest,
-    output: Schemas_DetachDiskResult,
+    input: DetachDiskRequest,
+    output: DetachDiskResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2134,14 +2227,14 @@ const detachInstancesFromLoadBalancerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetachInstancesFromLoadBalancerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetachInstancesFromLoadBalancerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetachInstancesFromLoadBalancerRequest,
-    output: Schemas_DetachInstancesFromLoadBalancerResult,
+    input: DetachInstancesFromLoadBalancerRequest,
+    output: DetachInstancesFromLoadBalancerResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2164,14 +2257,14 @@ const detachStaticIpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetachStaticIpRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetachStaticIpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetachStaticIpRequest,
-    output: Schemas_DetachStaticIpResult,
+    input: DetachStaticIpRequest,
+    output: DetachStaticIpResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2194,14 +2287,14 @@ const disableAddOnOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableAddOnRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableAddOnRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableAddOnRequest,
-    output: Schemas_DisableAddOnResult,
+    input: DisableAddOnRequest,
+    output: DisableAddOnResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2223,14 +2316,14 @@ const downloadDefaultKeyPairOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DownloadDefaultKeyPairRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DownloadDefaultKeyPairRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DownloadDefaultKeyPairRequest,
-    output: Schemas_DownloadDefaultKeyPairResult,
+    input: DownloadDefaultKeyPairRequest,
+    output: DownloadDefaultKeyPairResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2253,14 +2346,14 @@ const enableAddOnOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableAddOnRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableAddOnRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableAddOnRequest,
-    output: Schemas_EnableAddOnResult,
+    input: EnableAddOnRequest,
+    output: EnableAddOnResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2282,14 +2375,14 @@ const exportSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ExportSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ExportSnapshotRequest,
-    output: Schemas_ExportSnapshotResult,
+    input: ExportSnapshotRequest,
+    output: ExportSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2312,14 +2405,14 @@ const getActiveNamesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetActiveNamesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetActiveNamesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetActiveNamesRequest,
-    output: Schemas_GetActiveNamesResult,
+    input: GetActiveNamesRequest,
+    output: GetActiveNamesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2342,14 +2435,14 @@ const getAlarmsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAlarmsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAlarmsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAlarmsRequest,
-    output: Schemas_GetAlarmsResult,
+    input: GetAlarmsRequest,
+    output: GetAlarmsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2371,14 +2464,14 @@ const getAutoSnapshotsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAutoSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutoSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAutoSnapshotsRequest,
-    output: Schemas_GetAutoSnapshotsResult,
+    input: GetAutoSnapshotsRequest,
+    output: GetAutoSnapshotsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2400,14 +2493,14 @@ const getBlueprintsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBlueprintsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBlueprintsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBlueprintsRequest,
-    output: Schemas_GetBlueprintsResult,
+    input: GetBlueprintsRequest,
+    output: GetBlueprintsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2430,14 +2523,14 @@ const getBucketAccessKeysOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBucketAccessKeysRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBucketAccessKeysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBucketAccessKeysRequest,
-    output: Schemas_GetBucketAccessKeysResult,
+    input: GetBucketAccessKeysRequest,
+    output: GetBucketAccessKeysResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2458,14 +2551,14 @@ const getBucketBundlesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBucketBundlesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBucketBundlesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBucketBundlesRequest,
-    output: Schemas_GetBucketBundlesResult,
+    input: GetBucketBundlesRequest,
+    output: GetBucketBundlesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2485,14 +2578,14 @@ const getBucketMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBucketMetricDataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBucketMetricDataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBucketMetricDataRequest,
-    output: Schemas_GetBucketMetricDataResult,
+    input: GetBucketMetricDataRequest,
+    output: GetBucketMetricDataResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2513,14 +2606,14 @@ const getBucketsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBucketsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBucketsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBucketsRequest,
-    output: Schemas_GetBucketsResult,
+    input: GetBucketsRequest,
+    output: GetBucketsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2541,14 +2634,14 @@ const getBundlesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBundlesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBundlesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBundlesRequest,
-    output: Schemas_GetBundlesResult,
+    input: GetBundlesRequest,
+    output: GetBundlesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2571,14 +2664,14 @@ const getCertificatesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCertificatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCertificatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCertificatesRequest,
-    output: Schemas_GetCertificatesResult,
+    input: GetCertificatesRequest,
+    output: GetCertificatesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2599,14 +2692,14 @@ const getCloudFormationStackRecordsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCloudFormationStackRecordsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCloudFormationStackRecordsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCloudFormationStackRecordsRequest,
-    output: Schemas_GetCloudFormationStackRecordsResult,
+    input: GetCloudFormationStackRecordsRequest,
+    output: GetCloudFormationStackRecordsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2629,14 +2722,14 @@ const getContactMethodsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContactMethodsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContactMethodsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContactMethodsRequest,
-    output: Schemas_GetContactMethodsResult,
+    input: GetContactMethodsRequest,
+    output: GetContactMethodsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2658,14 +2751,14 @@ const getContainerAPIMetadataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerAPIMetadataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerAPIMetadataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerAPIMetadataRequest,
-    output: Schemas_GetContainerAPIMetadataResult,
+    input: GetContainerAPIMetadataRequest,
+    output: GetContainerAPIMetadataResult,
     errors: [
       lightsailErrorUnauthenticatedException,
       lightsailErrorAccessDeniedException,
@@ -2684,14 +2777,14 @@ const getContainerImagesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerImagesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerImagesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerImagesRequest,
-    output: Schemas_GetContainerImagesResult,
+    input: GetContainerImagesRequest,
+    output: GetContainerImagesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2712,14 +2805,14 @@ const getContainerLogOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerLogRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerLogRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerLogRequest,
-    output: Schemas_GetContainerLogResult,
+    input: GetContainerLogRequest,
+    output: GetContainerLogResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2740,14 +2833,14 @@ const getContainerServiceDeploymentsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerServiceDeploymentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerServiceDeploymentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerServiceDeploymentsRequest,
-    output: Schemas_GetContainerServiceDeploymentsResult,
+    input: GetContainerServiceDeploymentsRequest,
+    output: GetContainerServiceDeploymentsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2768,14 +2861,14 @@ const getContainerServiceMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerServiceMetricDataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerServiceMetricDataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerServiceMetricDataRequest,
-    output: Schemas_GetContainerServiceMetricDataResult,
+    input: GetContainerServiceMetricDataRequest,
+    output: GetContainerServiceMetricDataResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2796,14 +2889,14 @@ const getContainerServicePowersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerServicePowersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerServicePowersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerServicePowersRequest,
-    output: Schemas_GetContainerServicePowersResult,
+    input: GetContainerServicePowersRequest,
+    output: GetContainerServicePowersResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2824,14 +2917,14 @@ const getContainerServicesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetContainerServicesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContainerServicesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetContainerServicesRequest,
-    output: Schemas_ContainerServicesListResult,
+    input: GetContainerServicesRequest,
+    output: ContainerServicesListResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2852,14 +2945,14 @@ const getCostEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCostEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostEstimateRequest,
-    output: Schemas_GetCostEstimateResult,
+    input: GetCostEstimateRequest,
+    output: GetCostEstimateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -2880,14 +2973,14 @@ const getDiskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDiskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDiskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDiskRequest,
-    output: Schemas_GetDiskResult,
+    input: GetDiskRequest,
+    output: GetDiskResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2910,14 +3003,14 @@ const getDiskSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDiskSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDiskSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDiskSnapshotRequest,
-    output: Schemas_GetDiskSnapshotResult,
+    input: GetDiskSnapshotRequest,
+    output: GetDiskSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2940,14 +3033,14 @@ const getDiskSnapshotsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDiskSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDiskSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDiskSnapshotsRequest,
-    output: Schemas_GetDiskSnapshotsResult,
+    input: GetDiskSnapshotsRequest,
+    output: GetDiskSnapshotsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -2970,14 +3063,14 @@ const getDisksOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDisksRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDisksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDisksRequest,
-    output: Schemas_GetDisksResult,
+    input: GetDisksRequest,
+    output: GetDisksResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3000,14 +3093,14 @@ const getDistributionBundlesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDistributionBundlesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDistributionBundlesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDistributionBundlesRequest,
-    output: Schemas_GetDistributionBundlesResult,
+    input: GetDistributionBundlesRequest,
+    output: GetDistributionBundlesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3028,14 +3121,14 @@ const getDistributionLatestCacheResetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDistributionLatestCacheResetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDistributionLatestCacheResetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDistributionLatestCacheResetRequest,
-    output: Schemas_GetDistributionLatestCacheResetResult,
+    input: GetDistributionLatestCacheResetRequest,
+    output: GetDistributionLatestCacheResetResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3056,14 +3149,14 @@ const getDistributionMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDistributionMetricDataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDistributionMetricDataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDistributionMetricDataRequest,
-    output: Schemas_GetDistributionMetricDataResult,
+    input: GetDistributionMetricDataRequest,
+    output: GetDistributionMetricDataResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3084,14 +3177,14 @@ const getDistributionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDistributionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDistributionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDistributionsRequest,
-    output: Schemas_GetDistributionsResult,
+    input: GetDistributionsRequest,
+    output: GetDistributionsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3112,14 +3205,14 @@ const getDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDomainRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDomainRequest,
-    output: Schemas_GetDomainResult,
+    input: GetDomainRequest,
+    output: GetDomainResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3142,14 +3235,14 @@ const getDomainsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDomainsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDomainsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDomainsRequest,
-    output: Schemas_GetDomainsResult,
+    input: GetDomainsRequest,
+    output: GetDomainsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3172,14 +3265,14 @@ const getExportSnapshotRecordsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetExportSnapshotRecordsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetExportSnapshotRecordsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetExportSnapshotRecordsRequest,
-    output: Schemas_GetExportSnapshotRecordsResult,
+    input: GetExportSnapshotRecordsRequest,
+    output: GetExportSnapshotRecordsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3202,14 +3295,14 @@ const getInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceRequest,
-    output: Schemas_GetInstanceResult,
+    input: GetInstanceRequest,
+    output: GetInstanceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3232,14 +3325,14 @@ const getInstanceAccessDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceAccessDetailsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceAccessDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceAccessDetailsRequest,
-    output: Schemas_GetInstanceAccessDetailsResult,
+    input: GetInstanceAccessDetailsRequest,
+    output: GetInstanceAccessDetailsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3262,14 +3355,14 @@ const getInstanceMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceMetricDataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceMetricDataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceMetricDataRequest,
-    output: Schemas_GetInstanceMetricDataResult,
+    input: GetInstanceMetricDataRequest,
+    output: GetInstanceMetricDataResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3292,14 +3385,14 @@ const getInstancePortStatesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstancePortStatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstancePortStatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstancePortStatesRequest,
-    output: Schemas_GetInstancePortStatesResult,
+    input: GetInstancePortStatesRequest,
+    output: GetInstancePortStatesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3322,14 +3415,14 @@ const getInstanceSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceSnapshotRequest,
-    output: Schemas_GetInstanceSnapshotResult,
+    input: GetInstanceSnapshotRequest,
+    output: GetInstanceSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3352,14 +3445,14 @@ const getInstanceSnapshotsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceSnapshotsRequest,
-    output: Schemas_GetInstanceSnapshotsResult,
+    input: GetInstanceSnapshotsRequest,
+    output: GetInstanceSnapshotsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3382,14 +3475,14 @@ const getInstanceStateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceStateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceStateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceStateRequest,
-    output: Schemas_GetInstanceStateResult,
+    input: GetInstanceStateRequest,
+    output: GetInstanceStateResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3412,14 +3505,14 @@ const getInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstancesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstancesRequest,
-    output: Schemas_GetInstancesResult,
+    input: GetInstancesRequest,
+    output: GetInstancesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3442,14 +3535,14 @@ const getKeyPairOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetKeyPairRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetKeyPairRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetKeyPairRequest,
-    output: Schemas_GetKeyPairResult,
+    input: GetKeyPairRequest,
+    output: GetKeyPairResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3472,14 +3565,14 @@ const getKeyPairsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetKeyPairsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetKeyPairsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetKeyPairsRequest,
-    output: Schemas_GetKeyPairsResult,
+    input: GetKeyPairsRequest,
+    output: GetKeyPairsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3502,14 +3595,14 @@ const getLoadBalancerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLoadBalancerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLoadBalancerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLoadBalancerRequest,
-    output: Schemas_GetLoadBalancerResult,
+    input: GetLoadBalancerRequest,
+    output: GetLoadBalancerResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3532,14 +3625,14 @@ const getLoadBalancerMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLoadBalancerMetricDataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLoadBalancerMetricDataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLoadBalancerMetricDataRequest,
-    output: Schemas_GetLoadBalancerMetricDataResult,
+    input: GetLoadBalancerMetricDataRequest,
+    output: GetLoadBalancerMetricDataResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3562,14 +3655,14 @@ const getLoadBalancerTlsCertificatesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLoadBalancerTlsCertificatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLoadBalancerTlsCertificatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLoadBalancerTlsCertificatesRequest,
-    output: Schemas_GetLoadBalancerTlsCertificatesResult,
+    input: GetLoadBalancerTlsCertificatesRequest,
+    output: GetLoadBalancerTlsCertificatesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3592,14 +3685,14 @@ const getLoadBalancerTlsPoliciesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLoadBalancerTlsPoliciesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLoadBalancerTlsPoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLoadBalancerTlsPoliciesRequest,
-    output: Schemas_GetLoadBalancerTlsPoliciesResult,
+    input: GetLoadBalancerTlsPoliciesRequest,
+    output: GetLoadBalancerTlsPoliciesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -3620,14 +3713,14 @@ const getLoadBalancersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLoadBalancersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLoadBalancersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLoadBalancersRequest,
-    output: Schemas_GetLoadBalancersResult,
+    input: GetLoadBalancersRequest,
+    output: GetLoadBalancersResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3650,14 +3743,14 @@ const getOperationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetOperationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOperationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetOperationRequest,
-    output: Schemas_GetOperationResult,
+    input: GetOperationRequest,
+    output: GetOperationResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3680,14 +3773,14 @@ const getOperationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetOperationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOperationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetOperationsRequest,
-    output: Schemas_GetOperationsResult,
+    input: GetOperationsRequest,
+    output: GetOperationsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3710,14 +3803,14 @@ const getOperationsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetOperationsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOperationsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetOperationsForResourceRequest,
-    output: Schemas_GetOperationsForResourceResult,
+    input: GetOperationsForResourceRequest,
+    output: GetOperationsForResourceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3740,14 +3833,14 @@ const getProfileOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetProfileRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetProfileRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetProfileRequest,
-    output: Schemas_GetProfileResult,
+    input: GetProfileRequest,
+    output: GetProfileResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -3767,14 +3860,14 @@ const getRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRegionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRegionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRegionsRequest,
-    output: Schemas_GetRegionsResult,
+    input: GetRegionsRequest,
+    output: GetRegionsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3797,14 +3890,14 @@ const getRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseRequest,
-    output: Schemas_GetRelationalDatabaseResult,
+    input: GetRelationalDatabaseRequest,
+    output: GetRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3827,14 +3920,14 @@ const getRelationalDatabaseBlueprintsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseBlueprintsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseBlueprintsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseBlueprintsRequest,
-    output: Schemas_GetRelationalDatabaseBlueprintsResult,
+    input: GetRelationalDatabaseBlueprintsRequest,
+    output: GetRelationalDatabaseBlueprintsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3857,14 +3950,14 @@ const getRelationalDatabaseBundlesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseBundlesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseBundlesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseBundlesRequest,
-    output: Schemas_GetRelationalDatabaseBundlesResult,
+    input: GetRelationalDatabaseBundlesRequest,
+    output: GetRelationalDatabaseBundlesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3887,14 +3980,14 @@ const getRelationalDatabaseEventsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseEventsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseEventsRequest,
-    output: Schemas_GetRelationalDatabaseEventsResult,
+    input: GetRelationalDatabaseEventsRequest,
+    output: GetRelationalDatabaseEventsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3917,14 +4010,14 @@ const getRelationalDatabaseLogEventsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseLogEventsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseLogEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseLogEventsRequest,
-    output: Schemas_GetRelationalDatabaseLogEventsResult,
+    input: GetRelationalDatabaseLogEventsRequest,
+    output: GetRelationalDatabaseLogEventsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3947,14 +4040,14 @@ const getRelationalDatabaseLogStreamsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseLogStreamsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseLogStreamsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseLogStreamsRequest,
-    output: Schemas_GetRelationalDatabaseLogStreamsResult,
+    input: GetRelationalDatabaseLogStreamsRequest,
+    output: GetRelationalDatabaseLogStreamsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -3978,14 +4071,14 @@ const getRelationalDatabaseMasterUserPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseMasterUserPasswordRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseMasterUserPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseMasterUserPasswordRequest,
-    output: Schemas_GetRelationalDatabaseMasterUserPasswordResult,
+    input: GetRelationalDatabaseMasterUserPasswordRequest,
+    output: GetRelationalDatabaseMasterUserPasswordResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4008,14 +4101,14 @@ const getRelationalDatabaseMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseMetricDataRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseMetricDataRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseMetricDataRequest,
-    output: Schemas_GetRelationalDatabaseMetricDataResult,
+    input: GetRelationalDatabaseMetricDataRequest,
+    output: GetRelationalDatabaseMetricDataResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4038,14 +4131,14 @@ const getRelationalDatabaseParametersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseParametersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseParametersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseParametersRequest,
-    output: Schemas_GetRelationalDatabaseParametersResult,
+    input: GetRelationalDatabaseParametersRequest,
+    output: GetRelationalDatabaseParametersResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4068,14 +4161,14 @@ const getRelationalDatabaseSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseSnapshotRequest,
-    output: Schemas_GetRelationalDatabaseSnapshotResult,
+    input: GetRelationalDatabaseSnapshotRequest,
+    output: GetRelationalDatabaseSnapshotResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4098,14 +4191,14 @@ const getRelationalDatabaseSnapshotsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabaseSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabaseSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabaseSnapshotsRequest,
-    output: Schemas_GetRelationalDatabaseSnapshotsResult,
+    input: GetRelationalDatabaseSnapshotsRequest,
+    output: GetRelationalDatabaseSnapshotsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4128,14 +4221,14 @@ const getRelationalDatabasesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRelationalDatabasesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationalDatabasesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRelationalDatabasesRequest,
-    output: Schemas_GetRelationalDatabasesResult,
+    input: GetRelationalDatabasesRequest,
+    output: GetRelationalDatabasesResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4158,14 +4251,14 @@ const getSetupHistoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSetupHistoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSetupHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSetupHistoryRequest,
-    output: Schemas_GetSetupHistoryResult,
+    input: GetSetupHistoryRequest,
+    output: GetSetupHistoryResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -4186,14 +4279,14 @@ const getStaticIpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetStaticIpRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetStaticIpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetStaticIpRequest,
-    output: Schemas_GetStaticIpResult,
+    input: GetStaticIpRequest,
+    output: GetStaticIpResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4216,14 +4309,14 @@ const getStaticIpsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetStaticIpsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetStaticIpsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetStaticIpsRequest,
-    output: Schemas_GetStaticIpsResult,
+    input: GetStaticIpsRequest,
+    output: GetStaticIpsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4232,6 +4325,33 @@ const getStaticIpsOperation = () =>
       lightsailErrorNotFoundException,
       lightsailErrorAccountSetupInProgressException,
       lightsailErrorRegionSetupInProgressException,
+      lightsailErrorServiceException,
+    ],
+  }) as const;
+
+const getSubdomainsOperation = () =>
+  ({
+    name: "GetSubdomains",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Lightsail_20161128.GetSubdomains",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetSubdomainsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetSubdomainsRequest,
+    output: GetSubdomainsResult,
+    errors: [
+      lightsailErrorInvalidInputException,
+      lightsailErrorUnauthenticatedException,
+      lightsailErrorAccessDeniedException,
+      lightsailErrorNotFoundException,
       lightsailErrorServiceException,
     ],
   }) as const;
@@ -4246,14 +4366,14 @@ const importKeyPairOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ImportKeyPairRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportKeyPairRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportKeyPairRequest,
-    output: Schemas_ImportKeyPairResult,
+    input: ImportKeyPairRequest,
+    output: ImportKeyPairResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4276,14 +4396,14 @@ const isVpcPeeredOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_IsVpcPeeredRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: IsVpcPeeredRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_IsVpcPeeredRequest,
-    output: Schemas_IsVpcPeeredResult,
+    input: IsVpcPeeredRequest,
+    output: IsVpcPeeredResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4306,14 +4426,14 @@ const openInstancePublicPortsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_OpenInstancePublicPortsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: OpenInstancePublicPortsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_OpenInstancePublicPortsRequest,
-    output: Schemas_OpenInstancePublicPortsResult,
+    input: OpenInstancePublicPortsRequest,
+    output: OpenInstancePublicPortsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4336,14 +4456,14 @@ const peerVpcOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PeerVpcRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PeerVpcRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PeerVpcRequest,
-    output: Schemas_PeerVpcResult,
+    input: PeerVpcRequest,
+    output: PeerVpcResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4366,14 +4486,14 @@ const putAlarmOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutAlarmRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutAlarmRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutAlarmRequest,
-    output: Schemas_PutAlarmResult,
+    input: PutAlarmRequest,
+    output: PutAlarmResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4395,14 +4515,14 @@ const putInstancePublicPortsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutInstancePublicPortsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutInstancePublicPortsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutInstancePublicPortsRequest,
-    output: Schemas_PutInstancePublicPortsResult,
+    input: PutInstancePublicPortsRequest,
+    output: PutInstancePublicPortsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4425,14 +4545,14 @@ const rebootInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RebootInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RebootInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RebootInstanceRequest,
-    output: Schemas_RebootInstanceResult,
+    input: RebootInstanceRequest,
+    output: RebootInstanceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4455,14 +4575,14 @@ const rebootRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RebootRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RebootRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RebootRelationalDatabaseRequest,
-    output: Schemas_RebootRelationalDatabaseResult,
+    input: RebootRelationalDatabaseRequest,
+    output: RebootRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4485,14 +4605,14 @@ const registerContainerImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterContainerImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterContainerImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterContainerImageRequest,
-    output: Schemas_RegisterContainerImageResult,
+    input: RegisterContainerImageRequest,
+    output: RegisterContainerImageResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -4513,14 +4633,14 @@ const releaseStaticIpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ReleaseStaticIpRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ReleaseStaticIpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ReleaseStaticIpRequest,
-    output: Schemas_ReleaseStaticIpResult,
+    input: ReleaseStaticIpRequest,
+    output: ReleaseStaticIpResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4543,14 +4663,14 @@ const resetDistributionCacheOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ResetDistributionCacheRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ResetDistributionCacheRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ResetDistributionCacheRequest,
-    output: Schemas_ResetDistributionCacheResult,
+    input: ResetDistributionCacheRequest,
+    output: ResetDistributionCacheResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4571,14 +4691,14 @@ const sendContactMethodVerificationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SendContactMethodVerificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: SendContactMethodVerificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SendContactMethodVerificationRequest,
-    output: Schemas_SendContactMethodVerificationResult,
+    input: SendContactMethodVerificationRequest,
+    output: SendContactMethodVerificationResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4600,14 +4720,14 @@ const setIpAddressTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetIpAddressTypeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: SetIpAddressTypeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetIpAddressTypeRequest,
-    output: Schemas_SetIpAddressTypeResult,
+    input: SetIpAddressTypeRequest,
+    output: SetIpAddressTypeResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4630,14 +4750,14 @@ const setResourceAccessForBucketOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetResourceAccessForBucketRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: SetResourceAccessForBucketRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetResourceAccessForBucketRequest,
-    output: Schemas_SetResourceAccessForBucketResult,
+    input: SetResourceAccessForBucketRequest,
+    output: SetResourceAccessForBucketResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -4658,14 +4778,14 @@ const setupInstanceHttpsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetupInstanceHttpsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: SetupInstanceHttpsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetupInstanceHttpsRequest,
-    output: Schemas_SetupInstanceHttpsResult,
+    input: SetupInstanceHttpsRequest,
+    output: SetupInstanceHttpsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -4686,14 +4806,14 @@ const startGUISessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartGUISessionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartGUISessionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartGUISessionRequest,
-    output: Schemas_StartGUISessionResult,
+    input: StartGUISessionRequest,
+    output: StartGUISessionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -4714,14 +4834,14 @@ const startInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartInstanceRequest,
-    output: Schemas_StartInstanceResult,
+    input: StartInstanceRequest,
+    output: StartInstanceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4744,14 +4864,14 @@ const startRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartRelationalDatabaseRequest,
-    output: Schemas_StartRelationalDatabaseResult,
+    input: StartRelationalDatabaseRequest,
+    output: StartRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4774,14 +4894,14 @@ const stopGUISessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopGUISessionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopGUISessionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopGUISessionRequest,
-    output: Schemas_StopGUISessionResult,
+    input: StopGUISessionRequest,
+    output: StopGUISessionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -4802,14 +4922,14 @@ const stopInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopInstanceRequest,
-    output: Schemas_StopInstanceResult,
+    input: StopInstanceRequest,
+    output: StopInstanceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4832,14 +4952,14 @@ const stopRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopRelationalDatabaseRequest,
-    output: Schemas_StopRelationalDatabaseResult,
+    input: StopRelationalDatabaseRequest,
+    output: StopRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4862,14 +4982,14 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
-    output: Schemas_TagResourceResult,
+    input: TagResourceRequest,
+    output: TagResourceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4892,14 +5012,14 @@ const testAlarmOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TestAlarmRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TestAlarmRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TestAlarmRequest,
-    output: Schemas_TestAlarmResult,
+    input: TestAlarmRequest,
+    output: TestAlarmResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4921,14 +5041,14 @@ const unpeerVpcOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UnpeerVpcRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UnpeerVpcRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UnpeerVpcRequest,
-    output: Schemas_UnpeerVpcResult,
+    input: UnpeerVpcRequest,
+    output: UnpeerVpcResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4951,14 +5071,14 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: Schemas_UntagResourceResult,
+    input: UntagResourceRequest,
+    output: UntagResourceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -4981,14 +5101,14 @@ const updateBucketOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateBucketRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBucketRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateBucketRequest,
-    output: Schemas_UpdateBucketResult,
+    input: UpdateBucketRequest,
+    output: UpdateBucketResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -5009,14 +5129,14 @@ const updateBucketBundleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateBucketBundleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBucketBundleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateBucketBundleRequest,
-    output: Schemas_UpdateBucketBundleResult,
+    input: UpdateBucketBundleRequest,
+    output: UpdateBucketBundleResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -5037,14 +5157,14 @@ const updateContainerServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateContainerServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateContainerServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateContainerServiceRequest,
-    output: Schemas_UpdateContainerServiceResult,
+    input: UpdateContainerServiceRequest,
+    output: UpdateContainerServiceResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorUnauthenticatedException,
@@ -5065,14 +5185,14 @@ const updateDistributionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateDistributionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateDistributionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateDistributionRequest,
-    output: Schemas_UpdateDistributionResult,
+    input: UpdateDistributionRequest,
+    output: UpdateDistributionResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5093,14 +5213,14 @@ const updateDistributionBundleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateDistributionBundleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateDistributionBundleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateDistributionBundleRequest,
-    output: Schemas_UpdateDistributionBundleResult,
+    input: UpdateDistributionBundleRequest,
+    output: UpdateDistributionBundleResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5121,14 +5241,14 @@ const updateDomainEntryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateDomainEntryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateDomainEntryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateDomainEntryRequest,
-    output: Schemas_UpdateDomainEntryResult,
+    input: UpdateDomainEntryRequest,
+    output: UpdateDomainEntryResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5151,14 +5271,14 @@ const updateInstanceMetadataOptionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateInstanceMetadataOptionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateInstanceMetadataOptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateInstanceMetadataOptionsRequest,
-    output: Schemas_UpdateInstanceMetadataOptionsResult,
+    input: UpdateInstanceMetadataOptionsRequest,
+    output: UpdateInstanceMetadataOptionsResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5181,14 +5301,14 @@ const updateLoadBalancerAttributeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLoadBalancerAttributeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLoadBalancerAttributeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLoadBalancerAttributeRequest,
-    output: Schemas_UpdateLoadBalancerAttributeResult,
+    input: UpdateLoadBalancerAttributeRequest,
+    output: UpdateLoadBalancerAttributeResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5211,14 +5331,14 @@ const updateRelationalDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateRelationalDatabaseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRelationalDatabaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateRelationalDatabaseRequest,
-    output: Schemas_UpdateRelationalDatabaseResult,
+    input: UpdateRelationalDatabaseRequest,
+    output: UpdateRelationalDatabaseResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5241,14 +5361,14 @@ const updateRelationalDatabaseParametersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateRelationalDatabaseParametersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRelationalDatabaseParametersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateRelationalDatabaseParametersRequest,
-    output: Schemas_UpdateRelationalDatabaseParametersResult,
+    input: UpdateRelationalDatabaseParametersRequest,
+    output: UpdateRelationalDatabaseParametersResult,
     errors: [
       lightsailErrorInvalidInputException,
       lightsailErrorOperationFailureException,
@@ -5261,15 +5381,43 @@ const updateRelationalDatabaseParametersOperation = () =>
     ],
   }) as const;
 
+const updateSubdomainAssociationOperation = () =>
+  ({
+    name: "UpdateSubdomainAssociation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Lightsail_20161128.UpdateSubdomainAssociation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateSubdomainAssociationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateSubdomainAssociationRequest,
+    output: UpdateSubdomainAssociationResult,
+    errors: [
+      lightsailErrorInvalidInputException,
+      lightsailErrorOperationFailureException,
+      lightsailErrorUnauthenticatedException,
+      lightsailErrorAccessDeniedException,
+      lightsailErrorNotFoundException,
+      lightsailErrorServiceException,
+    ],
+  }) as const;
+
 /** Allocates a static IP address. */
 export const makeAllocateStaticIp = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(allocateStaticIpOperation()),
   );
 
 /** Attaches an SSL/TLS certificate to your Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeAttachCertificateToDistribution = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       attachCertificateToDistributionOperation(),
     ),
@@ -5277,13 +5425,13 @@ export const makeAttachCertificateToDistribution = () =>
 
 /** Attaches a block storage disk to a running or stopped Lightsail instance and exposes it to the instance with the specified disk name. */
 export const makeAttachDisk = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(attachDiskOperation()),
   );
 
 /** Attaches one or more Lightsail instances to a load balancer. */
 export const makeAttachInstancesToLoadBalancer = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       attachInstancesToLoadBalancerOperation(),
     ),
@@ -5291,7 +5439,7 @@ export const makeAttachInstancesToLoadBalancer = () =>
 
 /** Attaches a Transport Layer Security (TLS) certificate to your load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL). */
 export const makeAttachLoadBalancerTlsCertificate = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       attachLoadBalancerTlsCertificateOperation(),
     ),
@@ -5299,61 +5447,67 @@ export const makeAttachLoadBalancerTlsCertificate = () =>
 
 /** Attaches a static IP address to a specific Amazon Lightsail instance. */
 export const makeAttachStaticIp = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(attachStaticIpOperation()),
+  );
+
+/** Checks whether a Lightsail subdomain is available to create. Optionally, reserves the subdomain for your account for 15 minutes. */
+export const makeCheckSubdomainAvailability = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(lightsailService)(checkSubdomainAvailabilityOperation()),
   );
 
 /** Closes ports for a specific Amazon Lightsail instance. */
 export const makeCloseInstancePublicPorts = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(closeInstancePublicPortsOperation()),
   );
 
 /** Copies a manual snapshot of an instance or disk as another manual snapshot, or copies an automatic snapshot of an instance or disk as a manual snapshot. This operation can also be used to copy a manual or automatic snapshot of an instance or a disk from one Amazon Web Services Region to another in Amazon Lightsail. */
 export const makeCopySnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(copySnapshotOperation()),
   );
 
 /** Creates an Amazon Lightsail bucket. */
 export const makeCreateBucket = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createBucketOperation()),
   );
 
 /** Creates a new access key for the specified Amazon Lightsail bucket. Access keys consist of an access key ID and corresponding secret access key. */
 export const makeCreateBucketAccessKey = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createBucketAccessKeyOperation()),
   );
 
 /** Creates an SSL/TLS certificate for an Amazon Lightsail content delivery network (CDN) distribution and a container service. */
 export const makeCreateCertificate = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createCertificateOperation()),
   );
 
 /** Creates an AWS CloudFormation stack, which creates a new Amazon EC2 instance from an exported Amazon Lightsail snapshot. This operation results in a CloudFormation stack record that can be used to track the AWS CloudFormation stack created. Use the get cloud formation stack records operation to get a list of the CloudFormation stacks created. */
 export const makeCreateCloudFormationStack = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createCloudFormationStackOperation()),
   );
 
 /** Creates an email or SMS text message contact method. */
 export const makeCreateContactMethod = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createContactMethodOperation()),
   );
 
 /** Creates an Amazon Lightsail container service. */
 export const makeCreateContainerService = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createContainerServiceOperation()),
   );
 
 /** Creates a deployment for your Amazon Lightsail container service. */
 export const makeCreateContainerServiceDeployment = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       createContainerServiceDeploymentOperation(),
     ),
@@ -5361,7 +5515,7 @@ export const makeCreateContainerServiceDeployment = () =>
 
 /** Creates a temporary set of log in credentials that you can use to log in to the Docker process on your local machine. After you're logged in, you can use the native Docker commands to push your local container images to the container image registry of your Amazon Lightsail account so that you can use them with your Lightsail container service. The log in credentials expire 12 hours after they are created, at which point you will need to create a new set of log in credentials. */
 export const makeCreateContainerServiceRegistryLogin = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       createContainerServiceRegistryLoginOperation(),
     ),
@@ -5369,43 +5523,43 @@ export const makeCreateContainerServiceRegistryLogin = () =>
 
 /** Creates a block storage disk that can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). */
 export const makeCreateDisk = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createDiskOperation()),
   );
 
 /** Creates a block storage disk from a manual or automatic snapshot of a disk. The resulting disk can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). */
 export const makeCreateDiskFromSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createDiskFromSnapshotOperation()),
   );
 
 /** Creates a snapshot of a block storage disk. You can use snapshots for backups, to make copies of disks, and to save data before shutting down a Lightsail instance. */
 export const makeCreateDiskSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createDiskSnapshotOperation()),
   );
 
 /** Creates an Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeCreateDistribution = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createDistributionOperation()),
   );
 
 /** Creates a domain resource for the specified domain (example.com). */
 export const makeCreateDomain = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createDomainOperation()),
   );
 
 /** Creates one of the following domain name system (DNS) records in a domain DNS zone: Address (A), canonical name (CNAME), mail exchanger (MX), name server (NS), start of authority (SOA), service locator (SRV), or text (TXT). */
 export const makeCreateDomainEntry = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createDomainEntryOperation()),
   );
 
 /** Creates two URLs that are used to access a virtual computer’s graphical user interface (GUI) session. The primary URL initiates a web-based Amazon DCV session to the virtual computer's application. The secondary URL initiates a web-based Amazon DCV session to the virtual computer's operating session. */
 export const makeCreateGUISessionAccessDetails = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       createGUISessionAccessDetailsOperation(),
     ),
@@ -5413,37 +5567,37 @@ export const makeCreateGUISessionAccessDetails = () =>
 
 /** Creates a snapshot of a specific virtual private server, or instance. You can use a snapshot to create a new instance that is based on that snapshot. */
 export const makeCreateInstanceSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createInstanceSnapshotOperation()),
   );
 
 /** Creates one or more Amazon Lightsail instances. */
 export const makeCreateInstances = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createInstancesOperation()),
   );
 
 /** Creates one or more new instances from a manual or automatic snapshot of an instance. */
 export const makeCreateInstancesFromSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createInstancesFromSnapshotOperation()),
   );
 
 /** Creates a custom SSH key pair that you can use with an Amazon Lightsail instance. */
 export const makeCreateKeyPair = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createKeyPairOperation()),
   );
 
 /** Creates a Lightsail load balancer. To learn more about deciding whether to load balance your application, see Configure your Lightsail instances for load balancing. You can create up to 10 load balancers per AWS Region in your account. */
 export const makeCreateLoadBalancer = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createLoadBalancerOperation()),
   );
 
 /** Creates an SSL/TLS certificate for an Amazon Lightsail load balancer. */
 export const makeCreateLoadBalancerTlsCertificate = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       createLoadBalancerTlsCertificateOperation(),
     ),
@@ -5451,13 +5605,13 @@ export const makeCreateLoadBalancerTlsCertificate = () =>
 
 /** Creates a new database in Amazon Lightsail. */
 export const makeCreateRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(createRelationalDatabaseOperation()),
   );
 
 /** Creates a new database from an existing database snapshot in Amazon Lightsail. */
 export const makeCreateRelationalDatabaseFromSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       createRelationalDatabaseFromSnapshotOperation(),
     ),
@@ -5465,123 +5619,129 @@ export const makeCreateRelationalDatabaseFromSnapshot = () =>
 
 /** Creates a snapshot of your database in Amazon Lightsail. You can use snapshots for backups, to make copies of a database, and to save data before deleting a database. */
 export const makeCreateRelationalDatabaseSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       createRelationalDatabaseSnapshotOperation(),
     ),
   );
 
+/** Creates a Lightsail subdomain, such as mysite, with the web address mysite.amazonlightsail.com. After the subdomain is created, use the UpdateSubdomainAssociation action to associate it with a Lightsail resource. */
+export const makeCreateSubdomain = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(lightsailService)(createSubdomainOperation()),
+  );
+
 /** Deletes an alarm. */
 export const makeDeleteAlarm = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteAlarmOperation()),
   );
 
 /** Deletes an automatic snapshot of an instance or disk. For more information, see the Amazon Lightsail Developer Guide. */
 export const makeDeleteAutoSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteAutoSnapshotOperation()),
   );
 
 /** Deletes a Amazon Lightsail bucket. */
 export const makeDeleteBucket = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteBucketOperation()),
   );
 
 /** Deletes an access key for the specified Amazon Lightsail bucket. */
 export const makeDeleteBucketAccessKey = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteBucketAccessKeyOperation()),
   );
 
 /** Deletes an SSL/TLS certificate for your Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeDeleteCertificate = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteCertificateOperation()),
   );
 
 /** Deletes a contact method. */
 export const makeDeleteContactMethod = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteContactMethodOperation()),
   );
 
 /** Deletes a container image that is registered to your Amazon Lightsail container service. Success means AWS accepted the request. */
 export const makeDeleteContainerImage = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteContainerImageOperation()),
   );
 
 /** Deletes your Amazon Lightsail container service. Success means AWS accepted the request. */
 export const makeDeleteContainerService = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteContainerServiceOperation()),
   );
 
 /** Deletes the specified block storage disk. The disk must be in the available state (not attached to a Lightsail instance). */
 export const makeDeleteDisk = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteDiskOperation()),
   );
 
 /** Deletes the specified disk snapshot. */
 export const makeDeleteDiskSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteDiskSnapshotOperation()),
   );
 
 /** Deletes your Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeDeleteDistribution = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteDistributionOperation()),
   );
 
 /** Deletes the specified domain recordset and all of its domain records. */
 export const makeDeleteDomain = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteDomainOperation()),
   );
 
 /** Deletes a specific domain entry. */
 export const makeDeleteDomainEntry = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteDomainEntryOperation()),
   );
 
 /** Deletes an Amazon Lightsail instance. */
 export const makeDeleteInstance = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteInstanceOperation()),
   );
 
 /** Deletes a specific snapshot of a virtual private server (or instance). */
 export const makeDeleteInstanceSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteInstanceSnapshotOperation()),
   );
 
 /** Deletes the specified key pair by removing the public key from Amazon Lightsail. */
 export const makeDeleteKeyPair = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteKeyPairOperation()),
   );
 
 /** Deletes the known host key or certificate used by the Amazon Lightsail browser-based SSH or RDP clients to authenticate an instance. This operation enables the Lightsail browser-based SSH or RDP clients to connect to the instance after a host key mismatch. */
 export const makeDeleteKnownHostKeys = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteKnownHostKeysOperation()),
   );
 
 /** Deletes a Lightsail load balancer and all its associated SSL/TLS certificates. Once the load balancer is deleted, you will need to create a new load balancer, create a new certificate, and verify domain ownership again. */
 export const makeDeleteLoadBalancer = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteLoadBalancerOperation()),
   );
 
 /** Deletes an SSL/TLS certificate associated with a Lightsail load balancer. */
 export const makeDeleteLoadBalancerTlsCertificate = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       deleteLoadBalancerTlsCertificateOperation(),
     ),
@@ -5589,21 +5749,27 @@ export const makeDeleteLoadBalancerTlsCertificate = () =>
 
 /** Deletes a database in Amazon Lightsail. */
 export const makeDeleteRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(deleteRelationalDatabaseOperation()),
   );
 
 /** Deletes a database snapshot in Amazon Lightsail. */
 export const makeDeleteRelationalDatabaseSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       deleteRelationalDatabaseSnapshotOperation(),
     ),
   );
 
+/** Deletes a Lightsail subdomain. */
+export const makeDeleteSubdomain = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(lightsailService)(deleteSubdomainOperation()),
+  );
+
 /** Detaches an SSL/TLS certificate from your Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeDetachCertificateFromDistribution = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       detachCertificateFromDistributionOperation(),
     ),
@@ -5611,13 +5777,13 @@ export const makeDetachCertificateFromDistribution = () =>
 
 /** Detaches a stopped block storage disk from a Lightsail instance. Make sure to unmount any file systems on the device within your operating system before stopping the instance and detaching the disk. */
 export const makeDetachDisk = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(detachDiskOperation()),
   );
 
 /** Detaches the specified instances from a Lightsail load balancer. */
 export const makeDetachInstancesFromLoadBalancer = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       detachInstancesFromLoadBalancerOperation(),
     ),
@@ -5625,97 +5791,97 @@ export const makeDetachInstancesFromLoadBalancer = () =>
 
 /** Detaches a static IP from the Amazon Lightsail instance to which it is attached. */
 export const makeDetachStaticIp = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(detachStaticIpOperation()),
   );
 
 /** Disables an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide. */
 export const makeDisableAddOn = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(disableAddOnOperation()),
   );
 
 /** Downloads the regional Amazon Lightsail default key pair. */
 export const makeDownloadDefaultKeyPair = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(downloadDefaultKeyPairOperation()),
   );
 
 /** Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide. */
 export const makeEnableAddOn = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(enableAddOnOperation()),
   );
 
 /** Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute Cloud (Amazon EC2). This operation results in an export snapshot record that can be used with the create cloud formation stack operation to create new Amazon EC2 instances. */
 export const makeExportSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(exportSnapshotOperation()),
   );
 
 /** Returns the names of all active (not deleted) resources. */
 export const makeGetActiveNames = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getActiveNamesOperation()),
   );
 
 /** Returns information about the configured alarms. Specify an alarm name in your request to return information about a specific alarm, or specify a monitored resource name to return information about all alarms for a specific resource. */
 export const makeGetAlarms = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getAlarmsOperation()),
   );
 
 /** Returns the available automatic snapshots for an instance or disk. For more information, see the Amazon Lightsail Developer Guide. */
 export const makeGetAutoSnapshots = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getAutoSnapshotsOperation()),
   );
 
 /** Returns the list of available instance images, or blueprints. You can use a blueprint to create a new instance already running a specific operating system, as well as a preinstalled app or development stack. The software each instance is running depends on the blueprint image you choose. */
 export const makeGetBlueprints = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getBlueprintsOperation()),
   );
 
 /** Returns the existing access key IDs for the specified Amazon Lightsail bucket. */
 export const makeGetBucketAccessKeys = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getBucketAccessKeysOperation()),
   );
 
 /** Returns the bundles that you can apply to a Amazon Lightsail bucket. */
 export const makeGetBucketBundles = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getBucketBundlesOperation()),
   );
 
 /** Returns the data points of a specific metric for an Amazon Lightsail bucket. */
 export const makeGetBucketMetricData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getBucketMetricDataOperation()),
   );
 
 /** Returns information about one or more Amazon Lightsail buckets. The information returned includes the synchronization status of the Amazon Simple Storage Service (Amazon S3) account-level block public access feature for your Lightsail buckets. */
 export const makeGetBuckets = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getBucketsOperation()),
   );
 
 /** Returns the bundles that you can apply to an Amazon Lightsail instance when you create it. */
 export const makeGetBundles = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getBundlesOperation()),
   );
 
 /** Returns information about one or more Amazon Lightsail SSL/TLS certificates. */
 export const makeGetCertificates = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getCertificatesOperation()),
   );
 
 /** Returns the CloudFormation stack record created as a result of the create cloud formation stack operation. */
 export const makeGetCloudFormationStackRecords = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getCloudFormationStackRecordsOperation(),
     ),
@@ -5723,31 +5889,31 @@ export const makeGetCloudFormationStackRecords = () =>
 
 /** Returns information about the configured contact methods. Specify a protocol in your request to return information about a specific contact method. */
 export const makeGetContactMethods = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getContactMethodsOperation()),
   );
 
 /** Returns information about Amazon Lightsail containers, such as the current version of the Lightsail Control (lightsailctl) plugin. */
 export const makeGetContainerAPIMetadata = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getContainerAPIMetadataOperation()),
   );
 
 /** Returns the container images that are registered to your Amazon Lightsail container service. */
 export const makeGetContainerImages = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getContainerImagesOperation()),
   );
 
 /** Returns the log events of a container of your Amazon Lightsail container service. */
 export const makeGetContainerLog = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getContainerLogOperation()),
   );
 
 /** Returns the deployments for your Amazon Lightsail container service */
 export const makeGetContainerServiceDeployments = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getContainerServiceDeploymentsOperation(),
     ),
@@ -5755,7 +5921,7 @@ export const makeGetContainerServiceDeployments = () =>
 
 /** Returns the data points of a specific metric of your Amazon Lightsail container service. */
 export const makeGetContainerServiceMetricData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getContainerServiceMetricDataOperation(),
     ),
@@ -5763,55 +5929,55 @@ export const makeGetContainerServiceMetricData = () =>
 
 /** Returns the list of powers that can be specified for your Amazon Lightsail container services. */
 export const makeGetContainerServicePowers = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getContainerServicePowersOperation()),
   );
 
 /** Returns information about one or more of your Amazon Lightsail container services. */
 export const makeGetContainerServices = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getContainerServicesOperation()),
   );
 
 /** Retrieves information about the cost estimate for a specified resource. A cost estimate will not generate for a resource that has been deleted. */
 export const makeGetCostEstimate = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getCostEstimateOperation()),
   );
 
 /** Returns information about a specific block storage disk. */
 export const makeGetDisk = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDiskOperation()),
   );
 
 /** Returns information about a specific block storage disk snapshot. */
 export const makeGetDiskSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDiskSnapshotOperation()),
   );
 
 /** Returns information about all block storage disk snapshots in your AWS account and region. */
 export const makeGetDiskSnapshots = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDiskSnapshotsOperation()),
   );
 
 /** Returns information about all block storage disks in your AWS account and region. */
 export const makeGetDisks = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDisksOperation()),
   );
 
 /** Returns the bundles that can be applied to your Amazon Lightsail content delivery network (CDN) distributions. */
 export const makeGetDistributionBundles = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDistributionBundlesOperation()),
   );
 
 /** Returns the timestamp and status of the last cache reset of a specific Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeGetDistributionLatestCacheReset = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getDistributionLatestCacheResetOperation(),
     ),
@@ -5819,109 +5985,109 @@ export const makeGetDistributionLatestCacheReset = () =>
 
 /** Returns the data points of a specific metric for an Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeGetDistributionMetricData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDistributionMetricDataOperation()),
   );
 
 /** Returns information about one or more of your Amazon Lightsail content delivery network (CDN) distributions. */
 export const makeGetDistributions = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDistributionsOperation()),
   );
 
 /** Returns information about a specific domain recordset. */
 export const makeGetDomain = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDomainOperation()),
   );
 
 /** Returns a list of all domains in the user's account. */
 export const makeGetDomains = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getDomainsOperation()),
   );
 
 /** Returns all export snapshot records created as a result of the export snapshot operation. */
 export const makeGetExportSnapshotRecords = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getExportSnapshotRecordsOperation()),
   );
 
 /** Returns information about a specific Amazon Lightsail instance, which is a virtual private server. */
 export const makeGetInstance = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstanceOperation()),
   );
 
 /** Returns temporary SSH keys you can use to connect to a specific virtual private server, or instance. */
 export const makeGetInstanceAccessDetails = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstanceAccessDetailsOperation()),
   );
 
 /** Returns the data points for the specified Amazon Lightsail instance metric, given an instance name. */
 export const makeGetInstanceMetricData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstanceMetricDataOperation()),
   );
 
 /** Returns the firewall port states for a specific Amazon Lightsail instance, the IP addresses allowed to connect to the instance through the ports, and the protocol. */
 export const makeGetInstancePortStates = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstancePortStatesOperation()),
   );
 
 /** Returns information about a specific instance snapshot. */
 export const makeGetInstanceSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstanceSnapshotOperation()),
   );
 
 /** Returns all instance snapshots for the user's account. */
 export const makeGetInstanceSnapshots = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstanceSnapshotsOperation()),
   );
 
 /** Returns the state of a specific instance. Works on one instance at a time. */
 export const makeGetInstanceState = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstanceStateOperation()),
   );
 
 /** Returns information about all Amazon Lightsail virtual private servers, or instances. */
 export const makeGetInstances = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getInstancesOperation()),
   );
 
 /** Returns information about a specific key pair. */
 export const makeGetKeyPair = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getKeyPairOperation()),
   );
 
 /** Returns information about all key pairs in the user's account. */
 export const makeGetKeyPairs = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getKeyPairsOperation()),
   );
 
 /** Returns information about the specified Lightsail load balancer. */
 export const makeGetLoadBalancer = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getLoadBalancerOperation()),
   );
 
 /** Returns information about health metrics for your Lightsail load balancer. */
 export const makeGetLoadBalancerMetricData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getLoadBalancerMetricDataOperation()),
   );
 
 /** Returns information about the TLS certificates that are associated with the specified Lightsail load balancer. */
 export const makeGetLoadBalancerTlsCertificates = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getLoadBalancerTlsCertificatesOperation(),
     ),
@@ -5929,55 +6095,55 @@ export const makeGetLoadBalancerTlsCertificates = () =>
 
 /** Returns a list of TLS security policies that you can apply to Lightsail load balancers. */
 export const makeGetLoadBalancerTlsPolicies = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getLoadBalancerTlsPoliciesOperation()),
   );
 
 /** Returns information about all load balancers in an account. */
 export const makeGetLoadBalancers = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getLoadBalancersOperation()),
   );
 
 /** Returns information about a specific operation. Operations include events such as when you create an instance, allocate a static IP, attach a static IP, and so on. */
 export const makeGetOperation = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getOperationOperation()),
   );
 
 /** Returns information about all operations. */
 export const makeGetOperations = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getOperationsOperation()),
   );
 
 /** Gets operations for a specific resource (an instance or a static IP). */
 export const makeGetOperationsForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getOperationsForResourceOperation()),
   );
 
 /** Returns information about the profile of the Amazon Lightsail account that makes the request. The response includes the profile type and, for accounts enrolled in the Lightsail partner program, the partner membership details. */
 export const makeGetProfile = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getProfileOperation()),
   );
 
 /** Returns a list of all valid regions for Amazon Lightsail. Use the include availability zones parameter to also return the Availability Zones in a region. */
 export const makeGetRegions = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getRegionsOperation()),
   );
 
 /** Returns information about a specific database in Amazon Lightsail. */
 export const makeGetRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getRelationalDatabaseOperation()),
   );
 
 /** Returns a list of available database blueprints in Amazon Lightsail. A blueprint describes the major engine version of a database. */
 export const makeGetRelationalDatabaseBlueprints = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseBlueprintsOperation(),
     ),
@@ -5985,7 +6151,7 @@ export const makeGetRelationalDatabaseBlueprints = () =>
 
 /** Returns the list of bundles that are available in Amazon Lightsail. A bundle describes the performance specifications for a database. */
 export const makeGetRelationalDatabaseBundles = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseBundlesOperation(),
     ),
@@ -5993,13 +6159,13 @@ export const makeGetRelationalDatabaseBundles = () =>
 
 /** Returns a list of events for a specific database in Amazon Lightsail. */
 export const makeGetRelationalDatabaseEvents = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getRelationalDatabaseEventsOperation()),
   );
 
 /** Returns a list of log events for a database in Amazon Lightsail. */
 export const makeGetRelationalDatabaseLogEvents = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseLogEventsOperation(),
     ),
@@ -6007,7 +6173,7 @@ export const makeGetRelationalDatabaseLogEvents = () =>
 
 /** Returns a list of available log streams for a specific database in Amazon Lightsail. */
 export const makeGetRelationalDatabaseLogStreams = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseLogStreamsOperation(),
     ),
@@ -6015,7 +6181,7 @@ export const makeGetRelationalDatabaseLogStreams = () =>
 
 /** Returns the current, previous, or pending versions of the master user password for a Lightsail database. */
 export const makeGetRelationalDatabaseMasterUserPassword = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseMasterUserPasswordOperation(),
     ),
@@ -6023,7 +6189,7 @@ export const makeGetRelationalDatabaseMasterUserPassword = () =>
 
 /** Returns the data points of the specified metric for a database in Amazon Lightsail. */
 export const makeGetRelationalDatabaseMetricData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseMetricDataOperation(),
     ),
@@ -6031,7 +6197,7 @@ export const makeGetRelationalDatabaseMetricData = () =>
 
 /** Returns all of the runtime parameters offered by the underlying database software, or engine, for a specific database in Amazon Lightsail. */
 export const makeGetRelationalDatabaseParameters = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseParametersOperation(),
     ),
@@ -6039,7 +6205,7 @@ export const makeGetRelationalDatabaseParameters = () =>
 
 /** Returns information about a specific database snapshot in Amazon Lightsail. */
 export const makeGetRelationalDatabaseSnapshot = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseSnapshotOperation(),
     ),
@@ -6047,7 +6213,7 @@ export const makeGetRelationalDatabaseSnapshot = () =>
 
 /** Returns information about all of your database snapshots in Amazon Lightsail. */
 export const makeGetRelationalDatabaseSnapshots = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       getRelationalDatabaseSnapshotsOperation(),
     ),
@@ -6055,97 +6221,103 @@ export const makeGetRelationalDatabaseSnapshots = () =>
 
 /** Returns information about all of your databases in Amazon Lightsail. */
 export const makeGetRelationalDatabases = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getRelationalDatabasesOperation()),
   );
 
 /** Returns detailed information for five of the most recent SetupInstanceHttps requests that were ran on the target instance. */
 export const makeGetSetupHistory = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getSetupHistoryOperation()),
   );
 
 /** Returns information about an Amazon Lightsail static IP. */
 export const makeGetStaticIp = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getStaticIpOperation()),
   );
 
 /** Returns information about all static IPs in the user's account. */
 export const makeGetStaticIps = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(getStaticIpsOperation()),
+  );
+
+/** Returns information about one or more of your Lightsail subdomains. */
+export const makeGetSubdomains = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(lightsailService)(getSubdomainsOperation()),
   );
 
 /** Imports a public SSH key from a specific key pair. */
 export const makeImportKeyPair = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(importKeyPairOperation()),
   );
 
 /** Returns a Boolean value indicating whether your Lightsail VPC is peered. */
 export const makeIsVpcPeered = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(isVpcPeeredOperation()),
   );
 
 /** Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. */
 export const makeOpenInstancePublicPorts = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(openInstancePublicPortsOperation()),
   );
 
 /** Peers the Lightsail VPC with the user's default VPC. */
 export const makePeerVpc = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(peerVpcOperation()),
   );
 
 /** Creates or updates an alarm, and associates it with the specified metric. */
 export const makePutAlarm = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(putAlarmOperation()),
   );
 
 /** Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. This action also closes all currently open ports that are not included in the request. Include all of the ports and the protocols you want to open in your PutInstancePublicPortsrequest. Or use the OpenInstancePublicPorts action to open ports without closing currently open ports. */
 export const makePutInstancePublicPorts = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(putInstancePublicPortsOperation()),
   );
 
 /** Restarts a specific instance. */
 export const makeRebootInstance = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(rebootInstanceOperation()),
   );
 
 /** Restarts a specific database in Amazon Lightsail. */
 export const makeRebootRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(rebootRelationalDatabaseOperation()),
   );
 
 /** Registers a container image to your Amazon Lightsail container service. */
 export const makeRegisterContainerImage = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(registerContainerImageOperation()),
   );
 
 /** Deletes a specific static IP from your account. */
 export const makeReleaseStaticIp = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(releaseStaticIpOperation()),
   );
 
 /** Deletes currently cached content from your Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeResetDistributionCache = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(resetDistributionCacheOperation()),
   );
 
 /** Sends a verification request to an email contact method to ensure it's owned by the requester. SMS contact methods don't need to be verified. */
 export const makeSendContactMethodVerification = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       sendContactMethodVerificationOperation(),
     ),
@@ -6153,121 +6325,121 @@ export const makeSendContactMethodVerification = () =>
 
 /** Sets the IP address type for an Amazon Lightsail resource. */
 export const makeSetIpAddressType = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(setIpAddressTypeOperation()),
   );
 
 /** Sets the Amazon Lightsail resources that can access the specified Lightsail bucket. */
 export const makeSetResourceAccessForBucket = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(setResourceAccessForBucketOperation()),
   );
 
 /** Creates an SSL/TLS certificate that secures traffic for your website. After the certificate is created, it is installed on the specified Lightsail instance. */
 export const makeSetupInstanceHttps = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(setupInstanceHttpsOperation()),
   );
 
 /** Initiates a graphical user interface (GUI) session that’s used to access a virtual computer’s operating system and application. The session will be active for 1 hour. Use this action to resume the session after it expires. */
 export const makeStartGUISession = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(startGUISessionOperation()),
   );
 
 /** Starts a specific Amazon Lightsail instance from a stopped state. To restart an instance, use the reboot instance operation. */
 export const makeStartInstance = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(startInstanceOperation()),
   );
 
 /** Starts a specific database from a stopped state in Amazon Lightsail. To restart a database, use the reboot relational database operation. */
 export const makeStartRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(startRelationalDatabaseOperation()),
   );
 
 /** Terminates a web-based Amazon DCV session that’s used to access a virtual computer’s operating system or application. The session will close and any unsaved data will be lost. */
 export const makeStopGUISession = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(stopGUISessionOperation()),
   );
 
 /** Stops a specific Amazon Lightsail instance that is currently running. */
 export const makeStopInstance = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(stopInstanceOperation()),
   );
 
 /** Stops a specific database that is currently running in Amazon Lightsail. */
 export const makeStopRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(stopRelationalDatabaseOperation()),
   );
 
 /** Adds one or more tags to the specified Amazon Lightsail resource. Each resource can have a maximum of 50 tags. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see the Amazon Lightsail Developer Guide. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(tagResourceOperation()),
   );
 
 /** Tests an alarm by displaying a banner on the Amazon Lightsail console. If a notification trigger is configured for the specified alarm, the test also sends a notification to the notification protocol (Email and/or SMS) configured for the alarm. */
 export const makeTestAlarm = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(testAlarmOperation()),
   );
 
 /** Unpeers the Lightsail VPC from the user's default VPC. */
 export const makeUnpeerVpc = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(unpeerVpcOperation()),
   );
 
 /** Deletes the specified set of tag keys and their values from the specified Amazon Lightsail resource. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(untagResourceOperation()),
   );
 
 /** Updates an existing Amazon Lightsail bucket. */
 export const makeUpdateBucket = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateBucketOperation()),
   );
 
 /** Updates the bundle, or storage plan, of an existing Amazon Lightsail bucket. */
 export const makeUpdateBucketBundle = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateBucketBundleOperation()),
   );
 
 /** Updates the configuration of your Amazon Lightsail container service, such as its power, scale, and public domain names. */
 export const makeUpdateContainerService = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateContainerServiceOperation()),
   );
 
 /** Updates an existing Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeUpdateDistribution = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateDistributionOperation()),
   );
 
 /** Updates the bundle of your Amazon Lightsail content delivery network (CDN) distribution. */
 export const makeUpdateDistributionBundle = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateDistributionBundleOperation()),
   );
 
 /** Updates a domain recordset after it is created. */
 export const makeUpdateDomainEntry = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateDomainEntryOperation()),
   );
 
 /** Modifies the Amazon Lightsail instance metadata parameters on a running or stopped instance. When you modify the parameters on a running instance, the GetInstance or GetInstances API operation initially responds with a state of pending. After the parameter modifications are successfully applied, the state changes to applied in subsequent GetInstance or GetInstances API calls. For more information, see Use IMDSv2 with an Amazon Lightsail instance in the Amazon Lightsail Developer Guide. */
 export const makeUpdateInstanceMetadataOptions = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       updateInstanceMetadataOptionsOperation(),
     ),
@@ -6275,456 +6447,467 @@ export const makeUpdateInstanceMetadataOptions = () =>
 
 /** Updates the specified attribute for a load balancer. You can only update one attribute at a time. */
 export const makeUpdateLoadBalancerAttribute = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateLoadBalancerAttributeOperation()),
   );
 
 /** Allows the update of one or more attributes of a database in Amazon Lightsail. */
 export const makeUpdateRelationalDatabase = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(updateRelationalDatabaseOperation()),
   );
 
 /** Allows the update of one or more parameters of a database in Amazon Lightsail. */
 export const makeUpdateRelationalDatabaseParameters = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(lightsailService)(
       updateRelationalDatabaseParametersOperation(),
     ),
   );
 
+/** Associates a Lightsail subdomain with a resource, disassociates it from a resource, or moves it from one resource to another resource. */
+export const makeUpdateSubdomainAssociation = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(lightsailService)(updateSubdomainAssociationOperation()),
+  );
+
 /** The makeLightsailClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeLightsailClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(lightsailService);
-    return {
-      /** Allocates a static IP address. */
-      allocateStaticIp: bindOperation(allocateStaticIpOperation()),
-      /** Attaches an SSL/TLS certificate to your Amazon Lightsail content delivery network (CDN) distribution. */
-      attachCertificateToDistribution: bindOperation(
-        attachCertificateToDistributionOperation(),
-      ),
-      /** Attaches a block storage disk to a running or stopped Lightsail instance and exposes it to the instance with the specified disk name. */
-      attachDisk: bindOperation(attachDiskOperation()),
-      /** Attaches one or more Lightsail instances to a load balancer. */
-      attachInstancesToLoadBalancer: bindOperation(
-        attachInstancesToLoadBalancerOperation(),
-      ),
-      /** Attaches a Transport Layer Security (TLS) certificate to your load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL). */
-      attachLoadBalancerTlsCertificate: bindOperation(
-        attachLoadBalancerTlsCertificateOperation(),
-      ),
-      /** Attaches a static IP address to a specific Amazon Lightsail instance. */
-      attachStaticIp: bindOperation(attachStaticIpOperation()),
-      /** Closes ports for a specific Amazon Lightsail instance. */
-      closeInstancePublicPorts: bindOperation(
-        closeInstancePublicPortsOperation(),
-      ),
-      /** Copies a manual snapshot of an instance or disk as another manual snapshot, or copies an automatic snapshot of an instance or disk as a manual snapshot. This operation can also be used to copy a manual or automatic snapshot of an instance or a disk from one Amazon Web Services Region to another in Amazon Lightsail. */
-      copySnapshot: bindOperation(copySnapshotOperation()),
-      /** Creates an Amazon Lightsail bucket. */
-      createBucket: bindOperation(createBucketOperation()),
-      /** Creates a new access key for the specified Amazon Lightsail bucket. Access keys consist of an access key ID and corresponding secret access key. */
-      createBucketAccessKey: bindOperation(createBucketAccessKeyOperation()),
-      /** Creates an SSL/TLS certificate for an Amazon Lightsail content delivery network (CDN) distribution and a container service. */
-      createCertificate: bindOperation(createCertificateOperation()),
-      /** Creates an AWS CloudFormation stack, which creates a new Amazon EC2 instance from an exported Amazon Lightsail snapshot. This operation results in a CloudFormation stack record that can be used to track the AWS CloudFormation stack created. Use the get cloud formation stack records operation to get a list of the CloudFormation stacks created. */
-      createCloudFormationStack: bindOperation(
-        createCloudFormationStackOperation(),
-      ),
-      /** Creates an email or SMS text message contact method. */
-      createContactMethod: bindOperation(createContactMethodOperation()),
-      /** Creates an Amazon Lightsail container service. */
-      createContainerService: bindOperation(createContainerServiceOperation()),
-      /** Creates a deployment for your Amazon Lightsail container service. */
-      createContainerServiceDeployment: bindOperation(
-        createContainerServiceDeploymentOperation(),
-      ),
-      /** Creates a temporary set of log in credentials that you can use to log in to the Docker process on your local machine. After you're logged in, you can use the native Docker commands to push your local container images to the container image registry of your Amazon Lightsail account so that you can use them with your Lightsail container service. The log in credentials expire 12 hours after they are created, at which point you will need to create a new set of log in credentials. */
-      createContainerServiceRegistryLogin: bindOperation(
-        createContainerServiceRegistryLoginOperation(),
-      ),
-      /** Creates a block storage disk that can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). */
-      createDisk: bindOperation(createDiskOperation()),
-      /** Creates a block storage disk from a manual or automatic snapshot of a disk. The resulting disk can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). */
-      createDiskFromSnapshot: bindOperation(createDiskFromSnapshotOperation()),
-      /** Creates a snapshot of a block storage disk. You can use snapshots for backups, to make copies of disks, and to save data before shutting down a Lightsail instance. */
-      createDiskSnapshot: bindOperation(createDiskSnapshotOperation()),
-      /** Creates an Amazon Lightsail content delivery network (CDN) distribution. */
-      createDistribution: bindOperation(createDistributionOperation()),
-      /** Creates a domain resource for the specified domain (example.com). */
-      createDomain: bindOperation(createDomainOperation()),
-      /** Creates one of the following domain name system (DNS) records in a domain DNS zone: Address (A), canonical name (CNAME), mail exchanger (MX), name server (NS), start of authority (SOA), service locator (SRV), or text (TXT). */
-      createDomainEntry: bindOperation(createDomainEntryOperation()),
-      /** Creates two URLs that are used to access a virtual computer’s graphical user interface (GUI) session. The primary URL initiates a web-based Amazon DCV session to the virtual computer's application. The secondary URL initiates a web-based Amazon DCV session to the virtual computer's operating session. */
-      createGUISessionAccessDetails: bindOperation(
-        createGUISessionAccessDetailsOperation(),
-      ),
-      /** Creates a snapshot of a specific virtual private server, or instance. You can use a snapshot to create a new instance that is based on that snapshot. */
-      createInstanceSnapshot: bindOperation(createInstanceSnapshotOperation()),
-      /** Creates one or more Amazon Lightsail instances. */
-      createInstances: bindOperation(createInstancesOperation()),
-      /** Creates one or more new instances from a manual or automatic snapshot of an instance. */
-      createInstancesFromSnapshot: bindOperation(
-        createInstancesFromSnapshotOperation(),
-      ),
-      /** Creates a custom SSH key pair that you can use with an Amazon Lightsail instance. */
-      createKeyPair: bindOperation(createKeyPairOperation()),
-      /** Creates a Lightsail load balancer. To learn more about deciding whether to load balance your application, see Configure your Lightsail instances for load balancing. You can create up to 10 load balancers per AWS Region in your account. */
-      createLoadBalancer: bindOperation(createLoadBalancerOperation()),
-      /** Creates an SSL/TLS certificate for an Amazon Lightsail load balancer. */
-      createLoadBalancerTlsCertificate: bindOperation(
-        createLoadBalancerTlsCertificateOperation(),
-      ),
-      /** Creates a new database in Amazon Lightsail. */
-      createRelationalDatabase: bindOperation(
-        createRelationalDatabaseOperation(),
-      ),
-      /** Creates a new database from an existing database snapshot in Amazon Lightsail. */
-      createRelationalDatabaseFromSnapshot: bindOperation(
-        createRelationalDatabaseFromSnapshotOperation(),
-      ),
-      /** Creates a snapshot of your database in Amazon Lightsail. You can use snapshots for backups, to make copies of a database, and to save data before deleting a database. */
-      createRelationalDatabaseSnapshot: bindOperation(
-        createRelationalDatabaseSnapshotOperation(),
-      ),
-      /** Deletes an alarm. */
-      deleteAlarm: bindOperation(deleteAlarmOperation()),
-      /** Deletes an automatic snapshot of an instance or disk. For more information, see the Amazon Lightsail Developer Guide. */
-      deleteAutoSnapshot: bindOperation(deleteAutoSnapshotOperation()),
-      /** Deletes a Amazon Lightsail bucket. */
-      deleteBucket: bindOperation(deleteBucketOperation()),
-      /** Deletes an access key for the specified Amazon Lightsail bucket. */
-      deleteBucketAccessKey: bindOperation(deleteBucketAccessKeyOperation()),
-      /** Deletes an SSL/TLS certificate for your Amazon Lightsail content delivery network (CDN) distribution. */
-      deleteCertificate: bindOperation(deleteCertificateOperation()),
-      /** Deletes a contact method. */
-      deleteContactMethod: bindOperation(deleteContactMethodOperation()),
-      /** Deletes a container image that is registered to your Amazon Lightsail container service. Success means AWS accepted the request. */
-      deleteContainerImage: bindOperation(deleteContainerImageOperation()),
-      /** Deletes your Amazon Lightsail container service. Success means AWS accepted the request. */
-      deleteContainerService: bindOperation(deleteContainerServiceOperation()),
-      /** Deletes the specified block storage disk. The disk must be in the available state (not attached to a Lightsail instance). */
-      deleteDisk: bindOperation(deleteDiskOperation()),
-      /** Deletes the specified disk snapshot. */
-      deleteDiskSnapshot: bindOperation(deleteDiskSnapshotOperation()),
-      /** Deletes your Amazon Lightsail content delivery network (CDN) distribution. */
-      deleteDistribution: bindOperation(deleteDistributionOperation()),
-      /** Deletes the specified domain recordset and all of its domain records. */
-      deleteDomain: bindOperation(deleteDomainOperation()),
-      /** Deletes a specific domain entry. */
-      deleteDomainEntry: bindOperation(deleteDomainEntryOperation()),
-      /** Deletes an Amazon Lightsail instance. */
-      deleteInstance: bindOperation(deleteInstanceOperation()),
-      /** Deletes a specific snapshot of a virtual private server (or instance). */
-      deleteInstanceSnapshot: bindOperation(deleteInstanceSnapshotOperation()),
-      /** Deletes the specified key pair by removing the public key from Amazon Lightsail. */
-      deleteKeyPair: bindOperation(deleteKeyPairOperation()),
-      /** Deletes the known host key or certificate used by the Amazon Lightsail browser-based SSH or RDP clients to authenticate an instance. This operation enables the Lightsail browser-based SSH or RDP clients to connect to the instance after a host key mismatch. */
-      deleteKnownHostKeys: bindOperation(deleteKnownHostKeysOperation()),
-      /** Deletes a Lightsail load balancer and all its associated SSL/TLS certificates. Once the load balancer is deleted, you will need to create a new load balancer, create a new certificate, and verify domain ownership again. */
-      deleteLoadBalancer: bindOperation(deleteLoadBalancerOperation()),
-      /** Deletes an SSL/TLS certificate associated with a Lightsail load balancer. */
-      deleteLoadBalancerTlsCertificate: bindOperation(
-        deleteLoadBalancerTlsCertificateOperation(),
-      ),
-      /** Deletes a database in Amazon Lightsail. */
-      deleteRelationalDatabase: bindOperation(
-        deleteRelationalDatabaseOperation(),
-      ),
-      /** Deletes a database snapshot in Amazon Lightsail. */
-      deleteRelationalDatabaseSnapshot: bindOperation(
-        deleteRelationalDatabaseSnapshotOperation(),
-      ),
-      /** Detaches an SSL/TLS certificate from your Amazon Lightsail content delivery network (CDN) distribution. */
-      detachCertificateFromDistribution: bindOperation(
-        detachCertificateFromDistributionOperation(),
-      ),
-      /** Detaches a stopped block storage disk from a Lightsail instance. Make sure to unmount any file systems on the device within your operating system before stopping the instance and detaching the disk. */
-      detachDisk: bindOperation(detachDiskOperation()),
-      /** Detaches the specified instances from a Lightsail load balancer. */
-      detachInstancesFromLoadBalancer: bindOperation(
-        detachInstancesFromLoadBalancerOperation(),
-      ),
-      /** Detaches a static IP from the Amazon Lightsail instance to which it is attached. */
-      detachStaticIp: bindOperation(detachStaticIpOperation()),
-      /** Disables an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide. */
-      disableAddOn: bindOperation(disableAddOnOperation()),
-      /** Downloads the regional Amazon Lightsail default key pair. */
-      downloadDefaultKeyPair: bindOperation(downloadDefaultKeyPairOperation()),
-      /** Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide. */
-      enableAddOn: bindOperation(enableAddOnOperation()),
-      /** Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute Cloud (Amazon EC2). This operation results in an export snapshot record that can be used with the create cloud formation stack operation to create new Amazon EC2 instances. */
-      exportSnapshot: bindOperation(exportSnapshotOperation()),
-      /** Returns the names of all active (not deleted) resources. */
-      getActiveNames: bindOperation(getActiveNamesOperation()),
-      /** Returns information about the configured alarms. Specify an alarm name in your request to return information about a specific alarm, or specify a monitored resource name to return information about all alarms for a specific resource. */
-      getAlarms: bindOperation(getAlarmsOperation()),
-      /** Returns the available automatic snapshots for an instance or disk. For more information, see the Amazon Lightsail Developer Guide. */
-      getAutoSnapshots: bindOperation(getAutoSnapshotsOperation()),
-      /** Returns the list of available instance images, or blueprints. You can use a blueprint to create a new instance already running a specific operating system, as well as a preinstalled app or development stack. The software each instance is running depends on the blueprint image you choose. */
-      getBlueprints: bindOperation(getBlueprintsOperation()),
-      /** Returns the existing access key IDs for the specified Amazon Lightsail bucket. */
-      getBucketAccessKeys: bindOperation(getBucketAccessKeysOperation()),
-      /** Returns the bundles that you can apply to a Amazon Lightsail bucket. */
-      getBucketBundles: bindOperation(getBucketBundlesOperation()),
-      /** Returns the data points of a specific metric for an Amazon Lightsail bucket. */
-      getBucketMetricData: bindOperation(getBucketMetricDataOperation()),
-      /** Returns information about one or more Amazon Lightsail buckets. The information returned includes the synchronization status of the Amazon Simple Storage Service (Amazon S3) account-level block public access feature for your Lightsail buckets. */
-      getBuckets: bindOperation(getBucketsOperation()),
-      /** Returns the bundles that you can apply to an Amazon Lightsail instance when you create it. */
-      getBundles: bindOperation(getBundlesOperation()),
-      /** Returns information about one or more Amazon Lightsail SSL/TLS certificates. */
-      getCertificates: bindOperation(getCertificatesOperation()),
-      /** Returns the CloudFormation stack record created as a result of the create cloud formation stack operation. */
-      getCloudFormationStackRecords: bindOperation(
-        getCloudFormationStackRecordsOperation(),
-      ),
-      /** Returns information about the configured contact methods. Specify a protocol in your request to return information about a specific contact method. */
-      getContactMethods: bindOperation(getContactMethodsOperation()),
-      /** Returns information about Amazon Lightsail containers, such as the current version of the Lightsail Control (lightsailctl) plugin. */
-      getContainerAPIMetadata: bindOperation(
-        getContainerAPIMetadataOperation(),
-      ),
-      /** Returns the container images that are registered to your Amazon Lightsail container service. */
-      getContainerImages: bindOperation(getContainerImagesOperation()),
-      /** Returns the log events of a container of your Amazon Lightsail container service. */
-      getContainerLog: bindOperation(getContainerLogOperation()),
-      /** Returns the deployments for your Amazon Lightsail container service */
-      getContainerServiceDeployments: bindOperation(
-        getContainerServiceDeploymentsOperation(),
-      ),
-      /** Returns the data points of a specific metric of your Amazon Lightsail container service. */
-      getContainerServiceMetricData: bindOperation(
-        getContainerServiceMetricDataOperation(),
-      ),
-      /** Returns the list of powers that can be specified for your Amazon Lightsail container services. */
-      getContainerServicePowers: bindOperation(
-        getContainerServicePowersOperation(),
-      ),
-      /** Returns information about one or more of your Amazon Lightsail container services. */
-      getContainerServices: bindOperation(getContainerServicesOperation()),
-      /** Retrieves information about the cost estimate for a specified resource. A cost estimate will not generate for a resource that has been deleted. */
-      getCostEstimate: bindOperation(getCostEstimateOperation()),
-      /** Returns information about a specific block storage disk. */
-      getDisk: bindOperation(getDiskOperation()),
-      /** Returns information about a specific block storage disk snapshot. */
-      getDiskSnapshot: bindOperation(getDiskSnapshotOperation()),
-      /** Returns information about all block storage disk snapshots in your AWS account and region. */
-      getDiskSnapshots: bindOperation(getDiskSnapshotsOperation()),
-      /** Returns information about all block storage disks in your AWS account and region. */
-      getDisks: bindOperation(getDisksOperation()),
-      /** Returns the bundles that can be applied to your Amazon Lightsail content delivery network (CDN) distributions. */
-      getDistributionBundles: bindOperation(getDistributionBundlesOperation()),
-      /** Returns the timestamp and status of the last cache reset of a specific Amazon Lightsail content delivery network (CDN) distribution. */
-      getDistributionLatestCacheReset: bindOperation(
-        getDistributionLatestCacheResetOperation(),
-      ),
-      /** Returns the data points of a specific metric for an Amazon Lightsail content delivery network (CDN) distribution. */
-      getDistributionMetricData: bindOperation(
-        getDistributionMetricDataOperation(),
-      ),
-      /** Returns information about one or more of your Amazon Lightsail content delivery network (CDN) distributions. */
-      getDistributions: bindOperation(getDistributionsOperation()),
-      /** Returns information about a specific domain recordset. */
-      getDomain: bindOperation(getDomainOperation()),
-      /** Returns a list of all domains in the user's account. */
-      getDomains: bindOperation(getDomainsOperation()),
-      /** Returns all export snapshot records created as a result of the export snapshot operation. */
-      getExportSnapshotRecords: bindOperation(
-        getExportSnapshotRecordsOperation(),
-      ),
-      /** Returns information about a specific Amazon Lightsail instance, which is a virtual private server. */
-      getInstance: bindOperation(getInstanceOperation()),
-      /** Returns temporary SSH keys you can use to connect to a specific virtual private server, or instance. */
-      getInstanceAccessDetails: bindOperation(
-        getInstanceAccessDetailsOperation(),
-      ),
-      /** Returns the data points for the specified Amazon Lightsail instance metric, given an instance name. */
-      getInstanceMetricData: bindOperation(getInstanceMetricDataOperation()),
-      /** Returns the firewall port states for a specific Amazon Lightsail instance, the IP addresses allowed to connect to the instance through the ports, and the protocol. */
-      getInstancePortStates: bindOperation(getInstancePortStatesOperation()),
-      /** Returns information about a specific instance snapshot. */
-      getInstanceSnapshot: bindOperation(getInstanceSnapshotOperation()),
-      /** Returns all instance snapshots for the user's account. */
-      getInstanceSnapshots: bindOperation(getInstanceSnapshotsOperation()),
-      /** Returns the state of a specific instance. Works on one instance at a time. */
-      getInstanceState: bindOperation(getInstanceStateOperation()),
-      /** Returns information about all Amazon Lightsail virtual private servers, or instances. */
-      getInstances: bindOperation(getInstancesOperation()),
-      /** Returns information about a specific key pair. */
-      getKeyPair: bindOperation(getKeyPairOperation()),
-      /** Returns information about all key pairs in the user's account. */
-      getKeyPairs: bindOperation(getKeyPairsOperation()),
-      /** Returns information about the specified Lightsail load balancer. */
-      getLoadBalancer: bindOperation(getLoadBalancerOperation()),
-      /** Returns information about health metrics for your Lightsail load balancer. */
-      getLoadBalancerMetricData: bindOperation(
-        getLoadBalancerMetricDataOperation(),
-      ),
-      /** Returns information about the TLS certificates that are associated with the specified Lightsail load balancer. */
-      getLoadBalancerTlsCertificates: bindOperation(
-        getLoadBalancerTlsCertificatesOperation(),
-      ),
-      /** Returns a list of TLS security policies that you can apply to Lightsail load balancers. */
-      getLoadBalancerTlsPolicies: bindOperation(
-        getLoadBalancerTlsPoliciesOperation(),
-      ),
-      /** Returns information about all load balancers in an account. */
-      getLoadBalancers: bindOperation(getLoadBalancersOperation()),
-      /** Returns information about a specific operation. Operations include events such as when you create an instance, allocate a static IP, attach a static IP, and so on. */
-      getOperation: bindOperation(getOperationOperation()),
-      /** Returns information about all operations. */
-      getOperations: bindOperation(getOperationsOperation()),
-      /** Gets operations for a specific resource (an instance or a static IP). */
-      getOperationsForResource: bindOperation(
-        getOperationsForResourceOperation(),
-      ),
-      /** Returns information about the profile of the Amazon Lightsail account that makes the request. The response includes the profile type and, for accounts enrolled in the Lightsail partner program, the partner membership details. */
-      getProfile: bindOperation(getProfileOperation()),
-      /** Returns a list of all valid regions for Amazon Lightsail. Use the include availability zones parameter to also return the Availability Zones in a region. */
-      getRegions: bindOperation(getRegionsOperation()),
-      /** Returns information about a specific database in Amazon Lightsail. */
-      getRelationalDatabase: bindOperation(getRelationalDatabaseOperation()),
-      /** Returns a list of available database blueprints in Amazon Lightsail. A blueprint describes the major engine version of a database. */
-      getRelationalDatabaseBlueprints: bindOperation(
-        getRelationalDatabaseBlueprintsOperation(),
-      ),
-      /** Returns the list of bundles that are available in Amazon Lightsail. A bundle describes the performance specifications for a database. */
-      getRelationalDatabaseBundles: bindOperation(
-        getRelationalDatabaseBundlesOperation(),
-      ),
-      /** Returns a list of events for a specific database in Amazon Lightsail. */
-      getRelationalDatabaseEvents: bindOperation(
-        getRelationalDatabaseEventsOperation(),
-      ),
-      /** Returns a list of log events for a database in Amazon Lightsail. */
-      getRelationalDatabaseLogEvents: bindOperation(
-        getRelationalDatabaseLogEventsOperation(),
-      ),
-      /** Returns a list of available log streams for a specific database in Amazon Lightsail. */
-      getRelationalDatabaseLogStreams: bindOperation(
-        getRelationalDatabaseLogStreamsOperation(),
-      ),
-      /** Returns the current, previous, or pending versions of the master user password for a Lightsail database. */
-      getRelationalDatabaseMasterUserPassword: bindOperation(
-        getRelationalDatabaseMasterUserPasswordOperation(),
-      ),
-      /** Returns the data points of the specified metric for a database in Amazon Lightsail. */
-      getRelationalDatabaseMetricData: bindOperation(
-        getRelationalDatabaseMetricDataOperation(),
-      ),
-      /** Returns all of the runtime parameters offered by the underlying database software, or engine, for a specific database in Amazon Lightsail. */
-      getRelationalDatabaseParameters: bindOperation(
-        getRelationalDatabaseParametersOperation(),
-      ),
-      /** Returns information about a specific database snapshot in Amazon Lightsail. */
-      getRelationalDatabaseSnapshot: bindOperation(
-        getRelationalDatabaseSnapshotOperation(),
-      ),
-      /** Returns information about all of your database snapshots in Amazon Lightsail. */
-      getRelationalDatabaseSnapshots: bindOperation(
-        getRelationalDatabaseSnapshotsOperation(),
-      ),
-      /** Returns information about all of your databases in Amazon Lightsail. */
-      getRelationalDatabases: bindOperation(getRelationalDatabasesOperation()),
-      /** Returns detailed information for five of the most recent SetupInstanceHttps requests that were ran on the target instance. */
-      getSetupHistory: bindOperation(getSetupHistoryOperation()),
-      /** Returns information about an Amazon Lightsail static IP. */
-      getStaticIp: bindOperation(getStaticIpOperation()),
-      /** Returns information about all static IPs in the user's account. */
-      getStaticIps: bindOperation(getStaticIpsOperation()),
-      /** Imports a public SSH key from a specific key pair. */
-      importKeyPair: bindOperation(importKeyPairOperation()),
-      /** Returns a Boolean value indicating whether your Lightsail VPC is peered. */
-      isVpcPeered: bindOperation(isVpcPeeredOperation()),
-      /** Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. */
-      openInstancePublicPorts: bindOperation(
-        openInstancePublicPortsOperation(),
-      ),
-      /** Peers the Lightsail VPC with the user's default VPC. */
-      peerVpc: bindOperation(peerVpcOperation()),
-      /** Creates or updates an alarm, and associates it with the specified metric. */
-      putAlarm: bindOperation(putAlarmOperation()),
-      /** Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. This action also closes all currently open ports that are not included in the request. Include all of the ports and the protocols you want to open in your PutInstancePublicPortsrequest. Or use the OpenInstancePublicPorts action to open ports without closing currently open ports. */
-      putInstancePublicPorts: bindOperation(putInstancePublicPortsOperation()),
-      /** Restarts a specific instance. */
-      rebootInstance: bindOperation(rebootInstanceOperation()),
-      /** Restarts a specific database in Amazon Lightsail. */
-      rebootRelationalDatabase: bindOperation(
-        rebootRelationalDatabaseOperation(),
-      ),
-      /** Registers a container image to your Amazon Lightsail container service. */
-      registerContainerImage: bindOperation(registerContainerImageOperation()),
-      /** Deletes a specific static IP from your account. */
-      releaseStaticIp: bindOperation(releaseStaticIpOperation()),
-      /** Deletes currently cached content from your Amazon Lightsail content delivery network (CDN) distribution. */
-      resetDistributionCache: bindOperation(resetDistributionCacheOperation()),
-      /** Sends a verification request to an email contact method to ensure it's owned by the requester. SMS contact methods don't need to be verified. */
-      sendContactMethodVerification: bindOperation(
-        sendContactMethodVerificationOperation(),
-      ),
-      /** Sets the IP address type for an Amazon Lightsail resource. */
-      setIpAddressType: bindOperation(setIpAddressTypeOperation()),
-      /** Sets the Amazon Lightsail resources that can access the specified Lightsail bucket. */
-      setResourceAccessForBucket: bindOperation(
-        setResourceAccessForBucketOperation(),
-      ),
-      /** Creates an SSL/TLS certificate that secures traffic for your website. After the certificate is created, it is installed on the specified Lightsail instance. */
-      setupInstanceHttps: bindOperation(setupInstanceHttpsOperation()),
-      /** Initiates a graphical user interface (GUI) session that’s used to access a virtual computer’s operating system and application. The session will be active for 1 hour. Use this action to resume the session after it expires. */
-      startGUISession: bindOperation(startGUISessionOperation()),
-      /** Starts a specific Amazon Lightsail instance from a stopped state. To restart an instance, use the reboot instance operation. */
-      startInstance: bindOperation(startInstanceOperation()),
-      /** Starts a specific database from a stopped state in Amazon Lightsail. To restart a database, use the reboot relational database operation. */
-      startRelationalDatabase: bindOperation(
-        startRelationalDatabaseOperation(),
-      ),
-      /** Terminates a web-based Amazon DCV session that’s used to access a virtual computer’s operating system or application. The session will close and any unsaved data will be lost. */
-      stopGUISession: bindOperation(stopGUISessionOperation()),
-      /** Stops a specific Amazon Lightsail instance that is currently running. */
-      stopInstance: bindOperation(stopInstanceOperation()),
-      /** Stops a specific database that is currently running in Amazon Lightsail. */
-      stopRelationalDatabase: bindOperation(stopRelationalDatabaseOperation()),
-      /** Adds one or more tags to the specified Amazon Lightsail resource. Each resource can have a maximum of 50 tags. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see the Amazon Lightsail Developer Guide. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Tests an alarm by displaying a banner on the Amazon Lightsail console. If a notification trigger is configured for the specified alarm, the test also sends a notification to the notification protocol (Email and/or SMS) configured for the alarm. */
-      testAlarm: bindOperation(testAlarmOperation()),
-      /** Unpeers the Lightsail VPC from the user's default VPC. */
-      unpeerVpc: bindOperation(unpeerVpcOperation()),
-      /** Deletes the specified set of tag keys and their values from the specified Amazon Lightsail resource. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an existing Amazon Lightsail bucket. */
-      updateBucket: bindOperation(updateBucketOperation()),
-      /** Updates the bundle, or storage plan, of an existing Amazon Lightsail bucket. */
-      updateBucketBundle: bindOperation(updateBucketBundleOperation()),
-      /** Updates the configuration of your Amazon Lightsail container service, such as its power, scale, and public domain names. */
-      updateContainerService: bindOperation(updateContainerServiceOperation()),
-      /** Updates an existing Amazon Lightsail content delivery network (CDN) distribution. */
-      updateDistribution: bindOperation(updateDistributionOperation()),
-      /** Updates the bundle of your Amazon Lightsail content delivery network (CDN) distribution. */
-      updateDistributionBundle: bindOperation(
-        updateDistributionBundleOperation(),
-      ),
-      /** Updates a domain recordset after it is created. */
-      updateDomainEntry: bindOperation(updateDomainEntryOperation()),
-      /** Modifies the Amazon Lightsail instance metadata parameters on a running or stopped instance. When you modify the parameters on a running instance, the GetInstance or GetInstances API operation initially responds with a state of pending. After the parameter modifications are successfully applied, the state changes to applied in subsequent GetInstance or GetInstances API calls. For more information, see Use IMDSv2 with an Amazon Lightsail instance in the Amazon Lightsail Developer Guide. */
-      updateInstanceMetadataOptions: bindOperation(
-        updateInstanceMetadataOptionsOperation(),
-      ),
-      /** Updates the specified attribute for a load balancer. You can only update one attribute at a time. */
-      updateLoadBalancerAttribute: bindOperation(
-        updateLoadBalancerAttributeOperation(),
-      ),
-      /** Allows the update of one or more attributes of a database in Amazon Lightsail. */
-      updateRelationalDatabase: bindOperation(
-        updateRelationalDatabaseOperation(),
-      ),
-      /** Allows the update of one or more parameters of a database in Amazon Lightsail. */
-      updateRelationalDatabaseParameters: bindOperation(
-        updateRelationalDatabaseParametersOperation(),
-      ),
-    };
-  },
-);
+export const makeLightsailClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(lightsailService);
+  return {
+    /** Allocates a static IP address. */
+    allocateStaticIp: bindOperation(allocateStaticIpOperation()),
+    /** Attaches an SSL/TLS certificate to your Amazon Lightsail content delivery network (CDN) distribution. */
+    attachCertificateToDistribution: bindOperation(
+      attachCertificateToDistributionOperation(),
+    ),
+    /** Attaches a block storage disk to a running or stopped Lightsail instance and exposes it to the instance with the specified disk name. */
+    attachDisk: bindOperation(attachDiskOperation()),
+    /** Attaches one or more Lightsail instances to a load balancer. */
+    attachInstancesToLoadBalancer: bindOperation(
+      attachInstancesToLoadBalancerOperation(),
+    ),
+    /** Attaches a Transport Layer Security (TLS) certificate to your load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL). */
+    attachLoadBalancerTlsCertificate: bindOperation(
+      attachLoadBalancerTlsCertificateOperation(),
+    ),
+    /** Attaches a static IP address to a specific Amazon Lightsail instance. */
+    attachStaticIp: bindOperation(attachStaticIpOperation()),
+    /** Checks whether a Lightsail subdomain is available to create. Optionally, reserves the subdomain for your account for 15 minutes. */
+    checkSubdomainAvailability: bindOperation(
+      checkSubdomainAvailabilityOperation(),
+    ),
+    /** Closes ports for a specific Amazon Lightsail instance. */
+    closeInstancePublicPorts: bindOperation(
+      closeInstancePublicPortsOperation(),
+    ),
+    /** Copies a manual snapshot of an instance or disk as another manual snapshot, or copies an automatic snapshot of an instance or disk as a manual snapshot. This operation can also be used to copy a manual or automatic snapshot of an instance or a disk from one Amazon Web Services Region to another in Amazon Lightsail. */
+    copySnapshot: bindOperation(copySnapshotOperation()),
+    /** Creates an Amazon Lightsail bucket. */
+    createBucket: bindOperation(createBucketOperation()),
+    /** Creates a new access key for the specified Amazon Lightsail bucket. Access keys consist of an access key ID and corresponding secret access key. */
+    createBucketAccessKey: bindOperation(createBucketAccessKeyOperation()),
+    /** Creates an SSL/TLS certificate for an Amazon Lightsail content delivery network (CDN) distribution and a container service. */
+    createCertificate: bindOperation(createCertificateOperation()),
+    /** Creates an AWS CloudFormation stack, which creates a new Amazon EC2 instance from an exported Amazon Lightsail snapshot. This operation results in a CloudFormation stack record that can be used to track the AWS CloudFormation stack created. Use the get cloud formation stack records operation to get a list of the CloudFormation stacks created. */
+    createCloudFormationStack: bindOperation(
+      createCloudFormationStackOperation(),
+    ),
+    /** Creates an email or SMS text message contact method. */
+    createContactMethod: bindOperation(createContactMethodOperation()),
+    /** Creates an Amazon Lightsail container service. */
+    createContainerService: bindOperation(createContainerServiceOperation()),
+    /** Creates a deployment for your Amazon Lightsail container service. */
+    createContainerServiceDeployment: bindOperation(
+      createContainerServiceDeploymentOperation(),
+    ),
+    /** Creates a temporary set of log in credentials that you can use to log in to the Docker process on your local machine. After you're logged in, you can use the native Docker commands to push your local container images to the container image registry of your Amazon Lightsail account so that you can use them with your Lightsail container service. The log in credentials expire 12 hours after they are created, at which point you will need to create a new set of log in credentials. */
+    createContainerServiceRegistryLogin: bindOperation(
+      createContainerServiceRegistryLoginOperation(),
+    ),
+    /** Creates a block storage disk that can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). */
+    createDisk: bindOperation(createDiskOperation()),
+    /** Creates a block storage disk from a manual or automatic snapshot of a disk. The resulting disk can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). */
+    createDiskFromSnapshot: bindOperation(createDiskFromSnapshotOperation()),
+    /** Creates a snapshot of a block storage disk. You can use snapshots for backups, to make copies of disks, and to save data before shutting down a Lightsail instance. */
+    createDiskSnapshot: bindOperation(createDiskSnapshotOperation()),
+    /** Creates an Amazon Lightsail content delivery network (CDN) distribution. */
+    createDistribution: bindOperation(createDistributionOperation()),
+    /** Creates a domain resource for the specified domain (example.com). */
+    createDomain: bindOperation(createDomainOperation()),
+    /** Creates one of the following domain name system (DNS) records in a domain DNS zone: Address (A), canonical name (CNAME), mail exchanger (MX), name server (NS), start of authority (SOA), service locator (SRV), or text (TXT). */
+    createDomainEntry: bindOperation(createDomainEntryOperation()),
+    /** Creates two URLs that are used to access a virtual computer’s graphical user interface (GUI) session. The primary URL initiates a web-based Amazon DCV session to the virtual computer's application. The secondary URL initiates a web-based Amazon DCV session to the virtual computer's operating session. */
+    createGUISessionAccessDetails: bindOperation(
+      createGUISessionAccessDetailsOperation(),
+    ),
+    /** Creates a snapshot of a specific virtual private server, or instance. You can use a snapshot to create a new instance that is based on that snapshot. */
+    createInstanceSnapshot: bindOperation(createInstanceSnapshotOperation()),
+    /** Creates one or more Amazon Lightsail instances. */
+    createInstances: bindOperation(createInstancesOperation()),
+    /** Creates one or more new instances from a manual or automatic snapshot of an instance. */
+    createInstancesFromSnapshot: bindOperation(
+      createInstancesFromSnapshotOperation(),
+    ),
+    /** Creates a custom SSH key pair that you can use with an Amazon Lightsail instance. */
+    createKeyPair: bindOperation(createKeyPairOperation()),
+    /** Creates a Lightsail load balancer. To learn more about deciding whether to load balance your application, see Configure your Lightsail instances for load balancing. You can create up to 10 load balancers per AWS Region in your account. */
+    createLoadBalancer: bindOperation(createLoadBalancerOperation()),
+    /** Creates an SSL/TLS certificate for an Amazon Lightsail load balancer. */
+    createLoadBalancerTlsCertificate: bindOperation(
+      createLoadBalancerTlsCertificateOperation(),
+    ),
+    /** Creates a new database in Amazon Lightsail. */
+    createRelationalDatabase: bindOperation(
+      createRelationalDatabaseOperation(),
+    ),
+    /** Creates a new database from an existing database snapshot in Amazon Lightsail. */
+    createRelationalDatabaseFromSnapshot: bindOperation(
+      createRelationalDatabaseFromSnapshotOperation(),
+    ),
+    /** Creates a snapshot of your database in Amazon Lightsail. You can use snapshots for backups, to make copies of a database, and to save data before deleting a database. */
+    createRelationalDatabaseSnapshot: bindOperation(
+      createRelationalDatabaseSnapshotOperation(),
+    ),
+    /** Creates a Lightsail subdomain, such as mysite, with the web address mysite.amazonlightsail.com. After the subdomain is created, use the UpdateSubdomainAssociation action to associate it with a Lightsail resource. */
+    createSubdomain: bindOperation(createSubdomainOperation()),
+    /** Deletes an alarm. */
+    deleteAlarm: bindOperation(deleteAlarmOperation()),
+    /** Deletes an automatic snapshot of an instance or disk. For more information, see the Amazon Lightsail Developer Guide. */
+    deleteAutoSnapshot: bindOperation(deleteAutoSnapshotOperation()),
+    /** Deletes a Amazon Lightsail bucket. */
+    deleteBucket: bindOperation(deleteBucketOperation()),
+    /** Deletes an access key for the specified Amazon Lightsail bucket. */
+    deleteBucketAccessKey: bindOperation(deleteBucketAccessKeyOperation()),
+    /** Deletes an SSL/TLS certificate for your Amazon Lightsail content delivery network (CDN) distribution. */
+    deleteCertificate: bindOperation(deleteCertificateOperation()),
+    /** Deletes a contact method. */
+    deleteContactMethod: bindOperation(deleteContactMethodOperation()),
+    /** Deletes a container image that is registered to your Amazon Lightsail container service. Success means AWS accepted the request. */
+    deleteContainerImage: bindOperation(deleteContainerImageOperation()),
+    /** Deletes your Amazon Lightsail container service. Success means AWS accepted the request. */
+    deleteContainerService: bindOperation(deleteContainerServiceOperation()),
+    /** Deletes the specified block storage disk. The disk must be in the available state (not attached to a Lightsail instance). */
+    deleteDisk: bindOperation(deleteDiskOperation()),
+    /** Deletes the specified disk snapshot. */
+    deleteDiskSnapshot: bindOperation(deleteDiskSnapshotOperation()),
+    /** Deletes your Amazon Lightsail content delivery network (CDN) distribution. */
+    deleteDistribution: bindOperation(deleteDistributionOperation()),
+    /** Deletes the specified domain recordset and all of its domain records. */
+    deleteDomain: bindOperation(deleteDomainOperation()),
+    /** Deletes a specific domain entry. */
+    deleteDomainEntry: bindOperation(deleteDomainEntryOperation()),
+    /** Deletes an Amazon Lightsail instance. */
+    deleteInstance: bindOperation(deleteInstanceOperation()),
+    /** Deletes a specific snapshot of a virtual private server (or instance). */
+    deleteInstanceSnapshot: bindOperation(deleteInstanceSnapshotOperation()),
+    /** Deletes the specified key pair by removing the public key from Amazon Lightsail. */
+    deleteKeyPair: bindOperation(deleteKeyPairOperation()),
+    /** Deletes the known host key or certificate used by the Amazon Lightsail browser-based SSH or RDP clients to authenticate an instance. This operation enables the Lightsail browser-based SSH or RDP clients to connect to the instance after a host key mismatch. */
+    deleteKnownHostKeys: bindOperation(deleteKnownHostKeysOperation()),
+    /** Deletes a Lightsail load balancer and all its associated SSL/TLS certificates. Once the load balancer is deleted, you will need to create a new load balancer, create a new certificate, and verify domain ownership again. */
+    deleteLoadBalancer: bindOperation(deleteLoadBalancerOperation()),
+    /** Deletes an SSL/TLS certificate associated with a Lightsail load balancer. */
+    deleteLoadBalancerTlsCertificate: bindOperation(
+      deleteLoadBalancerTlsCertificateOperation(),
+    ),
+    /** Deletes a database in Amazon Lightsail. */
+    deleteRelationalDatabase: bindOperation(
+      deleteRelationalDatabaseOperation(),
+    ),
+    /** Deletes a database snapshot in Amazon Lightsail. */
+    deleteRelationalDatabaseSnapshot: bindOperation(
+      deleteRelationalDatabaseSnapshotOperation(),
+    ),
+    /** Deletes a Lightsail subdomain. */
+    deleteSubdomain: bindOperation(deleteSubdomainOperation()),
+    /** Detaches an SSL/TLS certificate from your Amazon Lightsail content delivery network (CDN) distribution. */
+    detachCertificateFromDistribution: bindOperation(
+      detachCertificateFromDistributionOperation(),
+    ),
+    /** Detaches a stopped block storage disk from a Lightsail instance. Make sure to unmount any file systems on the device within your operating system before stopping the instance and detaching the disk. */
+    detachDisk: bindOperation(detachDiskOperation()),
+    /** Detaches the specified instances from a Lightsail load balancer. */
+    detachInstancesFromLoadBalancer: bindOperation(
+      detachInstancesFromLoadBalancerOperation(),
+    ),
+    /** Detaches a static IP from the Amazon Lightsail instance to which it is attached. */
+    detachStaticIp: bindOperation(detachStaticIpOperation()),
+    /** Disables an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide. */
+    disableAddOn: bindOperation(disableAddOnOperation()),
+    /** Downloads the regional Amazon Lightsail default key pair. */
+    downloadDefaultKeyPair: bindOperation(downloadDefaultKeyPairOperation()),
+    /** Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide. */
+    enableAddOn: bindOperation(enableAddOnOperation()),
+    /** Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute Cloud (Amazon EC2). This operation results in an export snapshot record that can be used with the create cloud formation stack operation to create new Amazon EC2 instances. */
+    exportSnapshot: bindOperation(exportSnapshotOperation()),
+    /** Returns the names of all active (not deleted) resources. */
+    getActiveNames: bindOperation(getActiveNamesOperation()),
+    /** Returns information about the configured alarms. Specify an alarm name in your request to return information about a specific alarm, or specify a monitored resource name to return information about all alarms for a specific resource. */
+    getAlarms: bindOperation(getAlarmsOperation()),
+    /** Returns the available automatic snapshots for an instance or disk. For more information, see the Amazon Lightsail Developer Guide. */
+    getAutoSnapshots: bindOperation(getAutoSnapshotsOperation()),
+    /** Returns the list of available instance images, or blueprints. You can use a blueprint to create a new instance already running a specific operating system, as well as a preinstalled app or development stack. The software each instance is running depends on the blueprint image you choose. */
+    getBlueprints: bindOperation(getBlueprintsOperation()),
+    /** Returns the existing access key IDs for the specified Amazon Lightsail bucket. */
+    getBucketAccessKeys: bindOperation(getBucketAccessKeysOperation()),
+    /** Returns the bundles that you can apply to a Amazon Lightsail bucket. */
+    getBucketBundles: bindOperation(getBucketBundlesOperation()),
+    /** Returns the data points of a specific metric for an Amazon Lightsail bucket. */
+    getBucketMetricData: bindOperation(getBucketMetricDataOperation()),
+    /** Returns information about one or more Amazon Lightsail buckets. The information returned includes the synchronization status of the Amazon Simple Storage Service (Amazon S3) account-level block public access feature for your Lightsail buckets. */
+    getBuckets: bindOperation(getBucketsOperation()),
+    /** Returns the bundles that you can apply to an Amazon Lightsail instance when you create it. */
+    getBundles: bindOperation(getBundlesOperation()),
+    /** Returns information about one or more Amazon Lightsail SSL/TLS certificates. */
+    getCertificates: bindOperation(getCertificatesOperation()),
+    /** Returns the CloudFormation stack record created as a result of the create cloud formation stack operation. */
+    getCloudFormationStackRecords: bindOperation(
+      getCloudFormationStackRecordsOperation(),
+    ),
+    /** Returns information about the configured contact methods. Specify a protocol in your request to return information about a specific contact method. */
+    getContactMethods: bindOperation(getContactMethodsOperation()),
+    /** Returns information about Amazon Lightsail containers, such as the current version of the Lightsail Control (lightsailctl) plugin. */
+    getContainerAPIMetadata: bindOperation(getContainerAPIMetadataOperation()),
+    /** Returns the container images that are registered to your Amazon Lightsail container service. */
+    getContainerImages: bindOperation(getContainerImagesOperation()),
+    /** Returns the log events of a container of your Amazon Lightsail container service. */
+    getContainerLog: bindOperation(getContainerLogOperation()),
+    /** Returns the deployments for your Amazon Lightsail container service */
+    getContainerServiceDeployments: bindOperation(
+      getContainerServiceDeploymentsOperation(),
+    ),
+    /** Returns the data points of a specific metric of your Amazon Lightsail container service. */
+    getContainerServiceMetricData: bindOperation(
+      getContainerServiceMetricDataOperation(),
+    ),
+    /** Returns the list of powers that can be specified for your Amazon Lightsail container services. */
+    getContainerServicePowers: bindOperation(
+      getContainerServicePowersOperation(),
+    ),
+    /** Returns information about one or more of your Amazon Lightsail container services. */
+    getContainerServices: bindOperation(getContainerServicesOperation()),
+    /** Retrieves information about the cost estimate for a specified resource. A cost estimate will not generate for a resource that has been deleted. */
+    getCostEstimate: bindOperation(getCostEstimateOperation()),
+    /** Returns information about a specific block storage disk. */
+    getDisk: bindOperation(getDiskOperation()),
+    /** Returns information about a specific block storage disk snapshot. */
+    getDiskSnapshot: bindOperation(getDiskSnapshotOperation()),
+    /** Returns information about all block storage disk snapshots in your AWS account and region. */
+    getDiskSnapshots: bindOperation(getDiskSnapshotsOperation()),
+    /** Returns information about all block storage disks in your AWS account and region. */
+    getDisks: bindOperation(getDisksOperation()),
+    /** Returns the bundles that can be applied to your Amazon Lightsail content delivery network (CDN) distributions. */
+    getDistributionBundles: bindOperation(getDistributionBundlesOperation()),
+    /** Returns the timestamp and status of the last cache reset of a specific Amazon Lightsail content delivery network (CDN) distribution. */
+    getDistributionLatestCacheReset: bindOperation(
+      getDistributionLatestCacheResetOperation(),
+    ),
+    /** Returns the data points of a specific metric for an Amazon Lightsail content delivery network (CDN) distribution. */
+    getDistributionMetricData: bindOperation(
+      getDistributionMetricDataOperation(),
+    ),
+    /** Returns information about one or more of your Amazon Lightsail content delivery network (CDN) distributions. */
+    getDistributions: bindOperation(getDistributionsOperation()),
+    /** Returns information about a specific domain recordset. */
+    getDomain: bindOperation(getDomainOperation()),
+    /** Returns a list of all domains in the user's account. */
+    getDomains: bindOperation(getDomainsOperation()),
+    /** Returns all export snapshot records created as a result of the export snapshot operation. */
+    getExportSnapshotRecords: bindOperation(
+      getExportSnapshotRecordsOperation(),
+    ),
+    /** Returns information about a specific Amazon Lightsail instance, which is a virtual private server. */
+    getInstance: bindOperation(getInstanceOperation()),
+    /** Returns temporary SSH keys you can use to connect to a specific virtual private server, or instance. */
+    getInstanceAccessDetails: bindOperation(
+      getInstanceAccessDetailsOperation(),
+    ),
+    /** Returns the data points for the specified Amazon Lightsail instance metric, given an instance name. */
+    getInstanceMetricData: bindOperation(getInstanceMetricDataOperation()),
+    /** Returns the firewall port states for a specific Amazon Lightsail instance, the IP addresses allowed to connect to the instance through the ports, and the protocol. */
+    getInstancePortStates: bindOperation(getInstancePortStatesOperation()),
+    /** Returns information about a specific instance snapshot. */
+    getInstanceSnapshot: bindOperation(getInstanceSnapshotOperation()),
+    /** Returns all instance snapshots for the user's account. */
+    getInstanceSnapshots: bindOperation(getInstanceSnapshotsOperation()),
+    /** Returns the state of a specific instance. Works on one instance at a time. */
+    getInstanceState: bindOperation(getInstanceStateOperation()),
+    /** Returns information about all Amazon Lightsail virtual private servers, or instances. */
+    getInstances: bindOperation(getInstancesOperation()),
+    /** Returns information about a specific key pair. */
+    getKeyPair: bindOperation(getKeyPairOperation()),
+    /** Returns information about all key pairs in the user's account. */
+    getKeyPairs: bindOperation(getKeyPairsOperation()),
+    /** Returns information about the specified Lightsail load balancer. */
+    getLoadBalancer: bindOperation(getLoadBalancerOperation()),
+    /** Returns information about health metrics for your Lightsail load balancer. */
+    getLoadBalancerMetricData: bindOperation(
+      getLoadBalancerMetricDataOperation(),
+    ),
+    /** Returns information about the TLS certificates that are associated with the specified Lightsail load balancer. */
+    getLoadBalancerTlsCertificates: bindOperation(
+      getLoadBalancerTlsCertificatesOperation(),
+    ),
+    /** Returns a list of TLS security policies that you can apply to Lightsail load balancers. */
+    getLoadBalancerTlsPolicies: bindOperation(
+      getLoadBalancerTlsPoliciesOperation(),
+    ),
+    /** Returns information about all load balancers in an account. */
+    getLoadBalancers: bindOperation(getLoadBalancersOperation()),
+    /** Returns information about a specific operation. Operations include events such as when you create an instance, allocate a static IP, attach a static IP, and so on. */
+    getOperation: bindOperation(getOperationOperation()),
+    /** Returns information about all operations. */
+    getOperations: bindOperation(getOperationsOperation()),
+    /** Gets operations for a specific resource (an instance or a static IP). */
+    getOperationsForResource: bindOperation(
+      getOperationsForResourceOperation(),
+    ),
+    /** Returns information about the profile of the Amazon Lightsail account that makes the request. The response includes the profile type and, for accounts enrolled in the Lightsail partner program, the partner membership details. */
+    getProfile: bindOperation(getProfileOperation()),
+    /** Returns a list of all valid regions for Amazon Lightsail. Use the include availability zones parameter to also return the Availability Zones in a region. */
+    getRegions: bindOperation(getRegionsOperation()),
+    /** Returns information about a specific database in Amazon Lightsail. */
+    getRelationalDatabase: bindOperation(getRelationalDatabaseOperation()),
+    /** Returns a list of available database blueprints in Amazon Lightsail. A blueprint describes the major engine version of a database. */
+    getRelationalDatabaseBlueprints: bindOperation(
+      getRelationalDatabaseBlueprintsOperation(),
+    ),
+    /** Returns the list of bundles that are available in Amazon Lightsail. A bundle describes the performance specifications for a database. */
+    getRelationalDatabaseBundles: bindOperation(
+      getRelationalDatabaseBundlesOperation(),
+    ),
+    /** Returns a list of events for a specific database in Amazon Lightsail. */
+    getRelationalDatabaseEvents: bindOperation(
+      getRelationalDatabaseEventsOperation(),
+    ),
+    /** Returns a list of log events for a database in Amazon Lightsail. */
+    getRelationalDatabaseLogEvents: bindOperation(
+      getRelationalDatabaseLogEventsOperation(),
+    ),
+    /** Returns a list of available log streams for a specific database in Amazon Lightsail. */
+    getRelationalDatabaseLogStreams: bindOperation(
+      getRelationalDatabaseLogStreamsOperation(),
+    ),
+    /** Returns the current, previous, or pending versions of the master user password for a Lightsail database. */
+    getRelationalDatabaseMasterUserPassword: bindOperation(
+      getRelationalDatabaseMasterUserPasswordOperation(),
+    ),
+    /** Returns the data points of the specified metric for a database in Amazon Lightsail. */
+    getRelationalDatabaseMetricData: bindOperation(
+      getRelationalDatabaseMetricDataOperation(),
+    ),
+    /** Returns all of the runtime parameters offered by the underlying database software, or engine, for a specific database in Amazon Lightsail. */
+    getRelationalDatabaseParameters: bindOperation(
+      getRelationalDatabaseParametersOperation(),
+    ),
+    /** Returns information about a specific database snapshot in Amazon Lightsail. */
+    getRelationalDatabaseSnapshot: bindOperation(
+      getRelationalDatabaseSnapshotOperation(),
+    ),
+    /** Returns information about all of your database snapshots in Amazon Lightsail. */
+    getRelationalDatabaseSnapshots: bindOperation(
+      getRelationalDatabaseSnapshotsOperation(),
+    ),
+    /** Returns information about all of your databases in Amazon Lightsail. */
+    getRelationalDatabases: bindOperation(getRelationalDatabasesOperation()),
+    /** Returns detailed information for five of the most recent SetupInstanceHttps requests that were ran on the target instance. */
+    getSetupHistory: bindOperation(getSetupHistoryOperation()),
+    /** Returns information about an Amazon Lightsail static IP. */
+    getStaticIp: bindOperation(getStaticIpOperation()),
+    /** Returns information about all static IPs in the user's account. */
+    getStaticIps: bindOperation(getStaticIpsOperation()),
+    /** Returns information about one or more of your Lightsail subdomains. */
+    getSubdomains: bindOperation(getSubdomainsOperation()),
+    /** Imports a public SSH key from a specific key pair. */
+    importKeyPair: bindOperation(importKeyPairOperation()),
+    /** Returns a Boolean value indicating whether your Lightsail VPC is peered. */
+    isVpcPeered: bindOperation(isVpcPeeredOperation()),
+    /** Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. */
+    openInstancePublicPorts: bindOperation(openInstancePublicPortsOperation()),
+    /** Peers the Lightsail VPC with the user's default VPC. */
+    peerVpc: bindOperation(peerVpcOperation()),
+    /** Creates or updates an alarm, and associates it with the specified metric. */
+    putAlarm: bindOperation(putAlarmOperation()),
+    /** Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. This action also closes all currently open ports that are not included in the request. Include all of the ports and the protocols you want to open in your PutInstancePublicPortsrequest. Or use the OpenInstancePublicPorts action to open ports without closing currently open ports. */
+    putInstancePublicPorts: bindOperation(putInstancePublicPortsOperation()),
+    /** Restarts a specific instance. */
+    rebootInstance: bindOperation(rebootInstanceOperation()),
+    /** Restarts a specific database in Amazon Lightsail. */
+    rebootRelationalDatabase: bindOperation(
+      rebootRelationalDatabaseOperation(),
+    ),
+    /** Registers a container image to your Amazon Lightsail container service. */
+    registerContainerImage: bindOperation(registerContainerImageOperation()),
+    /** Deletes a specific static IP from your account. */
+    releaseStaticIp: bindOperation(releaseStaticIpOperation()),
+    /** Deletes currently cached content from your Amazon Lightsail content delivery network (CDN) distribution. */
+    resetDistributionCache: bindOperation(resetDistributionCacheOperation()),
+    /** Sends a verification request to an email contact method to ensure it's owned by the requester. SMS contact methods don't need to be verified. */
+    sendContactMethodVerification: bindOperation(
+      sendContactMethodVerificationOperation(),
+    ),
+    /** Sets the IP address type for an Amazon Lightsail resource. */
+    setIpAddressType: bindOperation(setIpAddressTypeOperation()),
+    /** Sets the Amazon Lightsail resources that can access the specified Lightsail bucket. */
+    setResourceAccessForBucket: bindOperation(
+      setResourceAccessForBucketOperation(),
+    ),
+    /** Creates an SSL/TLS certificate that secures traffic for your website. After the certificate is created, it is installed on the specified Lightsail instance. */
+    setupInstanceHttps: bindOperation(setupInstanceHttpsOperation()),
+    /** Initiates a graphical user interface (GUI) session that’s used to access a virtual computer’s operating system and application. The session will be active for 1 hour. Use this action to resume the session after it expires. */
+    startGUISession: bindOperation(startGUISessionOperation()),
+    /** Starts a specific Amazon Lightsail instance from a stopped state. To restart an instance, use the reboot instance operation. */
+    startInstance: bindOperation(startInstanceOperation()),
+    /** Starts a specific database from a stopped state in Amazon Lightsail. To restart a database, use the reboot relational database operation. */
+    startRelationalDatabase: bindOperation(startRelationalDatabaseOperation()),
+    /** Terminates a web-based Amazon DCV session that’s used to access a virtual computer’s operating system or application. The session will close and any unsaved data will be lost. */
+    stopGUISession: bindOperation(stopGUISessionOperation()),
+    /** Stops a specific Amazon Lightsail instance that is currently running. */
+    stopInstance: bindOperation(stopInstanceOperation()),
+    /** Stops a specific database that is currently running in Amazon Lightsail. */
+    stopRelationalDatabase: bindOperation(stopRelationalDatabaseOperation()),
+    /** Adds one or more tags to the specified Amazon Lightsail resource. Each resource can have a maximum of 50 tags. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see the Amazon Lightsail Developer Guide. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Tests an alarm by displaying a banner on the Amazon Lightsail console. If a notification trigger is configured for the specified alarm, the test also sends a notification to the notification protocol (Email and/or SMS) configured for the alarm. */
+    testAlarm: bindOperation(testAlarmOperation()),
+    /** Unpeers the Lightsail VPC from the user's default VPC. */
+    unpeerVpc: bindOperation(unpeerVpcOperation()),
+    /** Deletes the specified set of tag keys and their values from the specified Amazon Lightsail resource. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an existing Amazon Lightsail bucket. */
+    updateBucket: bindOperation(updateBucketOperation()),
+    /** Updates the bundle, or storage plan, of an existing Amazon Lightsail bucket. */
+    updateBucketBundle: bindOperation(updateBucketBundleOperation()),
+    /** Updates the configuration of your Amazon Lightsail container service, such as its power, scale, and public domain names. */
+    updateContainerService: bindOperation(updateContainerServiceOperation()),
+    /** Updates an existing Amazon Lightsail content delivery network (CDN) distribution. */
+    updateDistribution: bindOperation(updateDistributionOperation()),
+    /** Updates the bundle of your Amazon Lightsail content delivery network (CDN) distribution. */
+    updateDistributionBundle: bindOperation(
+      updateDistributionBundleOperation(),
+    ),
+    /** Updates a domain recordset after it is created. */
+    updateDomainEntry: bindOperation(updateDomainEntryOperation()),
+    /** Modifies the Amazon Lightsail instance metadata parameters on a running or stopped instance. When you modify the parameters on a running instance, the GetInstance or GetInstances API operation initially responds with a state of pending. After the parameter modifications are successfully applied, the state changes to applied in subsequent GetInstance or GetInstances API calls. For more information, see Use IMDSv2 with an Amazon Lightsail instance in the Amazon Lightsail Developer Guide. */
+    updateInstanceMetadataOptions: bindOperation(
+      updateInstanceMetadataOptionsOperation(),
+    ),
+    /** Updates the specified attribute for a load balancer. You can only update one attribute at a time. */
+    updateLoadBalancerAttribute: bindOperation(
+      updateLoadBalancerAttributeOperation(),
+    ),
+    /** Allows the update of one or more attributes of a database in Amazon Lightsail. */
+    updateRelationalDatabase: bindOperation(
+      updateRelationalDatabaseOperation(),
+    ),
+    /** Allows the update of one or more parameters of a database in Amazon Lightsail. */
+    updateRelationalDatabaseParameters: bindOperation(
+      updateRelationalDatabaseParametersOperation(),
+    ),
+    /** Associates a Lightsail subdomain with a resource, disassociates it from a resource, or moves it from one resource to another resource. */
+    updateSubdomainAssociation: bindOperation(
+      updateSubdomainAssociationOperation(),
+    ),
+  };
+});

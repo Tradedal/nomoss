@@ -4,64 +4,71 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateAccountsRequest as Schemas_AssociateAccountsRequest,
-  AssociateAccountsResponse as Schemas_AssociateAccountsResponse,
-  CreateAutomationRuleRequest as Schemas_CreateAutomationRuleRequest,
-  CreateAutomationRuleResponse as Schemas_CreateAutomationRuleResponse,
-  DeleteAutomationRuleRequest as Schemas_DeleteAutomationRuleRequest,
-  DisassociateAccountsRequest as Schemas_DisassociateAccountsRequest,
-  DisassociateAccountsResponse as Schemas_DisassociateAccountsResponse,
-  ForbiddenException as Schemas_ForbiddenException,
-  GetAutomationEventRequest as Schemas_GetAutomationEventRequest,
-  GetAutomationEventResponse as Schemas_GetAutomationEventResponse,
-  GetAutomationRuleRequest as Schemas_GetAutomationRuleRequest,
-  GetAutomationRuleResponse as Schemas_GetAutomationRuleResponse,
-  GetEnrollmentConfigurationRequest as Schemas_GetEnrollmentConfigurationRequest,
-  GetEnrollmentConfigurationResponse as Schemas_GetEnrollmentConfigurationResponse,
-  IdempotencyTokenInUseException as Schemas_IdempotencyTokenInUseException,
-  IdempotentParameterMismatchException as Schemas_IdempotentParameterMismatchException,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidParameterValueException as Schemas_InvalidParameterValueException,
-  ListAccountsRequest as Schemas_ListAccountsRequest,
-  ListAccountsResponse as Schemas_ListAccountsResponse,
-  ListAutomationEventStepsRequest as Schemas_ListAutomationEventStepsRequest,
-  ListAutomationEventStepsResponse as Schemas_ListAutomationEventStepsResponse,
-  ListAutomationEventSummariesRequest as Schemas_ListAutomationEventSummariesRequest,
-  ListAutomationEventSummariesResponse as Schemas_ListAutomationEventSummariesResponse,
-  ListAutomationEventsRequest as Schemas_ListAutomationEventsRequest,
-  ListAutomationEventsResponse as Schemas_ListAutomationEventsResponse,
-  ListAutomationRulePreviewRequest as Schemas_ListAutomationRulePreviewRequest,
-  ListAutomationRulePreviewResponse as Schemas_ListAutomationRulePreviewResponse,
-  ListAutomationRulePreviewSummariesRequest as Schemas_ListAutomationRulePreviewSummariesRequest,
-  ListAutomationRulePreviewSummariesResponse as Schemas_ListAutomationRulePreviewSummariesResponse,
-  ListAutomationRulesRequest as Schemas_ListAutomationRulesRequest,
-  ListAutomationRulesResponse as Schemas_ListAutomationRulesResponse,
-  ListRecommendedActionSummariesRequest as Schemas_ListRecommendedActionSummariesRequest,
-  ListRecommendedActionSummariesResponse as Schemas_ListRecommendedActionSummariesResponse,
-  ListRecommendedActionsRequest as Schemas_ListRecommendedActionsRequest,
-  ListRecommendedActionsResponse as Schemas_ListRecommendedActionsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  NotManagementAccountException as Schemas_NotManagementAccountException,
-  OptInRequiredException as Schemas_OptInRequiredException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RollbackAutomationEventRequest as Schemas_RollbackAutomationEventRequest,
-  RollbackAutomationEventResponse as Schemas_RollbackAutomationEventResponse,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  StartAutomationEventRequest as Schemas_StartAutomationEventRequest,
-  StartAutomationEventResponse as Schemas_StartAutomationEventResponse,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAutomationRuleRequest as Schemas_UpdateAutomationRuleRequest,
-  UpdateAutomationRuleResponse as Schemas_UpdateAutomationRuleResponse,
-  UpdateEnrollmentConfigurationRequest as Schemas_UpdateEnrollmentConfigurationRequest,
-  UpdateEnrollmentConfigurationResponse as Schemas_UpdateEnrollmentConfigurationResponse,
+  AccessDeniedException,
+  AssociateAccountsRequest,
+  AssociateAccountsResponse,
+  ConflictException,
+  CreateAutomationRuleRequest,
+  CreateAutomationRuleResponse,
+  DeleteAutomationRuleRequest,
+  DeleteOrganizationEnrollmentConfigurationRequest,
+  DisassociateAccountsRequest,
+  DisassociateAccountsResponse,
+  ForbiddenException,
+  GetAutomationEventRequest,
+  GetAutomationEventResponse,
+  GetAutomationRuleRequest,
+  GetAutomationRuleResponse,
+  GetEnrollmentConfigurationRequest,
+  GetEnrollmentConfigurationResponse,
+  IdempotencyTokenInUseException,
+  IdempotentParameterMismatchException,
+  InternalServerException,
+  InvalidParameterValueException,
+  ListAccountsRequest,
+  ListAccountsResponse,
+  ListAutomationEventStepsRequest,
+  ListAutomationEventStepsResponse,
+  ListAutomationEventSummariesRequest,
+  ListAutomationEventSummariesResponse,
+  ListAutomationEventsRequest,
+  ListAutomationEventsResponse,
+  ListAutomationRulePreviewRequest,
+  ListAutomationRulePreviewResponse,
+  ListAutomationRulePreviewSummariesRequest,
+  ListAutomationRulePreviewSummariesResponse,
+  ListAutomationRulesRequest,
+  ListAutomationRulesResponse,
+  ListOrganizationalUnitsRequest,
+  ListOrganizationalUnitsResponse,
+  ListOrganizationEnrollmentConfigurationsRequest,
+  ListOrganizationEnrollmentConfigurationsResponse,
+  ListRecommendedActionSummariesRequest,
+  ListRecommendedActionSummariesResponse,
+  ListRecommendedActionsRequest,
+  ListRecommendedActionsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  NotManagementAccountException,
+  OptInRequiredException,
+  PutOrganizationEnrollmentConfigurationRequest,
+  ResourceNotFoundException,
+  RollbackAutomationEventRequest,
+  RollbackAutomationEventResponse,
+  ServiceQuotaExceededException,
+  ServiceUnavailableException,
+  StartAutomationEventRequest,
+  StartAutomationEventResponse,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateAutomationRuleRequest,
+  UpdateAutomationRuleResponse,
+  UpdateEnrollmentConfigurationRequest,
+  UpdateEnrollmentConfigurationResponse,
 } from "./schemas.js";
 
 export const computeOptimizerAutomationService: AwsServiceDefinition = {
@@ -195,73 +202,79 @@ export const computeOptimizerAutomationService: AwsServiceDefinition = {
 const computeOptimizerAutomationErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   retryable: null,
-  schema: Schemas_InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const computeOptimizerAutomationErrorNotManagementAccountException = {
   name: "NotManagementAccountException",
   retryable: null,
-  schema: Schemas_NotManagementAccountException,
+  schema: NotManagementAccountException,
 };
 
 const computeOptimizerAutomationErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const computeOptimizerAutomationErrorForbiddenException = {
   name: "ForbiddenException",
   retryable: null,
-  schema: Schemas_ForbiddenException,
+  schema: ForbiddenException,
 };
 
 const computeOptimizerAutomationErrorOptInRequiredException = {
   name: "OptInRequiredException",
   retryable: null,
-  schema: Schemas_OptInRequiredException,
+  schema: OptInRequiredException,
 };
 
 const computeOptimizerAutomationErrorIdempotencyTokenInUseException = {
   name: "IdempotencyTokenInUseException",
   retryable: null,
-  schema: Schemas_IdempotencyTokenInUseException,
+  schema: IdempotencyTokenInUseException,
 };
 
 const computeOptimizerAutomationErrorIdempotentParameterMismatchException = {
   name: "IdempotentParameterMismatchException",
   retryable: null,
-  schema: Schemas_IdempotentParameterMismatchException,
+  schema: IdempotentParameterMismatchException,
 };
 
 const computeOptimizerAutomationErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const computeOptimizerAutomationErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const computeOptimizerAutomationErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const computeOptimizerAutomationErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const computeOptimizerAutomationErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
+};
+
+const computeOptimizerAutomationErrorConflictException = {
+  name: "ConflictException",
+  retryable: null,
+  schema: ConflictException,
 };
 
 const associateAccountsOperation = () =>
@@ -275,14 +288,14 @@ const associateAccountsOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_AssociateAccountsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateAccountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateAccountsRequest,
-    output: Schemas_AssociateAccountsResponse,
+    input: AssociateAccountsRequest,
+    output: AssociateAccountsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorNotManagementAccountException,
@@ -308,14 +321,14 @@ const createAutomationRuleOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateAutomationRuleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAutomationRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAutomationRuleRequest,
-    output: Schemas_CreateAutomationRuleResponse,
+    input: CreateAutomationRuleRequest,
+    output: CreateAutomationRuleResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorServiceQuotaExceededException,
@@ -342,13 +355,13 @@ const deleteAutomationRuleOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteAutomationRuleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAutomationRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAutomationRuleRequest,
+    input: DeleteAutomationRuleRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
@@ -356,6 +369,40 @@ const deleteAutomationRuleOperation = () =>
       computeOptimizerAutomationErrorForbiddenException,
       computeOptimizerAutomationErrorOptInRequiredException,
       computeOptimizerAutomationErrorResourceNotFoundException,
+      computeOptimizerAutomationErrorIdempotencyTokenInUseException,
+      computeOptimizerAutomationErrorIdempotentParameterMismatchException,
+      computeOptimizerAutomationErrorThrottlingException,
+      computeOptimizerAutomationErrorInternalServerException,
+      computeOptimizerAutomationErrorServiceUnavailableException,
+    ],
+  }) as const;
+
+const deleteOrganizationEnrollmentConfigurationOperation = () =>
+  ({
+    name: "DeleteOrganizationEnrollmentConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "ComputeOptimizerAutomationService.DeleteOrganizationEnrollmentConfiguration",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: DeleteOrganizationEnrollmentConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DeleteOrganizationEnrollmentConfigurationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      computeOptimizerAutomationErrorInvalidParameterValueException,
+      computeOptimizerAutomationErrorAccessDeniedException,
+      computeOptimizerAutomationErrorForbiddenException,
+      computeOptimizerAutomationErrorOptInRequiredException,
+      computeOptimizerAutomationErrorConflictException,
       computeOptimizerAutomationErrorIdempotencyTokenInUseException,
       computeOptimizerAutomationErrorIdempotentParameterMismatchException,
       computeOptimizerAutomationErrorThrottlingException,
@@ -375,14 +422,14 @@ const disassociateAccountsOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DisassociateAccountsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateAccountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateAccountsRequest,
-    output: Schemas_DisassociateAccountsResponse,
+    input: DisassociateAccountsRequest,
+    output: DisassociateAccountsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorNotManagementAccountException,
@@ -407,14 +454,14 @@ const getAutomationEventOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAutomationEventRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutomationEventRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAutomationEventRequest,
-    output: Schemas_GetAutomationEventResponse,
+    input: GetAutomationEventRequest,
+    output: GetAutomationEventResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -437,14 +484,14 @@ const getAutomationRuleOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAutomationRuleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutomationRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAutomationRuleRequest,
-    output: Schemas_GetAutomationRuleResponse,
+    input: GetAutomationRuleRequest,
+    output: GetAutomationRuleResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -468,14 +515,14 @@ const getEnrollmentConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEnrollmentConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnrollmentConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnrollmentConfigurationRequest,
-    output: Schemas_GetEnrollmentConfigurationResponse,
+    input: GetEnrollmentConfigurationRequest,
+    output: GetEnrollmentConfigurationResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -502,14 +549,14 @@ const listAccountsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAccountsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAccountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAccountsRequest,
-    output: Schemas_ListAccountsResponse,
+    input: ListAccountsRequest,
+    output: ListAccountsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorNotManagementAccountException,
@@ -537,14 +584,14 @@ const listAutomationEventStepsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutomationEventStepsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutomationEventStepsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutomationEventStepsRequest,
-    output: Schemas_ListAutomationEventStepsResponse,
+    input: ListAutomationEventStepsRequest,
+    output: ListAutomationEventStepsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -572,14 +619,14 @@ const listAutomationEventSummariesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutomationEventSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutomationEventSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutomationEventSummariesRequest,
-    output: Schemas_ListAutomationEventSummariesResponse,
+    input: ListAutomationEventSummariesRequest,
+    output: ListAutomationEventSummariesResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -605,14 +652,14 @@ const listAutomationEventsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutomationEventsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutomationEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutomationEventsRequest,
-    output: Schemas_ListAutomationEventsResponse,
+    input: ListAutomationEventsRequest,
+    output: ListAutomationEventsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -639,14 +686,14 @@ const listAutomationRulePreviewOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutomationRulePreviewRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutomationRulePreviewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutomationRulePreviewRequest,
-    output: Schemas_ListAutomationRulePreviewResponse,
+    input: ListAutomationRulePreviewRequest,
+    output: ListAutomationRulePreviewResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -673,14 +720,14 @@ const listAutomationRulePreviewSummariesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutomationRulePreviewSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutomationRulePreviewSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutomationRulePreviewSummariesRequest,
-    output: Schemas_ListAutomationRulePreviewSummariesResponse,
+    input: ListAutomationRulePreviewSummariesRequest,
+    output: ListAutomationRulePreviewSummariesResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -706,14 +753,82 @@ const listAutomationRulesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutomationRulesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutomationRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutomationRulesRequest,
-    output: Schemas_ListAutomationRulesResponse,
+    input: ListAutomationRulesRequest,
+    output: ListAutomationRulesResponse,
+    errors: [
+      computeOptimizerAutomationErrorInvalidParameterValueException,
+      computeOptimizerAutomationErrorAccessDeniedException,
+      computeOptimizerAutomationErrorForbiddenException,
+      computeOptimizerAutomationErrorOptInRequiredException,
+      computeOptimizerAutomationErrorThrottlingException,
+      computeOptimizerAutomationErrorInternalServerException,
+      computeOptimizerAutomationErrorServiceUnavailableException,
+    ],
+  }) as const;
+
+const listOrganizationEnrollmentConfigurationsOperation = () =>
+  ({
+    name: "ListOrganizationEnrollmentConfigurations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "ComputeOptimizerAutomationService.ListOrganizationEnrollmentConfigurations",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    requestFields: {
+      payload: ListOrganizationEnrollmentConfigurationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListOrganizationEnrollmentConfigurationsRequest,
+    output: ListOrganizationEnrollmentConfigurationsResponse,
+    errors: [
+      computeOptimizerAutomationErrorInvalidParameterValueException,
+      computeOptimizerAutomationErrorAccessDeniedException,
+      computeOptimizerAutomationErrorForbiddenException,
+      computeOptimizerAutomationErrorOptInRequiredException,
+      computeOptimizerAutomationErrorThrottlingException,
+      computeOptimizerAutomationErrorInternalServerException,
+      computeOptimizerAutomationErrorServiceUnavailableException,
+    ],
+  }) as const;
+
+const listOrganizationalUnitsOperation = () =>
+  ({
+    name: "ListOrganizationalUnits",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "ComputeOptimizerAutomationService.ListOrganizationalUnits",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    requestFields: {
+      payload: ListOrganizationalUnitsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListOrganizationalUnitsRequest,
+    output: ListOrganizationalUnitsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -740,14 +855,14 @@ const listRecommendedActionSummariesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListRecommendedActionSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRecommendedActionSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRecommendedActionSummariesRequest,
-    output: Schemas_ListRecommendedActionSummariesResponse,
+    input: ListRecommendedActionSummariesRequest,
+    output: ListRecommendedActionSummariesResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -774,14 +889,14 @@ const listRecommendedActionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListRecommendedActionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRecommendedActionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRecommendedActionsRequest,
-    output: Schemas_ListRecommendedActionsResponse,
+    input: ListRecommendedActionsRequest,
+    output: ListRecommendedActionsResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -803,20 +918,54 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
       computeOptimizerAutomationErrorForbiddenException,
       computeOptimizerAutomationErrorOptInRequiredException,
       computeOptimizerAutomationErrorResourceNotFoundException,
+      computeOptimizerAutomationErrorThrottlingException,
+      computeOptimizerAutomationErrorInternalServerException,
+      computeOptimizerAutomationErrorServiceUnavailableException,
+    ],
+  }) as const;
+
+const putOrganizationEnrollmentConfigurationOperation = () =>
+  ({
+    name: "PutOrganizationEnrollmentConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "ComputeOptimizerAutomationService.PutOrganizationEnrollmentConfiguration",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: PutOrganizationEnrollmentConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: PutOrganizationEnrollmentConfigurationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      computeOptimizerAutomationErrorInvalidParameterValueException,
+      computeOptimizerAutomationErrorAccessDeniedException,
+      computeOptimizerAutomationErrorForbiddenException,
+      computeOptimizerAutomationErrorOptInRequiredException,
+      computeOptimizerAutomationErrorConflictException,
+      computeOptimizerAutomationErrorIdempotencyTokenInUseException,
+      computeOptimizerAutomationErrorIdempotentParameterMismatchException,
       computeOptimizerAutomationErrorThrottlingException,
       computeOptimizerAutomationErrorInternalServerException,
       computeOptimizerAutomationErrorServiceUnavailableException,
@@ -835,14 +984,14 @@ const rollbackAutomationEventOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_RollbackAutomationEventRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RollbackAutomationEventRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RollbackAutomationEventRequest,
-    output: Schemas_RollbackAutomationEventResponse,
+    input: RollbackAutomationEventRequest,
+    output: RollbackAutomationEventResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -868,14 +1017,14 @@ const startAutomationEventOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_StartAutomationEventRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartAutomationEventRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartAutomationEventRequest,
-    output: Schemas_StartAutomationEventResponse,
+    input: StartAutomationEventRequest,
+    output: StartAutomationEventResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorServiceQuotaExceededException,
@@ -902,13 +1051,13 @@ const tagResourceOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
@@ -935,13 +1084,13 @@ const untagResourceOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
@@ -968,14 +1117,14 @@ const updateAutomationRuleOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateAutomationRuleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAutomationRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateAutomationRuleRequest,
-    output: Schemas_UpdateAutomationRuleResponse,
+    input: UpdateAutomationRuleRequest,
+    output: UpdateAutomationRuleResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorAccessDeniedException,
@@ -1002,14 +1151,14 @@ const updateEnrollmentConfigurationOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateEnrollmentConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateEnrollmentConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateEnrollmentConfigurationRequest,
-    output: Schemas_UpdateEnrollmentConfigurationResponse,
+    input: UpdateEnrollmentConfigurationRequest,
+    output: UpdateEnrollmentConfigurationResponse,
     errors: [
       computeOptimizerAutomationErrorInvalidParameterValueException,
       computeOptimizerAutomationErrorNotManagementAccountException,
@@ -1027,7 +1176,7 @@ const updateEnrollmentConfigurationOperation = () =>
 
 /** Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it. */
 export const makeAssociateAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       associateAccountsOperation(),
     ),
@@ -1035,7 +1184,7 @@ export const makeAssociateAccounts = () =>
 
 /** Creates a new automation rule to apply recommended actions to resources based on specified criteria. */
 export const makeCreateAutomationRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       createAutomationRuleOperation(),
     ),
@@ -1043,15 +1192,23 @@ export const makeCreateAutomationRule = () =>
 
 /** Deletes an existing automation rule. Success means AWS accepted the request. */
 export const makeDeleteAutomationRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       deleteAutomationRuleOperation(),
     ),
   );
 
-/** Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account. */
+/** Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one. Success means AWS accepted the request. */
+export const makeDeleteOrganizationEnrollmentConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(computeOptimizerAutomationService)(
+      deleteOrganizationEnrollmentConfigurationOperation(),
+    ),
+  );
+
+/** Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account. */
 export const makeDisassociateAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       disassociateAccountsOperation(),
     ),
@@ -1059,7 +1216,7 @@ export const makeDisassociateAccounts = () =>
 
 /** Retrieves details about a specific automation event. */
 export const makeGetAutomationEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       getAutomationEventOperation(),
     ),
@@ -1067,7 +1224,7 @@ export const makeGetAutomationEvent = () =>
 
 /** Retrieves details about a specific automation rule. */
 export const makeGetAutomationRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       getAutomationRuleOperation(),
     ),
@@ -1075,7 +1232,7 @@ export const makeGetAutomationRule = () =>
 
 /** Retrieves the current enrollment configuration for Compute Optimizer Automation. */
 export const makeGetEnrollmentConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       getEnrollmentConfigurationOperation(),
     ),
@@ -1083,7 +1240,7 @@ export const makeGetEnrollmentConfiguration = () =>
 
 /** Lists the accounts in your organization that are enrolled in Compute Optimizer and whether they have enabled Automation. This call returns one page. Use listAccountsPages to read subsequent pages. */
 export const makeListAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAccountsOperation(),
     ),
@@ -1091,7 +1248,7 @@ export const makeListAccounts = () =>
 
 /** Lists the steps for a specific automation event. You can only list steps for events created within the past year. This call returns one page. Use listAutomationEventStepsPages to read subsequent pages. */
 export const makeListAutomationEventSteps = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAutomationEventStepsOperation(),
     ),
@@ -1099,7 +1256,7 @@ export const makeListAutomationEventSteps = () =>
 
 /** Provides a summary of automation events based on specified filters. Only events created within the past year will be included in the summary. This call returns one page. Use listAutomationEventSummariesPages to read subsequent pages. */
 export const makeListAutomationEventSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAutomationEventSummariesOperation(),
     ),
@@ -1107,7 +1264,7 @@ export const makeListAutomationEventSummaries = () =>
 
 /** Lists automation events based on specified filters. You can retrieve events that were created within the past year. This call returns one page. Use listAutomationEventsPages to read subsequent pages. */
 export const makeListAutomationEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAutomationEventsOperation(),
     ),
@@ -1115,7 +1272,7 @@ export const makeListAutomationEvents = () =>
 
 /** Returns a preview of the recommended actions that match your Automation rule's configuration and criteria. This call returns one page. Use listAutomationRulePreviewPages to read subsequent pages. */
 export const makeListAutomationRulePreview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAutomationRulePreviewOperation(),
     ),
@@ -1123,7 +1280,7 @@ export const makeListAutomationRulePreview = () =>
 
 /** Returns a summary of the recommended actions that match your rule preview configuration and criteria. This call returns one page. Use listAutomationRulePreviewSummariesPages to read subsequent pages. */
 export const makeListAutomationRulePreviewSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAutomationRulePreviewSummariesOperation(),
     ),
@@ -1131,23 +1288,39 @@ export const makeListAutomationRulePreviewSummaries = () =>
 
 /** Lists the automation rules that match specified filters. This call returns one page. Use listAutomationRulesPages to read subsequent pages. */
 export const makeListAutomationRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listAutomationRulesOperation(),
     ),
   );
 
+/** Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root. This call returns one page. Use listOrganizationEnrollmentConfigurationsPages to read subsequent pages. */
+export const makeListOrganizationEnrollmentConfigurations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(computeOptimizerAutomationService)(
+      listOrganizationEnrollmentConfigurationsOperation(),
+    ),
+  );
+
+/** Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU. This call returns one page. Use listOrganizationalUnitsPages to read subsequent pages. */
+export const makeListOrganizationalUnits = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(computeOptimizerAutomationService)(
+      listOrganizationalUnitsOperation(),
+    ),
+  );
+
 /** Provides a summary of recommended actions based on specified filters. This call returns one page. Use listRecommendedActionSummariesPages to read subsequent pages. */
 export const makeListRecommendedActionSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listRecommendedActionSummariesOperation(),
     ),
   );
 
-/** Lists the recommended actions based that match specified filters. This call returns one page. Use listRecommendedActionsPages to read subsequent pages. */
+/** Lists the recommended actions that match the specified filters. This call returns one page. Use listRecommendedActionsPages to read subsequent pages. */
 export const makeListRecommendedActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listRecommendedActionsOperation(),
     ),
@@ -1155,15 +1328,23 @@ export const makeListRecommendedActions = () =>
 
 /** Lists the tags for a specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       listTagsForResourceOperation(),
     ),
   );
 
+/** Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by AssociateAccounts and DisassociateAccounts. You must specify at least one configuration in the request. Success means AWS accepted the request. */
+export const makePutOrganizationEnrollmentConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(computeOptimizerAutomationService)(
+      putOrganizationEnrollmentConfigurationOperation(),
+    ),
+  );
+
 /** Initiates a rollback for a completed automation event. */
 export const makeRollbackAutomationEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       rollbackAutomationEventOperation(),
     ),
@@ -1171,7 +1352,7 @@ export const makeRollbackAutomationEvent = () =>
 
 /** Initiates a one-time, on-demand automation for the specified recommended action. */
 export const makeStartAutomationEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       startAutomationEventOperation(),
     ),
@@ -1179,7 +1360,7 @@ export const makeStartAutomationEvent = () =>
 
 /** Adds tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       tagResourceOperation(),
     ),
@@ -1187,7 +1368,7 @@ export const makeTagResource = () =>
 
 /** Removes tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       untagResourceOperation(),
     ),
@@ -1195,7 +1376,7 @@ export const makeUntagResource = () =>
 
 /** Updates an existing automation rule. */
 export const makeUpdateAutomationRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       updateAutomationRuleOperation(),
     ),
@@ -1203,15 +1384,16 @@ export const makeUpdateAutomationRule = () =>
 
 /** Updates your account’s Compute Optimizer Automation enrollment configuration. */
 export const makeUpdateEnrollmentConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(computeOptimizerAutomationService)(
       updateEnrollmentConfigurationOperation(),
     ),
   );
 
 /** The makeComputeOptimizerAutomationClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeComputeOptimizerAutomationClient =
-  /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeComputeOptimizerAutomationClient = /* @__PURE__ */ map(
+  AwsClient,
+  (aws) => {
     const bindOperation = aws.bindOperation(computeOptimizerAutomationService);
     const bindOperationPages = aws.bindOperationPages(
       computeOptimizerAutomationService,
@@ -1229,6 +1411,10 @@ export const makeComputeOptimizerAutomationClient =
       listAutomationRulePreviewSummariesOperation();
     const listAutomationRulesOperationDefinition =
       listAutomationRulesOperation();
+    const listOrganizationEnrollmentConfigurationsOperationDefinition =
+      listOrganizationEnrollmentConfigurationsOperation();
+    const listOrganizationalUnitsOperationDefinition =
+      listOrganizationalUnitsOperation();
     const listRecommendedActionSummariesOperationDefinition =
       listRecommendedActionSummariesOperation();
     const listRecommendedActionsOperationDefinition =
@@ -1240,7 +1426,11 @@ export const makeComputeOptimizerAutomationClient =
       createAutomationRule: bindOperation(createAutomationRuleOperation()),
       /** Deletes an existing automation rule. Success means AWS accepted the request. */
       deleteAutomationRule: bindOperation(deleteAutomationRuleOperation()),
-      /** Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account. */
+      /** Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one. Success means AWS accepted the request. */
+      deleteOrganizationEnrollmentConfiguration: bindOperation(
+        deleteOrganizationEnrollmentConfigurationOperation(),
+      ),
+      /** Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account. */
       disassociateAccounts: bindOperation(disassociateAccountsOperation()),
       /** Retrieves details about a specific automation event. */
       getAutomationEvent: bindOperation(getAutomationEventOperation()),
@@ -1276,16 +1466,28 @@ export const makeComputeOptimizerAutomationClient =
       listAutomationRules: bindOperation(
         listAutomationRulesOperationDefinition,
       ),
+      /** Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root. This call returns one page. Use listOrganizationEnrollmentConfigurationsPages to read subsequent pages. */
+      listOrganizationEnrollmentConfigurations: bindOperation(
+        listOrganizationEnrollmentConfigurationsOperationDefinition,
+      ),
+      /** Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU. This call returns one page. Use listOrganizationalUnitsPages to read subsequent pages. */
+      listOrganizationalUnits: bindOperation(
+        listOrganizationalUnitsOperationDefinition,
+      ),
       /** Provides a summary of recommended actions based on specified filters. This call returns one page. Use listRecommendedActionSummariesPages to read subsequent pages. */
       listRecommendedActionSummaries: bindOperation(
         listRecommendedActionSummariesOperationDefinition,
       ),
-      /** Lists the recommended actions based that match specified filters. This call returns one page. Use listRecommendedActionsPages to read subsequent pages. */
+      /** Lists the recommended actions that match the specified filters. This call returns one page. Use listRecommendedActionsPages to read subsequent pages. */
       listRecommendedActions: bindOperation(
         listRecommendedActionsOperationDefinition,
       ),
       /** Lists the tags for a specified resource. */
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
+      /** Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by AssociateAccounts and DisassociateAccounts. You must specify at least one configuration in the request. Success means AWS accepted the request. */
+      putOrganizationEnrollmentConfiguration: bindOperation(
+        putOrganizationEnrollmentConfigurationOperation(),
+      ),
       /** Initiates a rollback for a completed automation event. */
       rollbackAutomationEvent: bindOperation(
         rollbackAutomationEventOperation(),
@@ -1329,6 +1531,14 @@ export const makeComputeOptimizerAutomationClient =
         listAutomationRulesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listOrganizationEnrollmentConfigurationsPages: bindOperationPages(
+        listOrganizationEnrollmentConfigurationsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listOrganizationalUnitsPages: bindOperationPages(
+        listOrganizationalUnitsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listRecommendedActionSummariesPages: bindOperationPages(
         listRecommendedActionSummariesOperationDefinition,
       ),
@@ -1337,4 +1547,5 @@ export const makeComputeOptimizerAutomationClient =
         listRecommendedActionsOperationDefinition,
       ),
     };
-  });
+  },
+);

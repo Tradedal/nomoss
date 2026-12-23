@@ -1,26 +1,26 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  CreateLifecyclePolicyRequest as Schemas_CreateLifecyclePolicyRequest,
-  CreateLifecyclePolicyResponseContent as Schemas_CreateLifecyclePolicyResponseContent,
-  DeleteLifecyclePolicyRequest as Schemas_DeleteLifecyclePolicyRequest,
-  GetLifecyclePoliciesRequest as Schemas_GetLifecyclePoliciesRequest,
-  GetLifecyclePoliciesResponseContent as Schemas_GetLifecyclePoliciesResponseContent,
-  GetLifecyclePolicyRequest as Schemas_GetLifecyclePolicyRequest,
-  GetLifecyclePolicyResponseContent as Schemas_GetLifecyclePolicyResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateLifecyclePolicyRequest as Schemas_UpdateLifecyclePolicyRequest,
+  CreateLifecyclePolicyRequest,
+  CreateLifecyclePolicyResponseContent,
+  DeleteLifecyclePolicyRequest,
+  GetLifecyclePoliciesRequest,
+  GetLifecyclePoliciesResponseContent,
+  GetLifecyclePolicyRequest,
+  GetLifecyclePolicyResponseContent,
+  InternalServerException,
+  InvalidRequestException,
+  LimitExceededException,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdateLifecyclePolicyRequest,
 } from "./schemas.js";
 
 export const dlmService: AwsServiceDefinition = {
@@ -157,25 +157,25 @@ export const dlmService: AwsServiceDefinition = {
 const dlmErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const dlmErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const dlmErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const dlmErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const createLifecyclePolicyOperation = () =>
@@ -187,25 +187,27 @@ const createLifecyclePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateLifecyclePolicyRequest.mapFields(
-        FxStruct_pick([
-          "ExecutionRoleArn",
-          "DefaultPolicy",
+      payload: CreateLifecyclePolicyRequest.mapFields(
+        pick([
           "CreateInterval",
           "Description",
           "ExtendDeletion",
+          "CrossRegionCopyConfiguration",
           "Exclusions",
+          "RetainInterval",
+          "ExecutionRoleArn",
+          "DefaultPolicy",
           "State",
+          "PolicyClass",
           "CrossRegionCopyTargets",
           "PolicyDetails",
           "Tags",
-          "RetainInterval",
           "CopyTags",
         ]),
       ),
     },
-    input: Schemas_CreateLifecyclePolicyRequest,
-    output: Schemas_CreateLifecyclePolicyResponseContent,
+    input: CreateLifecyclePolicyRequest,
+    output: CreateLifecyclePolicyResponseContent,
     errors: [
       dlmErrorInternalServerException,
       dlmErrorInvalidRequestException,
@@ -222,12 +224,10 @@ const deleteLifecyclePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLifecyclePolicyRequest.mapFields(
-        FxStruct_pick(["PolicyId"]),
-      ),
+      params: DeleteLifecyclePolicyRequest.mapFields(pick(["PolicyId"])),
     },
-    input: Schemas_DeleteLifecyclePolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLifecyclePolicyRequest,
+    output: Empty(200),
     errors: [
       dlmErrorInternalServerException,
       dlmErrorLimitExceededException,
@@ -244,28 +244,30 @@ const getLifecyclePoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetLifecyclePoliciesRequest.mapFields(
-        FxStruct_pick([
+      query: GetLifecyclePoliciesRequest.mapFields(
+        pick([
           "ResourceTypes",
           "TagsToAdd",
           "State",
+          "PolicyClass",
           "PolicyIds",
           "TargetTags",
           "DefaultPolicyType",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ResourceTypes: "resourceTypes",
           TagsToAdd: "tagsToAdd",
           State: "state",
+          PolicyClass: "policyClass",
           PolicyIds: "policyIds",
           TargetTags: "targetTags",
           DefaultPolicyType: "defaultPolicyType",
         }),
       ),
     },
-    input: Schemas_GetLifecyclePoliciesRequest,
-    output: Schemas_GetLifecyclePoliciesResponseContent,
+    input: GetLifecyclePoliciesRequest,
+    output: GetLifecyclePoliciesResponseContent,
     errors: [
       dlmErrorInternalServerException,
       dlmErrorInvalidRequestException,
@@ -283,12 +285,10 @@ const getLifecyclePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLifecyclePolicyRequest.mapFields(
-        FxStruct_pick(["PolicyId"]),
-      ),
+      params: GetLifecyclePolicyRequest.mapFields(pick(["PolicyId"])),
     },
-    input: Schemas_GetLifecyclePolicyRequest,
-    output: Schemas_GetLifecyclePolicyResponseContent,
+    input: GetLifecyclePolicyRequest,
+    output: GetLifecyclePolicyResponseContent,
     errors: [
       dlmErrorInternalServerException,
       dlmErrorLimitExceededException,
@@ -305,15 +305,14 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       dlmErrorInternalServerException,
       dlmErrorInvalidRequestException,
+      dlmErrorLimitExceededException,
       dlmErrorResourceNotFoundException,
     ],
   }) as const;
@@ -327,16 +326,15 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       dlmErrorInternalServerException,
       dlmErrorInvalidRequestException,
+      dlmErrorLimitExceededException,
       dlmErrorResourceNotFoundException,
     ],
   }) as const;
@@ -350,22 +348,19 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       dlmErrorInternalServerException,
       dlmErrorInvalidRequestException,
+      dlmErrorLimitExceededException,
       dlmErrorResourceNotFoundException,
     ],
   }) as const;
@@ -379,15 +374,14 @@ const updateLifecyclePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateLifecyclePolicyRequest.mapFields(
-        FxStruct_pick(["PolicyId"]),
-      ),
-      payload: Schemas_UpdateLifecyclePolicyRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateLifecyclePolicyRequest.mapFields(pick(["PolicyId"])),
+      payload: UpdateLifecyclePolicyRequest.mapFields(
+        pick([
           "ExecutionRoleArn",
           "CreateInterval",
           "Description",
           "ExtendDeletion",
+          "CrossRegionCopyConfiguration",
           "Exclusions",
           "State",
           "CrossRegionCopyTargets",
@@ -397,8 +391,8 @@ const updateLifecyclePolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateLifecyclePolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateLifecyclePolicyRequest,
+    output: Empty(200),
     errors: [
       dlmErrorInternalServerException,
       dlmErrorInvalidRequestException,
@@ -409,54 +403,54 @@ const updateLifecyclePolicyOperation = () =>
 
 /** Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types: */
 export const makeCreateLifecyclePolicy = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(createLifecyclePolicyOperation()),
   );
 
 /** Deletes the specified lifecycle policy and halts the automated operations that the policy specified. Success means AWS accepted the request. */
 export const makeDeleteLifecyclePolicy = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(deleteLifecyclePolicyOperation()),
   );
 
 /** Gets summary information about all or the specified data lifecycle policies. */
 export const makeGetLifecyclePolicies = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(getLifecyclePoliciesOperation()),
   );
 
 /** Gets detailed information about the specified lifecycle policy. */
 export const makeGetLifecyclePolicy = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(getLifecyclePolicyOperation()),
   );
 
 /** Lists the tags for the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(listTagsForResourceOperation()),
   );
 
 /** Adds the specified tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(untagResourceOperation()),
   );
 
 /** Updates the specified lifecycle policy. Success means AWS accepted the request. */
 export const makeUpdateLifecyclePolicy = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(dlmService)(updateLifecyclePolicyOperation()),
   );
 
 /** The makeDLMClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeDLMClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeDLMClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(dlmService);
   return {
     /** Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types: */

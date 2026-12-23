@@ -4,62 +4,62 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AssociateEipToVlanRequest as Schemas_AssociateEipToVlanRequest,
-  AssociateEipToVlanResponse as Schemas_AssociateEipToVlanResponse,
-  CreateEntitlementRequest as Schemas_CreateEntitlementRequest,
-  CreateEntitlementResponse as Schemas_CreateEntitlementResponse,
-  CreateEnvironmentConnectorRequest as Schemas_CreateEnvironmentConnectorRequest,
-  CreateEnvironmentConnectorResponse as Schemas_CreateEnvironmentConnectorResponse,
-  CreateEnvironmentHostRequest as Schemas_CreateEnvironmentHostRequest,
-  CreateEnvironmentHostResponse as Schemas_CreateEnvironmentHostResponse,
-  CreateEnvironmentRequest as Schemas_CreateEnvironmentRequest,
-  CreateEnvironmentResponse as Schemas_CreateEnvironmentResponse,
-  DeleteEntitlementRequest as Schemas_DeleteEntitlementRequest,
-  DeleteEntitlementResponse as Schemas_DeleteEntitlementResponse,
-  DeleteEnvironmentConnectorRequest as Schemas_DeleteEnvironmentConnectorRequest,
-  DeleteEnvironmentConnectorResponse as Schemas_DeleteEnvironmentConnectorResponse,
-  DeleteEnvironmentHostRequest as Schemas_DeleteEnvironmentHostRequest,
-  DeleteEnvironmentHostResponse as Schemas_DeleteEnvironmentHostResponse,
-  DeleteEnvironmentRequest as Schemas_DeleteEnvironmentRequest,
-  DeleteEnvironmentResponse as Schemas_DeleteEnvironmentResponse,
-  DisassociateEipFromVlanRequest as Schemas_DisassociateEipFromVlanRequest,
-  DisassociateEipFromVlanResponse as Schemas_DisassociateEipFromVlanResponse,
-  GetAccountSettingsRequest as Schemas_GetAccountSettingsRequest,
-  GetAccountSettingsResponse as Schemas_GetAccountSettingsResponse,
-  GetDepotUrlRequest as Schemas_GetDepotUrlRequest,
-  GetDepotUrlResponse as Schemas_GetDepotUrlResponse,
-  GetEnvironmentRequest as Schemas_GetEnvironmentRequest,
-  GetEnvironmentResponse as Schemas_GetEnvironmentResponse,
-  GetVersionsRequest as Schemas_GetVersionsRequest,
-  GetVersionsResponse as Schemas_GetVersionsResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListEnvironmentConnectorsRequest as Schemas_ListEnvironmentConnectorsRequest,
-  ListEnvironmentConnectorsResponse as Schemas_ListEnvironmentConnectorsResponse,
-  ListEnvironmentHostsRequest as Schemas_ListEnvironmentHostsRequest,
-  ListEnvironmentHostsResponse as Schemas_ListEnvironmentHostsResponse,
-  ListEnvironmentsRequest as Schemas_ListEnvironmentsRequest,
-  ListEnvironmentsResponse as Schemas_ListEnvironmentsResponse,
-  ListEnvironmentVlansRequest as Schemas_ListEnvironmentVlansRequest,
-  ListEnvironmentVlansResponse as Schemas_ListEnvironmentVlansResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ListVmEntitlementsRequest as Schemas_ListVmEntitlementsRequest,
-  ListVmEntitlementsResponse as Schemas_ListVmEntitlementsResponse,
-  PutAccountSettingsRequest as Schemas_PutAccountSettingsRequest,
-  PutAccountSettingsResponse as Schemas_PutAccountSettingsResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagPolicyException as Schemas_TagPolicyException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateEnvironmentConnectorRequest as Schemas_UpdateEnvironmentConnectorRequest,
-  UpdateEnvironmentConnectorResponse as Schemas_UpdateEnvironmentConnectorResponse,
-  ValidationException as Schemas_ValidationException,
+  AssociateEipToVlanRequest,
+  AssociateEipToVlanResponse,
+  CreateEntitlementRequest,
+  CreateEntitlementResponse,
+  CreateEnvironmentConnectorRequest,
+  CreateEnvironmentConnectorResponse,
+  CreateEnvironmentHostRequest,
+  CreateEnvironmentHostResponse,
+  CreateEnvironmentRequest,
+  CreateEnvironmentResponse,
+  DeleteEntitlementRequest,
+  DeleteEntitlementResponse,
+  DeleteEnvironmentConnectorRequest,
+  DeleteEnvironmentConnectorResponse,
+  DeleteEnvironmentHostRequest,
+  DeleteEnvironmentHostResponse,
+  DeleteEnvironmentRequest,
+  DeleteEnvironmentResponse,
+  DisassociateEipFromVlanRequest,
+  DisassociateEipFromVlanResponse,
+  GetAccountSettingsRequest,
+  GetAccountSettingsResponse,
+  GetDepotUrlRequest,
+  GetDepotUrlResponse,
+  GetEnvironmentRequest,
+  GetEnvironmentResponse,
+  GetVersionsRequest,
+  GetVersionsResponse,
+  InternalServerException,
+  ListEnvironmentConnectorsRequest,
+  ListEnvironmentConnectorsResponse,
+  ListEnvironmentHostsRequest,
+  ListEnvironmentHostsResponse,
+  ListEnvironmentsRequest,
+  ListEnvironmentsResponse,
+  ListEnvironmentVlansRequest,
+  ListEnvironmentVlansResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListVmEntitlementsRequest,
+  ListVmEntitlementsResponse,
+  PutAccountSettingsRequest,
+  PutAccountSettingsResponse,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagPolicyException,
+  TagResourceRequest,
+  ThrottlingException,
+  TooManyTagsException,
+  UntagResourceRequest,
+  UpdateEnvironmentConnectorRequest,
+  UpdateEnvironmentConnectorResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const evsService: AwsServiceDefinition = {
@@ -192,43 +192,43 @@ export const evsService: AwsServiceDefinition = {
 const evsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const evsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const evsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const evsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const evsErrorTagPolicyException = {
   name: "TagPolicyException",
   retryable: null,
-  schema: Schemas_TagPolicyException,
+  schema: TagPolicyException,
 };
 
 const evsErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const evsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const associateEipToVlanOperation = () =>
@@ -242,14 +242,14 @@ const associateEipToVlanOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_AssociateEipToVlanRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateEipToVlanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateEipToVlanRequest,
-    output: Schemas_AssociateEipToVlanResponse,
+    input: AssociateEipToVlanRequest,
+    output: AssociateEipToVlanResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -268,14 +268,14 @@ const createEntitlementOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateEntitlementRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEntitlementRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateEntitlementRequest,
-    output: Schemas_CreateEntitlementResponse,
+    input: CreateEntitlementRequest,
+    output: CreateEntitlementResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -294,14 +294,14 @@ const createEnvironmentOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateEnvironmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEnvironmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateEnvironmentRequest,
-    output: Schemas_CreateEnvironmentResponse,
+    input: CreateEnvironmentRequest,
+    output: CreateEnvironmentResponse,
     errors: [evsErrorValidationException],
   }) as const;
 
@@ -316,14 +316,14 @@ const createEnvironmentConnectorOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateEnvironmentConnectorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEnvironmentConnectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateEnvironmentConnectorRequest,
-    output: Schemas_CreateEnvironmentConnectorResponse,
+    input: CreateEnvironmentConnectorRequest,
+    output: CreateEnvironmentConnectorResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -342,14 +342,14 @@ const createEnvironmentHostOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateEnvironmentHostRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEnvironmentHostRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateEnvironmentHostRequest,
-    output: Schemas_CreateEnvironmentHostResponse,
+    input: CreateEnvironmentHostRequest,
+    output: CreateEnvironmentHostResponse,
     errors: [evsErrorValidationException, evsErrorThrottlingException],
   }) as const;
 
@@ -364,14 +364,14 @@ const deleteEntitlementOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteEntitlementRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEntitlementRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteEntitlementRequest,
-    output: Schemas_DeleteEntitlementResponse,
+    input: DeleteEntitlementRequest,
+    output: DeleteEntitlementResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -390,14 +390,14 @@ const deleteEnvironmentOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteEnvironmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEnvironmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteEnvironmentRequest,
-    output: Schemas_DeleteEnvironmentResponse,
+    input: DeleteEnvironmentRequest,
+    output: DeleteEnvironmentResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -412,14 +412,14 @@ const deleteEnvironmentConnectorOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteEnvironmentConnectorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEnvironmentConnectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteEnvironmentConnectorRequest,
-    output: Schemas_DeleteEnvironmentConnectorResponse,
+    input: DeleteEnvironmentConnectorRequest,
+    output: DeleteEnvironmentConnectorResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -438,14 +438,14 @@ const deleteEnvironmentHostOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteEnvironmentHostRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEnvironmentHostRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteEnvironmentHostRequest,
-    output: Schemas_DeleteEnvironmentHostResponse,
+    input: DeleteEnvironmentHostRequest,
+    output: DeleteEnvironmentHostResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -460,14 +460,14 @@ const disassociateEipFromVlanOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DisassociateEipFromVlanRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateEipFromVlanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateEipFromVlanRequest,
-    output: Schemas_DisassociateEipFromVlanResponse,
+    input: DisassociateEipFromVlanRequest,
+    output: DisassociateEipFromVlanResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -485,14 +485,14 @@ const getAccountSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAccountSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAccountSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAccountSettingsRequest,
-    output: Schemas_GetAccountSettingsResponse,
+    input: GetAccountSettingsRequest,
+    output: GetAccountSettingsResponse,
     errors: [
       evsErrorValidationException,
       evsErrorThrottlingException,
@@ -510,14 +510,14 @@ const getDepotUrlOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetDepotUrlRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDepotUrlRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetDepotUrlRequest,
-    output: Schemas_GetDepotUrlResponse,
+    input: GetDepotUrlRequest,
+    output: GetDepotUrlResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -535,14 +535,14 @@ const getEnvironmentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEnvironmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnvironmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnvironmentRequest,
-    output: Schemas_GetEnvironmentResponse,
+    input: GetEnvironmentRequest,
+    output: GetEnvironmentResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -556,14 +556,14 @@ const getVersionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetVersionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetVersionsRequest,
-    output: Schemas_GetVersionsResponse,
+    input: GetVersionsRequest,
+    output: GetVersionsResponse,
     errors: [evsErrorThrottlingException, evsErrorInternalServerException],
   }) as const;
 
@@ -581,14 +581,14 @@ const listEnvironmentConnectorsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEnvironmentConnectorsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEnvironmentConnectorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListEnvironmentConnectorsRequest,
-    output: Schemas_ListEnvironmentConnectorsResponse,
+    input: ListEnvironmentConnectorsRequest,
+    output: ListEnvironmentConnectorsResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -606,14 +606,14 @@ const listEnvironmentHostsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEnvironmentHostsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEnvironmentHostsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListEnvironmentHostsRequest,
-    output: Schemas_ListEnvironmentHostsResponse,
+    input: ListEnvironmentHostsRequest,
+    output: ListEnvironmentHostsResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -631,14 +631,14 @@ const listEnvironmentVlansOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEnvironmentVlansRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEnvironmentVlansRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListEnvironmentVlansRequest,
-    output: Schemas_ListEnvironmentVlansResponse,
+    input: ListEnvironmentVlansRequest,
+    output: ListEnvironmentVlansResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -656,14 +656,14 @@ const listEnvironmentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEnvironmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEnvironmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListEnvironmentsRequest,
-    output: Schemas_ListEnvironmentsResponse,
+    input: ListEnvironmentsRequest,
+    output: ListEnvironmentsResponse,
     errors: [evsErrorValidationException],
   }) as const;
 
@@ -677,14 +677,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [evsErrorResourceNotFoundException],
   }) as const;
 
@@ -702,14 +702,14 @@ const listVmEntitlementsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListVmEntitlementsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListVmEntitlementsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListVmEntitlementsRequest,
-    output: Schemas_ListVmEntitlementsResponse,
+    input: ListVmEntitlementsRequest,
+    output: ListVmEntitlementsResponse,
     errors: [evsErrorValidationException, evsErrorResourceNotFoundException],
   }) as const;
 
@@ -723,14 +723,14 @@ const putAccountSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_PutAccountSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutAccountSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_PutAccountSettingsRequest,
-    output: Schemas_PutAccountSettingsResponse,
+    input: PutAccountSettingsRequest,
+    output: PutAccountSettingsResponse,
     errors: [
       evsErrorValidationException,
       evsErrorThrottlingException,
@@ -748,13 +748,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       evsErrorTagPolicyException,
@@ -774,13 +774,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [evsErrorTagPolicyException, evsErrorResourceNotFoundException],
   }) as const;
@@ -796,14 +796,14 @@ const updateEnvironmentConnectorOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateEnvironmentConnectorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateEnvironmentConnectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateEnvironmentConnectorRequest,
-    output: Schemas_UpdateEnvironmentConnectorResponse,
+    input: UpdateEnvironmentConnectorRequest,
+    output: UpdateEnvironmentConnectorResponse,
     errors: [
       evsErrorValidationException,
       evsErrorResourceNotFoundException,
@@ -813,150 +813,150 @@ const updateEnvironmentConnectorOperation = () =>
 
 /** Associates an Elastic IP address with a public HCX VLAN. This operation is only allowed for public HCX VLANs at this time. */
 export const makeAssociateEipToVlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(associateEipToVlanOperation()),
   );
 
 /** Creates a Windows Server License entitlement for virtual machines in an Amazon EVS environment using the provided vCenter Server connector. This is an asynchronous operation. Amazon EVS validates the specified virtual machines before starting usage tracking. */
 export const makeCreateEntitlement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(createEntitlementOperation()),
   );
 
 /** Creates an Amazon EVS environment that runs VCF software, such as SDDC Manager, NSX Manager, and vCenter Server. */
 export const makeCreateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(createEnvironmentOperation()),
   );
 
 /** Creates a connector for an Amazon EVS environment. A connector allows the Amazon EVS control plane to interface with VCF appliances using a fully qualified domain name. */
 export const makeCreateEnvironmentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(createEnvironmentConnectorOperation()),
   );
 
 /** Creates an ESX host and adds it to an Amazon EVS environment. */
 export const makeCreateEnvironmentHost = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(createEnvironmentHostOperation()),
   );
 
 /** Deletes a Windows Server License entitlement for virtual machines in an Amazon EVS environment. Deleting an entitlement stops usage tracking for the specified virtual machines. */
 export const makeDeleteEntitlement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(deleteEntitlementOperation()),
   );
 
 /** Deletes an Amazon EVS environment. */
 export const makeDeleteEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(deleteEnvironmentOperation()),
   );
 
 /** Deletes a connector from an Amazon EVS environment. */
 export const makeDeleteEnvironmentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(deleteEnvironmentConnectorOperation()),
   );
 
 /** Deletes a host from an Amazon EVS environment. */
 export const makeDeleteEnvironmentHost = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(deleteEnvironmentHostOperation()),
   );
 
 /** Disassociates an Elastic IP address from a public HCX VLAN. This operation is only allowed for public HCX VLANs at this time. */
 export const makeDisassociateEipFromVlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(disassociateEipFromVlanOperation()),
   );
 
 /** Returns the configured EVS settings for your Amazon Web Services account in the specified Amazon Web Services Region. If no settings have been set, an empty list is returned. */
 export const makeGetAccountSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(getAccountSettingsOperation()),
   );
 
 /** Returns a URL and authentication token for accessing the Amazon EVS Custom Addon depot. Configure the depot URL as a download source in vSphere Lifecycle Manager (vLCM) to sync and install the Amazon EVS Custom Addon. */
 export const makeGetDepotUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(getDepotUrlOperation()),
   );
 
 /** Returns a description of the specified environment. */
 export const makeGetEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(getEnvironmentOperation()),
   );
 
 /** Returns information about VCF versions, ESX versions and EC2 instance types provided by Amazon EVS. For each VCF version, the response also includes the default ESX version and provided EC2 instance types. */
 export const makeGetVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(getVersionsOperation()),
   );
 
 /** Lists the connectors within an environment. Returns the status of each connector and its applicable checks, among other connector details. This call returns one page. Use listEnvironmentConnectorsPages to read subsequent pages. */
 export const makeListEnvironmentConnectors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(listEnvironmentConnectorsOperation()),
   );
 
 /** List the hosts within an environment. This call returns one page. Use listEnvironmentHostsPages to read subsequent pages. */
 export const makeListEnvironmentHosts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(listEnvironmentHostsOperation()),
   );
 
 /** Lists environment VLANs that are associated with the specified environment. This call returns one page. Use listEnvironmentVlansPages to read subsequent pages. */
 export const makeListEnvironmentVlans = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(listEnvironmentVlansOperation()),
   );
 
 /** Lists the Amazon EVS environments in your Amazon Web Services account in the specified Amazon Web Services Region. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
 export const makeListEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(listEnvironmentsOperation()),
   );
 
 /** Lists the tags for an Amazon EVS resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(listTagsForResourceOperation()),
   );
 
 /** Lists the Windows Server License entitlements for virtual machines in an Amazon EVS environment. Returns existing entitlements for virtual machines associated with the specified environment and connector. This call returns one page. Use listVmEntitlementsPages to read subsequent pages. */
 export const makeListVmEntitlements = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(listVmEntitlementsOperation()),
   );
 
 /** Creates or updates account-level EVS settings for your Amazon Web Services account in the specified Amazon Web Services Region. */
 export const makePutAccountSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(putAccountSettingsOperation()),
   );
 
 /** Associates the specified tags to an Amazon EVS resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted. Tags that you create for Amazon EVS resources don't propagate to any other resources associated with the environment. For example, if you tag an environment with this operation, that tag doesn't automatically propagate to the VLAN subnets and hosts associated with the environment. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from an Amazon EVS resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(untagResourceOperation()),
   );
 
 /** Updates a connector for an Amazon EVS environment. You can update the Amazon Web Services Secrets Manager secret ARN or the appliance FQDN to reconfigure the connector metadata. */
 export const makeUpdateEnvironmentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(evsService)(updateEnvironmentConnectorOperation()),
   );
 
 /** The makeEvsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEvsClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeEvsClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(evsService);
   const bindOperationPages = aws.bindOperationPages(evsService);
   const listEnvironmentConnectorsOperationDefinition =

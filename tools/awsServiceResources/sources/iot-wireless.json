@@ -2,8 +2,8 @@
   "serviceName": "IoTWireless",
   "smithy": {
     "specification": "refs/aws-api-models/models/iot-wireless/service/2020-11-22/iot-wireless-2020-11-22.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "49e3026ae5e95dc6182212baa61d0d253e83379b1225c4b3e644d82655c7b4e8",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "ec69c9c97fdab0fceb97b95ae07079aa49a9efa6fd03c24031b1401d5b9ca992",
     "serviceId": "com.amazonaws.iotwireless#iotwireless",
     "corrections": [
       {

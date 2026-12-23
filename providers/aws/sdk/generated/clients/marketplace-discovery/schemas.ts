@@ -4,88 +4,122 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  optionalKey,
   Array as Schema_Array,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[^;,]+(\\s*,\\s*[^;,]+){0,1}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[^;,]+(\\s*,\\s*[^;,]+){0,1}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\-]+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.*\\S.*$", "u")),
+  isPattern(new globalThis.RegExp("^.*\\S.*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^https?:\\/\\/.*$", "u")),
+  isPattern(new globalThis.RegExp("^https?:\\/\\/.*$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9_/-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9_/-]+$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9+/=]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9+/=]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("[^\\n]*", "u")),
+  isPattern(new globalThis.RegExp("[^\\n]*", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\-\\.]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z]{2}$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9+=;,.@\\-_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\-\\.]+$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Z]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+=;,.@\\-_]+$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(.)+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z]+$", "u")),
 );
 
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(.)+$", "u")),
+);
+
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-z0-9\\-]+$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-z0-9-]+$", "u")),
+);
+
+export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
+);
+
+export type AccessDeniedException = {
+  readonly message?: typeof Schema_String.Type;
+};
+
+export const InternalServerException = AccessDeniedException;
+
+export type InternalServerException = {
+  readonly message?: typeof Schema_String.Type;
+};
+
+export const ThrottlingException = AccessDeniedException;
+
+export type ThrottlingException = {
+  readonly message?: typeof Schema_String.Type;
+};
+
 export const GetListingInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     listingId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
   }),
@@ -96,48 +130,26 @@ export type GetListingInput = {
   readonly listingId: typeof Schema_String.Type;
 };
 
-export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }),
-);
+export const ResourceNotFoundException = AccessDeniedException;
 
 export type ResourceNotFoundException = {
   readonly message?: typeof Schema_String.Type;
 };
 
-export const AccessDeniedException = ResourceNotFoundException;
-
-export type AccessDeniedException = {
-  readonly message?: typeof Schema_String.Type;
-};
-
-export const InternalServerException = ResourceNotFoundException;
-
-export type InternalServerException = {
-  readonly message?: typeof Schema_String.Type;
-};
-
-export const ThrottlingException = ResourceNotFoundException;
-
-export type ThrottlingException = {
-  readonly message?: typeof Schema_String.Type;
-};
-
 export const GetOfferInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     offerId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
   }),
@@ -149,19 +161,19 @@ export type GetOfferInput = {
 };
 
 export const GetOfferSetInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     offerSetId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
   }),
@@ -173,39 +185,39 @@ export type GetOfferSetInput = {
 };
 
 export const GetOfferTermsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     offerId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 10 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(25).annotate({
+          isLessThanOrEqualTo(25).annotate({
             expected: "a value less than or equal to 25",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(8192),
+          isMinCodePoints(0),
+          isMaxCodePoints(8192),
           schemaPattern_6,
         ),
       ),
@@ -220,20 +232,93 @@ export type GetOfferTermsInput = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
-export const GetProductInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+export const GetPrincipalOfferInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern,
+        ),
+      ),
+    ),
+    principalOfferId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+  }),
+);
+
+export type GetPrincipalOfferInput = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly principalOfferId: typeof Schema_String.Type;
+};
+
+export const GetPrincipalOfferTermsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      locale: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern,
+          ),
+        ),
+      ),
+      principalOfferId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_2,
+      ),
+      maxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ default: 10 }).check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(25).annotate({
+              expected: "a value less than or equal to 25",
+            }),
+          ),
+        ),
+      ),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
+            schemaPattern_6,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type GetPrincipalOfferTermsInput = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly principalOfferId: typeof Schema_String.Type;
+  readonly maxResults?: typeof Schema_Number.Type;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
+export const GetProductInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     productId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
   }),
@@ -246,39 +331,39 @@ export type GetProductInput = {
 
 export const ListFulfillmentOptionsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      locale: Schema_optionalKey(
+    Struct({
+      locale: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern,
           ),
         ),
       ),
       productId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern_2,
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 25 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(8192),
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
             schemaPattern_6,
           ),
         ),
@@ -293,16 +378,71 @@ export type ListFulfillmentOptionsInput = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
+export const BatchGetOfferRequestEntry = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern,
+        ),
+      ),
+    ),
+    offerId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+  }).annotate({ identifier: "BatchGetOfferRequestEntry" }),
+);
+
+export type BatchGetOfferRequestEntry = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly offerId: typeof Schema_String.Type;
+};
+
+export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ValidationExceptionReason" }),
+);
+
+export type ValidationExceptionReason = typeof Schema_String.Type;
+
+export const BatchGetProductRequestEntry = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      locale: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern,
+          ),
+        ),
+      ),
+      productId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_2,
+      ),
+    }).annotate({ identifier: "BatchGetProductRequestEntry" }),
+);
+
+export type BatchGetProductRequestEntry = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly productId: typeof Schema_String.Type;
+};
+
 export const Category = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     categoryId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "Category" }),
@@ -314,15 +454,15 @@ export type Category = {
 };
 
 export const SellerInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sellerProfileId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "SellerInformation" }),
@@ -333,17 +473,17 @@ export type SellerInformation = {
   readonly displayName: typeof Schema_String.Type;
 };
 
-export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.annotate({ identifier: "ValidationExceptionReason" }),
-);
-
-export type ValidationExceptionReason = typeof Schema_String.Type;
-
 export const DeployedOnAwsStatus = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "DeployedOnAwsStatus" }),
 );
 
 export type DeployedOnAwsStatus = typeof Schema_String.Type;
+
+export const ListingAttributeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ListingAttributeType" }),
+);
+
+export type ListingAttributeType = typeof Schema_String.Type;
 
 export const SearchFacetType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "SearchFacetType" }),
@@ -351,19 +491,25 @@ export const SearchFacetType = /* @__PURE__ */ initializeSchema(() =>
 
 export type SearchFacetType = typeof Schema_String.Type;
 
-export const SearchListingsSortBy: Schema_Codec<SearchListingsSortBy> =
+export const SearchListingsSortBy: Codec<SearchListingsSortBy> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "SearchListingsSortBy" }),
   );
 
 export type SearchListingsSortBy = typeof Schema_String.Type;
 
-export const SearchListingsSortOrder: Schema_Codec<SearchListingsSortOrder> =
+export const SearchListingsSortOrder: Codec<SearchListingsSortOrder> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "SearchListingsSortOrder" }),
   );
 
 export type SearchListingsSortOrder = typeof Schema_String.Type;
+
+export const BatchGetErrorCode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "BatchGetErrorCode" }),
+);
+
+export type BatchGetErrorCode = typeof Schema_String.Type;
 
 export const ListingBadgeType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ListingBadgeType" }),
@@ -390,19 +536,19 @@ export const PricingUnitType = /* @__PURE__ */ initializeSchema(() =>
 export type PricingUnitType = typeof Schema_String.Type;
 
 export const PromotionalEmbeddedImage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     title: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     url: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
   }).annotate({ identifier: "PromotionalEmbeddedImage" }),
 );
@@ -414,29 +560,29 @@ export type PromotionalEmbeddedImage = {
 };
 
 export const PromotionalEmbeddedVideo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     title: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     url: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
     preview: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
     thumbnail: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
   }).annotate({ identifier: "PromotionalEmbeddedVideo" }),
 );
@@ -474,20 +620,20 @@ export const SellerEngagementContentType = /* @__PURE__ */ initializeSchema(
 export type SellerEngagementContentType = typeof Schema_String.Type;
 
 export const UseCase = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     description: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "UseCase" }),
@@ -499,11 +645,90 @@ export type UseCase = {
   readonly value: typeof Schema_String.Type;
 };
 
+export const PurchaseIndicatorType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PurchaseIndicatorType" }),
+);
+
+export type PurchaseIndicatorType = typeof Schema_String.Type;
+
 export const PurchaseOptionBadgeType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "PurchaseOptionBadgeType" }),
 );
 
 export type PurchaseOptionBadgeType = typeof Schema_String.Type;
+
+export const TrustCenterCertificationAttribute =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      certificationType: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_3,
+      ),
+      displayName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_3,
+      ),
+      logoUrl: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_4,
+      ),
+    }).annotate({ identifier: "TrustCenterCertificationAttribute" }),
+  );
+
+export type TrustCenterCertificationAttribute = {
+  readonly certificationType: typeof Schema_String.Type;
+  readonly displayName: typeof Schema_String.Type;
+  readonly logoUrl: typeof Schema_String.Type;
+};
+
+export const TrustCenterFaqAttribute = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    question: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    answer: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+    subjectArea: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1024),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "TrustCenterFaqAttribute" }),
+);
+
+export type TrustCenterFaqAttribute = {
+  readonly question: typeof Schema_String.Type;
+  readonly answer: typeof Schema_String.Type;
+  readonly subjectArea?: typeof Schema_String.Type;
+};
+
+export const TrustCenterUpdateAttribute = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    title: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    description: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+    publishedTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "TrustCenterUpdateAttribute" }),
+);
+
+export type TrustCenterUpdateAttribute = {
+  readonly title: typeof Schema_String.Type;
+  readonly description: typeof Schema_String.Type;
+  readonly publishedTime: typeof Schema_Number.Type;
+};
 
 export const PurchaseOptionFilterType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "PurchaseOptionFilterType" }),
@@ -524,23 +749,23 @@ export const SearchFilterType = /* @__PURE__ */ initializeSchema(() =>
 export type SearchFilterType = typeof Schema_String.Type;
 
 export const ListingFacet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
-    parent: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    parent: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
     count: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -554,11 +779,32 @@ export type ListingFacet = {
   readonly count: typeof Schema_Number.Type;
 };
 
+export const CaseStudiesSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseStudyCount: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  }).annotate({ identifier: "CaseStudiesSummary" }),
+);
+
+export type CaseStudiesSummary = {
+  readonly caseStudyCount: typeof Schema_Number.Type;
+};
+
 export const ReviewSourceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ReviewSourceId" }),
 );
 
 export type ReviewSourceId = typeof Schema_String.Type;
+
+export const SellerComplianceDocumentType = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "SellerComplianceDocumentType" }),
+);
+
+export type SellerComplianceDocumentType = typeof Schema_String.Type;
 
 export const TermType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "TermType" }),
@@ -567,14 +813,14 @@ export const TermType = /* @__PURE__ */ initializeSchema(() =>
 export type TermType = typeof Schema_String.Type;
 
 export const ScheduleItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     chargeDate: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
     chargeAmount: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "ScheduleItem" }),
 );
@@ -590,12 +836,21 @@ export const BillingPeriodType = /* @__PURE__ */ initializeSchema(() =>
 
 export type BillingPeriodType = typeof Schema_String.Type;
 
+export const VariablePaymentRequestApprovalStrategy =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.annotate({
+      identifier: "VariablePaymentRequestApprovalStrategy",
+    }),
+  );
+
+export type VariablePaymentRequestApprovalStrategy = typeof Schema_String.Type;
+
 export const AmazonMachineImageOperatingSystem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       operatingSystemFamilyName: Schema_String,
       operatingSystemName: Schema_String,
-      operatingSystemVersion: Schema_optionalKey(
+      operatingSystemVersion: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }).annotate({ identifier: "AmazonMachineImageOperatingSystem" }),
@@ -609,15 +864,15 @@ export type AmazonMachineImageOperatingSystem = {
 
 export const AmazonMachineImageEbsVolume = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       volumeTypes: Schema_Array(
-        Schema_String.check(Schema_isMaxCodePoints(256)),
-      ).check(Schema_isMaxLength(20)),
-      iops: Schema_optionalKey(
+        Schema_String.check(isMaxCodePoints(256)),
+      ).check(isMaxLength(20)),
+      iops: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
           ),
@@ -632,7 +887,7 @@ export type AmazonMachineImageEbsVolume = {
 };
 
 export const AwsSupportedService = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     supportedServiceType: Schema_String,
     displayName: Schema_String,
     description: Schema_String,
@@ -645,8 +900,20 @@ export type AwsSupportedService = {
   readonly description: typeof Schema_String.Type;
 };
 
+export const ApiType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiType" }),
+);
+
+export type ApiType = typeof Schema_String.Type;
+
+export const ApiQuickLaunchStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiQuickLaunchStatus" }),
+);
+
+export type ApiQuickLaunchStatus = typeof Schema_String.Type;
+
 export const ContainerOperatingSystem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     operatingSystemFamilyName: Schema_String,
     operatingSystemName: Schema_String,
   }).annotate({ identifier: "ContainerOperatingSystem" }),
@@ -658,7 +925,7 @@ export type ContainerOperatingSystem = {
 };
 
 export const HelmOperatingSystem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     operatingSystemFamilyName: Schema_String,
     operatingSystemName: Schema_String,
   }).annotate({ identifier: "HelmOperatingSystem" }),
@@ -670,7 +937,7 @@ export type HelmOperatingSystem = {
 };
 
 export const EksAddOnOperatingSystem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     operatingSystemFamilyName: Schema_String,
     operatingSystemName: Schema_String,
   }).annotate({ identifier: "EksAddOnOperatingSystem" }),
@@ -682,9 +949,9 @@ export type EksAddOnOperatingSystem = {
 };
 
 export const DataArtifact = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
     resourceType: Schema_String,
     dataClassification: Schema_String,
   }).annotate({ identifier: "DataArtifact" }),
@@ -705,9 +972,9 @@ export type SaasQuickLaunchStatus = typeof Schema_String.Type;
 
 export const SageMakerAlgorithmRecommendation =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       recommendedBatchTransformInstanceType: Schema_String,
-      recommendedRealtimeInferenceInstanceType: Schema_optionalKey(
+      recommendedRealtimeInferenceInstanceType: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
       recommendedTrainingInstanceType: Schema_String,
@@ -722,9 +989,9 @@ export type SageMakerAlgorithmRecommendation = {
 
 export const SageMakerModelRecommendation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       recommendedBatchTransformInstanceType: Schema_String,
-      recommendedRealtimeInferenceInstanceType: Schema_optionalKey(
+      recommendedRealtimeInferenceInstanceType: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }).annotate({ identifier: "SageMakerModelRecommendation" }),
@@ -735,6 +1002,101 @@ export type SageMakerModelRecommendation = {
   readonly recommendedRealtimeInferenceInstanceType?: typeof Schema_String.Type;
 };
 
+export const EngagementDates = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    startDate: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    completionDate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "EngagementDates" }),
+);
+
+export type EngagementDates = {
+  readonly startDate: typeof Schema_Number.Type;
+  readonly completionDate?: typeof Schema_Number.Type;
+};
+
+export const SpecializationCategory = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    specializationCategoryId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_13,
+    ),
+    specializationCategoryName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    parentSpecializationId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_13,
+    ),
+  }).annotate({ identifier: "SpecializationCategory" }),
+);
+
+export type SpecializationCategory = {
+  readonly specializationCategoryId: typeof Schema_String.Type;
+  readonly specializationCategoryName: typeof Schema_String.Type;
+  readonly parentSpecializationId: typeof Schema_String.Type;
+};
+
+export const TrustCenterProvider = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TrustCenterProvider" }),
+);
+
+export type TrustCenterProvider = typeof Schema_String.Type;
+
+export const TrustCenterDocumentAccessType = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "TrustCenterDocumentAccessType" }),
+);
+
+export type TrustCenterDocumentAccessType = typeof Schema_String.Type;
+
+export const TrustCenterControlDomain = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TrustCenterControlDomain" }),
+);
+
+export type TrustCenterControlDomain = typeof Schema_String.Type;
+
+export const TrustCenterCertificationSummary = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      certificationType: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_3,
+      ),
+      displayName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_3,
+      ),
+      logoUrl: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_4,
+      ),
+    }).annotate({ identifier: "TrustCenterCertificationSummary" }),
+);
+
+export type TrustCenterCertificationSummary = {
+  readonly certificationType: typeof Schema_String.Type;
+  readonly displayName: typeof Schema_String.Type;
+  readonly logoUrl: typeof Schema_String.Type;
+};
+
+export const PaymentProtocolType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PaymentProtocolType" }),
+);
+
+export type PaymentProtocolType = typeof Schema_String.Type;
+
 export const LegalDocumentType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "LegalDocumentType" }),
 );
@@ -742,11 +1104,11 @@ export const LegalDocumentType = /* @__PURE__ */ initializeSchema(() =>
 export type LegalDocumentType = typeof Schema_String.Type;
 
 export const FixedPercentage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     percentageValue: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "FixedPercentage" }),
 );
@@ -756,21 +1118,21 @@ export type FixedPercentage = {
 };
 
 export const PercentageRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     minimumValue: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
     maximumValue: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
     defaultValue: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "PercentageRange" }),
 );
@@ -781,9 +1143,41 @@ export type PercentageRange = {
   readonly defaultValue: typeof Schema_String.Type;
 };
 
+export const DimensionDiscount = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    dimensionKey: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+    displayName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    discountPercentage: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+  }).annotate({ identifier: "DimensionDiscount" }),
+);
+
+export type DimensionDiscount = {
+  readonly dimensionKey: typeof Schema_String.Type;
+  readonly displayName: typeof Schema_String.Type;
+  readonly discountPercentage: typeof Schema_String.Type;
+};
+
+export const PriceProtection = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PriceProtection" }),
+);
+
+export type PriceProtection = typeof Schema_String.Type;
+
 export const AmazonMachineImageSecurityGroup = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       protocol: Schema_String,
       fromPort: Schema_Number.check(Schema_isFinite()),
       toPort: Schema_Number.check(Schema_isFinite()),
@@ -798,6 +1192,106 @@ export type AmazonMachineImageSecurityGroup = {
   readonly cidrIpAddresses: ReadonlyArray<typeof Schema_String.Type>;
 };
 
+export const ApiEndpointType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiEndpointType" }),
+);
+
+export type ApiEndpointType = typeof Schema_String.Type;
+
+export const ApiAuthorizationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiAuthorizationType" }),
+);
+
+export type ApiAuthorizationType = typeof Schema_String.Type;
+
+export const ApiEndpointUrlParameter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String.check(isMaxCodePoints(4096)),
+    description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMaxCodePoints(4096), schemaPattern_3),
+      ),
+    ),
+    defaultValue: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMaxCodePoints(1024), schemaPattern_3),
+      ),
+    ),
+  }).annotate({ identifier: "ApiEndpointUrlParameter" }),
+);
+
+export type ApiEndpointUrlParameter = {
+  readonly name: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly defaultValue?: typeof Schema_String.Type;
+};
+
+export const ApiRegistrationWithSellerConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      fulfillmentUrl: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_4,
+      ),
+    }).annotate({ identifier: "ApiRegistrationWithSellerConfiguration" }),
+  );
+
+export type ApiRegistrationWithSellerConfiguration = {
+  readonly fulfillmentUrl: typeof Schema_String.Type;
+};
+
+export const SaasCloudFormationDeploymentTemplate =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      templateName: Schema_String,
+      description: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(8192))),
+      ),
+      defaultStackName: Schema_String,
+      templateUrl: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_4,
+      ),
+      iamPolicy: Schema_String.check(isMaxCodePoints(8192)),
+    }).annotate({ identifier: "SaasCloudFormationDeploymentTemplate" }),
+  );
+
+export type SaasCloudFormationDeploymentTemplate = {
+  readonly templateName: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly defaultStackName: typeof Schema_String.Type;
+  readonly templateUrl: typeof Schema_String.Type;
+  readonly iamPolicy: typeof Schema_String.Type;
+};
+
+export const CaseStudyResourceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CaseStudyResourceType" }),
+);
+
+export type CaseStudyResourceType = typeof Schema_String.Type;
+
+export const UseCaseInformation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    displayName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    value: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+  }).annotate({ identifier: "UseCaseInformation" }),
+);
+
+export type UseCaseInformation = {
+  readonly displayName: typeof Schema_String.Type;
+  readonly value: typeof Schema_String.Type;
+};
+
 export const SelectorType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "SelectorType" }),
 );
@@ -810,6 +1304,32 @@ export const RateCardConstraintType = /* @__PURE__ */ initializeSchema(() =>
 
 export type RateCardConstraintType = typeof Schema_String.Type;
 
+export const RegionalPrice = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    region: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_14,
+    ),
+    displayName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+    price: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+  }).annotate({ identifier: "RegionalPrice" }),
+);
+
+export type RegionalPrice = {
+  readonly region: typeof Schema_String.Type;
+  readonly displayName: typeof Schema_String.Type;
+  readonly price: typeof Schema_String.Type;
+};
+
 export const DimensionLabelType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "DimensionLabelType" }),
 );
@@ -817,25 +1337,25 @@ export const DimensionLabelType = /* @__PURE__ */ initializeSchema(() =>
 export type DimensionLabelType = typeof Schema_String.Type;
 
 export const PaymentScheduleEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     chargeDateOffset: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
     chargePercentage: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
-    dayOfMonth: Schema_optionalKey(
+    dayOfMonth: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(31).annotate({
+          isLessThanOrEqualTo(31).annotate({
             expected: "a value less than or equal to 31",
           }),
         ),
@@ -850,16 +1370,134 @@ export type PaymentScheduleEntry = {
   readonly dayOfMonth?: typeof Schema_Number.Type;
 };
 
-export const ProductInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    productId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+export const DiscountProduct = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     productName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+  }).annotate({ identifier: "DiscountProduct" }),
+);
+
+export type DiscountProduct = {
+  readonly id: typeof Schema_String.Type;
+  readonly productName: typeof Schema_String.Type;
+};
+
+export const ApiIntegrationProtocolType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiIntegrationProtocolType" }),
+);
+
+export type ApiIntegrationProtocolType = typeof Schema_String.Type;
+
+export const ApiEndpointSchemaType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiEndpointSchemaType" }),
+);
+
+export type ApiEndpointSchemaType = typeof Schema_String.Type;
+
+export const ApiPaymentProtocol = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ApiPaymentProtocol" }),
+);
+
+export type ApiPaymentProtocol = typeof Schema_String.Type;
+
+export const SpecializationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SpecializationType" }),
+);
+
+export type SpecializationType = typeof Schema_String.Type;
+
+export const ApiJwksKeySource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    jwksUri: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_4,
+    ),
+  }).annotate({ identifier: "ApiJwksKeySource" }),
+);
+
+export type ApiJwksKeySource = {
+  readonly jwksUri: typeof Schema_String.Type;
+};
+
+export const ApiKmsKeySource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    aliasArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_12,
+    ),
+    roleArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_12,
+    ),
+  }).annotate({ identifier: "ApiKmsKeySource" }),
+);
+
+export type ApiKmsKeySource = {
+  readonly aliasArn: typeof Schema_String.Type;
+  readonly roleArn: typeof Schema_String.Type;
+};
+
+export const BatchGetOfferInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    requests: Schema_Array(BatchGetOfferRequestEntry).check(
+      isMinLength(1),
+      isMaxLength(25),
+      isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  }),
+);
+
+export type BatchGetOfferInput = {
+  readonly requests: ReadonlyArray<BatchGetOfferRequestEntry>;
+};
+
+export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    reason: optionalKey(optionalRestJsonMember(ValidationExceptionReason)),
+  }),
+);
+
+export type ValidationException = {
+  readonly message?: typeof Schema_String.Type;
+  readonly reason?: ValidationExceptionReason;
+};
+
+export const BatchGetProductInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    requests: Schema_Array(BatchGetProductRequestEntry).check(
+      isMinLength(1),
+      isMaxLength(25),
+      isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  }),
+);
+
+export type BatchGetProductInput = {
+  readonly requests: ReadonlyArray<BatchGetProductRequestEntry>;
+};
+
+export const ProductInformation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    productId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    productName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     manufacturer: SellerInformation,
@@ -873,14 +1511,14 @@ export type ProductInformation = {
 };
 
 export const OfferInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     offerId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
-    offerName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    offerName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
     sellerOfRecord: SellerInformation,
   }).annotate({ identifier: "OfferInformation" }),
@@ -893,10 +1531,10 @@ export type OfferInformation = {
 };
 
 export const OfferSetInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     offerSetId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     sellerOfRecord: SellerInformation,
@@ -908,25 +1546,79 @@ export type OfferSetInformation = {
   readonly sellerOfRecord: SellerInformation;
 };
 
-export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    reason: Schema_optionalKey(
-      optionalRestJsonMember(ValidationExceptionReason),
+export const ListListingAttributesInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern,
+        ),
+      ),
+    ),
+    listingId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    attributeTypes: Schema_Array(ListingAttributeType).check(
+      isMinLength(1),
+      isMaxLength(10),
+      isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+    maxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ default: 25 }).check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+    ),
+    nextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(8192),
+          schemaPattern_6,
+        ),
+      ),
     ),
   }),
 );
 
-export type ValidationException = {
-  readonly message?: typeof Schema_String.Type;
-  readonly reason?: ValidationExceptionReason;
+export type ListListingAttributesInput = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly listingId: typeof Schema_String.Type;
+  readonly attributeTypes: ReadonlyArray<ListingAttributeType>;
+  readonly maxResults?: typeof Schema_Number.Type;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
+export const BatchGetError = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    identifier: Schema_String,
+    code: BatchGetErrorCode,
+    message: Schema_String,
+  }).annotate({ identifier: "BatchGetError" }),
+);
+
+export type BatchGetError = {
+  readonly identifier: typeof Schema_String.Type;
+  readonly code: BatchGetErrorCode;
+  readonly message: typeof Schema_String.Type;
 };
 
 export const ListingBadge = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     badgeType: ListingBadgeType,
@@ -939,11 +1631,11 @@ export type ListingBadge = {
 };
 
 export const FulfillmentOptionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fulfillmentOptionType: FulfillmentOptionType,
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "FulfillmentOptionSummary" }),
@@ -956,32 +1648,30 @@ export type FulfillmentOptionSummary = {
 
 export const CloudFormationFulfillmentOption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionName: Schema_String,
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
-      fulfillmentOptionVersion: Schema_optionalKey(
+      fulfillmentOptionVersion: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      usageInstructions: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      availableFromTime: Schema_optionalKey(
+      releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+      availableFromTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      shortDescription: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(4096)),
-        ),
+      architectureDiagramUrl: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      longDescription: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(8192)),
-        ),
+      deploymentTemplateUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+      shortDescription: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(4096))),
+      ),
+      longDescription: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(8192))),
       ),
     }).annotate({ identifier: "CloudFormationFulfillmentOption" }),
 );
@@ -995,13 +1685,15 @@ export type CloudFormationFulfillmentOption = {
   readonly releaseNotes?: typeof Schema_String.Type;
   readonly usageInstructions?: typeof Schema_String.Type;
   readonly availableFromTime?: typeof Schema_Number.Type;
+  readonly architectureDiagramUrl?: typeof Schema_String.Type;
+  readonly deploymentTemplateUrl?: typeof Schema_String.Type;
   readonly shortDescription?: typeof Schema_String.Type;
   readonly longDescription?: typeof Schema_String.Type;
 };
 
 export const ProfessionalServicesFulfillmentOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
@@ -1014,12 +1706,86 @@ export type ProfessionalServicesFulfillmentOption = {
   readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
 };
 
+export const RtbModuleFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fulfillmentOptionId: Schema_String,
+    fulfillmentOptionType: FulfillmentOptionType,
+    fulfillmentOptionDisplayName: Schema_String,
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+    fulfillmentUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "RtbModuleFulfillmentOption" }),
+);
+
+export type RtbModuleFulfillmentOption = {
+  readonly fulfillmentOptionId: typeof Schema_String.Type;
+  readonly fulfillmentOptionType: FulfillmentOptionType;
+  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
+  readonly usageInstructions?: typeof Schema_String.Type;
+  readonly fulfillmentUrl?: typeof Schema_String.Type;
+};
+
+export const EcrPublicFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fulfillmentOptionId: Schema_String,
+    fulfillmentOptionType: FulfillmentOptionType,
+    fulfillmentOptionDisplayName: Schema_String,
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+    fulfillmentUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "EcrPublicFulfillmentOption" }),
+);
+
+export type EcrPublicFulfillmentOption = {
+  readonly fulfillmentOptionId: typeof Schema_String.Type;
+  readonly fulfillmentOptionType: FulfillmentOptionType;
+  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
+  readonly usageInstructions?: typeof Schema_String.Type;
+  readonly fulfillmentUrl?: typeof Schema_String.Type;
+};
+
+export const DataAsAServiceFulfillmentOption = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      fulfillmentOptionId: Schema_String,
+      fulfillmentOptionType: FulfillmentOptionType,
+      fulfillmentOptionDisplayName: Schema_String,
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+      fulfillmentUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "DataAsAServiceFulfillmentOption" }),
+);
+
+export type DataAsAServiceFulfillmentOption = {
+  readonly fulfillmentOptionId: typeof Schema_String.Type;
+  readonly fulfillmentOptionType: FulfillmentOptionType;
+  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
+  readonly usageInstructions?: typeof Schema_String.Type;
+  readonly fulfillmentUrl?: typeof Schema_String.Type;
+};
+
+export const AwsVpcSseConnectFulfillmentOption =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      fulfillmentOptionId: Schema_String,
+      fulfillmentOptionType: FulfillmentOptionType,
+      fulfillmentOptionDisplayName: Schema_String,
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+      fulfillmentUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "AwsVpcSseConnectFulfillmentOption" }),
+  );
+
+export type AwsVpcSseConnectFulfillmentOption = {
+  readonly fulfillmentOptionId: typeof Schema_String.Type;
+  readonly fulfillmentOptionType: FulfillmentOptionType;
+  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
+  readonly usageInstructions?: typeof Schema_String.Type;
+  readonly fulfillmentUrl?: typeof Schema_String.Type;
+};
+
 export const PricingModel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     pricingModelType: PricingModelType,
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "PricingModel" }),
@@ -1031,11 +1797,11 @@ export type PricingModel = {
 };
 
 export const PricingUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     pricingUnitType: PricingUnitType,
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "PricingUnit" }),
@@ -1047,12 +1813,12 @@ export type PricingUnit = {
 };
 
 export const PromotionalMedia = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         embeddedImage: PromotionalEmbeddedImage,
       }).annotate({ title: "embeddedImage" }),
-      Schema_Struct({
+      Struct({
         embeddedVideo: PromotionalEmbeddedVideo,
       }).annotate({ title: "embeddedVideo" }),
     ],
@@ -1071,16 +1837,16 @@ export type PromotionalMedia =
     };
 
 export const Resource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceType: ResourceType,
     contentType: ResourceContentType,
     value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
-    displayName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    displayName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
   }).annotate({ identifier: "Resource" }),
 );
@@ -1093,12 +1859,12 @@ export type Resource = {
 };
 
 export const SellerEngagement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     engagementType: SellerEngagementType,
     contentType: SellerEngagementContentType,
     value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
   }).annotate({ identifier: "SellerEngagement" }),
@@ -1111,7 +1877,7 @@ export type SellerEngagement = {
 };
 
 export const UseCaseEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     useCase: UseCase,
   }).annotate({ identifier: "UseCaseEntry" }),
 );
@@ -1120,11 +1886,21 @@ export type UseCaseEntry = {
   readonly useCase: UseCase;
 };
 
+export const PurchaseIndicator = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    indicatorType: PurchaseIndicatorType,
+  }).annotate({ identifier: "PurchaseIndicator" }),
+);
+
+export type PurchaseIndicator = {
+  readonly indicatorType: PurchaseIndicatorType;
+};
+
 export const PurchaseOptionBadge = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     badgeType: PurchaseOptionBadgeType,
@@ -1137,15 +1913,15 @@ export type PurchaseOptionBadge = {
 };
 
 export const PurchaseOptionFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     filterType: PurchaseOptionFilterType,
     filterValues: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern_2,
       ),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(10)),
+    ).check(isMinLength(1), isMaxLength(10)),
   }).annotate({ identifier: "PurchaseOptionFilter" }),
 );
 
@@ -1155,15 +1931,15 @@ export type PurchaseOptionFilter = {
 };
 
 export const SearchFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     filterType: SearchFilterType,
     filterValues: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_8,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_9,
       ),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(30)),
+    ).check(isMinLength(1), isMaxLength(30)),
   }).annotate({ identifier: "SearchFilter" }),
 );
 
@@ -1175,9 +1951,9 @@ export type SearchFilter = {
 export const TypeToFacetMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Array(ListingFacet).check(Schema_isMaxLength(100)),
+    Schema_Array(ListingFacet).check(isMaxLength(100)),
   ).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "TypeToFacetMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1189,30 +1965,30 @@ export type TypeToFacetMap = Readonly<
 >;
 
 export const ReviewSourceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sourceName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     sourceId: ReviewSourceId,
-    sourceUrl: Schema_optionalKey(
+    sourceUrl: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern_4,
         ),
       ),
     ),
     averageRating: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     totalReviews: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -1227,12 +2003,32 @@ export type ReviewSourceSummary = {
   readonly totalReviews: typeof Schema_Number.Type;
 };
 
+export const SellerComplianceDocument = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    contentType: ResourceContentType,
+    value: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+    displayName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+      ),
+    ),
+    documentType: SellerComplianceDocumentType,
+  }).annotate({ identifier: "SellerComplianceDocument" }),
+);
+
+export type SellerComplianceDocument = {
+  readonly contentType: ResourceContentType;
+  readonly value: typeof Schema_String.Type;
+  readonly displayName?: typeof Schema_String.Type;
+  readonly documentType: SellerComplianceDocumentType;
+};
+
 export const ByolPricingTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
   }).annotate({ identifier: "ByolPricingTerm" }),
@@ -1244,17 +2040,17 @@ export type ByolPricingTerm = {
 };
 
 export const SupportTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     refundPolicy: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "SupportTerm" }),
 );
@@ -1266,28 +2062,28 @@ export type SupportTerm = {
 };
 
 export const ValidityTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
-    agreementDuration: Schema_optionalKey(
+    agreementDuration: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
-    agreementEndDate: Schema_optionalKey(
+    agreementEndDate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    agreementStartDate: Schema_optionalKey(
+    agreementStartDate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -1303,46 +2099,18 @@ export type ValidityTerm = {
   readonly agreementStartDate?: typeof Schema_Number.Type;
 };
 
-export const VariablePaymentTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
-    ),
-    type: TermType,
-    currencyCode: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(3),
-      schemaPattern_10,
-    ),
-    maxTotalChargeAmount: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
-    ),
-  }).annotate({ identifier: "VariablePaymentTerm" }),
-);
-
-export type VariablePaymentTerm = {
-  readonly id: typeof Schema_String.Type;
-  readonly type: TermType;
-  readonly currencyCode: typeof Schema_String.Type;
-  readonly maxTotalChargeAmount: typeof Schema_String.Type;
-};
-
 export const NetPaymentTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     paymentDuePeriod: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "NetPaymentTerm" }),
 );
@@ -1353,18 +2121,46 @@ export type NetPaymentTerm = {
   readonly paymentDuePeriod: typeof Schema_String.Type;
 };
 
-export const PaymentScheduleTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+export const CommitmentTerm = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     currencyCode: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(3),
+      isMinCodePoints(3),
+      isMaxCodePoints(3),
+      schemaPattern_11,
+    ),
+    totalAmount: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+  }).annotate({ identifier: "CommitmentTerm" }),
+);
+
+export type CommitmentTerm = {
+  readonly id: typeof Schema_String.Type;
+  readonly type: TermType;
+  readonly currencyCode: typeof Schema_String.Type;
+  readonly totalAmount: typeof Schema_String.Type;
+};
+
+export const PaymentScheduleTerm = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_10,
+    ),
+    type: TermType,
+    currencyCode: Schema_String.check(
+      isMinCodePoints(3),
+      isMaxCodePoints(3),
+      schemaPattern_11,
     ),
     schedule: Schema_Array(ScheduleItem),
   }).annotate({ identifier: "PaymentScheduleTerm" }),
@@ -1378,23 +2174,23 @@ export type PaymentScheduleTerm = {
 };
 
 export const RecurringPaymentTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     currencyCode: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(3),
-      schemaPattern_10,
+      isMinCodePoints(3),
+      isMaxCodePoints(3),
+      schemaPattern_11,
     ),
     billingPeriod: BillingPeriodType,
     price: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "RecurringPaymentTerm" }),
 );
@@ -1407,45 +2203,57 @@ export type RecurringPaymentTerm = {
   readonly price: typeof Schema_String.Type;
 };
 
-export const ApiFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fulfillmentOptionId: Schema_String,
-    fulfillmentOptionType: FulfillmentOptionType,
-    fulfillmentOptionDisplayName: Schema_String,
-    usageInstructions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
+export const VariablePaymentTerm = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
-    awsSupportedServices: Schema_Array(AwsSupportedService),
-  }).annotate({ identifier: "ApiFulfillmentOption" }),
+    type: TermType,
+    currencyCode: Schema_String.check(
+      isMinCodePoints(3),
+      isMaxCodePoints(3),
+      schemaPattern_11,
+    ),
+    maxTotalChargeAmount: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+    paymentRequestApprovalStrategies: Schema_Array(
+      VariablePaymentRequestApprovalStrategy,
+    )
+      .annotate({ default: [] })
+      .check(isMaxLength(3)),
+  }).annotate({ identifier: "VariablePaymentTerm" }),
 );
 
-export type ApiFulfillmentOption = {
-  readonly fulfillmentOptionId: typeof Schema_String.Type;
-  readonly fulfillmentOptionType: FulfillmentOptionType;
-  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
-  readonly usageInstructions?: typeof Schema_String.Type;
-  readonly awsSupportedServices: ReadonlyArray<AwsSupportedService>;
+export type VariablePaymentTerm = {
+  readonly id: typeof Schema_String.Type;
+  readonly type: TermType;
+  readonly currencyCode: typeof Schema_String.Type;
+  readonly maxTotalChargeAmount: typeof Schema_String.Type;
+  readonly paymentRequestApprovalStrategies: ReadonlyArray<VariablePaymentRequestApprovalStrategy>;
 };
 
 export const ContainerFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fulfillmentOptionId: Schema_String,
     fulfillmentOptionName: Schema_String,
     fulfillmentOptionType: FulfillmentOptionType,
     fulfillmentOptionDisplayName: Schema_String,
-    fulfillmentOptionVersion: Schema_optionalKey(
+    fulfillmentOptionVersion: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    operatingSystems: Schema_optionalKey(
+    operatingSystems: optionalKey(
       optionalRestJsonMember(Schema_Array(ContainerOperatingSystem)),
     ),
-    awsSupportedServices: Schema_optionalKey(
+    awsSupportedServices: optionalKey(
       optionalRestJsonMember(Schema_Array(AwsSupportedService)),
     ),
-    releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    usageInstructions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ContainerFulfillmentOption" }),
 );
 
@@ -1463,24 +2271,22 @@ export type ContainerFulfillmentOption = {
 
 export const Ec2ImageBuilderComponentFulfillmentOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionName: Schema_String,
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
-      fulfillmentOptionVersion: Schema_optionalKey(
+      fulfillmentOptionVersion: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      operatingSystems: Schema_optionalKey(
+      operatingSystems: optionalKey(
         optionalRestJsonMember(Schema_Array(ContainerOperatingSystem)),
       ),
-      awsSupportedServices: Schema_optionalKey(
+      awsSupportedServices: optionalKey(
         optionalRestJsonMember(Schema_Array(AwsSupportedService)),
       ),
-      releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      usageInstructions: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "Ec2ImageBuilderComponentFulfillmentOption" }),
   );
 
@@ -1497,24 +2303,22 @@ export type Ec2ImageBuilderComponentFulfillmentOption = {
 };
 
 export const HelmFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fulfillmentOptionId: Schema_String,
     fulfillmentOptionName: Schema_String,
     fulfillmentOptionType: FulfillmentOptionType,
     fulfillmentOptionDisplayName: Schema_String,
-    fulfillmentOptionVersion: Schema_optionalKey(
+    fulfillmentOptionVersion: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    operatingSystems: Schema_optionalKey(
+    operatingSystems: optionalKey(
       optionalRestJsonMember(Schema_Array(HelmOperatingSystem)),
     ),
-    releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    awsSupportedServices: Schema_optionalKey(
+    releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+    awsSupportedServices: optionalKey(
       optionalRestJsonMember(Schema_Array(AwsSupportedService)),
     ),
-    usageInstructions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "HelmFulfillmentOption" }),
 );
 
@@ -1531,22 +2335,20 @@ export type HelmFulfillmentOption = {
 };
 
 export const EksAddOnFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fulfillmentOptionId: Schema_String,
     fulfillmentOptionName: Schema_String,
     fulfillmentOptionType: FulfillmentOptionType,
     fulfillmentOptionDisplayName: Schema_String,
-    fulfillmentOptionVersion: Schema_optionalKey(
+    fulfillmentOptionVersion: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    operatingSystems: Schema_optionalKey(
+    operatingSystems: optionalKey(
       optionalRestJsonMember(Schema_Array(EksAddOnOperatingSystem)),
     ),
-    releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    usageInstructions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    awsSupportedServices: Schema_optionalKey(
+    releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+    awsSupportedServices: optionalKey(
       optionalRestJsonMember(Schema_Array(AwsSupportedService)),
     ),
   }).annotate({ identifier: "EksAddOnFulfillmentOption" }),
@@ -1566,11 +2368,11 @@ export type EksAddOnFulfillmentOption = {
 
 export const DataExchangeFulfillmentOption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
-      dataArtifacts: Schema_optionalKey(
+      dataArtifacts: optionalKey(
         optionalRestJsonMember(Schema_Array(DataArtifact)),
       ),
     }).annotate({ identifier: "DataExchangeFulfillmentOption" }),
@@ -1583,58 +2385,18 @@ export type DataExchangeFulfillmentOption = {
   readonly dataArtifacts?: ReadonlyArray<DataArtifact>;
 };
 
-export const SaasFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fulfillmentOptionId: Schema_String,
-    fulfillmentOptionType: FulfillmentOptionType,
-    fulfillmentOptionDisplayName: Schema_String,
-    fulfillmentUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    usageInstructions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    availableFromTime: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    launchUrl: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_4,
-        ),
-      ),
-    ),
-    quickLaunch: SaasQuickLaunchStatus,
-  }).annotate({ identifier: "SaasFulfillmentOption" }),
-);
-
-export type SaasFulfillmentOption = {
-  readonly fulfillmentOptionId: typeof Schema_String.Type;
-  readonly fulfillmentOptionType: FulfillmentOptionType;
-  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
-  readonly fulfillmentUrl?: typeof Schema_String.Type;
-  readonly usageInstructions?: typeof Schema_String.Type;
-  readonly availableFromTime?: typeof Schema_Number.Type;
-  readonly launchUrl?: typeof Schema_String.Type;
-  readonly quickLaunch: SaasQuickLaunchStatus;
-};
-
 export const SageMakerAlgorithmFulfillmentOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
-      fulfillmentOptionVersion: Schema_optionalKey(
+      fulfillmentOptionVersion: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      usageInstructions: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      recommendation: Schema_optionalKey(
+      releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+      recommendation: optionalKey(
         optionalRestJsonMember(SageMakerAlgorithmRecommendation),
       ),
     }).annotate({ identifier: "SageMakerAlgorithmFulfillmentOption" }),
@@ -1652,31 +2414,29 @@ export type SageMakerAlgorithmFulfillmentOption = {
 
 export const SageMakerModelFulfillmentOption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
-      fulfillmentOptionVersion: Schema_optionalKey(
+      fulfillmentOptionVersion: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      usageInstructions: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      recommendation: Schema_optionalKey(
+      releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+      recommendation: optionalKey(
         optionalRestJsonMember(SageMakerModelRecommendation),
       ),
-      supportedContentTypes: Schema_optionalKey(
+      supportedContentTypes: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String.check(Schema_isMaxCodePoints(256))).check(
-            Schema_isMaxLength(50),
+          Schema_Array(Schema_String.check(isMaxCodePoints(256))).check(
+            isMaxLength(50),
           ),
         ),
       ),
-      supportedResponseMimeTypes: Schema_optionalKey(
+      supportedResponseMimeTypes: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String.check(Schema_isMaxCodePoints(256))).check(
-            Schema_isMaxLength(50),
+          Schema_Array(Schema_String.check(isMaxCodePoints(256))).check(
+            isMaxLength(50),
           ),
         ),
       ),
@@ -1697,15 +2457,128 @@ export type SageMakerModelFulfillmentOption = {
   >;
 };
 
+export const TrustCenterSource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    contentType: ResourceContentType,
+    value: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+    displayName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+      ),
+    ),
+    provider: TrustCenterProvider,
+  }).annotate({ identifier: "TrustCenterSource" }),
+);
+
+export type TrustCenterSource = {
+  readonly contentType: ResourceContentType;
+  readonly value: typeof Schema_String.Type;
+  readonly displayName?: typeof Schema_String.Type;
+  readonly provider: TrustCenterProvider;
+};
+
+export const TrustCenterSourceSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    contentType: ResourceContentType,
+    value: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+    displayName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+      ),
+    ),
+    provider: TrustCenterProvider,
+  }).annotate({ identifier: "TrustCenterSourceSummary" }),
+);
+
+export type TrustCenterSourceSummary = {
+  readonly contentType: ResourceContentType;
+  readonly value: typeof Schema_String.Type;
+  readonly displayName?: typeof Schema_String.Type;
+  readonly provider: TrustCenterProvider;
+};
+
+export const TrustCenterDocumentAttribute = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      contentType: ResourceContentType,
+      value: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+      displayName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        ),
+      ),
+      subjectArea: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(1024),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      accessType: TrustCenterDocumentAccessType,
+    }).annotate({ identifier: "TrustCenterDocumentAttribute" }),
+);
+
+export type TrustCenterDocumentAttribute = {
+  readonly contentType: ResourceContentType;
+  readonly value: typeof Schema_String.Type;
+  readonly displayName?: typeof Schema_String.Type;
+  readonly subjectArea?: typeof Schema_String.Type;
+  readonly accessType: TrustCenterDocumentAccessType;
+};
+
+export const TrustCenterControl = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
+      ),
+    ),
+    domains: Schema_Array(TrustCenterControlDomain).check(
+      isMinLength(1),
+      isMaxLength(3),
+      isUnique().annotate({ expected: "an array with unique items" }),
+    ),
+  }).annotate({ identifier: "TrustCenterControl" }),
+);
+
+export type TrustCenterControl = {
+  readonly name: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly domains: ReadonlyArray<TrustCenterControlDomain>;
+};
+
+export const PaymentProtocol = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    paymentProtocolType: PaymentProtocolType,
+    displayName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+  }).annotate({ identifier: "PaymentProtocol" }),
+);
+
+export type PaymentProtocol = {
+  readonly paymentProtocolType: PaymentProtocolType;
+  readonly displayName: typeof Schema_String.Type;
+};
+
 export const DocumentItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: LegalDocumentType,
     url: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
-    version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DocumentItem" }),
 );
 
@@ -1716,12 +2589,12 @@ export type DocumentItem = {
 };
 
 export const PriceIncrease = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         fixedPercentage: FixedPercentage,
       }).annotate({ title: "fixedPercentage" }),
-      Schema_Struct({
+      Struct({
         percentageRange: PercentageRange,
       }).annotate({ title: "percentageRange" }),
     ],
@@ -1741,9 +2614,9 @@ export type PriceIncrease =
 
 export const AmazonMachineImageRecommendation =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       instanceType: Schema_String,
-      securityGroups: Schema_optionalKey(
+      securityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(AmazonMachineImageSecurityGroup)),
       ),
     }).annotate({ identifier: "AmazonMachineImageRecommendation" }),
@@ -1754,13 +2627,60 @@ export type AmazonMachineImageRecommendation = {
   readonly securityGroups?: ReadonlyArray<AmazonMachineImageSecurityGroup>;
 };
 
+export const SaasDeploymentTemplate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        cloudFormationDeploymentTemplate: SaasCloudFormationDeploymentTemplate,
+      }).annotate({ title: "cloudFormationDeploymentTemplate" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "SaasDeploymentTemplate" }),
+);
+
+export type SaasDeploymentTemplate = {
+  readonly cloudFormationDeploymentTemplate: SaasCloudFormationDeploymentTemplate;
+};
+
+export const CaseStudyResource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    contentType: ResourceContentType,
+    value: Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+    displayName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+      ),
+    ),
+    resourceType: CaseStudyResourceType,
+  }).annotate({ identifier: "CaseStudyResource" }),
+);
+
+export type CaseStudyResource = {
+  readonly contentType: ResourceContentType;
+  readonly value: typeof Schema_String.Type;
+  readonly displayName?: typeof Schema_String.Type;
+  readonly resourceType: CaseStudyResourceType;
+};
+
+export const UseCaseSummaryEntry = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    useCase: UseCaseInformation,
+  }).annotate({ identifier: "UseCaseSummaryEntry" }),
+);
+
+export type UseCaseSummaryEntry = {
+  readonly useCase: UseCaseInformation;
+};
+
 export const Selector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: SelectorType,
     value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
   }).annotate({ identifier: "Selector" }),
 );
@@ -1771,7 +2691,7 @@ export type Selector = {
 };
 
 export const Constraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     multipleDimensionSelection: RateCardConstraintType,
     quantityConfiguration: RateCardConstraintType,
   }).annotate({ identifier: "Constraints" }),
@@ -1783,19 +2703,19 @@ export type Constraints = {
 };
 
 export const DimensionLabel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     labelType: DimensionLabelType,
     labelValue: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
-    displayName: Schema_optionalKey(
+    displayName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
@@ -1810,10 +2730,10 @@ export type DimensionLabel = {
 
 export const PaymentScheduleTermTemplate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       schedule: Schema_Array(PaymentScheduleEntry).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(200),
+        isMinLength(1),
+        isMaxLength(200),
       ),
     }).annotate({ identifier: "PaymentScheduleTermTemplate" }),
 );
@@ -1822,10 +2742,91 @@ export type PaymentScheduleTermTemplate = {
   readonly schedule: ReadonlyArray<PaymentScheduleEntry>;
 };
 
+export const DiscountAppliesTo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    products: Schema_Array(DiscountProduct),
+  }).annotate({ identifier: "DiscountAppliesTo" }),
+);
+
+export type DiscountAppliesTo = {
+  readonly products: ReadonlyArray<DiscountProduct>;
+};
+
+export const ApiIntegrationProtocol = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    integrationProtocolType: ApiIntegrationProtocolType,
+    usageInstructions: Schema_String.check(
+      isMaxCodePoints(10000),
+      schemaPattern_3,
+    ),
+  }).annotate({ identifier: "ApiIntegrationProtocol" }),
+);
+
+export type ApiIntegrationProtocol = {
+  readonly integrationProtocolType: ApiIntegrationProtocolType;
+  readonly usageInstructions: typeof Schema_String.Type;
+};
+
+export const ApiEndpointSchema = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    endpointSchemaType: ApiEndpointSchemaType,
+    schemaUrl: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_4,
+    ),
+  }).annotate({ identifier: "ApiEndpointSchema" }),
+);
+
+export type ApiEndpointSchema = {
+  readonly endpointSchemaType: ApiEndpointSchemaType;
+  readonly schemaUrl: typeof Schema_String.Type;
+};
+
+export const SpecializationTypeDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    specializationType: SpecializationType,
+    displayName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+  }).annotate({ identifier: "SpecializationTypeDetail" }),
+);
+
+export type SpecializationTypeDetail = {
+  readonly specializationType: SpecializationType;
+  readonly displayName: typeof Schema_String.Type;
+};
+
+export const ApiPublicKeySource = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        jwksKeySource: ApiJwksKeySource,
+      }).annotate({ title: "jwksKeySource" }),
+      Struct({
+        kmsKeySource: ApiKmsKeySource,
+      }).annotate({ title: "kmsKeySource" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ApiPublicKeySource" }),
+);
+
+export type ApiPublicKeySource =
+  | {
+      readonly jwksKeySource: ApiJwksKeySource;
+    }
+  | {
+      readonly kmsKeySource: ApiKmsKeySource;
+    };
+
 export const ListingSummaryAssociatedEntity = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      product: Schema_optionalKey(optionalRestJsonMember(ProductInformation)),
+    Struct({
+      product: optionalKey(optionalRestJsonMember(ProductInformation)),
     }).annotate({ identifier: "ListingSummaryAssociatedEntity" }),
 );
 
@@ -1834,9 +2835,9 @@ export type ListingSummaryAssociatedEntity = {
 };
 
 export const ListingAssociatedEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    product: Schema_optionalKey(optionalRestJsonMember(ProductInformation)),
-    offer: Schema_optionalKey(optionalRestJsonMember(OfferInformation)),
+  Struct({
+    product: optionalKey(optionalRestJsonMember(ProductInformation)),
+    offer: optionalKey(optionalRestJsonMember(OfferInformation)),
   }).annotate({ identifier: "ListingAssociatedEntity" }),
 );
 
@@ -1846,7 +2847,7 @@ export type ListingAssociatedEntity = {
 };
 
 export const OfferSetAssociatedEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     product: ProductInformation,
     offer: OfferInformation,
   }).annotate({ identifier: "OfferSetAssociatedEntity" }),
@@ -1858,9 +2859,9 @@ export type OfferSetAssociatedEntity = {
 };
 
 export const OfferAssociatedEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     product: ProductInformation,
-    offerSet: Schema_optionalKey(optionalRestJsonMember(OfferSetInformation)),
+    offerSet: optionalKey(optionalRestJsonMember(OfferSetInformation)),
   }).annotate({ identifier: "OfferAssociatedEntity" }),
 );
 
@@ -1871,10 +2872,10 @@ export type OfferAssociatedEntity = {
 
 export const PurchaseOptionAssociatedEntity = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       product: ProductInformation,
       offer: OfferInformation,
-      offerSet: Schema_optionalKey(optionalRestJsonMember(OfferSetInformation)),
+      offerSet: optionalKey(optionalRestJsonMember(OfferSetInformation)),
     }).annotate({ identifier: "PurchaseOptionAssociatedEntity" }),
 );
 
@@ -1885,71 +2886,70 @@ export type PurchaseOptionAssociatedEntity = {
 };
 
 export const GetProductResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     productId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     catalog: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     productName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     manufacturer: SellerInformation,
     deployedOnAws: DeployedOnAwsStatus,
     shortDescription: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     longDescription: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(32768),
+      isMinLength(1),
+      isMaxCodePoints(32768),
       schemaPattern_3,
     ),
     logoThumbnailUrl: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
     fulfillmentOptionSummaries: Schema_Array(FulfillmentOptionSummary).check(
-      Schema_isMaxLength(20),
+      isMaxLength(20),
     ),
-    categories: Schema_Array(Category).check(Schema_isMaxLength(30)),
+    categories: Schema_Array(Category).check(isMaxLength(30)),
     highlights: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_3,
       ),
-    ).check(Schema_isMaxLength(10)),
-    promotionalMedia: Schema_Array(PromotionalMedia).check(
-      Schema_isMaxLength(100),
-    ),
-    resources: Schema_Array(Resource).check(Schema_isMaxLength(100)),
-    sellerEngagements: Schema_Array(SellerEngagement).check(
-      Schema_isMaxLength(100),
-    ),
+    ).check(isMaxLength(10)),
+    promotionalMedia: Schema_Array(PromotionalMedia).check(isMaxLength(100)),
+    resources: Schema_Array(Resource).check(isMaxLength(100)),
+    sellerEngagements: Schema_Array(SellerEngagement).check(isMaxLength(100)),
     listingId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
+    purchaseIndicators: Schema_Array(PurchaseIndicator)
+      .annotate({ default: [] })
+      .check(isMaxLength(20)),
   }),
 );
 
@@ -1970,45 +2970,191 @@ export type GetProductResponseContent = {
   readonly resources: ReadonlyArray<Resource>;
   readonly sellerEngagements: ReadonlyArray<SellerEngagement>;
   readonly listingId: typeof Schema_String.Type;
+  readonly purchaseIndicators: ReadonlyArray<PurchaseIndicator>;
 };
 
-export const ListPurchaseOptionsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+export const GetProductResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
-    filters: Schema_optionalKey(
+    productId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    catalog: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    productName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    manufacturer: SellerInformation,
+    deployedOnAws: DeployedOnAwsStatus,
+    shortDescription: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    longDescription: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(32768),
+      schemaPattern_3,
+    ),
+    logoThumbnailUrl: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_4,
+    ),
+    fulfillmentOptionSummaries: Schema_Array(FulfillmentOptionSummary).check(
+      isMaxLength(20),
+    ),
+    categories: Schema_Array(Category).check(isMaxLength(30)),
+    highlights: Schema_Array(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_3,
+      ),
+    ).check(isMaxLength(10)),
+    promotionalMedia: Schema_Array(PromotionalMedia).check(isMaxLength(100)),
+    resources: Schema_Array(Resource).check(isMaxLength(100)),
+    sellerEngagements: Schema_Array(SellerEngagement).check(isMaxLength(100)),
+    listingId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    purchaseIndicators: Schema_Array(PurchaseIndicator)
+      .annotate({ default: [] })
+      .check(isMaxLength(20)),
+  }).annotate({ identifier: "GetProductResult" }),
+);
+
+export type GetProductResult = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly productId: typeof Schema_String.Type;
+  readonly catalog: typeof Schema_String.Type;
+  readonly productName: typeof Schema_String.Type;
+  readonly manufacturer: SellerInformation;
+  readonly deployedOnAws: DeployedOnAwsStatus;
+  readonly shortDescription: typeof Schema_String.Type;
+  readonly longDescription: typeof Schema_String.Type;
+  readonly logoThumbnailUrl: typeof Schema_String.Type;
+  readonly fulfillmentOptionSummaries: ReadonlyArray<FulfillmentOptionSummary>;
+  readonly categories: ReadonlyArray<Category>;
+  readonly highlights: ReadonlyArray<typeof Schema_String.Type>;
+  readonly promotionalMedia: ReadonlyArray<PromotionalMedia>;
+  readonly resources: ReadonlyArray<Resource>;
+  readonly sellerEngagements: ReadonlyArray<SellerEngagement>;
+  readonly listingId: typeof Schema_String.Type;
+  readonly purchaseIndicators: ReadonlyArray<PurchaseIndicator>;
+};
+
+export const GetPrincipalOfferResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      locale: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern,
+          ),
+        ),
+      ),
+      principalOfferId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_2,
+      ),
+      catalog: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_2,
+      ),
+      principalOfferName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
+      ),
+      availableFromTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      expirationTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      sellerOfRecord: SellerInformation,
+      agreementProposalId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_5,
+      ),
+      badges: Schema_Array(PurchaseOptionBadge).check(isMaxLength(20)),
+    }),
+  );
+
+export type GetPrincipalOfferResponseContent = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly principalOfferId: typeof Schema_String.Type;
+  readonly catalog: typeof Schema_String.Type;
+  readonly principalOfferName?: typeof Schema_String.Type;
+  readonly availableFromTime?: typeof Schema_Number.Type;
+  readonly expirationTime?: typeof Schema_Number.Type;
+  readonly sellerOfRecord: SellerInformation;
+  readonly agreementProposalId: typeof Schema_String.Type;
+  readonly badges: ReadonlyArray<PurchaseOptionBadge>;
+};
+
+export const ListPurchaseOptionsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(PurchaseOptionFilter).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern,
         ),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    filters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(PurchaseOptionFilter).check(
+          isMinLength(1),
+          isMaxLength(10),
+        ),
+      ),
+    ),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 25 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(8192),
+          isMinCodePoints(0),
+          isMaxCodePoints(8192),
           schemaPattern_6,
         ),
       ),
@@ -2024,43 +3170,40 @@ export type ListPurchaseOptionsInput = {
 };
 
 export const SearchFacetsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
-    searchText: Schema_optionalKey(
+    searchText: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_7,
         ),
       ),
     ),
-    filters: Schema_optionalKey(
+    filters: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(SearchFilter).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(30),
-        ),
+        Schema_Array(SearchFilter).check(isMinLength(1), isMaxLength(30)),
       ),
     ),
-    facetTypes: Schema_optionalKey(
+    facetTypes: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(SearchFacetType).check(Schema_isMaxLength(30)),
+        Schema_Array(SearchFacetType).check(isMaxLength(30)),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(8192),
+          isMinCodePoints(0),
+          isMaxCodePoints(8192),
           schemaPattern_6,
         ),
       ),
@@ -2077,65 +3220,62 @@ export type SearchFacetsInput = {
 };
 
 export const SearchListingsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
-    searchText: Schema_optionalKey(
+    searchText: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_7,
         ),
       ),
     ),
-    filters: Schema_optionalKey(
+    filters: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(SearchFilter).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(30),
-        ),
+        Schema_Array(SearchFilter).check(isMinLength(1), isMaxLength(30)),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 25 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    sortBy: Schema_optionalKey(
+    sortBy: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<SearchListingsSortBy> => SearchListingsSortBy,
+        suspend(
+          (): Codec<SearchListingsSortBy> => SearchListingsSortBy,
         ).annotate({ default: "RELEVANCE" }),
       ),
     ),
-    sortOrder: Schema_optionalKey(
+    sortOrder: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<SearchListingsSortOrder> => SearchListingsSortOrder,
+        suspend(
+          (): Codec<SearchListingsSortOrder> => SearchListingsSortOrder,
         ).annotate({ default: "DESCENDING" }),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(8192),
+          isMinCodePoints(0),
+          isMaxCodePoints(8192),
           schemaPattern_6,
         ),
       ),
@@ -2155,19 +3295,19 @@ export type SearchListingsInput = {
 
 export const SearchFacetsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       totalResults: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
       listingFacets: TypeToFacetMap,
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(8192),
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
             schemaPattern_6,
           ),
         ),
@@ -2182,9 +3322,9 @@ export type SearchFacetsResponseContent = {
 };
 
 export const ReviewSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     reviewSourceSummaries: Schema_Array(ReviewSourceSummary).check(
-      Schema_isMaxLength(10),
+      isMaxLength(10),
     ),
   }).annotate({ identifier: "ReviewSummary" }),
 );
@@ -2193,12 +3333,65 @@ export type ReviewSummary = {
   readonly reviewSourceSummaries: ReadonlyArray<ReviewSourceSummary>;
 };
 
+export const SellerComplianceDocumentMap = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(
+      Schema_String,
+      Schema_Array(SellerComplianceDocument).check(
+        isMinLength(1),
+        isMaxLength(10),
+      ),
+    ).check(
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinCodePoints(2),
+          isMaxCodePoints(2),
+          schemaPattern_8,
+        ),
+      ).annotate({
+        identifier: "SellerComplianceDocumentMap",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
+
+export type SellerComplianceDocumentMap = Readonly<
+  Record<typeof Schema_String.Type, ReadonlyArray<SellerComplianceDocument>>
+>;
+
+export const TrustCenterSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    sourceSummaries: Schema_Array(TrustCenterSourceSummary).check(
+      isMinLength(1),
+      isMaxLength(10),
+    ),
+    certificationSummaries: Schema_Array(TrustCenterCertificationSummary).check(
+      isMaxLength(10),
+    ),
+    totalCertificationCount: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  }).annotate({ identifier: "TrustCenterSummary" }),
+);
+
+export type TrustCenterSummary = {
+  readonly sourceSummaries: ReadonlyArray<TrustCenterSourceSummary>;
+  readonly certificationSummaries: ReadonlyArray<TrustCenterCertificationSummary>;
+  readonly totalCertificationCount: typeof Schema_Number.Type;
+};
+
 export const LegalTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     documents: Schema_Array(DocumentItem),
@@ -2213,45 +3406,37 @@ export type LegalTerm = {
 
 export const AmazonMachineImageFulfillmentOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       fulfillmentOptionId: Schema_String,
       fulfillmentOptionName: Schema_String,
-      fulfillmentOptionVersion: Schema_optionalKey(
+      fulfillmentOptionVersion: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
       fulfillmentOptionType: FulfillmentOptionType,
       fulfillmentOptionDisplayName: Schema_String,
       operatingSystems: Schema_Array(AmazonMachineImageOperatingSystem),
-      recommendation: Schema_optionalKey(
+      recommendation: optionalKey(
         optionalRestJsonMember(AmazonMachineImageRecommendation),
       ),
-      releaseNotes: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      usageInstructions: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      availableFromTime: Schema_optionalKey(
+      releaseNotes: optionalKey(optionalRestJsonMember(Schema_String)),
+      usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+      availableFromTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      accessUrlTemplate: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1024)),
-        ),
+      accessUrlTemplate: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1024))),
       ),
-      architecture: Schema_String.check(Schema_isMaxCodePoints(256)),
-      amiAlias: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1024)),
-        ),
+      architecture: Schema_String.check(isMaxCodePoints(256)),
+      amiAlias: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1024))),
       ),
-      ebsVolume: Schema_optionalKey(
+      ebsVolume: optionalKey(
         optionalRestJsonMember(AmazonMachineImageEbsVolume),
       ),
-      shortDescription: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(4096)),
-        ),
+      shortDescription: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(4096))),
       ),
     }).annotate({ identifier: "AmazonMachineImageFulfillmentOption" }),
   );
@@ -2274,36 +3459,136 @@ export type AmazonMachineImageFulfillmentOption = {
   readonly shortDescription?: typeof Schema_String.Type;
 };
 
-export const GrantItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dimensionKey: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+export const SaasFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fulfillmentOptionId: Schema_String,
+    fulfillmentOptionType: FulfillmentOptionType,
+    fulfillmentOptionDisplayName: Schema_String,
+    fulfillmentUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+    availableFromTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
-    ),
-    description: Schema_optionalKey(
+    launchUrl: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_4,
         ),
       ),
     ),
-    dimensionLabels: Schema_optionalKey(
+    quickLaunch: SaasQuickLaunchStatus,
+    deploymentTemplates: Schema_Array(SaasDeploymentTemplate)
+      .annotate({ default: [] })
+      .check(isMinLength(0), isMaxLength(50)),
+  }).annotate({ identifier: "SaasFulfillmentOption" }),
+);
+
+export type SaasFulfillmentOption = {
+  readonly fulfillmentOptionId: typeof Schema_String.Type;
+  readonly fulfillmentOptionType: FulfillmentOptionType;
+  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
+  readonly fulfillmentUrl?: typeof Schema_String.Type;
+  readonly usageInstructions?: typeof Schema_String.Type;
+  readonly availableFromTime?: typeof Schema_Number.Type;
+  readonly launchUrl?: typeof Schema_String.Type;
+  readonly quickLaunch: SaasQuickLaunchStatus;
+  readonly deploymentTemplates: ReadonlyArray<SaasDeploymentTemplate>;
+};
+
+export const CaseStudy = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    caseStudyId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    caseStudyName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    shortDescription: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    engagementDates: optionalKey(optionalRestJsonMember(EngagementDates)),
+    challenge: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(5000))),
+    ),
+    resolution: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(5000))),
+    ),
+    implementationApproach: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(5000))),
+    ),
+    outcome: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(3000))),
+    ),
+    resources: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(CaseStudyResource).check(isMinLength(1), isMaxLength(10)),
+      ),
+    ),
+  }).annotate({ identifier: "CaseStudy" }),
+);
+
+export type CaseStudy = {
+  readonly caseStudyId: typeof Schema_String.Type;
+  readonly caseStudyName: typeof Schema_String.Type;
+  readonly shortDescription: typeof Schema_String.Type;
+  readonly engagementDates?: EngagementDates;
+  readonly challenge?: typeof Schema_String.Type;
+  readonly resolution?: typeof Schema_String.Type;
+  readonly implementationApproach?: typeof Schema_String.Type;
+  readonly outcome?: typeof Schema_String.Type;
+  readonly resources?: ReadonlyArray<CaseStudyResource>;
+};
+
+export const UseCaseSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    useCases: Schema_Array(UseCaseSummaryEntry).check(isMaxLength(3)),
+  }).annotate({ identifier: "UseCaseSummary" }),
+);
+
+export type UseCaseSummary = {
+  readonly useCases: ReadonlyArray<UseCaseSummaryEntry>;
+};
+
+export const GrantItem = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    dimensionKey: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+    displayName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
+    ),
+    description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
+        ),
+      ),
+    ),
+    dimensionLabels: optionalKey(
       optionalRestJsonMember(Schema_Array(DimensionLabel)),
     ),
     unit: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
-    maxQuantity: Schema_optionalKey(
+    maxQuantity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "GrantItem" }),
@@ -2319,39 +3604,42 @@ export type GrantItem = {
 };
 
 export const RateCardItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dimensionKey: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
     displayName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
-    dimensionLabels: Schema_optionalKey(
+    dimensionLabels: optionalKey(
       optionalRestJsonMember(Schema_Array(DimensionLabel)),
     ),
     unit: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
     price: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
+    regionalPrices: Schema_Array(RegionalPrice)
+      .annotate({ default: [] })
+      .check(isMinLength(0), isMaxLength(50)),
   }).annotate({ identifier: "RateCardItem" }),
 );
 
@@ -2362,12 +3650,13 @@ export type RateCardItem = {
   readonly dimensionLabels?: ReadonlyArray<DimensionLabel>;
   readonly unit: typeof Schema_String.Type;
   readonly price: typeof Schema_String.Type;
+  readonly regionalPrices: ReadonlyArray<RegionalPrice>;
 };
 
 export const TermTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         paymentScheduleTermTemplate: PaymentScheduleTermTemplate,
       }).annotate({ title: "paymentScheduleTermTemplate" }),
     ],
@@ -2381,53 +3670,192 @@ export type TermTemplate = {
   readonly paymentScheduleTermTemplate: PaymentScheduleTermTemplate;
 };
 
-export const GetOfferSetResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+export const DiscountRule = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    appliesTo: DiscountAppliesTo,
+    dimensionDiscounts: Schema_Array(DimensionDiscount),
+    priceProtection: PriceProtection,
+  }).annotate({ identifier: "DiscountRule" }),
+);
+
+export type DiscountRule = {
+  readonly appliesTo: DiscountAppliesTo;
+  readonly dimensionDiscounts: ReadonlyArray<DimensionDiscount>;
+  readonly priceProtection: PriceProtection;
+};
+
+export const ApiEndpoint = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMaxCodePoints(4096), schemaPattern_3),
+      ),
+    ),
+    endpointType: optionalKey(optionalRestJsonMember(ApiEndpointType)),
+    endpointUrl: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_4,
+        ),
+      ),
+    ),
+    description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMaxCodePoints(4096), schemaPattern_3),
+      ),
+    ),
+    authorizationTypes: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(ApiAuthorizationType).check(isMaxLength(25)),
+      ),
+    ),
+    integrationProtocols: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(ApiIntegrationProtocol).check(isMaxLength(25)),
+      ),
+    ),
+    schemas: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(ApiEndpointSchema).check(isMaxLength(25)),
+      ),
+    ),
+    endpointUrlParameters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(ApiEndpointUrlParameter).check(
+          isMinLength(1),
+          isMaxLength(25),
+        ),
+      ),
+    ),
+    estimatedCostDescription: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(200))),
+    ),
+  }).annotate({ identifier: "ApiEndpoint" }),
+);
+
+export type ApiEndpoint = {
+  readonly name?: typeof Schema_String.Type;
+  readonly endpointType?: ApiEndpointType;
+  readonly endpointUrl?: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly authorizationTypes?: ReadonlyArray<ApiAuthorizationType>;
+  readonly integrationProtocols?: ReadonlyArray<ApiIntegrationProtocol>;
+  readonly schemas?: ReadonlyArray<ApiEndpointSchema>;
+  readonly endpointUrlParameters?: ReadonlyArray<ApiEndpointUrlParameter>;
+  readonly estimatedCostDescription?: typeof Schema_String.Type;
+};
+
+export const Specialization = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    specializationId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_13,
+    ),
+    specializationName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_3,
+    ),
+    description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1024),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    specializationTypes: Schema_Array(SpecializationTypeDetail).check(
+      isMaxLength(3),
+    ),
+    caseStudyIds: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(255),
+            schemaPattern_2,
+          ),
+        ).check(isMaxLength(25)),
+      ),
+    ),
+  }).annotate({ identifier: "Specialization" }),
+);
+
+export type Specialization = {
+  readonly specializationId: typeof Schema_String.Type;
+  readonly specializationName: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly specializationTypes: ReadonlyArray<SpecializationTypeDetail>;
+  readonly caseStudyIds?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const ApiAgenticCommerceConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      paymentProtocols: Schema_Array(ApiPaymentProtocol).check(
+        isMaxLength(10),
+        isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+      publicKeySource: ApiPublicKeySource,
+    }).annotate({ identifier: "ApiAgenticCommerceConfiguration" }),
+);
+
+export type ApiAgenticCommerceConfiguration = {
+  readonly paymentProtocols: ReadonlyArray<ApiPaymentProtocol>;
+  readonly publicKeySource: ApiPublicKeySource;
+};
+
+export const GetOfferSetResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     offerSetId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     catalog: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
-    offerSetName: Schema_optionalKey(
+    offerSetName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_3,
         ),
       ),
     ),
-    availableFromTime: Schema_optionalKey(
+    availableFromTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    expirationTime: Schema_optionalKey(
+    expirationTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    buyerNotes: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    buyerNotes: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
     sellerOfRecord: SellerInformation,
-    badges: Schema_Array(PurchaseOptionBadge).check(Schema_isMaxLength(20)),
+    badges: Schema_Array(PurchaseOptionBadge).check(isMaxLength(20)),
     associatedEntities: Schema_Array(OfferSetAssociatedEntity).check(
-      Schema_isMaxLength(100),
+      isMaxLength(100),
     ),
   }),
 );
@@ -2445,118 +3873,46 @@ export type GetOfferSetResponseContent = {
   readonly associatedEntities: ReadonlyArray<OfferSetAssociatedEntity>;
 };
 
-export const GetOfferResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-          schemaPattern,
-        ),
-      ),
-    ),
-    offerId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
-      schemaPattern_2,
-    ),
-    catalog: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
-      schemaPattern_2,
-    ),
-    offerName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
-    ),
-    expirationTime: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    availableFromTime: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    sellerOfRecord: SellerInformation,
-    associatedEntities: Schema_Array(OfferAssociatedEntity).check(
-      Schema_isMaxLength(100),
-    ),
-    agreementProposalId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_5,
-    ),
-    replacementAgreementId: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern_5,
-        ),
-      ),
-    ),
-    pricingModel: PricingModel,
-    badges: Schema_Array(PurchaseOptionBadge).check(Schema_isMaxLength(20)),
-  }),
-);
-
-export type GetOfferResponseContent = {
-  readonly locale?: typeof Schema_String.Type;
-  readonly offerId: typeof Schema_String.Type;
-  readonly catalog: typeof Schema_String.Type;
-  readonly offerName?: typeof Schema_String.Type;
-  readonly expirationTime?: typeof Schema_Number.Type;
-  readonly availableFromTime?: typeof Schema_Number.Type;
-  readonly sellerOfRecord: SellerInformation;
-  readonly associatedEntities: ReadonlyArray<OfferAssociatedEntity>;
-  readonly agreementProposalId: typeof Schema_String.Type;
-  readonly replacementAgreementId?: typeof Schema_String.Type;
-  readonly pricingModel: PricingModel;
-  readonly badges: ReadonlyArray<PurchaseOptionBadge>;
-};
-
 export const PurchaseOptionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     purchaseOptionId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     catalog: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     purchaseOptionType: PurchaseOptionType,
-    purchaseOptionName: Schema_optionalKey(
+    purchaseOptionName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_3,
         ),
       ),
     ),
-    availableFromTime: Schema_optionalKey(
+    availableFromTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    expirationTime: Schema_optionalKey(
+    expirationTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
     sellerOfRecord: SellerInformation,
-    badges: Schema_optionalKey(
+    badges: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(PurchaseOptionBadge).check(Schema_isMaxLength(20)),
+        Schema_Array(PurchaseOptionBadge).check(isMaxLength(20)),
       ),
     ),
     associatedEntities: Schema_Array(PurchaseOptionAssociatedEntity).check(
-      Schema_isMaxLength(100),
+      isMaxLength(100),
     ),
   }).annotate({ identifier: "PurchaseOptionSummary" }),
 );
@@ -2573,77 +3929,89 @@ export type PurchaseOptionSummary = {
   readonly associatedEntities: ReadonlyArray<PurchaseOptionAssociatedEntity>;
 };
 
+export const BatchGetProductResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      products: Schema_Array(GetProductResult).check(isMaxLength(25)),
+      errors: Schema_Array(BatchGetError).check(isMaxLength(25)),
+    }),
+);
+
+export type BatchGetProductResponseContent = {
+  readonly products: ReadonlyArray<GetProductResult>;
+  readonly errors: ReadonlyArray<BatchGetError>;
+};
+
 export const GetListingResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    locale: Schema_optionalKey(
+  Struct({
+    locale: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern,
         ),
       ),
     ),
     associatedEntities: Schema_Array(ListingAssociatedEntity).check(
-      Schema_isMaxLength(100),
+      isMaxLength(100),
     ),
-    badges: Schema_Array(ListingBadge).check(Schema_isMaxLength(20)),
+    badges: Schema_Array(ListingBadge).check(isMaxLength(20)),
     catalog: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
-    categories: Schema_Array(Category).check(Schema_isMaxLength(30)),
+    categories: Schema_Array(Category).check(isMaxLength(30)),
     fulfillmentOptionSummaries: Schema_Array(FulfillmentOptionSummary).check(
-      Schema_isMaxLength(20),
+      isMaxLength(20),
     ),
     highlights: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_3,
       ),
-    ).check(Schema_isMaxLength(10)),
-    integrationGuide: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(255))),
+    ).check(isMaxLength(10)),
+    integrationGuide: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
     ),
     listingId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     listingName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     logoThumbnailUrl: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
     longDescription: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(32768),
+      isMinLength(1),
+      isMaxCodePoints(32768),
       schemaPattern_3,
     ),
-    pricingModels: Schema_Array(PricingModel).check(Schema_isMaxLength(20)),
-    pricingUnits: Schema_Array(PricingUnit).check(Schema_isMaxLength(20)),
-    promotionalMedia: Schema_Array(PromotionalMedia).check(
-      Schema_isMaxLength(100),
-    ),
+    pricingModels: Schema_Array(PricingModel).check(isMaxLength(20)),
+    pricingUnits: Schema_Array(PricingUnit).check(isMaxLength(20)),
+    promotionalMedia: Schema_Array(PromotionalMedia).check(isMaxLength(100)),
     publisher: SellerInformation,
-    resources: Schema_Array(Resource).check(Schema_isMaxLength(100)),
-    reviewSummary: Schema_optionalKey(optionalRestJsonMember(ReviewSummary)),
-    sellerEngagements: Schema_Array(SellerEngagement).check(
-      Schema_isMaxLength(100),
-    ),
+    resources: Schema_Array(Resource).check(isMaxLength(100)),
+    reviewSummary: optionalKey(optionalRestJsonMember(ReviewSummary)),
+    sellerEngagements: Schema_Array(SellerEngagement).check(isMaxLength(100)),
     shortDescription: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
-    useCases: Schema_Array(UseCaseEntry).check(Schema_isMaxLength(100)),
+    useCases: Schema_Array(UseCaseEntry).check(isMaxLength(100)),
+    purchaseIndicators: Schema_Array(PurchaseIndicator)
+      .annotate({ default: [] })
+      .check(isMaxLength(20)),
   }),
 );
 
@@ -2669,46 +4037,232 @@ export type GetListingResponseContent = {
   readonly sellerEngagements: ReadonlyArray<SellerEngagement>;
   readonly shortDescription: typeof Schema_String.Type;
   readonly useCases: ReadonlyArray<UseCaseEntry>;
+  readonly purchaseIndicators: ReadonlyArray<PurchaseIndicator>;
+};
+
+export const GetOfferResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern,
+        ),
+      ),
+    ),
+    offerId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    catalog: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    offerName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
+    ),
+    expirationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    availableFromTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    sellerOfRecord: SellerInformation,
+    associatedEntities: Schema_Array(OfferAssociatedEntity).check(
+      isMaxLength(100),
+    ),
+    agreementProposalId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_5,
+    ),
+    replacementAgreementId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    amendmentAgreementId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    pricingModel: PricingModel,
+    badges: Schema_Array(PurchaseOptionBadge).check(isMaxLength(20)),
+    sellerComplianceDocuments: optionalKey(
+      optionalRestJsonMember(SellerComplianceDocumentMap),
+    ),
+  }),
+);
+
+export type GetOfferResponseContent = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly offerId: typeof Schema_String.Type;
+  readonly catalog: typeof Schema_String.Type;
+  readonly offerName?: typeof Schema_String.Type;
+  readonly expirationTime?: typeof Schema_Number.Type;
+  readonly availableFromTime?: typeof Schema_Number.Type;
+  readonly sellerOfRecord: SellerInformation;
+  readonly associatedEntities: ReadonlyArray<OfferAssociatedEntity>;
+  readonly agreementProposalId: typeof Schema_String.Type;
+  readonly replacementAgreementId?: typeof Schema_String.Type;
+  readonly amendmentAgreementId?: typeof Schema_String.Type;
+  readonly pricingModel: PricingModel;
+  readonly badges: ReadonlyArray<PurchaseOptionBadge>;
+  readonly sellerComplianceDocuments?: SellerComplianceDocumentMap;
+};
+
+export const GetOfferResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    locale: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern,
+        ),
+      ),
+    ),
+    offerId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    catalog: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_2,
+    ),
+    offerName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(255))),
+    ),
+    expirationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    availableFromTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    sellerOfRecord: SellerInformation,
+    associatedEntities: Schema_Array(OfferAssociatedEntity).check(
+      isMaxLength(100),
+    ),
+    agreementProposalId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_5,
+    ),
+    replacementAgreementId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    amendmentAgreementId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    pricingModel: PricingModel,
+    badges: Schema_Array(PurchaseOptionBadge).check(isMaxLength(20)),
+    sellerComplianceDocuments: optionalKey(
+      optionalRestJsonMember(SellerComplianceDocumentMap),
+    ),
+  }).annotate({ identifier: "GetOfferResult" }),
+);
+
+export type GetOfferResult = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly offerId: typeof Schema_String.Type;
+  readonly catalog: typeof Schema_String.Type;
+  readonly offerName?: typeof Schema_String.Type;
+  readonly expirationTime?: typeof Schema_Number.Type;
+  readonly availableFromTime?: typeof Schema_Number.Type;
+  readonly sellerOfRecord: SellerInformation;
+  readonly associatedEntities: ReadonlyArray<OfferAssociatedEntity>;
+  readonly agreementProposalId: typeof Schema_String.Type;
+  readonly replacementAgreementId?: typeof Schema_String.Type;
+  readonly amendmentAgreementId?: typeof Schema_String.Type;
+  readonly pricingModel: PricingModel;
+  readonly badges: ReadonlyArray<PurchaseOptionBadge>;
+  readonly sellerComplianceDocuments?: SellerComplianceDocumentMap;
 };
 
 export const ListingSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     listingId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     listingName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     publisher: SellerInformation,
     fulfillmentOptionSummaries: Schema_Array(FulfillmentOptionSummary).check(
-      Schema_isMaxLength(20),
+      isMaxLength(20),
     ),
     catalog: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_2,
     ),
     shortDescription: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_3,
     ),
     logoThumbnailUrl: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
-    categories: Schema_Array(Category).check(Schema_isMaxLength(30)),
-    badges: Schema_Array(ListingBadge).check(Schema_isMaxLength(20)),
+    categories: Schema_Array(Category).check(isMaxLength(30)),
+    badges: Schema_Array(ListingBadge).check(isMaxLength(20)),
     reviewSummary: ReviewSummary,
-    pricingModels: Schema_Array(PricingModel).check(Schema_isMaxLength(20)),
-    pricingUnits: Schema_Array(PricingUnit).check(Schema_isMaxLength(20)),
+    pricingModels: Schema_Array(PricingModel).check(isMaxLength(20)),
+    pricingUnits: Schema_Array(PricingUnit).check(isMaxLength(20)),
     associatedEntities: Schema_Array(ListingSummaryAssociatedEntity).check(
-      Schema_isMaxLength(50),
+      isMaxLength(50),
+    ),
+    trustCenterSummary: optionalKey(optionalRestJsonMember(TrustCenterSummary)),
+    caseStudiesSummary: optionalKey(optionalRestJsonMember(CaseStudiesSummary)),
+    useCaseSummary: optionalKey(optionalRestJsonMember(UseCaseSummary)),
+    sellerEngagements: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(SellerEngagement).check(isMaxLength(100)),
+      ),
+    ),
+    paymentProtocols: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(PaymentProtocol).check(isMaxLength(10)),
+      ),
     ),
   }).annotate({ identifier: "ListingSummary" }),
 );
@@ -2727,122 +4281,39 @@ export type ListingSummary = {
   readonly pricingModels: ReadonlyArray<PricingModel>;
   readonly pricingUnits: ReadonlyArray<PricingUnit>;
   readonly associatedEntities: ReadonlyArray<ListingSummaryAssociatedEntity>;
+  readonly trustCenterSummary?: TrustCenterSummary;
+  readonly caseStudiesSummary?: CaseStudiesSummary;
+  readonly useCaseSummary?: UseCaseSummary;
+  readonly sellerEngagements?: ReadonlyArray<SellerEngagement>;
+  readonly paymentProtocols?: ReadonlyArray<PaymentProtocol>;
 };
 
-export const FulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        amazonMachineImageFulfillmentOption:
-          AmazonMachineImageFulfillmentOption,
-      }).annotate({ title: "amazonMachineImageFulfillmentOption" }),
-      Schema_Struct({
-        apiFulfillmentOption: ApiFulfillmentOption,
-      }).annotate({ title: "apiFulfillmentOption" }),
-      Schema_Struct({
-        cloudFormationFulfillmentOption: CloudFormationFulfillmentOption,
-      }).annotate({ title: "cloudFormationFulfillmentOption" }),
-      Schema_Struct({
-        containerFulfillmentOption: ContainerFulfillmentOption,
-      }).annotate({ title: "containerFulfillmentOption" }),
-      Schema_Struct({
-        helmFulfillmentOption: HelmFulfillmentOption,
-      }).annotate({ title: "helmFulfillmentOption" }),
-      Schema_Struct({
-        eksAddOnFulfillmentOption: EksAddOnFulfillmentOption,
-      }).annotate({ title: "eksAddOnFulfillmentOption" }),
-      Schema_Struct({
-        ec2ImageBuilderComponentFulfillmentOption:
-          Ec2ImageBuilderComponentFulfillmentOption,
-      }).annotate({ title: "ec2ImageBuilderComponentFulfillmentOption" }),
-      Schema_Struct({
-        dataExchangeFulfillmentOption: DataExchangeFulfillmentOption,
-      }).annotate({ title: "dataExchangeFulfillmentOption" }),
-      Schema_Struct({
-        professionalServicesFulfillmentOption:
-          ProfessionalServicesFulfillmentOption,
-      }).annotate({ title: "professionalServicesFulfillmentOption" }),
-      Schema_Struct({
-        saasFulfillmentOption: SaasFulfillmentOption,
-      }).annotate({ title: "saasFulfillmentOption" }),
-      Schema_Struct({
-        sageMakerAlgorithmFulfillmentOption:
-          SageMakerAlgorithmFulfillmentOption,
-      }).annotate({ title: "sageMakerAlgorithmFulfillmentOption" }),
-      Schema_Struct({
-        sageMakerModelFulfillmentOption: SageMakerModelFulfillmentOption,
-      }).annotate({ title: "sageMakerModelFulfillmentOption" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "FulfillmentOption" }),
-);
-
-export type FulfillmentOption =
-  | {
-      readonly amazonMachineImageFulfillmentOption: AmazonMachineImageFulfillmentOption;
-    }
-  | {
-      readonly apiFulfillmentOption: ApiFulfillmentOption;
-    }
-  | {
-      readonly cloudFormationFulfillmentOption: CloudFormationFulfillmentOption;
-    }
-  | {
-      readonly containerFulfillmentOption: ContainerFulfillmentOption;
-    }
-  | {
-      readonly helmFulfillmentOption: HelmFulfillmentOption;
-    }
-  | {
-      readonly eksAddOnFulfillmentOption: EksAddOnFulfillmentOption;
-    }
-  | {
-      readonly ec2ImageBuilderComponentFulfillmentOption: Ec2ImageBuilderComponentFulfillmentOption;
-    }
-  | {
-      readonly dataExchangeFulfillmentOption: DataExchangeFulfillmentOption;
-    }
-  | {
-      readonly professionalServicesFulfillmentOption: ProfessionalServicesFulfillmentOption;
-    }
-  | {
-      readonly saasFulfillmentOption: SaasFulfillmentOption;
-    }
-  | {
-      readonly sageMakerAlgorithmFulfillmentOption: SageMakerAlgorithmFulfillmentOption;
-    }
-  | {
-      readonly sageMakerModelFulfillmentOption: SageMakerModelFulfillmentOption;
-    };
-
 export const FixedUpfrontPricingTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     currencyCode: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(3),
-      schemaPattern_10,
+      isMinCodePoints(3),
+      isMaxCodePoints(3),
+      schemaPattern_11,
     ),
-    duration: Schema_optionalKey(
+    duration: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
     price: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
-      schemaPattern_11,
+      isMinLength(1),
+      isMaxCodePoints(4096),
+      schemaPattern_12,
     ),
     grants: Schema_Array(GrantItem),
   }).annotate({ identifier: "FixedUpfrontPricingTerm" }),
@@ -2858,19 +4329,19 @@ export type FixedUpfrontPricingTerm = {
 };
 
 export const FreeTrialPricingTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
-    duration: Schema_optionalKey(
+    duration: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
@@ -2887,7 +4358,7 @@ export type FreeTrialPricingTerm = {
 
 export const ConfigurableUpfrontRateCardItem = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       selector: Selector,
       constraints: Constraints,
       rateCard: Schema_Array(RateCardItem),
@@ -2901,7 +4372,7 @@ export type ConfigurableUpfrontRateCardItem = {
 };
 
 export const UsageBasedRateCardItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     rateCard: Schema_Array(RateCardItem),
   }).annotate({ identifier: "UsageBasedRateCardItem" }),
 );
@@ -2911,46 +4382,44 @@ export type UsageBasedRateCardItem = {
 };
 
 export const RenewalTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
-    maxRenewals: Schema_optionalKey(
+    maxRenewals: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    lockoutPeriod: Schema_optionalKey(
+    lockoutPeriod: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
-    adjustmentDeadline: Schema_optionalKey(
+    adjustmentDeadline: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-          schemaPattern_11,
+          isMinLength(1),
+          isMaxCodePoints(4096),
+          schemaPattern_12,
         ),
       ),
     ),
-    priceIncrease: Schema_optionalKey(optionalRestJsonMember(PriceIncrease)),
-    termTemplates: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(TermTemplate).check(Schema_isMaxLength(10)),
-      ),
+    priceIncrease: optionalKey(optionalRestJsonMember(PriceIncrease)),
+    termTemplates: optionalKey(
+      optionalRestJsonMember(Schema_Array(TermTemplate).check(isMaxLength(10))),
     ),
   }).annotate({ identifier: "RenewalTerm" }),
 );
@@ -2965,19 +4434,85 @@ export type RenewalTerm = {
   readonly termTemplates?: ReadonlyArray<TermTemplate>;
 };
 
+export const DiscountPricingTerm = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
+    ),
+    type: TermType,
+    discounts: Schema_Array(DiscountRule),
+  }).annotate({ identifier: "DiscountPricingTerm" }),
+);
+
+export type DiscountPricingTerm = {
+  readonly id: typeof Schema_String.Type;
+  readonly type: TermType;
+  readonly discounts: ReadonlyArray<DiscountRule>;
+};
+
+export const SpecializationDetail = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        specialization: Specialization,
+      }).annotate({ title: "specialization" }),
+      Struct({
+        specializationCategory: SpecializationCategory,
+      }).annotate({ title: "specializationCategory" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "SpecializationDetail" }),
+);
+
+export type SpecializationDetail =
+  | {
+      readonly specialization: Specialization;
+    }
+  | {
+      readonly specializationCategory: SpecializationCategory;
+    };
+
+export const ApiAccessConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        registrationWithSeller: ApiRegistrationWithSellerConfiguration,
+      }).annotate({ title: "registrationWithSeller" }),
+      Struct({
+        agenticCommerce: ApiAgenticCommerceConfiguration,
+      }).annotate({ title: "agenticCommerce" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ApiAccessConfiguration" }),
+);
+
+export type ApiAccessConfiguration =
+  | {
+      readonly registrationWithSeller: ApiRegistrationWithSellerConfiguration;
+    }
+  | {
+      readonly agenticCommerce: ApiAgenticCommerceConfiguration;
+    };
+
 export const ListPurchaseOptionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      purchaseOptions: Schema_optionalKey(
+    Struct({
+      purchaseOptions: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(PurchaseOptionSummary).check(Schema_isMaxLength(100)),
+          Schema_Array(PurchaseOptionSummary).check(isMaxLength(100)),
         ),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(8192),
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
             schemaPattern_6,
           ),
         ),
@@ -2990,21 +4525,34 @@ export type ListPurchaseOptionsResponseContent = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
+export const BatchGetOfferResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      offers: Schema_Array(GetOfferResult).check(isMaxLength(25)),
+      errors: Schema_Array(BatchGetError).check(isMaxLength(25)),
+    }),
+);
+
+export type BatchGetOfferResponseContent = {
+  readonly offers: ReadonlyArray<GetOfferResult>;
+  readonly errors: ReadonlyArray<BatchGetError>;
+};
+
 export const SearchListingsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       totalResults: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
       listingSummaries: Schema_Array(ListingSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(8192),
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
             schemaPattern_6,
           ),
         ),
@@ -3018,52 +4566,21 @@ export type SearchListingsResponseContent = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
-export const ListFulfillmentOptionsResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      locale: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-            schemaPattern,
-          ),
-        ),
-      ),
-      fulfillmentOptions: Schema_Array(FulfillmentOption),
-      nextToken: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(8192),
-            schemaPattern_6,
-          ),
-        ),
-      ),
-    }),
-  );
-
-export type ListFulfillmentOptionsResponseContent = {
-  readonly locale?: typeof Schema_String.Type;
-  readonly fulfillmentOptions: ReadonlyArray<FulfillmentOption>;
-  readonly nextToken?: typeof Schema_String.Type;
-};
-
 export const ConfigurableUpfrontPricingTerm = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-        schemaPattern_9,
+        isMinLength(1),
+        isMaxCodePoints(256),
+        schemaPattern_10,
       ),
       type: TermType,
       currencyCode: Schema_String.check(
-        Schema_isMinCodePoints(3),
-        Schema_isMaxCodePoints(3),
-        schemaPattern_10,
+        isMinCodePoints(3),
+        isMaxCodePoints(3),
+        schemaPattern_11,
       ),
-      rateCards: Schema_optionalKey(
+      rateCards: optionalKey(
         optionalRestJsonMember(Schema_Array(ConfigurableUpfrontRateCardItem)),
       ),
     }).annotate({ identifier: "ConfigurableUpfrontPricingTerm" }),
@@ -3077,17 +4594,17 @@ export type ConfigurableUpfrontPricingTerm = {
 };
 
 export const UsageBasedPricingTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_10,
     ),
     type: TermType,
     currencyCode: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(3),
-      schemaPattern_10,
+      isMinCodePoints(3),
+      isMaxCodePoints(3),
+      schemaPattern_11,
     ),
     rateCards: Schema_Array(UsageBasedRateCardItem),
   }).annotate({ identifier: "UsageBasedPricingTerm" }),
@@ -3100,48 +4617,180 @@ export type UsageBasedPricingTerm = {
   readonly rateCards: ReadonlyArray<UsageBasedRateCardItem>;
 };
 
-export const OfferTerm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+export const PrincipalOfferTerm = /* @__PURE__ */ initializeSchema(() =>
+  Union(
     [
-      Schema_Struct({
-        byolPricingTerm: ByolPricingTerm,
-      }).annotate({ title: "byolPricingTerm" }),
-      Schema_Struct({
-        configurableUpfrontPricingTerm: ConfigurableUpfrontPricingTerm,
-      }).annotate({ title: "configurableUpfrontPricingTerm" }),
-      Schema_Struct({
-        fixedUpfrontPricingTerm: FixedUpfrontPricingTerm,
-      }).annotate({ title: "fixedUpfrontPricingTerm" }),
-      Schema_Struct({
-        freeTrialPricingTerm: FreeTrialPricingTerm,
-      }).annotate({ title: "freeTrialPricingTerm" }),
-      Schema_Struct({
-        legalTerm: LegalTerm,
-      }).annotate({ title: "legalTerm" }),
-      Schema_Struct({
-        paymentScheduleTerm: PaymentScheduleTerm,
-      }).annotate({ title: "paymentScheduleTerm" }),
-      Schema_Struct({
-        recurringPaymentTerm: RecurringPaymentTerm,
-      }).annotate({ title: "recurringPaymentTerm" }),
-      Schema_Struct({
-        renewalTerm: RenewalTerm,
-      }).annotate({ title: "renewalTerm" }),
-      Schema_Struct({
-        supportTerm: SupportTerm,
-      }).annotate({ title: "supportTerm" }),
-      Schema_Struct({
-        usageBasedPricingTerm: UsageBasedPricingTerm,
-      }).annotate({ title: "usageBasedPricingTerm" }),
-      Schema_Struct({
+      Struct({
+        discountPricingTerm: DiscountPricingTerm,
+      }).annotate({ title: "discountPricingTerm" }),
+      Struct({
         validityTerm: ValidityTerm,
       }).annotate({ title: "validityTerm" }),
-      Schema_Struct({
+      Struct({
+        legalTerm: LegalTerm,
+      }).annotate({ title: "legalTerm" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "PrincipalOfferTerm" }),
+);
+
+export type PrincipalOfferTerm =
+  | {
+      readonly discountPricingTerm: DiscountPricingTerm;
+    }
+  | {
+      readonly validityTerm: ValidityTerm;
+    }
+  | {
+      readonly legalTerm: LegalTerm;
+    };
+
+export const ListingAttributeResults = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        caseStudy: CaseStudy,
+      }).annotate({ title: "caseStudy" }),
+      Struct({
+        specializationDetail: SpecializationDetail,
+      }).annotate({ title: "specializationDetail" }),
+      Struct({
+        trustCenterSource: TrustCenterSource,
+      }).annotate({ title: "trustCenterSource" }),
+      Struct({
+        trustCenterCertification: TrustCenterCertificationAttribute,
+      }).annotate({ title: "trustCenterCertification" }),
+      Struct({
+        trustCenterDocument: TrustCenterDocumentAttribute,
+      }).annotate({ title: "trustCenterDocument" }),
+      Struct({
+        trustCenterControl: TrustCenterControl,
+      }).annotate({ title: "trustCenterControl" }),
+      Struct({
+        trustCenterFaq: TrustCenterFaqAttribute,
+      }).annotate({ title: "trustCenterFaq" }),
+      Struct({
+        trustCenterUpdate: TrustCenterUpdateAttribute,
+      }).annotate({ title: "trustCenterUpdate" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ListingAttributeResults" }),
+);
+
+export type ListingAttributeResults =
+  | {
+      readonly caseStudy: CaseStudy;
+    }
+  | {
+      readonly specializationDetail: SpecializationDetail;
+    }
+  | {
+      readonly trustCenterSource: TrustCenterSource;
+    }
+  | {
+      readonly trustCenterCertification: TrustCenterCertificationAttribute;
+    }
+  | {
+      readonly trustCenterDocument: TrustCenterDocumentAttribute;
+    }
+  | {
+      readonly trustCenterControl: TrustCenterControl;
+    }
+  | {
+      readonly trustCenterFaq: TrustCenterFaqAttribute;
+    }
+  | {
+      readonly trustCenterUpdate: TrustCenterUpdateAttribute;
+    };
+
+export const ApiFulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    fulfillmentOptionId: Schema_String,
+    fulfillmentOptionType: FulfillmentOptionType,
+    fulfillmentOptionDisplayName: Schema_String,
+    usageInstructions: optionalKey(optionalRestJsonMember(Schema_String)),
+    awsSupportedServices: Schema_Array(AwsSupportedService),
+    availableFromTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    apiType: optionalKey(optionalRestJsonMember(ApiType)),
+    quickLaunch: optionalKey(optionalRestJsonMember(ApiQuickLaunchStatus)),
+    endpoints: Schema_Array(ApiEndpoint)
+      .annotate({ default: [] })
+      .check(isMaxLength(10)),
+    accessModels: Schema_Array(ApiAccessConfiguration)
+      .annotate({ default: [] })
+      .check(
+        isMaxLength(5),
+        isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+  }).annotate({ identifier: "ApiFulfillmentOption" }),
+);
+
+export type ApiFulfillmentOption = {
+  readonly fulfillmentOptionId: typeof Schema_String.Type;
+  readonly fulfillmentOptionType: FulfillmentOptionType;
+  readonly fulfillmentOptionDisplayName: typeof Schema_String.Type;
+  readonly usageInstructions?: typeof Schema_String.Type;
+  readonly awsSupportedServices: ReadonlyArray<AwsSupportedService>;
+  readonly availableFromTime?: typeof Schema_Number.Type;
+  readonly apiType?: ApiType;
+  readonly quickLaunch?: ApiQuickLaunchStatus;
+  readonly endpoints: ReadonlyArray<ApiEndpoint>;
+  readonly accessModels: ReadonlyArray<ApiAccessConfiguration>;
+};
+
+export const OfferTerm = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        byolPricingTerm: ByolPricingTerm,
+      }).annotate({ title: "byolPricingTerm" }),
+      Struct({
+        configurableUpfrontPricingTerm: ConfigurableUpfrontPricingTerm,
+      }).annotate({ title: "configurableUpfrontPricingTerm" }),
+      Struct({
+        fixedUpfrontPricingTerm: FixedUpfrontPricingTerm,
+      }).annotate({ title: "fixedUpfrontPricingTerm" }),
+      Struct({
+        freeTrialPricingTerm: FreeTrialPricingTerm,
+      }).annotate({ title: "freeTrialPricingTerm" }),
+      Struct({
+        legalTerm: LegalTerm,
+      }).annotate({ title: "legalTerm" }),
+      Struct({
+        paymentScheduleTerm: PaymentScheduleTerm,
+      }).annotate({ title: "paymentScheduleTerm" }),
+      Struct({
+        recurringPaymentTerm: RecurringPaymentTerm,
+      }).annotate({ title: "recurringPaymentTerm" }),
+      Struct({
+        renewalTerm: RenewalTerm,
+      }).annotate({ title: "renewalTerm" }),
+      Struct({
+        supportTerm: SupportTerm,
+      }).annotate({ title: "supportTerm" }),
+      Struct({
+        usageBasedPricingTerm: UsageBasedPricingTerm,
+      }).annotate({ title: "usageBasedPricingTerm" }),
+      Struct({
+        validityTerm: ValidityTerm,
+      }).annotate({ title: "validityTerm" }),
+      Struct({
         variablePaymentTerm: VariablePaymentTerm,
       }).annotate({ title: "variablePaymentTerm" }),
-      Schema_Struct({
+      Struct({
         netPaymentTerm: NetPaymentTerm,
       }).annotate({ title: "netPaymentTerm" }),
+      Struct({
+        commitmentTerm: CommitmentTerm,
+      }).annotate({ title: "commitmentTerm" }),
     ],
     {
       mode: "oneOf",
@@ -3188,26 +4837,203 @@ export type OfferTerm =
     }
   | {
       readonly netPaymentTerm: NetPaymentTerm;
+    }
+  | {
+      readonly commitmentTerm: CommitmentTerm;
+    };
+
+export const GetPrincipalOfferTermsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      locale: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern,
+          ),
+        ),
+      ),
+      terms: Schema_Array(PrincipalOfferTerm),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
+            schemaPattern_6,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type GetPrincipalOfferTermsResponseContent = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly terms: ReadonlyArray<PrincipalOfferTerm>;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
+export const ListListingAttributesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      locale: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern,
+          ),
+        ),
+      ),
+      listingAttributes: Schema_Array(ListingAttributeResults),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
+            schemaPattern_6,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type ListListingAttributesResponseContent = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly listingAttributes: ReadonlyArray<ListingAttributeResults>;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
+export const FulfillmentOption = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        amazonMachineImageFulfillmentOption:
+          AmazonMachineImageFulfillmentOption,
+      }).annotate({ title: "amazonMachineImageFulfillmentOption" }),
+      Struct({
+        apiFulfillmentOption: ApiFulfillmentOption,
+      }).annotate({ title: "apiFulfillmentOption" }),
+      Struct({
+        cloudFormationFulfillmentOption: CloudFormationFulfillmentOption,
+      }).annotate({ title: "cloudFormationFulfillmentOption" }),
+      Struct({
+        containerFulfillmentOption: ContainerFulfillmentOption,
+      }).annotate({ title: "containerFulfillmentOption" }),
+      Struct({
+        helmFulfillmentOption: HelmFulfillmentOption,
+      }).annotate({ title: "helmFulfillmentOption" }),
+      Struct({
+        eksAddOnFulfillmentOption: EksAddOnFulfillmentOption,
+      }).annotate({ title: "eksAddOnFulfillmentOption" }),
+      Struct({
+        ec2ImageBuilderComponentFulfillmentOption:
+          Ec2ImageBuilderComponentFulfillmentOption,
+      }).annotate({ title: "ec2ImageBuilderComponentFulfillmentOption" }),
+      Struct({
+        dataExchangeFulfillmentOption: DataExchangeFulfillmentOption,
+      }).annotate({ title: "dataExchangeFulfillmentOption" }),
+      Struct({
+        professionalServicesFulfillmentOption:
+          ProfessionalServicesFulfillmentOption,
+      }).annotate({ title: "professionalServicesFulfillmentOption" }),
+      Struct({
+        saasFulfillmentOption: SaasFulfillmentOption,
+      }).annotate({ title: "saasFulfillmentOption" }),
+      Struct({
+        sageMakerAlgorithmFulfillmentOption:
+          SageMakerAlgorithmFulfillmentOption,
+      }).annotate({ title: "sageMakerAlgorithmFulfillmentOption" }),
+      Struct({
+        sageMakerModelFulfillmentOption: SageMakerModelFulfillmentOption,
+      }).annotate({ title: "sageMakerModelFulfillmentOption" }),
+      Struct({
+        rtbModuleFulfillmentOption: RtbModuleFulfillmentOption,
+      }).annotate({ title: "rtbModuleFulfillmentOption" }),
+      Struct({
+        ecrPublicFulfillmentOption: EcrPublicFulfillmentOption,
+      }).annotate({ title: "ecrPublicFulfillmentOption" }),
+      Struct({
+        dataAsAServiceFulfillmentOption: DataAsAServiceFulfillmentOption,
+      }).annotate({ title: "dataAsAServiceFulfillmentOption" }),
+      Struct({
+        awsVpcSseConnectFulfillmentOption: AwsVpcSseConnectFulfillmentOption,
+      }).annotate({ title: "awsVpcSseConnectFulfillmentOption" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "FulfillmentOption" }),
+);
+
+export type FulfillmentOption =
+  | {
+      readonly amazonMachineImageFulfillmentOption: AmazonMachineImageFulfillmentOption;
+    }
+  | {
+      readonly apiFulfillmentOption: ApiFulfillmentOption;
+    }
+  | {
+      readonly cloudFormationFulfillmentOption: CloudFormationFulfillmentOption;
+    }
+  | {
+      readonly containerFulfillmentOption: ContainerFulfillmentOption;
+    }
+  | {
+      readonly helmFulfillmentOption: HelmFulfillmentOption;
+    }
+  | {
+      readonly eksAddOnFulfillmentOption: EksAddOnFulfillmentOption;
+    }
+  | {
+      readonly ec2ImageBuilderComponentFulfillmentOption: Ec2ImageBuilderComponentFulfillmentOption;
+    }
+  | {
+      readonly dataExchangeFulfillmentOption: DataExchangeFulfillmentOption;
+    }
+  | {
+      readonly professionalServicesFulfillmentOption: ProfessionalServicesFulfillmentOption;
+    }
+  | {
+      readonly saasFulfillmentOption: SaasFulfillmentOption;
+    }
+  | {
+      readonly sageMakerAlgorithmFulfillmentOption: SageMakerAlgorithmFulfillmentOption;
+    }
+  | {
+      readonly sageMakerModelFulfillmentOption: SageMakerModelFulfillmentOption;
+    }
+  | {
+      readonly rtbModuleFulfillmentOption: RtbModuleFulfillmentOption;
+    }
+  | {
+      readonly ecrPublicFulfillmentOption: EcrPublicFulfillmentOption;
+    }
+  | {
+      readonly dataAsAServiceFulfillmentOption: DataAsAServiceFulfillmentOption;
+    }
+  | {
+      readonly awsVpcSseConnectFulfillmentOption: AwsVpcSseConnectFulfillmentOption;
     };
 
 export const GetOfferTermsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      locale: Schema_optionalKey(
+    Struct({
+      locale: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern,
           ),
         ),
       ),
       offerTerms: Schema_Array(OfferTerm),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(8192),
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
             schemaPattern_6,
           ),
         ),
@@ -3218,5 +5044,36 @@ export const GetOfferTermsResponseContent = /* @__PURE__ */ initializeSchema(
 export type GetOfferTermsResponseContent = {
   readonly locale?: typeof Schema_String.Type;
   readonly offerTerms: ReadonlyArray<OfferTerm>;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
+export const ListFulfillmentOptionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      locale: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern,
+          ),
+        ),
+      ),
+      fulfillmentOptions: Schema_Array(FulfillmentOption),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(8192),
+            schemaPattern_6,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type ListFulfillmentOptionsResponseContent = {
+  readonly locale?: typeof Schema_String.Type;
+  readonly fulfillmentOptions: ReadonlyArray<FulfillmentOption>;
   readonly nextToken?: typeof Schema_String.Type;
 };

@@ -2,8 +2,8 @@
   "serviceName": "Route53",
   "smithy": {
     "specification": "refs/aws-api-models/models/route-53/service/2013-04-01/route-53-2013-04-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "ecd97d60ded217f7e7e7b5eb7835027b7b426204bfae30c1340f4f55062afcf6",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "354b49922043bdb932419f520f4207939176ed5839f0133c1f15ac05316736b7",
     "serviceId": "com.amazonaws.route53#AWSDnsV20130401",
     "corrections": [
       {
@@ -85,10 +85,10 @@
           "traits"
         ],
         "expected": {
-          "smithy.api#documentation": "<p>A complex type that contains a list of the tags that you want to add to the specified\n\t\t\thealth check or hosted zone and/or the tags that you want to edit <code>Value</code>\n\t\t\tfor.</p>\n         <p>You can add a maximum of 10 tags to a health check or a hosted zone.</p>"
+          "smithy.api#documentation": "<p>A complex type that contains a list of the tags that you want to add to the specified\n\t\t\thealth check, health check source, or hosted zone and/or the tags that you want to edit <code>Value</code>\n\t\t\tfor.</p>\n         <p>You can add a maximum of 10 tags to a health check, a health check source, or a hosted zone.</p>"
         },
         "value": {
-          "smithy.api#documentation": "<p>A complex type that contains a list of the tags that you want to add to the specified\n\t\t\thealth check or hosted zone and/or the tags that you want to edit <code>Value</code>\n\t\t\tfor.</p>\n         <p>You can add a maximum of 10 tags to a health check or a hosted zone.</p>",
+          "smithy.api#documentation": "<p>A complex type that contains a list of the tags that you want to add to the specified\n\t\t\thealth check, health check source, or hosted zone and/or the tags that you want to edit <code>Value</code>\n\t\t\tfor.</p>\n         <p>You can add a maximum of 10 tags to a health check, a health check source, or a hosted zone.</p>",
           "smithy.api#length": { "min": 1, "max": 10 }
         },
         "reason": "Preserve the existing one-to-ten item constraint on AddTags after the shared response list allows empty observations."

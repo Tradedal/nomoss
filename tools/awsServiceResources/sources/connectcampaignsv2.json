@@ -2,8 +2,8 @@
   "serviceName": "ConnectCampaignsV2",
   "smithy": {
     "specification": "refs/aws-api-models/models/connectcampaignsv2/service/2024-04-23/connectcampaignsv2-2024-04-23.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "b9d288d8d474225a86b7558633a1da7cf27890a76b29168d4fc0495beefbaddd",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "2d4c577ba07dde3ad171573a1cd4f68b2c7b18cc1cab4d60de0775d6ed8a17bc",
     "serviceId": "com.amazonaws.connectcampaignsv2#AmazonConnectCampaignServiceV2",
     "corrections": [
       {

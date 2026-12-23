@@ -3,95 +3,95 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  CancelJobRequest as Schemas_CancelJobRequest,
-  CancelJobsRequest as Schemas_CancelJobsRequest,
-  CancelJobsResponseContent as Schemas_CancelJobsResponseContent,
-  ClientException as Schemas_ClientException,
-  CreateComputeEnvironmentRequest as Schemas_CreateComputeEnvironmentRequest,
-  CreateComputeEnvironmentResponseContent as Schemas_CreateComputeEnvironmentResponseContent,
-  CreateConsumableResourceRequest as Schemas_CreateConsumableResourceRequest,
-  CreateConsumableResourceResponseContent as Schemas_CreateConsumableResourceResponseContent,
-  CreateJobQueueRequest as Schemas_CreateJobQueueRequest,
-  CreateJobQueueResponseContent as Schemas_CreateJobQueueResponseContent,
-  CreateQuotaShareRequest as Schemas_CreateQuotaShareRequest,
-  CreateQuotaShareResponseContent as Schemas_CreateQuotaShareResponseContent,
-  CreateSchedulingPolicyRequest as Schemas_CreateSchedulingPolicyRequest,
-  CreateSchedulingPolicyResponseContent as Schemas_CreateSchedulingPolicyResponseContent,
-  CreateServiceEnvironmentRequest as Schemas_CreateServiceEnvironmentRequest,
-  CreateServiceEnvironmentResponseContent as Schemas_CreateServiceEnvironmentResponseContent,
-  DeleteComputeEnvironmentRequest as Schemas_DeleteComputeEnvironmentRequest,
-  DeleteConsumableResourceRequest as Schemas_DeleteConsumableResourceRequest,
-  DeleteJobQueueRequest as Schemas_DeleteJobQueueRequest,
-  DeleteQuotaShareRequest as Schemas_DeleteQuotaShareRequest,
-  DeleteSchedulingPolicyRequest as Schemas_DeleteSchedulingPolicyRequest,
-  DeleteServiceEnvironmentRequest as Schemas_DeleteServiceEnvironmentRequest,
-  DeregisterJobDefinitionRequest as Schemas_DeregisterJobDefinitionRequest,
-  DescribeComputeEnvironmentsRequest as Schemas_DescribeComputeEnvironmentsRequest,
-  DescribeComputeEnvironmentsResponseContent as Schemas_DescribeComputeEnvironmentsResponseContent,
-  DescribeConsumableResourceRequest as Schemas_DescribeConsumableResourceRequest,
-  DescribeConsumableResourceResponseContent as Schemas_DescribeConsumableResourceResponseContent,
-  DescribeJobDefinitionsRequest as Schemas_DescribeJobDefinitionsRequest,
-  DescribeJobDefinitionsResponseContent as Schemas_DescribeJobDefinitionsResponseContent,
-  DescribeJobQueuesRequest as Schemas_DescribeJobQueuesRequest,
-  DescribeJobQueuesResponseContent as Schemas_DescribeJobQueuesResponseContent,
-  DescribeJobsRequest as Schemas_DescribeJobsRequest,
-  DescribeJobsResponseContent as Schemas_DescribeJobsResponseContent,
-  DescribeQuotaShareRequest as Schemas_DescribeQuotaShareRequest,
-  DescribeQuotaShareResponseContent as Schemas_DescribeQuotaShareResponseContent,
-  DescribeSchedulingPoliciesRequest as Schemas_DescribeSchedulingPoliciesRequest,
-  DescribeSchedulingPoliciesResponseContent as Schemas_DescribeSchedulingPoliciesResponseContent,
-  DescribeServiceEnvironmentsRequest as Schemas_DescribeServiceEnvironmentsRequest,
-  DescribeServiceEnvironmentsResponseContent as Schemas_DescribeServiceEnvironmentsResponseContent,
-  DescribeServiceJobRequest as Schemas_DescribeServiceJobRequest,
-  DescribeServiceJobResponseContent as Schemas_DescribeServiceJobResponseContent,
-  GetJobQueueSnapshotRequest as Schemas_GetJobQueueSnapshotRequest,
-  GetJobQueueSnapshotResponseContent as Schemas_GetJobQueueSnapshotResponseContent,
-  ListConsumableResourcesRequest as Schemas_ListConsumableResourcesRequest,
-  ListConsumableResourcesResponseContent as Schemas_ListConsumableResourcesResponseContent,
-  ListJobsByConsumableResourceRequest as Schemas_ListJobsByConsumableResourceRequest,
-  ListJobsByConsumableResourceResponseContent as Schemas_ListJobsByConsumableResourceResponseContent,
-  ListJobsRequest as Schemas_ListJobsRequest,
-  ListJobsResponseContent as Schemas_ListJobsResponseContent,
-  ListQuotaSharesRequest as Schemas_ListQuotaSharesRequest,
-  ListQuotaSharesResponseContent as Schemas_ListQuotaSharesResponseContent,
-  ListSchedulingPoliciesRequest as Schemas_ListSchedulingPoliciesRequest,
-  ListSchedulingPoliciesResponseContent as Schemas_ListSchedulingPoliciesResponseContent,
-  ListServiceJobsRequest as Schemas_ListServiceJobsRequest,
-  ListServiceJobsResponseContent as Schemas_ListServiceJobsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  RegisterJobDefinitionRequest as Schemas_RegisterJobDefinitionRequest,
-  RegisterJobDefinitionResponseContent as Schemas_RegisterJobDefinitionResponseContent,
-  ServerException as Schemas_ServerException,
-  SubmitJobRequest as Schemas_SubmitJobRequest,
-  SubmitJobResponseContent as Schemas_SubmitJobResponseContent,
-  SubmitServiceJobRequest as Schemas_SubmitServiceJobRequest,
-  SubmitServiceJobResponseContent as Schemas_SubmitServiceJobResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TerminateJobRequest as Schemas_TerminateJobRequest,
-  TerminateJobsRequest as Schemas_TerminateJobsRequest,
-  TerminateJobsResponseContent as Schemas_TerminateJobsResponseContent,
-  TerminateServiceJobRequest as Schemas_TerminateServiceJobRequest,
-  TerminateServiceJobsRequest as Schemas_TerminateServiceJobsRequest,
-  TerminateServiceJobsResponseContent as Schemas_TerminateServiceJobsResponseContent,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateComputeEnvironmentRequest as Schemas_UpdateComputeEnvironmentRequest,
-  UpdateComputeEnvironmentResponseContent as Schemas_UpdateComputeEnvironmentResponseContent,
-  UpdateConsumableResourceRequest as Schemas_UpdateConsumableResourceRequest,
-  UpdateConsumableResourceResponseContent as Schemas_UpdateConsumableResourceResponseContent,
-  UpdateJobQueueRequest as Schemas_UpdateJobQueueRequest,
-  UpdateJobQueueResponseContent as Schemas_UpdateJobQueueResponseContent,
-  UpdateQuotaShareRequest as Schemas_UpdateQuotaShareRequest,
-  UpdateQuotaShareResponseContent as Schemas_UpdateQuotaShareResponseContent,
-  UpdateSchedulingPolicyRequest as Schemas_UpdateSchedulingPolicyRequest,
-  UpdateServiceEnvironmentRequest as Schemas_UpdateServiceEnvironmentRequest,
-  UpdateServiceEnvironmentResponseContent as Schemas_UpdateServiceEnvironmentResponseContent,
-  UpdateServiceJobRequest as Schemas_UpdateServiceJobRequest,
-  UpdateServiceJobResponseContent as Schemas_UpdateServiceJobResponseContent,
+  CancelJobRequest,
+  CancelJobsRequest,
+  CancelJobsResponseContent,
+  ClientException,
+  CreateComputeEnvironmentRequest,
+  CreateComputeEnvironmentResponseContent,
+  CreateConsumableResourceRequest,
+  CreateConsumableResourceResponseContent,
+  CreateJobQueueRequest,
+  CreateJobQueueResponseContent,
+  CreateQuotaShareRequest,
+  CreateQuotaShareResponseContent,
+  CreateSchedulingPolicyRequest,
+  CreateSchedulingPolicyResponseContent,
+  CreateServiceEnvironmentRequest,
+  CreateServiceEnvironmentResponseContent,
+  DeleteComputeEnvironmentRequest,
+  DeleteConsumableResourceRequest,
+  DeleteJobQueueRequest,
+  DeleteQuotaShareRequest,
+  DeleteSchedulingPolicyRequest,
+  DeleteServiceEnvironmentRequest,
+  DeregisterJobDefinitionRequest,
+  DescribeComputeEnvironmentsRequest,
+  DescribeComputeEnvironmentsResponseContent,
+  DescribeConsumableResourceRequest,
+  DescribeConsumableResourceResponseContent,
+  DescribeJobDefinitionsRequest,
+  DescribeJobDefinitionsResponseContent,
+  DescribeJobQueuesRequest,
+  DescribeJobQueuesResponseContent,
+  DescribeJobsRequest,
+  DescribeJobsResponseContent,
+  DescribeQuotaShareRequest,
+  DescribeQuotaShareResponseContent,
+  DescribeSchedulingPoliciesRequest,
+  DescribeSchedulingPoliciesResponseContent,
+  DescribeServiceEnvironmentsRequest,
+  DescribeServiceEnvironmentsResponseContent,
+  DescribeServiceJobRequest,
+  DescribeServiceJobResponseContent,
+  GetJobQueueSnapshotRequest,
+  GetJobQueueSnapshotResponseContent,
+  ListConsumableResourcesRequest,
+  ListConsumableResourcesResponseContent,
+  ListJobsByConsumableResourceRequest,
+  ListJobsByConsumableResourceResponseContent,
+  ListJobsRequest,
+  ListJobsResponseContent,
+  ListQuotaSharesRequest,
+  ListQuotaSharesResponseContent,
+  ListSchedulingPoliciesRequest,
+  ListSchedulingPoliciesResponseContent,
+  ListServiceJobsRequest,
+  ListServiceJobsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  RegisterJobDefinitionRequest,
+  RegisterJobDefinitionResponseContent,
+  ServerException,
+  SubmitJobRequest,
+  SubmitJobResponseContent,
+  SubmitServiceJobRequest,
+  SubmitServiceJobResponseContent,
+  TagResourceRequest,
+  TerminateJobRequest,
+  TerminateJobsRequest,
+  TerminateJobsResponseContent,
+  TerminateServiceJobRequest,
+  TerminateServiceJobsRequest,
+  TerminateServiceJobsResponseContent,
+  UntagResourceRequest,
+  UpdateComputeEnvironmentRequest,
+  UpdateComputeEnvironmentResponseContent,
+  UpdateConsumableResourceRequest,
+  UpdateConsumableResourceResponseContent,
+  UpdateJobQueueRequest,
+  UpdateJobQueueResponseContent,
+  UpdateQuotaShareRequest,
+  UpdateQuotaShareResponseContent,
+  UpdateSchedulingPolicyRequest,
+  UpdateServiceEnvironmentRequest,
+  UpdateServiceEnvironmentResponseContent,
+  UpdateServiceJobRequest,
+  UpdateServiceJobResponseContent,
 } from "./schemas.js";
 
 export const batchService: AwsServiceDefinition = {
@@ -228,13 +228,13 @@ export const batchService: AwsServiceDefinition = {
 const batchErrorClientException = {
   name: "ClientException",
   retryable: null,
-  schema: Schemas_ClientException,
+  schema: ClientException,
 };
 
 const batchErrorServerException = {
   name: "ServerException",
   retryable: null,
-  schema: Schemas_ServerException,
+  schema: ServerException,
 };
 
 const cancelJobOperation = () =>
@@ -246,12 +246,10 @@ const cancelJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CancelJobRequest.mapFields(
-        FxStruct_pick(["jobId", "reason"]),
-      ),
+      payload: CancelJobRequest.mapFields(pick(["jobId", "reason"])),
     },
-    input: Schemas_CancelJobRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CancelJobRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -264,12 +262,10 @@ const cancelJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CancelJobsRequest.mapFields(
-        FxStruct_pick(["reason", "jobs"]),
-      ),
+      payload: CancelJobsRequest.mapFields(pick(["reason", "jobs"])),
     },
-    input: Schemas_CancelJobsRequest,
-    output: Schemas_CancelJobsResponseContent,
+    input: CancelJobsRequest,
+    output: CancelJobsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -282,8 +278,8 @@ const createComputeEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateComputeEnvironmentRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateComputeEnvironmentRequest.mapFields(
+        pick([
           "ecsSettings",
           "serviceRole",
           "unmanagedvCpus",
@@ -297,8 +293,8 @@ const createComputeEnvironmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateComputeEnvironmentRequest,
-    output: Schemas_CreateComputeEnvironmentResponseContent,
+    input: CreateComputeEnvironmentRequest,
+    output: CreateComputeEnvironmentResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -311,8 +307,8 @@ const createConsumableResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConsumableResourceRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConsumableResourceRequest.mapFields(
+        pick([
           "totalQuantity",
           "consumableResourceName",
           "resourceType",
@@ -320,8 +316,8 @@ const createConsumableResourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConsumableResourceRequest,
-    output: Schemas_CreateConsumableResourceResponseContent,
+    input: CreateConsumableResourceRequest,
+    output: CreateConsumableResourceResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -334,8 +330,8 @@ const createJobQueueOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateJobQueueRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateJobQueueRequest.mapFields(
+        pick([
           "computeEnvironmentOrder",
           "jobStateTimeLimitActions",
           "jobQueueType",
@@ -348,8 +344,8 @@ const createJobQueueOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateJobQueueRequest,
-    output: Schemas_CreateJobQueueResponseContent,
+    input: CreateJobQueueRequest,
+    output: CreateJobQueueResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -362,8 +358,8 @@ const createQuotaShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateQuotaShareRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateQuotaShareRequest.mapFields(
+        pick([
           "jobQueue",
           "quotaShareName",
           "capacityLimits",
@@ -374,8 +370,8 @@ const createQuotaShareOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateQuotaShareRequest,
-    output: Schemas_CreateQuotaShareResponseContent,
+    input: CreateQuotaShareRequest,
+    output: CreateQuotaShareResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -388,12 +384,12 @@ const createSchedulingPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateSchedulingPolicyRequest.mapFields(
-        FxStruct_pick(["fairsharePolicy", "quotaSharePolicy", "name", "tags"]),
+      payload: CreateSchedulingPolicyRequest.mapFields(
+        pick(["fairsharePolicy", "quotaSharePolicy", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateSchedulingPolicyRequest,
-    output: Schemas_CreateSchedulingPolicyResponseContent,
+    input: CreateSchedulingPolicyRequest,
+    output: CreateSchedulingPolicyResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -406,8 +402,8 @@ const createServiceEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateServiceEnvironmentRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateServiceEnvironmentRequest.mapFields(
+        pick([
           "serviceEnvironmentType",
           "capacityLimits",
           "state",
@@ -416,8 +412,8 @@ const createServiceEnvironmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateServiceEnvironmentRequest,
-    output: Schemas_CreateServiceEnvironmentResponseContent,
+    input: CreateServiceEnvironmentRequest,
+    output: CreateServiceEnvironmentResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -430,12 +426,12 @@ const deleteComputeEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteComputeEnvironmentRequest.mapFields(
-        FxStruct_pick(["computeEnvironment"]),
+      payload: DeleteComputeEnvironmentRequest.mapFields(
+        pick(["computeEnvironment"]),
       ),
     },
-    input: Schemas_DeleteComputeEnvironmentRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteComputeEnvironmentRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -448,12 +444,12 @@ const deleteConsumableResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteConsumableResourceRequest.mapFields(
-        FxStruct_pick(["consumableResource"]),
+      payload: DeleteConsumableResourceRequest.mapFields(
+        pick(["consumableResource"]),
       ),
     },
-    input: Schemas_DeleteConsumableResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteConsumableResourceRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -466,12 +462,10 @@ const deleteJobQueueOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteJobQueueRequest.mapFields(
-        FxStruct_pick(["jobQueue"]),
-      ),
+      payload: DeleteJobQueueRequest.mapFields(pick(["jobQueue"])),
     },
-    input: Schemas_DeleteJobQueueRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteJobQueueRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -484,12 +478,10 @@ const deleteQuotaShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteQuotaShareRequest.mapFields(
-        FxStruct_pick(["quotaShareArn"]),
-      ),
+      payload: DeleteQuotaShareRequest.mapFields(pick(["quotaShareArn"])),
     },
-    input: Schemas_DeleteQuotaShareRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteQuotaShareRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -502,12 +494,10 @@ const deleteSchedulingPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteSchedulingPolicyRequest.mapFields(
-        FxStruct_pick(["arn"]),
-      ),
+      payload: DeleteSchedulingPolicyRequest.mapFields(pick(["arn"])),
     },
-    input: Schemas_DeleteSchedulingPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteSchedulingPolicyRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -520,12 +510,12 @@ const deleteServiceEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteServiceEnvironmentRequest.mapFields(
-        FxStruct_pick(["serviceEnvironment"]),
+      payload: DeleteServiceEnvironmentRequest.mapFields(
+        pick(["serviceEnvironment"]),
       ),
     },
-    input: Schemas_DeleteServiceEnvironmentRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteServiceEnvironmentRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -538,12 +528,12 @@ const deregisterJobDefinitionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeregisterJobDefinitionRequest.mapFields(
-        FxStruct_pick(["jobDefinition"]),
+      payload: DeregisterJobDefinitionRequest.mapFields(
+        pick(["jobDefinition"]),
       ),
     },
-    input: Schemas_DeregisterJobDefinitionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeregisterJobDefinitionRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -560,12 +550,12 @@ const describeComputeEnvironmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeComputeEnvironmentsRequest.mapFields(
-        FxStruct_pick(["computeEnvironments", "maxResults", "nextToken"]),
+      payload: DescribeComputeEnvironmentsRequest.mapFields(
+        pick(["computeEnvironments", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_DescribeComputeEnvironmentsRequest,
-    output: Schemas_DescribeComputeEnvironmentsResponseContent,
+    input: DescribeComputeEnvironmentsRequest,
+    output: DescribeComputeEnvironmentsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -578,12 +568,12 @@ const describeConsumableResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeConsumableResourceRequest.mapFields(
-        FxStruct_pick(["consumableResource"]),
+      payload: DescribeConsumableResourceRequest.mapFields(
+        pick(["consumableResource"]),
       ),
     },
-    input: Schemas_DescribeConsumableResourceRequest,
-    output: Schemas_DescribeConsumableResourceResponseContent,
+    input: DescribeConsumableResourceRequest,
+    output: DescribeConsumableResourceResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -600,8 +590,8 @@ const describeJobDefinitionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeJobDefinitionsRequest.mapFields(
-        FxStruct_pick([
+      payload: DescribeJobDefinitionsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "jobDefinitionName",
@@ -610,8 +600,8 @@ const describeJobDefinitionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_DescribeJobDefinitionsRequest,
-    output: Schemas_DescribeJobDefinitionsResponseContent,
+    input: DescribeJobDefinitionsRequest,
+    output: DescribeJobDefinitionsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -628,12 +618,12 @@ const describeJobQueuesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeJobQueuesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "jobQueues"]),
+      payload: DescribeJobQueuesRequest.mapFields(
+        pick(["maxResults", "nextToken", "jobQueues"]),
       ),
     },
-    input: Schemas_DescribeJobQueuesRequest,
-    output: Schemas_DescribeJobQueuesResponseContent,
+    input: DescribeJobQueuesRequest,
+    output: DescribeJobQueuesResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -646,10 +636,10 @@ const describeJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeJobsRequest.mapFields(FxStruct_pick(["jobs"])),
+      payload: DescribeJobsRequest.mapFields(pick(["jobs"])),
     },
-    input: Schemas_DescribeJobsRequest,
-    output: Schemas_DescribeJobsResponseContent,
+    input: DescribeJobsRequest,
+    output: DescribeJobsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -662,12 +652,10 @@ const describeQuotaShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeQuotaShareRequest.mapFields(
-        FxStruct_pick(["quotaShareArn"]),
-      ),
+      payload: DescribeQuotaShareRequest.mapFields(pick(["quotaShareArn"])),
     },
-    input: Schemas_DescribeQuotaShareRequest,
-    output: Schemas_DescribeQuotaShareResponseContent,
+    input: DescribeQuotaShareRequest,
+    output: DescribeQuotaShareResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -680,12 +668,10 @@ const describeSchedulingPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeSchedulingPoliciesRequest.mapFields(
-        FxStruct_pick(["arns"]),
-      ),
+      payload: DescribeSchedulingPoliciesRequest.mapFields(pick(["arns"])),
     },
-    input: Schemas_DescribeSchedulingPoliciesRequest,
-    output: Schemas_DescribeSchedulingPoliciesResponseContent,
+    input: DescribeSchedulingPoliciesRequest,
+    output: DescribeSchedulingPoliciesResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -702,12 +688,12 @@ const describeServiceEnvironmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeServiceEnvironmentsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "serviceEnvironments"]),
+      payload: DescribeServiceEnvironmentsRequest.mapFields(
+        pick(["maxResults", "nextToken", "serviceEnvironments"]),
       ),
     },
-    input: Schemas_DescribeServiceEnvironmentsRequest,
-    output: Schemas_DescribeServiceEnvironmentsResponseContent,
+    input: DescribeServiceEnvironmentsRequest,
+    output: DescribeServiceEnvironmentsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -720,12 +706,10 @@ const describeServiceJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeServiceJobRequest.mapFields(
-        FxStruct_pick(["jobId"]),
-      ),
+      payload: DescribeServiceJobRequest.mapFields(pick(["jobId"])),
     },
-    input: Schemas_DescribeServiceJobRequest,
-    output: Schemas_DescribeServiceJobResponseContent,
+    input: DescribeServiceJobRequest,
+    output: DescribeServiceJobResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -738,12 +722,10 @@ const getJobQueueSnapshotOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetJobQueueSnapshotRequest.mapFields(
-        FxStruct_pick(["jobQueue"]),
-      ),
+      payload: GetJobQueueSnapshotRequest.mapFields(pick(["jobQueue"])),
     },
-    input: Schemas_GetJobQueueSnapshotRequest,
-    output: Schemas_GetJobQueueSnapshotResponseContent,
+    input: GetJobQueueSnapshotRequest,
+    output: GetJobQueueSnapshotResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -760,12 +742,12 @@ const listConsumableResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConsumableResourcesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListConsumableResourcesRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListConsumableResourcesRequest,
-    output: Schemas_ListConsumableResourcesResponseContent,
+    input: ListConsumableResourcesRequest,
+    output: ListConsumableResourcesResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -782,8 +764,8 @@ const listJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListJobsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListJobsRequest.mapFields(
+        pick([
           "jobStatus",
           "jobQueue",
           "multiNodeJobId",
@@ -794,8 +776,8 @@ const listJobsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListJobsRequest,
-    output: Schemas_ListJobsResponseContent,
+    input: ListJobsRequest,
+    output: ListJobsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -812,17 +794,12 @@ const listJobsByConsumableResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListJobsByConsumableResourceRequest.mapFields(
-        FxStruct_pick([
-          "consumableResource",
-          "maxResults",
-          "nextToken",
-          "filters",
-        ]),
+      payload: ListJobsByConsumableResourceRequest.mapFields(
+        pick(["consumableResource", "maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListJobsByConsumableResourceRequest,
-    output: Schemas_ListJobsByConsumableResourceResponseContent,
+    input: ListJobsByConsumableResourceRequest,
+    output: ListJobsByConsumableResourceResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -839,12 +816,12 @@ const listQuotaSharesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListQuotaSharesRequest.mapFields(
-        FxStruct_pick(["jobQueue", "maxResults", "nextToken"]),
+      payload: ListQuotaSharesRequest.mapFields(
+        pick(["jobQueue", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListQuotaSharesRequest,
-    output: Schemas_ListQuotaSharesResponseContent,
+    input: ListQuotaSharesRequest,
+    output: ListQuotaSharesResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -861,12 +838,12 @@ const listSchedulingPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListSchedulingPoliciesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListSchedulingPoliciesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListSchedulingPoliciesRequest,
-    output: Schemas_ListSchedulingPoliciesResponseContent,
+    input: ListSchedulingPoliciesRequest,
+    output: ListSchedulingPoliciesResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -883,18 +860,12 @@ const listServiceJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListServiceJobsRequest.mapFields(
-        FxStruct_pick([
-          "jobStatus",
-          "jobQueue",
-          "maxResults",
-          "nextToken",
-          "filters",
-        ]),
+      payload: ListServiceJobsRequest.mapFields(
+        pick(["jobStatus", "jobQueue", "maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListServiceJobsRequest,
-    output: Schemas_ListServiceJobsResponseContent,
+    input: ListServiceJobsRequest,
+    output: ListServiceJobsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -907,12 +878,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -925,8 +894,8 @@ const registerJobDefinitionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RegisterJobDefinitionRequest.mapFields(
-        FxStruct_pick([
+      payload: RegisterJobDefinitionRequest.mapFields(
+        pick([
           "propagateTags",
           "ecsProperties",
           "jobDefinitionName",
@@ -944,8 +913,8 @@ const registerJobDefinitionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RegisterJobDefinitionRequest,
-    output: Schemas_RegisterJobDefinitionResponseContent,
+    input: RegisterJobDefinitionRequest,
+    output: RegisterJobDefinitionResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -958,8 +927,8 @@ const submitJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SubmitJobRequest.mapFields(
-        FxStruct_pick([
+      payload: SubmitJobRequest.mapFields(
+        pick([
           "jobName",
           "jobQueue",
           "eksPropertiesOverride",
@@ -980,8 +949,8 @@ const submitJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SubmitJobRequest,
-    output: Schemas_SubmitJobResponseContent,
+    input: SubmitJobRequest,
+    output: SubmitJobResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -995,8 +964,8 @@ const submitServiceJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SubmitServiceJobRequest.mapFields(
-        FxStruct_pick([
+      payload: SubmitServiceJobRequest.mapFields(
+        pick([
           "jobName",
           "timeoutConfig",
           "schedulingPriority",
@@ -1012,8 +981,8 @@ const submitServiceJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SubmitServiceJobRequest,
-    output: Schemas_SubmitServiceJobResponseContent,
+    input: SubmitServiceJobRequest,
+    output: SubmitServiceJobResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1026,13 +995,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1045,12 +1012,10 @@ const terminateJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TerminateJobRequest.mapFields(
-        FxStruct_pick(["jobId", "reason"]),
-      ),
+      payload: TerminateJobRequest.mapFields(pick(["jobId", "reason"])),
     },
-    input: Schemas_TerminateJobRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TerminateJobRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1063,12 +1028,10 @@ const terminateJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TerminateJobsRequest.mapFields(
-        FxStruct_pick(["reason", "jobs"]),
-      ),
+      payload: TerminateJobsRequest.mapFields(pick(["reason", "jobs"])),
     },
-    input: Schemas_TerminateJobsRequest,
-    output: Schemas_TerminateJobsResponseContent,
+    input: TerminateJobsRequest,
+    output: TerminateJobsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1081,12 +1044,10 @@ const terminateServiceJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TerminateServiceJobRequest.mapFields(
-        FxStruct_pick(["jobId", "reason"]),
-      ),
+      payload: TerminateServiceJobRequest.mapFields(pick(["jobId", "reason"])),
     },
-    input: Schemas_TerminateServiceJobRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TerminateServiceJobRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1099,12 +1060,10 @@ const terminateServiceJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TerminateServiceJobsRequest.mapFields(
-        FxStruct_pick(["reason", "jobs"]),
-      ),
+      payload: TerminateServiceJobsRequest.mapFields(pick(["reason", "jobs"])),
     },
-    input: Schemas_TerminateServiceJobsRequest,
-    output: Schemas_TerminateServiceJobsResponseContent,
+    input: TerminateServiceJobsRequest,
+    output: TerminateServiceJobsResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1117,13 +1076,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1136,8 +1093,8 @@ const updateComputeEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateComputeEnvironmentRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateComputeEnvironmentRequest.mapFields(
+        pick([
           "computeEnvironment",
           "ecsSettings",
           "serviceRole",
@@ -1150,8 +1107,8 @@ const updateComputeEnvironmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateComputeEnvironmentRequest,
-    output: Schemas_UpdateComputeEnvironmentResponseContent,
+    input: UpdateComputeEnvironmentRequest,
+    output: UpdateComputeEnvironmentResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1165,17 +1122,12 @@ const updateConsumableResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateConsumableResourceRequest.mapFields(
-        FxStruct_pick([
-          "quantity",
-          "consumableResource",
-          "clientToken",
-          "operation",
-        ]),
+      payload: UpdateConsumableResourceRequest.mapFields(
+        pick(["quantity", "consumableResource", "clientToken", "operation"]),
       ),
     },
-    input: Schemas_UpdateConsumableResourceRequest,
-    output: Schemas_UpdateConsumableResourceResponseContent,
+    input: UpdateConsumableResourceRequest,
+    output: UpdateConsumableResourceResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1188,8 +1140,8 @@ const updateJobQueueOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateJobQueueRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateJobQueueRequest.mapFields(
+        pick([
           "computeEnvironmentOrder",
           "jobQueue",
           "jobStateTimeLimitActions",
@@ -1200,8 +1152,8 @@ const updateJobQueueOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateJobQueueRequest,
-    output: Schemas_UpdateJobQueueResponseContent,
+    input: UpdateJobQueueRequest,
+    output: UpdateJobQueueResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1214,8 +1166,8 @@ const updateQuotaShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateQuotaShareRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateQuotaShareRequest.mapFields(
+        pick([
           "capacityLimits",
           "state",
           "quotaShareArn",
@@ -1224,8 +1176,8 @@ const updateQuotaShareOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateQuotaShareRequest,
-    output: Schemas_UpdateQuotaShareResponseContent,
+    input: UpdateQuotaShareRequest,
+    output: UpdateQuotaShareResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1238,12 +1190,12 @@ const updateSchedulingPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateSchedulingPolicyRequest.mapFields(
-        FxStruct_pick(["fairsharePolicy", "quotaSharePolicy", "arn"]),
+      payload: UpdateSchedulingPolicyRequest.mapFields(
+        pick(["fairsharePolicy", "quotaSharePolicy", "arn"]),
       ),
     },
-    input: Schemas_UpdateSchedulingPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateSchedulingPolicyRequest,
+    output: Empty(200),
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1256,12 +1208,12 @@ const updateServiceEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateServiceEnvironmentRequest.mapFields(
-        FxStruct_pick(["serviceEnvironment", "capacityLimits", "state"]),
+      payload: UpdateServiceEnvironmentRequest.mapFields(
+        pick(["serviceEnvironment", "capacityLimits", "state"]),
       ),
     },
-    input: Schemas_UpdateServiceEnvironmentRequest,
-    output: Schemas_UpdateServiceEnvironmentResponseContent,
+    input: UpdateServiceEnvironmentRequest,
+    output: UpdateServiceEnvironmentResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
@@ -1274,496 +1226,491 @@ const updateServiceJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateServiceJobRequest.mapFields(
-        FxStruct_pick(["jobId", "schedulingPriority"]),
+      payload: UpdateServiceJobRequest.mapFields(
+        pick(["jobId", "schedulingPriority"]),
       ),
     },
-    input: Schemas_UpdateServiceJobRequest,
-    output: Schemas_UpdateServiceJobResponseContent,
+    input: UpdateServiceJobRequest,
+    output: UpdateServiceJobResponseContent,
     errors: [batchErrorClientException, batchErrorServerException],
   }) as const;
 
 /** Cancels a job in an Batch job queue. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED. Success means AWS accepted the request. */
 export const makeCancelJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(cancelJobOperation()),
   );
 
 /** Cancels up to 50 jobs in an Batch job queue. This is a bulk version of CancelJob. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED. */
 export const makeCancelJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(cancelJobsOperation()),
   );
 
 /** Creates an Batch compute environment. You can create MANAGED or UNMANAGED compute environments. MANAGED compute environments can use Amazon EC2 or Fargate resources. UNMANAGED compute environments can only use EC2 resources. */
 export const makeCreateComputeEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(createComputeEnvironmentOperation()),
   );
 
 /** Creates an Batch consumable resource. */
 export const makeCreateConsumableResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(createConsumableResourceOperation()),
   );
 
 /** Creates an Batch job queue. When you create a job queue, you associate one or more compute environments to the queue and assign an order of preference for the compute environments. */
 export const makeCreateJobQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(createJobQueueOperation()),
   );
 
 /** Creates an Batch quota share. Each quota share operates as a virtual queue with a configured compute capacity, resource sharing strategy, and borrow limits. */
 export const makeCreateQuotaShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(createQuotaShareOperation()),
   );
 
 /** Creates an Batch scheduling policy. */
 export const makeCreateSchedulingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(createSchedulingPolicyOperation()),
   );
 
 /** Creates a service environment for running service jobs. Service environments define capacity limits for specific service types such as SageMaker Training jobs. */
 export const makeCreateServiceEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(createServiceEnvironmentOperation()),
   );
 
 /** Deletes an Batch compute environment. Success means AWS accepted the request. */
 export const makeDeleteComputeEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deleteComputeEnvironmentOperation()),
   );
 
 /** Deletes the specified consumable resource. Success means AWS accepted the request. */
 export const makeDeleteConsumableResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deleteConsumableResourceOperation()),
   );
 
 /** Deletes the specified job queue. You must first disable submissions for a queue with the UpdateJobQueue operation. All jobs in the queue are eventually terminated when you delete a job queue. Success means AWS accepted the request. */
 export const makeDeleteJobQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deleteJobQueueOperation()),
   );
 
 /** Deletes the specified quota share. You must first disable submissions for the share by updating the state to DISABLED using the UpdateQuotaShare operation. All jobs in the share are eventually terminated when you delete a quota share. Success means AWS accepted the request. */
 export const makeDeleteQuotaShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deleteQuotaShareOperation()),
   );
 
 /** Deletes the specified scheduling policy. Success means AWS accepted the request. */
 export const makeDeleteSchedulingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deleteSchedulingPolicyOperation()),
   );
 
 /** Deletes a Service environment. Before you can delete a service environment, you must first set its state to DISABLED with the UpdateServiceEnvironment API operation and disassociate it from any job queues with the UpdateJobQueue API operation. Success means AWS accepted the request. */
 export const makeDeleteServiceEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deleteServiceEnvironmentOperation()),
   );
 
 /** Deregisters an Batch job definition. Job definitions are permanently deleted after 180 days. Success means AWS accepted the request. */
 export const makeDeregisterJobDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(deregisterJobDefinitionOperation()),
   );
 
 /** Describes one or more of your compute environments. This call returns one page. Use describeComputeEnvironmentsPages to read subsequent pages. */
 export const makeDescribeComputeEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeComputeEnvironmentsOperation()),
   );
 
 /** Returns a description of the specified consumable resource. */
 export const makeDescribeConsumableResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeConsumableResourceOperation()),
   );
 
 /** Describes a list of job definitions. You can specify a status (such as ACTIVE) to only return job definitions that match that status. This call returns one page. Use describeJobDefinitionsPages to read subsequent pages. */
 export const makeDescribeJobDefinitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeJobDefinitionsOperation()),
   );
 
 /** Describes one or more of your job queues. This call returns one page. Use describeJobQueuesPages to read subsequent pages. */
 export const makeDescribeJobQueues = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeJobQueuesOperation()),
   );
 
 /** Describes a list of Batch jobs. */
 export const makeDescribeJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeJobsOperation()),
   );
 
 /** Returns a description of the specified quota share. */
 export const makeDescribeQuotaShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeQuotaShareOperation()),
   );
 
 /** Describes one or more of your scheduling policies. */
 export const makeDescribeSchedulingPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeSchedulingPoliciesOperation()),
   );
 
 /** Describes one or more of your service environments. This call returns one page. Use describeServiceEnvironmentsPages to read subsequent pages. */
 export const makeDescribeServiceEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeServiceEnvironmentsOperation()),
   );
 
 /** The details of a service job. */
 export const makeDescribeServiceJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(describeServiceJobOperation()),
   );
 
 /** Provides a snapshot of job queue state, including ordering of RUNNABLE jobs, as well as capacity utilization for already dispatched jobs. The first 100 RUNNABLE jobs in the job queue are listed in order of dispatch. For job queues with an attached quota-share policy, the first RUNNABLE job in each quota share is also listed. Capacity utilization for the job queue is provided, as well as break downs by share for job queues with attached fair-share or quota-share scheduling policies. */
 export const makeGetJobQueueSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(getJobQueueSnapshotOperation()),
   );
 
 /** Returns a list of Batch consumable resources. This call returns one page. Use listConsumableResourcesPages to read subsequent pages. */
 export const makeListConsumableResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listConsumableResourcesOperation()),
   );
 
 /** Returns a list of Batch jobs. This call returns one page. Use listJobsPages to read subsequent pages. */
 export const makeListJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listJobsOperation()),
   );
 
 /** Returns a list of Batch jobs that require a specific consumable resource. This call returns one page. Use listJobsByConsumableResourcePages to read subsequent pages. */
 export const makeListJobsByConsumableResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listJobsByConsumableResourceOperation()),
   );
 
 /** Returns a list of Batch quota shares associated with a job queue. This call returns one page. Use listQuotaSharesPages to read subsequent pages. */
 export const makeListQuotaShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listQuotaSharesOperation()),
   );
 
 /** Returns a list of Batch scheduling policies. This call returns one page. Use listSchedulingPoliciesPages to read subsequent pages. */
 export const makeListSchedulingPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listSchedulingPoliciesOperation()),
   );
 
 /** Returns a list of service jobs for a specified job queue. This call returns one page. Use listServiceJobsPages to read subsequent pages. */
 export const makeListServiceJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listServiceJobsOperation()),
   );
 
 /** Lists the tags for an Batch resource. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(listTagsForResourceOperation()),
   );
 
 /** Registers an Batch job definition. */
 export const makeRegisterJobDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(registerJobDefinitionOperation()),
   );
 
 /** Submits an Batch job from a job definition. Parameters that are specified during SubmitJob override parameters defined in the job definition. vCPU and memory requirements that are specified in the resourceRequirements objects in the job definition are the exception. They can't be overridden this way using the memory and vcpus parameters. Rather, you must specify updates to job definition parameters in a resourceRequirements object that's included in the containerOverrides parameter. */
 export const makeSubmitJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(submitJobOperation()),
   );
 
 /** Submits a service job to a specified job queue to run on SageMaker AI. A service job is a unit of work that you submit to Batch for execution on SageMaker AI. */
 export const makeSubmitServiceJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(submitServiceJobOperation()),
   );
 
 /** Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags that are associated with that resource are deleted as well. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(tagResourceOperation()),
   );
 
 /** Terminates a job in a job queue. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. Success means AWS accepted the request. */
 export const makeTerminateJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(terminateJobOperation()),
   );
 
 /** Terminates up to 50 jobs in a job queue. This is a bulk version of TerminateJob. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. */
 export const makeTerminateJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(terminateJobsOperation()),
   );
 
 /** Terminates a service job in a job queue. Success means AWS accepted the request. */
 export const makeTerminateServiceJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(terminateServiceJobOperation()),
   );
 
 /** Terminates up to 50 service jobs in a job queue. This is a bulk version of TerminateServiceJob. */
 export const makeTerminateServiceJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(terminateServiceJobsOperation()),
   );
 
 /** Deletes specified tags from an Batch resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(untagResourceOperation()),
   );
 
 /** Updates an Batch compute environment. */
 export const makeUpdateComputeEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateComputeEnvironmentOperation()),
   );
 
 /** Updates a consumable resource. */
 export const makeUpdateConsumableResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateConsumableResourceOperation()),
   );
 
 /** Updates a job queue. */
 export const makeUpdateJobQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateJobQueueOperation()),
   );
 
 /** Updates a quota share. */
 export const makeUpdateQuotaShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateQuotaShareOperation()),
   );
 
 /** Updates a scheduling policy. Success means AWS accepted the request. */
 export const makeUpdateSchedulingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateSchedulingPolicyOperation()),
   );
 
 /** Updates a service environment. You can update the state of a service environment from ENABLED to DISABLED to prevent new service jobs from being placed in the service environment. */
 export const makeUpdateServiceEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateServiceEnvironmentOperation()),
   );
 
 /** Updates the priority of a specified service job in an Batch job queue. */
 export const makeUpdateServiceJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(batchService)(updateServiceJobOperation()),
   );
 
 /** The makeBatchClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBatchClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(batchService);
-    const bindOperationPages = aws.bindOperationPages(batchService);
-    const describeComputeEnvironmentsOperationDefinition =
-      describeComputeEnvironmentsOperation();
-    const describeJobDefinitionsOperationDefinition =
-      describeJobDefinitionsOperation();
-    const describeJobQueuesOperationDefinition = describeJobQueuesOperation();
-    const describeServiceEnvironmentsOperationDefinition =
-      describeServiceEnvironmentsOperation();
-    const listConsumableResourcesOperationDefinition =
-      listConsumableResourcesOperation();
-    const listJobsOperationDefinition = listJobsOperation();
-    const listJobsByConsumableResourceOperationDefinition =
-      listJobsByConsumableResourceOperation();
-    const listQuotaSharesOperationDefinition = listQuotaSharesOperation();
-    const listSchedulingPoliciesOperationDefinition =
-      listSchedulingPoliciesOperation();
-    const listServiceJobsOperationDefinition = listServiceJobsOperation();
-    return {
-      /** Cancels a job in an Batch job queue. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED. Success means AWS accepted the request. */
-      cancelJob: bindOperation(cancelJobOperation()),
-      /** Cancels up to 50 jobs in an Batch job queue. This is a bulk version of CancelJob. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED. */
-      cancelJobs: bindOperation(cancelJobsOperation()),
-      /** Creates an Batch compute environment. You can create MANAGED or UNMANAGED compute environments. MANAGED compute environments can use Amazon EC2 or Fargate resources. UNMANAGED compute environments can only use EC2 resources. */
-      createComputeEnvironment: bindOperation(
-        createComputeEnvironmentOperation(),
-      ),
-      /** Creates an Batch consumable resource. */
-      createConsumableResource: bindOperation(
-        createConsumableResourceOperation(),
-      ),
-      /** Creates an Batch job queue. When you create a job queue, you associate one or more compute environments to the queue and assign an order of preference for the compute environments. */
-      createJobQueue: bindOperation(createJobQueueOperation()),
-      /** Creates an Batch quota share. Each quota share operates as a virtual queue with a configured compute capacity, resource sharing strategy, and borrow limits. */
-      createQuotaShare: bindOperation(createQuotaShareOperation()),
-      /** Creates an Batch scheduling policy. */
-      createSchedulingPolicy: bindOperation(createSchedulingPolicyOperation()),
-      /** Creates a service environment for running service jobs. Service environments define capacity limits for specific service types such as SageMaker Training jobs. */
-      createServiceEnvironment: bindOperation(
-        createServiceEnvironmentOperation(),
-      ),
-      /** Deletes an Batch compute environment. Success means AWS accepted the request. */
-      deleteComputeEnvironment: bindOperation(
-        deleteComputeEnvironmentOperation(),
-      ),
-      /** Deletes the specified consumable resource. Success means AWS accepted the request. */
-      deleteConsumableResource: bindOperation(
-        deleteConsumableResourceOperation(),
-      ),
-      /** Deletes the specified job queue. You must first disable submissions for a queue with the UpdateJobQueue operation. All jobs in the queue are eventually terminated when you delete a job queue. Success means AWS accepted the request. */
-      deleteJobQueue: bindOperation(deleteJobQueueOperation()),
-      /** Deletes the specified quota share. You must first disable submissions for the share by updating the state to DISABLED using the UpdateQuotaShare operation. All jobs in the share are eventually terminated when you delete a quota share. Success means AWS accepted the request. */
-      deleteQuotaShare: bindOperation(deleteQuotaShareOperation()),
-      /** Deletes the specified scheduling policy. Success means AWS accepted the request. */
-      deleteSchedulingPolicy: bindOperation(deleteSchedulingPolicyOperation()),
-      /** Deletes a Service environment. Before you can delete a service environment, you must first set its state to DISABLED with the UpdateServiceEnvironment API operation and disassociate it from any job queues with the UpdateJobQueue API operation. Success means AWS accepted the request. */
-      deleteServiceEnvironment: bindOperation(
-        deleteServiceEnvironmentOperation(),
-      ),
-      /** Deregisters an Batch job definition. Job definitions are permanently deleted after 180 days. Success means AWS accepted the request. */
-      deregisterJobDefinition: bindOperation(
-        deregisterJobDefinitionOperation(),
-      ),
-      /** Describes one or more of your compute environments. This call returns one page. Use describeComputeEnvironmentsPages to read subsequent pages. */
-      describeComputeEnvironments: bindOperation(
-        describeComputeEnvironmentsOperationDefinition,
-      ),
-      /** Returns a description of the specified consumable resource. */
-      describeConsumableResource: bindOperation(
-        describeConsumableResourceOperation(),
-      ),
-      /** Describes a list of job definitions. You can specify a status (such as ACTIVE) to only return job definitions that match that status. This call returns one page. Use describeJobDefinitionsPages to read subsequent pages. */
-      describeJobDefinitions: bindOperation(
-        describeJobDefinitionsOperationDefinition,
-      ),
-      /** Describes one or more of your job queues. This call returns one page. Use describeJobQueuesPages to read subsequent pages. */
-      describeJobQueues: bindOperation(describeJobQueuesOperationDefinition),
-      /** Describes a list of Batch jobs. */
-      describeJobs: bindOperation(describeJobsOperation()),
-      /** Returns a description of the specified quota share. */
-      describeQuotaShare: bindOperation(describeQuotaShareOperation()),
-      /** Describes one or more of your scheduling policies. */
-      describeSchedulingPolicies: bindOperation(
-        describeSchedulingPoliciesOperation(),
-      ),
-      /** Describes one or more of your service environments. This call returns one page. Use describeServiceEnvironmentsPages to read subsequent pages. */
-      describeServiceEnvironments: bindOperation(
-        describeServiceEnvironmentsOperationDefinition,
-      ),
-      /** The details of a service job. */
-      describeServiceJob: bindOperation(describeServiceJobOperation()),
-      /** Provides a snapshot of job queue state, including ordering of RUNNABLE jobs, as well as capacity utilization for already dispatched jobs. The first 100 RUNNABLE jobs in the job queue are listed in order of dispatch. For job queues with an attached quota-share policy, the first RUNNABLE job in each quota share is also listed. Capacity utilization for the job queue is provided, as well as break downs by share for job queues with attached fair-share or quota-share scheduling policies. */
-      getJobQueueSnapshot: bindOperation(getJobQueueSnapshotOperation()),
-      /** Returns a list of Batch consumable resources. This call returns one page. Use listConsumableResourcesPages to read subsequent pages. */
-      listConsumableResources: bindOperation(
-        listConsumableResourcesOperationDefinition,
-      ),
-      /** Returns a list of Batch jobs. This call returns one page. Use listJobsPages to read subsequent pages. */
-      listJobs: bindOperation(listJobsOperationDefinition),
-      /** Returns a list of Batch jobs that require a specific consumable resource. This call returns one page. Use listJobsByConsumableResourcePages to read subsequent pages. */
-      listJobsByConsumableResource: bindOperation(
-        listJobsByConsumableResourceOperationDefinition,
-      ),
-      /** Returns a list of Batch quota shares associated with a job queue. This call returns one page. Use listQuotaSharesPages to read subsequent pages. */
-      listQuotaShares: bindOperation(listQuotaSharesOperationDefinition),
-      /** Returns a list of Batch scheduling policies. This call returns one page. Use listSchedulingPoliciesPages to read subsequent pages. */
-      listSchedulingPolicies: bindOperation(
-        listSchedulingPoliciesOperationDefinition,
-      ),
-      /** Returns a list of service jobs for a specified job queue. This call returns one page. Use listServiceJobsPages to read subsequent pages. */
-      listServiceJobs: bindOperation(listServiceJobsOperationDefinition),
-      /** Lists the tags for an Batch resource. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Registers an Batch job definition. */
-      registerJobDefinition: bindOperation(registerJobDefinitionOperation()),
-      /** Submits an Batch job from a job definition. Parameters that are specified during SubmitJob override parameters defined in the job definition. vCPU and memory requirements that are specified in the resourceRequirements objects in the job definition are the exception. They can't be overridden this way using the memory and vcpus parameters. Rather, you must specify updates to job definition parameters in a resourceRequirements object that's included in the containerOverrides parameter. */
-      submitJob: bindOperation(submitJobOperation()),
-      /** Submits a service job to a specified job queue to run on SageMaker AI. A service job is a unit of work that you submit to Batch for execution on SageMaker AI. */
-      submitServiceJob: bindOperation(submitServiceJobOperation()),
-      /** Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags that are associated with that resource are deleted as well. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Terminates a job in a job queue. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. Success means AWS accepted the request. */
-      terminateJob: bindOperation(terminateJobOperation()),
-      /** Terminates up to 50 jobs in a job queue. This is a bulk version of TerminateJob. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. */
-      terminateJobs: bindOperation(terminateJobsOperation()),
-      /** Terminates a service job in a job queue. Success means AWS accepted the request. */
-      terminateServiceJob: bindOperation(terminateServiceJobOperation()),
-      /** Terminates up to 50 service jobs in a job queue. This is a bulk version of TerminateServiceJob. */
-      terminateServiceJobs: bindOperation(terminateServiceJobsOperation()),
-      /** Deletes specified tags from an Batch resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an Batch compute environment. */
-      updateComputeEnvironment: bindOperation(
-        updateComputeEnvironmentOperation(),
-      ),
-      /** Updates a consumable resource. */
-      updateConsumableResource: bindOperation(
-        updateConsumableResourceOperation(),
-      ),
-      /** Updates a job queue. */
-      updateJobQueue: bindOperation(updateJobQueueOperation()),
-      /** Updates a quota share. */
-      updateQuotaShare: bindOperation(updateQuotaShareOperation()),
-      /** Updates a scheduling policy. Success means AWS accepted the request. */
-      updateSchedulingPolicy: bindOperation(updateSchedulingPolicyOperation()),
-      /** Updates a service environment. You can update the state of a service environment from ENABLED to DISABLED to prevent new service jobs from being placed in the service environment. */
-      updateServiceEnvironment: bindOperation(
-        updateServiceEnvironmentOperation(),
-      ),
-      /** Updates the priority of a specified service job in an Batch job queue. */
-      updateServiceJob: bindOperation(updateServiceJobOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeComputeEnvironmentsPages: bindOperationPages(
-        describeComputeEnvironmentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeJobDefinitionsPages: bindOperationPages(
-        describeJobDefinitionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeJobQueuesPages: bindOperationPages(
-        describeJobQueuesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeServiceEnvironmentsPages: bindOperationPages(
-        describeServiceEnvironmentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConsumableResourcesPages: bindOperationPages(
-        listConsumableResourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobsPages: bindOperationPages(listJobsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobsByConsumableResourcePages: bindOperationPages(
-        listJobsByConsumableResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listQuotaSharesPages: bindOperationPages(
-        listQuotaSharesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSchedulingPoliciesPages: bindOperationPages(
-        listSchedulingPoliciesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listServiceJobsPages: bindOperationPages(
-        listServiceJobsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeBatchClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(batchService);
+  const bindOperationPages = aws.bindOperationPages(batchService);
+  const describeComputeEnvironmentsOperationDefinition =
+    describeComputeEnvironmentsOperation();
+  const describeJobDefinitionsOperationDefinition =
+    describeJobDefinitionsOperation();
+  const describeJobQueuesOperationDefinition = describeJobQueuesOperation();
+  const describeServiceEnvironmentsOperationDefinition =
+    describeServiceEnvironmentsOperation();
+  const listConsumableResourcesOperationDefinition =
+    listConsumableResourcesOperation();
+  const listJobsOperationDefinition = listJobsOperation();
+  const listJobsByConsumableResourceOperationDefinition =
+    listJobsByConsumableResourceOperation();
+  const listQuotaSharesOperationDefinition = listQuotaSharesOperation();
+  const listSchedulingPoliciesOperationDefinition =
+    listSchedulingPoliciesOperation();
+  const listServiceJobsOperationDefinition = listServiceJobsOperation();
+  return {
+    /** Cancels a job in an Batch job queue. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED. Success means AWS accepted the request. */
+    cancelJob: bindOperation(cancelJobOperation()),
+    /** Cancels up to 50 jobs in an Batch job queue. This is a bulk version of CancelJob. Jobs that are in a SUBMITTED, PENDING, or RUNNABLE state are cancelled and the job status is updated to FAILED. */
+    cancelJobs: bindOperation(cancelJobsOperation()),
+    /** Creates an Batch compute environment. You can create MANAGED or UNMANAGED compute environments. MANAGED compute environments can use Amazon EC2 or Fargate resources. UNMANAGED compute environments can only use EC2 resources. */
+    createComputeEnvironment: bindOperation(
+      createComputeEnvironmentOperation(),
+    ),
+    /** Creates an Batch consumable resource. */
+    createConsumableResource: bindOperation(
+      createConsumableResourceOperation(),
+    ),
+    /** Creates an Batch job queue. When you create a job queue, you associate one or more compute environments to the queue and assign an order of preference for the compute environments. */
+    createJobQueue: bindOperation(createJobQueueOperation()),
+    /** Creates an Batch quota share. Each quota share operates as a virtual queue with a configured compute capacity, resource sharing strategy, and borrow limits. */
+    createQuotaShare: bindOperation(createQuotaShareOperation()),
+    /** Creates an Batch scheduling policy. */
+    createSchedulingPolicy: bindOperation(createSchedulingPolicyOperation()),
+    /** Creates a service environment for running service jobs. Service environments define capacity limits for specific service types such as SageMaker Training jobs. */
+    createServiceEnvironment: bindOperation(
+      createServiceEnvironmentOperation(),
+    ),
+    /** Deletes an Batch compute environment. Success means AWS accepted the request. */
+    deleteComputeEnvironment: bindOperation(
+      deleteComputeEnvironmentOperation(),
+    ),
+    /** Deletes the specified consumable resource. Success means AWS accepted the request. */
+    deleteConsumableResource: bindOperation(
+      deleteConsumableResourceOperation(),
+    ),
+    /** Deletes the specified job queue. You must first disable submissions for a queue with the UpdateJobQueue operation. All jobs in the queue are eventually terminated when you delete a job queue. Success means AWS accepted the request. */
+    deleteJobQueue: bindOperation(deleteJobQueueOperation()),
+    /** Deletes the specified quota share. You must first disable submissions for the share by updating the state to DISABLED using the UpdateQuotaShare operation. All jobs in the share are eventually terminated when you delete a quota share. Success means AWS accepted the request. */
+    deleteQuotaShare: bindOperation(deleteQuotaShareOperation()),
+    /** Deletes the specified scheduling policy. Success means AWS accepted the request. */
+    deleteSchedulingPolicy: bindOperation(deleteSchedulingPolicyOperation()),
+    /** Deletes a Service environment. Before you can delete a service environment, you must first set its state to DISABLED with the UpdateServiceEnvironment API operation and disassociate it from any job queues with the UpdateJobQueue API operation. Success means AWS accepted the request. */
+    deleteServiceEnvironment: bindOperation(
+      deleteServiceEnvironmentOperation(),
+    ),
+    /** Deregisters an Batch job definition. Job definitions are permanently deleted after 180 days. Success means AWS accepted the request. */
+    deregisterJobDefinition: bindOperation(deregisterJobDefinitionOperation()),
+    /** Describes one or more of your compute environments. This call returns one page. Use describeComputeEnvironmentsPages to read subsequent pages. */
+    describeComputeEnvironments: bindOperation(
+      describeComputeEnvironmentsOperationDefinition,
+    ),
+    /** Returns a description of the specified consumable resource. */
+    describeConsumableResource: bindOperation(
+      describeConsumableResourceOperation(),
+    ),
+    /** Describes a list of job definitions. You can specify a status (such as ACTIVE) to only return job definitions that match that status. This call returns one page. Use describeJobDefinitionsPages to read subsequent pages. */
+    describeJobDefinitions: bindOperation(
+      describeJobDefinitionsOperationDefinition,
+    ),
+    /** Describes one or more of your job queues. This call returns one page. Use describeJobQueuesPages to read subsequent pages. */
+    describeJobQueues: bindOperation(describeJobQueuesOperationDefinition),
+    /** Describes a list of Batch jobs. */
+    describeJobs: bindOperation(describeJobsOperation()),
+    /** Returns a description of the specified quota share. */
+    describeQuotaShare: bindOperation(describeQuotaShareOperation()),
+    /** Describes one or more of your scheduling policies. */
+    describeSchedulingPolicies: bindOperation(
+      describeSchedulingPoliciesOperation(),
+    ),
+    /** Describes one or more of your service environments. This call returns one page. Use describeServiceEnvironmentsPages to read subsequent pages. */
+    describeServiceEnvironments: bindOperation(
+      describeServiceEnvironmentsOperationDefinition,
+    ),
+    /** The details of a service job. */
+    describeServiceJob: bindOperation(describeServiceJobOperation()),
+    /** Provides a snapshot of job queue state, including ordering of RUNNABLE jobs, as well as capacity utilization for already dispatched jobs. The first 100 RUNNABLE jobs in the job queue are listed in order of dispatch. For job queues with an attached quota-share policy, the first RUNNABLE job in each quota share is also listed. Capacity utilization for the job queue is provided, as well as break downs by share for job queues with attached fair-share or quota-share scheduling policies. */
+    getJobQueueSnapshot: bindOperation(getJobQueueSnapshotOperation()),
+    /** Returns a list of Batch consumable resources. This call returns one page. Use listConsumableResourcesPages to read subsequent pages. */
+    listConsumableResources: bindOperation(
+      listConsumableResourcesOperationDefinition,
+    ),
+    /** Returns a list of Batch jobs. This call returns one page. Use listJobsPages to read subsequent pages. */
+    listJobs: bindOperation(listJobsOperationDefinition),
+    /** Returns a list of Batch jobs that require a specific consumable resource. This call returns one page. Use listJobsByConsumableResourcePages to read subsequent pages. */
+    listJobsByConsumableResource: bindOperation(
+      listJobsByConsumableResourceOperationDefinition,
+    ),
+    /** Returns a list of Batch quota shares associated with a job queue. This call returns one page. Use listQuotaSharesPages to read subsequent pages. */
+    listQuotaShares: bindOperation(listQuotaSharesOperationDefinition),
+    /** Returns a list of Batch scheduling policies. This call returns one page. Use listSchedulingPoliciesPages to read subsequent pages. */
+    listSchedulingPolicies: bindOperation(
+      listSchedulingPoliciesOperationDefinition,
+    ),
+    /** Returns a list of service jobs for a specified job queue. This call returns one page. Use listServiceJobsPages to read subsequent pages. */
+    listServiceJobs: bindOperation(listServiceJobsOperationDefinition),
+    /** Lists the tags for an Batch resource. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Registers an Batch job definition. */
+    registerJobDefinition: bindOperation(registerJobDefinitionOperation()),
+    /** Submits an Batch job from a job definition. Parameters that are specified during SubmitJob override parameters defined in the job definition. vCPU and memory requirements that are specified in the resourceRequirements objects in the job definition are the exception. They can't be overridden this way using the memory and vcpus parameters. Rather, you must specify updates to job definition parameters in a resourceRequirements object that's included in the containerOverrides parameter. */
+    submitJob: bindOperation(submitJobOperation()),
+    /** Submits a service job to a specified job queue to run on SageMaker AI. A service job is a unit of work that you submit to Batch for execution on SageMaker AI. */
+    submitServiceJob: bindOperation(submitServiceJobOperation()),
+    /** Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags that are associated with that resource are deleted as well. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Terminates a job in a job queue. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. Success means AWS accepted the request. */
+    terminateJob: bindOperation(terminateJobOperation()),
+    /** Terminates up to 50 jobs in a job queue. This is a bulk version of TerminateJob. Jobs that are in the STARTING or RUNNING state are terminated, which causes them to transition to FAILED. Jobs that have not progressed to the STARTING state are cancelled. */
+    terminateJobs: bindOperation(terminateJobsOperation()),
+    /** Terminates a service job in a job queue. Success means AWS accepted the request. */
+    terminateServiceJob: bindOperation(terminateServiceJobOperation()),
+    /** Terminates up to 50 service jobs in a job queue. This is a bulk version of TerminateServiceJob. */
+    terminateServiceJobs: bindOperation(terminateServiceJobsOperation()),
+    /** Deletes specified tags from an Batch resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an Batch compute environment. */
+    updateComputeEnvironment: bindOperation(
+      updateComputeEnvironmentOperation(),
+    ),
+    /** Updates a consumable resource. */
+    updateConsumableResource: bindOperation(
+      updateConsumableResourceOperation(),
+    ),
+    /** Updates a job queue. */
+    updateJobQueue: bindOperation(updateJobQueueOperation()),
+    /** Updates a quota share. */
+    updateQuotaShare: bindOperation(updateQuotaShareOperation()),
+    /** Updates a scheduling policy. Success means AWS accepted the request. */
+    updateSchedulingPolicy: bindOperation(updateSchedulingPolicyOperation()),
+    /** Updates a service environment. You can update the state of a service environment from ENABLED to DISABLED to prevent new service jobs from being placed in the service environment. */
+    updateServiceEnvironment: bindOperation(
+      updateServiceEnvironmentOperation(),
+    ),
+    /** Updates the priority of a specified service job in an Batch job queue. */
+    updateServiceJob: bindOperation(updateServiceJobOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeComputeEnvironmentsPages: bindOperationPages(
+      describeComputeEnvironmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeJobDefinitionsPages: bindOperationPages(
+      describeJobDefinitionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeJobQueuesPages: bindOperationPages(
+      describeJobQueuesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeServiceEnvironmentsPages: bindOperationPages(
+      describeServiceEnvironmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConsumableResourcesPages: bindOperationPages(
+      listConsumableResourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobsPages: bindOperationPages(listJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobsByConsumableResourcePages: bindOperationPages(
+      listJobsByConsumableResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listQuotaSharesPages: bindOperationPages(
+      listQuotaSharesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSchedulingPoliciesPages: bindOperationPages(
+      listSchedulingPoliciesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listServiceJobsPages: bindOperationPages(
+      listServiceJobsOperationDefinition,
+    ),
+  };
+});

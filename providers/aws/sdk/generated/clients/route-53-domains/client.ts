@@ -1,9 +1,87 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AcceptDomainTransferFromAnotherAwsAccountRequest,
+  AcceptDomainTransferFromAnotherAwsAccountResponse,
+  AssociateDelegationSignerToDomainRequest,
+  AssociateDelegationSignerToDomainResponse,
+  CancelDomainTransferToAnotherAwsAccountRequest,
+  CancelDomainTransferToAnotherAwsAccountResponse,
+  CheckDomainAvailabilityRequest,
+  CheckDomainAvailabilityResponse,
+  CheckDomainTransferabilityRequest,
+  CheckDomainTransferabilityResponse,
+  DeleteDomainRequest,
+  DeleteDomainResponse,
+  DeleteTagsForDomainRequest,
+  DisableDomainAutoRenewRequest,
+  DisableDomainTransferLockRequest,
+  DisableDomainTransferLockResponse,
+  DisassociateDelegationSignerFromDomainRequest,
+  DisassociateDelegationSignerFromDomainResponse,
+  DnssecLimitExceeded,
+  DomainLimitExceeded,
+  DuplicateRequest,
+  EnableDomainAutoRenewRequest,
+  EnableDomainTransferLockRequest,
+  EnableDomainTransferLockResponse,
+  GetContactReachabilityStatusRequest,
+  GetContactReachabilityStatusResponse,
+  GetDomainDetailRequest,
+  GetDomainDetailResponse,
+  GetDomainPricesRequest,
+  GetDomainPricesResponse,
+  GetDomainSuggestionsRequest,
+  GetDomainSuggestionsResponse,
+  GetOperationDetailRequest,
+  GetOperationDetailResponse,
+  InvalidInput,
+  ListDomainsRequest,
+  ListDomainsResponse,
+  ListOperationsRequest,
+  ListOperationsResponse,
+  ListPricesRequest,
+  ListPricesResponse,
+  ListTagsForDomainRequest,
+  ListTagsForDomainResponse,
+  OperationLimitExceeded,
+  PushDomainRequest,
+  RegisterDomainRequest,
+  RegisterDomainResponse,
+  RejectDomainTransferFromAnotherAwsAccountRequest,
+  RejectDomainTransferFromAnotherAwsAccountResponse,
+  RenewDomainRequest,
+  RenewDomainResponse,
+  ResendContactReachabilityEmailRequest,
+  ResendContactReachabilityEmailResponse,
+  ResendOperationAuthorizationRequest,
+  RestoreDomainRequest,
+  RestoreDomainResponse,
+  RetrieveDomainAuthCodeRequest,
+  RetrieveDomainAuthCodeResponse,
+  TLDInMaintenance,
+  TLDRulesViolation,
+  TransferDomainRequest,
+  TransferDomainResponse,
+  TransferDomainToAnotherAwsAccountRequest,
+  TransferDomainToAnotherAwsAccountResponse,
+  UnsupportedTLD,
+  UpdateDomainContactPrivacyRequest,
+  UpdateDomainContactPrivacyResponse,
+  UpdateDomainContactRequest,
+  UpdateDomainContactResponse,
+  UpdateDomainNameserversRequest,
+  UpdateDomainNameserversResponse,
+  UpdateTagsForDomainRequest,
+  ViewBillingRequest,
+  ViewBillingResponse,
+} from "./schemas.js";
 
 export const route53DomainsService: AwsServiceDefinition = {
   service: "com.amazonaws.route53domains#Route53Domains_v20140515",
@@ -135,49 +213,49 @@ export const route53DomainsService: AwsServiceDefinition = {
 const route53DomainsErrorDomainLimitExceeded = {
   name: "DomainLimitExceeded",
   retryable: null,
-  schema: Schemas.DomainLimitExceeded,
+  schema: DomainLimitExceeded,
 };
 
 const route53DomainsErrorInvalidInput = {
   name: "InvalidInput",
   retryable: null,
-  schema: Schemas.InvalidInput,
+  schema: InvalidInput,
 };
 
 const route53DomainsErrorOperationLimitExceeded = {
   name: "OperationLimitExceeded",
   retryable: null,
-  schema: Schemas.OperationLimitExceeded,
+  schema: OperationLimitExceeded,
 };
 
 const route53DomainsErrorUnsupportedTLD = {
   name: "UnsupportedTLD",
   retryable: null,
-  schema: Schemas.UnsupportedTLD,
+  schema: UnsupportedTLD,
 };
 
 const route53DomainsErrorDnssecLimitExceeded = {
   name: "DnssecLimitExceeded",
   retryable: null,
-  schema: Schemas.DnssecLimitExceeded,
+  schema: DnssecLimitExceeded,
 };
 
 const route53DomainsErrorDuplicateRequest = {
   name: "DuplicateRequest",
   retryable: null,
-  schema: Schemas.DuplicateRequest,
+  schema: DuplicateRequest,
 };
 
 const route53DomainsErrorTLDRulesViolation = {
   name: "TLDRulesViolation",
   retryable: null,
-  schema: Schemas.TLDRulesViolation,
+  schema: TLDRulesViolation,
 };
 
 const route53DomainsErrorTLDInMaintenance = {
   name: "TLDInMaintenance",
   retryable: null,
-  schema: Schemas.TLDInMaintenance,
+  schema: TLDInMaintenance,
 };
 
 const acceptDomainTransferFromAnotherAwsAccountOperation = () =>
@@ -191,14 +269,14 @@ const acceptDomainTransferFromAnotherAwsAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AcceptDomainTransferFromAnotherAwsAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AcceptDomainTransferFromAnotherAwsAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AcceptDomainTransferFromAnotherAwsAccountRequest,
-    output: Schemas.AcceptDomainTransferFromAnotherAwsAccountResponse,
+    input: AcceptDomainTransferFromAnotherAwsAccountRequest,
+    output: AcceptDomainTransferFromAnotherAwsAccountResponse,
     errors: [
       route53DomainsErrorDomainLimitExceeded,
       route53DomainsErrorInvalidInput,
@@ -218,14 +296,14 @@ const associateDelegationSignerToDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateDelegationSignerToDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateDelegationSignerToDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateDelegationSignerToDomainRequest,
-    output: Schemas.AssociateDelegationSignerToDomainResponse,
+    input: AssociateDelegationSignerToDomainRequest,
+    output: AssociateDelegationSignerToDomainResponse,
     errors: [
       route53DomainsErrorDnssecLimitExceeded,
       route53DomainsErrorDuplicateRequest,
@@ -247,14 +325,14 @@ const cancelDomainTransferToAnotherAwsAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelDomainTransferToAnotherAwsAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelDomainTransferToAnotherAwsAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelDomainTransferToAnotherAwsAccountRequest,
-    output: Schemas.CancelDomainTransferToAnotherAwsAccountResponse,
+    input: CancelDomainTransferToAnotherAwsAccountRequest,
+    output: CancelDomainTransferToAnotherAwsAccountResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorOperationLimitExceeded,
@@ -272,14 +350,14 @@ const checkDomainAvailabilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CheckDomainAvailabilityRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CheckDomainAvailabilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CheckDomainAvailabilityRequest,
-    output: Schemas.CheckDomainAvailabilityResponse,
+    input: CheckDomainAvailabilityRequest,
+    output: CheckDomainAvailabilityResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorTLDInMaintenance,
@@ -297,14 +375,14 @@ const checkDomainTransferabilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CheckDomainTransferabilityRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CheckDomainTransferabilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CheckDomainTransferabilityRequest,
-    output: Schemas.CheckDomainTransferabilityResponse,
+    input: CheckDomainTransferabilityRequest,
+    output: CheckDomainTransferabilityResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorTLDInMaintenance,
@@ -322,14 +400,14 @@ const deleteDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDomainRequest,
-    output: Schemas.DeleteDomainResponse,
+    input: DeleteDomainRequest,
+    output: DeleteDomainResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -348,13 +426,13 @@ const deleteTagsForDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTagsForDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTagsForDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTagsForDomainRequest,
+    input: DeleteTagsForDomainRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       route53DomainsErrorInvalidInput,
@@ -373,13 +451,13 @@ const disableDomainAutoRenewOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableDomainAutoRenewRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableDomainAutoRenewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableDomainAutoRenewRequest,
+    input: DisableDomainAutoRenewRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       route53DomainsErrorInvalidInput,
@@ -397,14 +475,14 @@ const disableDomainTransferLockOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableDomainTransferLockRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableDomainTransferLockRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableDomainTransferLockRequest,
-    output: Schemas.DisableDomainTransferLockResponse,
+    input: DisableDomainTransferLockRequest,
+    output: DisableDomainTransferLockResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -425,14 +503,14 @@ const disassociateDelegationSignerFromDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateDelegationSignerFromDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateDelegationSignerFromDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateDelegationSignerFromDomainRequest,
-    output: Schemas.DisassociateDelegationSignerFromDomainResponse,
+    input: DisassociateDelegationSignerFromDomainRequest,
+    output: DisassociateDelegationSignerFromDomainResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -452,13 +530,13 @@ const enableDomainAutoRenewOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableDomainAutoRenewRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableDomainAutoRenewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableDomainAutoRenewRequest,
+    input: EnableDomainAutoRenewRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       route53DomainsErrorInvalidInput,
@@ -477,14 +555,14 @@ const enableDomainTransferLockOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableDomainTransferLockRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableDomainTransferLockRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableDomainTransferLockRequest,
-    output: Schemas.EnableDomainTransferLockResponse,
+    input: EnableDomainTransferLockRequest,
+    output: EnableDomainTransferLockResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -504,14 +582,14 @@ const getContactReachabilityStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetContactReachabilityStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetContactReachabilityStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetContactReachabilityStatusRequest,
-    output: Schemas.GetContactReachabilityStatusResponse,
+    input: GetContactReachabilityStatusRequest,
+    output: GetContactReachabilityStatusResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorOperationLimitExceeded,
@@ -529,14 +607,14 @@ const getDomainDetailOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDomainDetailRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDomainDetailRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDomainDetailRequest,
-    output: Schemas.GetDomainDetailResponse,
+    input: GetDomainDetailRequest,
+    output: GetDomainDetailResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorUnsupportedTLD,
@@ -553,14 +631,14 @@ const getDomainPricesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDomainPricesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDomainPricesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDomainPricesRequest,
-    output: Schemas.GetDomainPricesResponse,
+    input: GetDomainPricesRequest,
+    output: GetDomainPricesResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorTLDInMaintenance,
@@ -578,14 +656,14 @@ const getDomainSuggestionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDomainSuggestionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDomainSuggestionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDomainSuggestionsRequest,
-    output: Schemas.GetDomainSuggestionsResponse,
+    input: GetDomainSuggestionsRequest,
+    output: GetDomainSuggestionsResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorTLDInMaintenance,
@@ -603,14 +681,14 @@ const getOperationDetailOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetOperationDetailRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOperationDetailRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetOperationDetailRequest,
-    output: Schemas.GetOperationDetailResponse,
+    input: GetOperationDetailRequest,
+    output: GetOperationDetailResponse,
     errors: [route53DomainsErrorInvalidInput],
   }) as const;
 
@@ -628,14 +706,14 @@ const listDomainsOperation = () =>
       outputToken: "NextPageMarker",
     },
     requestFields: {
-      payload: Schemas.ListDomainsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDomainsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDomainsRequest,
-    output: Schemas.ListDomainsResponse,
+    input: ListDomainsRequest,
+    output: ListDomainsResponse,
     errors: [route53DomainsErrorInvalidInput],
   }) as const;
 
@@ -653,14 +731,14 @@ const listOperationsOperation = () =>
       outputToken: "NextPageMarker",
     },
     requestFields: {
-      payload: Schemas.ListOperationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListOperationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListOperationsRequest,
-    output: Schemas.ListOperationsResponse,
+    input: ListOperationsRequest,
+    output: ListOperationsResponse,
     errors: [route53DomainsErrorInvalidInput],
   }) as const;
 
@@ -678,14 +756,14 @@ const listPricesOperation = () =>
       outputToken: "NextPageMarker",
     },
     requestFields: {
-      payload: Schemas.ListPricesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListPricesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListPricesRequest,
-    output: Schemas.ListPricesResponse,
+    input: ListPricesRequest,
+    output: ListPricesResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorUnsupportedTLD,
@@ -702,14 +780,14 @@ const listTagsForDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForDomainRequest,
-    output: Schemas.ListTagsForDomainResponse,
+    input: ListTagsForDomainRequest,
+    output: ListTagsForDomainResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorOperationLimitExceeded,
@@ -727,13 +805,13 @@ const pushDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PushDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PushDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PushDomainRequest,
+    input: PushDomainRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       route53DomainsErrorInvalidInput,
@@ -753,14 +831,14 @@ const registerDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterDomainRequest,
-    output: Schemas.RegisterDomainResponse,
+    input: RegisterDomainRequest,
+    output: RegisterDomainResponse,
     errors: [
       route53DomainsErrorDomainLimitExceeded,
       route53DomainsErrorDuplicateRequest,
@@ -782,14 +860,14 @@ const rejectDomainTransferFromAnotherAwsAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RejectDomainTransferFromAnotherAwsAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RejectDomainTransferFromAnotherAwsAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RejectDomainTransferFromAnotherAwsAccountRequest,
-    output: Schemas.RejectDomainTransferFromAnotherAwsAccountResponse,
+    input: RejectDomainTransferFromAnotherAwsAccountRequest,
+    output: RejectDomainTransferFromAnotherAwsAccountResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorOperationLimitExceeded,
@@ -807,14 +885,14 @@ const renewDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RenewDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RenewDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RenewDomainRequest,
-    output: Schemas.RenewDomainResponse,
+    input: RenewDomainRequest,
+    output: RenewDomainResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -834,14 +912,14 @@ const resendContactReachabilityEmailOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ResendContactReachabilityEmailRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ResendContactReachabilityEmailRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ResendContactReachabilityEmailRequest,
-    output: Schemas.ResendContactReachabilityEmailResponse,
+    input: ResendContactReachabilityEmailRequest,
+    output: ResendContactReachabilityEmailResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorOperationLimitExceeded,
@@ -860,17 +938,43 @@ const resendOperationAuthorizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ResendOperationAuthorizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ResendOperationAuthorizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ResendOperationAuthorizationRequest,
+    input: ResendOperationAuthorizationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorTLDInMaintenance,
+    ],
+  }) as const;
+
+const restoreDomainOperation = () =>
+  ({
+    name: "RestoreDomain",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Route53Domains_v20140515.RestoreDomain",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: RestoreDomainRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: RestoreDomainRequest,
+    output: RestoreDomainResponse,
+    errors: [
+      route53DomainsErrorDuplicateRequest,
+      route53DomainsErrorInvalidInput,
+      route53DomainsErrorOperationLimitExceeded,
+      route53DomainsErrorUnsupportedTLD,
     ],
   }) as const;
 
@@ -884,14 +988,14 @@ const retrieveDomainAuthCodeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetrieveDomainAuthCodeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RetrieveDomainAuthCodeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetrieveDomainAuthCodeRequest,
-    output: Schemas.RetrieveDomainAuthCodeResponse,
+    input: RetrieveDomainAuthCodeRequest,
+    output: RetrieveDomainAuthCodeResponse,
     errors: [
       route53DomainsErrorInvalidInput,
       route53DomainsErrorTLDInMaintenance,
@@ -909,14 +1013,14 @@ const transferDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TransferDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TransferDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TransferDomainRequest,
-    output: Schemas.TransferDomainResponse,
+    input: TransferDomainRequest,
+    output: TransferDomainResponse,
     errors: [
       route53DomainsErrorDomainLimitExceeded,
       route53DomainsErrorDuplicateRequest,
@@ -938,14 +1042,14 @@ const transferDomainToAnotherAwsAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TransferDomainToAnotherAwsAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TransferDomainToAnotherAwsAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TransferDomainToAnotherAwsAccountRequest,
-    output: Schemas.TransferDomainToAnotherAwsAccountResponse,
+    input: TransferDomainToAnotherAwsAccountRequest,
+    output: TransferDomainToAnotherAwsAccountResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -964,14 +1068,14 @@ const updateDomainContactOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDomainContactRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDomainContactRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDomainContactRequest,
-    output: Schemas.UpdateDomainContactResponse,
+    input: UpdateDomainContactRequest,
+    output: UpdateDomainContactResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -991,14 +1095,14 @@ const updateDomainContactPrivacyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDomainContactPrivacyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDomainContactPrivacyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDomainContactPrivacyRequest,
-    output: Schemas.UpdateDomainContactPrivacyResponse,
+    input: UpdateDomainContactPrivacyRequest,
+    output: UpdateDomainContactPrivacyResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -1018,14 +1122,14 @@ const updateDomainNameserversOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDomainNameserversRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDomainNameserversRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDomainNameserversRequest,
-    output: Schemas.UpdateDomainNameserversResponse,
+    input: UpdateDomainNameserversRequest,
+    output: UpdateDomainNameserversResponse,
     errors: [
       route53DomainsErrorDuplicateRequest,
       route53DomainsErrorInvalidInput,
@@ -1045,13 +1149,13 @@ const updateTagsForDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateTagsForDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTagsForDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateTagsForDomainRequest,
+    input: UpdateTagsForDomainRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       route53DomainsErrorInvalidInput,
@@ -1074,20 +1178,20 @@ const viewBillingOperation = () =>
       outputToken: "NextPageMarker",
     },
     requestFields: {
-      payload: Schemas.ViewBillingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ViewBillingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ViewBillingRequest,
-    output: Schemas.ViewBillingResponse,
+    input: ViewBillingRequest,
+    output: ViewBillingResponse,
     errors: [route53DomainsErrorInvalidInput],
   }) as const;
 
 /** Accepts the transfer of a domain from another Amazon Web Services account to the currentAmazon Web Services account. You initiate a transfer between Amazon Web Services accounts using TransferDomainToAnotherAwsAccount. */
 export const makeAcceptDomainTransferFromAnotherAwsAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       acceptDomainTransferFromAnotherAwsAccountOperation(),
     ),
@@ -1095,7 +1199,7 @@ export const makeAcceptDomainTransferFromAnotherAwsAccount = () =>
 
 /** Creates a delegation signer (DS) record in the registry zone for this domain name. */
 export const makeAssociateDelegationSignerToDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       associateDelegationSignerToDomainOperation(),
     ),
@@ -1103,7 +1207,7 @@ export const makeAssociateDelegationSignerToDomain = () =>
 
 /** Cancels the transfer of a domain from the current Amazon Web Services account to another Amazon Web Services account. You initiate a transfer betweenAmazon Web Services accounts using TransferDomainToAnotherAwsAccount. */
 export const makeCancelDomainTransferToAnotherAwsAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       cancelDomainTransferToAnotherAwsAccountOperation(),
     ),
@@ -1111,7 +1215,7 @@ export const makeCancelDomainTransferToAnotherAwsAccount = () =>
 
 /** This operation checks the availability of one domain name. Note that if the availability status of a domain is pending, you must submit another request to determine the availability of the domain name. */
 export const makeCheckDomainAvailability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       checkDomainAvailabilityOperation(),
     ),
@@ -1119,7 +1223,7 @@ export const makeCheckDomainAvailability = () =>
 
 /** Checks whether a domain name can be transferred to Amazon Route 53. */
 export const makeCheckDomainTransferability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       checkDomainTransferabilityOperation(),
     ),
@@ -1127,25 +1231,25 @@ export const makeCheckDomainTransferability = () =>
 
 /** This operation deletes the specified domain. This action is permanent. For more information, see Deleting a domain name registration. */
 export const makeDeleteDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(deleteDomainOperation()),
   );
 
 /** This operation deletes the specified tags for a domain. Success means AWS accepted the request. */
 export const makeDeleteTagsForDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(deleteTagsForDomainOperation()),
   );
 
 /** This operation disables automatic renewal of domain registration for the specified domain. Success means AWS accepted the request. */
 export const makeDisableDomainAutoRenew = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(disableDomainAutoRenewOperation()),
   );
 
 /** This operation removes the transfer lock on the domain (specifically the clientTransferProhibited status) to allow domain transfers. We recommend you refrain from performing this action unless you intend to transfer the domain to a different registrar. Successful submission returns an operation ID that you can use to track the progress and completion of the action. If the request is not completed successfully, the domain registrant will be notified by email. */
 export const makeDisableDomainTransferLock = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       disableDomainTransferLockOperation(),
     ),
@@ -1153,7 +1257,7 @@ export const makeDisableDomainTransferLock = () =>
 
 /** Deletes a delegation signer (DS) record in the registry zone for this domain name. */
 export const makeDisassociateDelegationSignerFromDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       disassociateDelegationSignerFromDomainOperation(),
     ),
@@ -1161,13 +1265,13 @@ export const makeDisassociateDelegationSignerFromDomain = () =>
 
 /** This operation configures Amazon Route 53 to automatically renew the specified domain before the domain registration expires. The cost of renewing your domain registration is billed to your Amazon Web Services account. Success means AWS accepted the request. */
 export const makeEnableDomainAutoRenew = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(enableDomainAutoRenewOperation()),
   );
 
 /** This operation sets the transfer lock on the domain (specifically the clientTransferProhibited status) to prevent domain transfers. Successful submission returns an operation ID that you can use to track the progress and completion of the action. If the request is not completed successfully, the domain registrant will be notified by email. */
 export const makeEnableDomainTransferLock = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       enableDomainTransferLockOperation(),
     ),
@@ -1175,7 +1279,7 @@ export const makeEnableDomainTransferLock = () =>
 
 /** For operations that require confirmation that the email address for the registrant contact is valid, such as registering a new domain, this operation returns information about whether the registrant contact has responded. */
 export const makeGetContactReachabilityStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       getContactReachabilityStatusOperation(),
     ),
@@ -1183,67 +1287,67 @@ export const makeGetContactReachabilityStatus = () =>
 
 /** This operation returns detailed information about a specified domain that is associated with the current Amazon Web Services account. Contact information for the domain is also returned as part of the output. */
 export const makeGetDomainDetail = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(getDomainDetailOperation()),
   );
 
 /** Returns the following prices for the specified domain: */
 export const makeGetDomainPrices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(getDomainPricesOperation()),
   );
 
 /** The GetDomainSuggestions operation returns a list of suggested domain names. */
 export const makeGetDomainSuggestions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(getDomainSuggestionsOperation()),
   );
 
 /** This operation returns the current status of an operation that is not completed. */
 export const makeGetOperationDetail = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(getOperationDetailOperation()),
   );
 
 /** This operation returns all the domain names registered with Amazon Route 53 for the current Amazon Web Services account if no filtering conditions are used. This call returns one page. Use listDomainsPages to read subsequent pages. */
 export const makeListDomains = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(listDomainsOperation()),
   );
 
 /** Returns information about all of the operations that return an operation ID and that have ever been performed on domains that were registered by the current account. This call returns one page. Use listOperationsPages to read subsequent pages. */
 export const makeListOperations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(listOperationsOperation()),
   );
 
 /** Lists the following prices for either all the TLDs supported by Route 53, or the specified TLD: This call returns one page. Use listPricesPages to read subsequent pages. */
 export const makeListPrices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(listPricesOperation()),
   );
 
 /** This operation returns all of the tags that are associated with the specified domain. */
 export const makeListTagsForDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(listTagsForDomainOperation()),
   );
 
 /** Moves a domain from Amazon Web Services to another registrar. Success means AWS accepted the request. */
 export const makePushDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(pushDomainOperation()),
   );
 
 /** This operation registers a domain. For some top-level domains (TLDs), this operation requires extra parameters. */
 export const makeRegisterDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(registerDomainOperation()),
   );
 
 /** Rejects the transfer of a domain from another Amazon Web Services account to the current Amazon Web Services account. You initiate a transfer betweenAmazon Web Services accounts using TransferDomainToAnotherAwsAccount. */
 export const makeRejectDomainTransferFromAnotherAwsAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       rejectDomainTransferFromAnotherAwsAccountOperation(),
     ),
@@ -1251,13 +1355,13 @@ export const makeRejectDomainTransferFromAnotherAwsAccount = () =>
 
 /** This operation renews a domain for the specified number of years. The cost of renewing your domain is billed to your Amazon Web Services account. */
 export const makeRenewDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(renewDomainOperation()),
   );
 
 /** For operations that require confirmation that the email address for the registrant contact is valid, such as registering a new domain, this operation resends the confirmation email to the current email address for the registrant contact. */
 export const makeResendContactReachabilityEmail = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       resendContactReachabilityEmailOperation(),
     ),
@@ -1265,27 +1369,33 @@ export const makeResendContactReachabilityEmail = () =>
 
 /** Resend the form of authorization email for this operation. Success means AWS accepted the request. */
 export const makeResendOperationAuthorization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       resendOperationAuthorizationOperation(),
     ),
   );
 
+/** Restores a domain that has expired, or was deleted, before it becomes available for others to register. The cost of restoring your domain is billed to your Amazon Web Services account. */
+export const makeRestoreDomain = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53DomainsService)(restoreDomainOperation()),
+  );
+
 /** This operation returns the authorization code for the domain. To transfer a domain to another registrar, you provide this value to the new registrar. */
 export const makeRetrieveDomainAuthCode = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(retrieveDomainAuthCodeOperation()),
   );
 
 /** Transfers a domain from another registrar to Amazon Route 53. */
 export const makeTransferDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(transferDomainOperation()),
   );
 
 /** Transfers a domain from the current Amazon Web Services account to another Amazon Web Services account. Note the following: */
 export const makeTransferDomainToAnotherAwsAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       transferDomainToAnotherAwsAccountOperation(),
     ),
@@ -1293,13 +1403,13 @@ export const makeTransferDomainToAnotherAwsAccount = () =>
 
 /** This operation updates the contact information for a particular domain. You must specify information for at least one contact: registrant, administrator, or technical. */
 export const makeUpdateDomainContact = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(updateDomainContactOperation()),
   );
 
 /** This operation updates the specified domain contact's privacy setting. When privacy protection is enabled, your contact information is replaced with contact information for the registrar or with the phrase "REDACTED FOR PRIVACY", or "On behalf of owner." */
 export const makeUpdateDomainContactPrivacy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       updateDomainContactPrivacyOperation(),
     ),
@@ -1307,7 +1417,7 @@ export const makeUpdateDomainContactPrivacy = () =>
 
 /** This operation replaces the current set of name servers for the domain with the specified set of name servers. If you use Amazon Route 53 as your DNS service, specify the four name servers in the delegation set for the hosted zone for the domain. */
 export const makeUpdateDomainNameservers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(
       updateDomainNameserversOperation(),
     ),
@@ -1315,18 +1425,18 @@ export const makeUpdateDomainNameservers = () =>
 
 /** This operation adds or updates tags for a specified domain. Success means AWS accepted the request. */
 export const makeUpdateTagsForDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(updateTagsForDomainOperation()),
   );
 
 /** Returns all the domain-related billing records for the current Amazon Web Services account for a specified period This call returns one page. Use viewBillingPages to read subsequent pages. */
 export const makeViewBilling = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53DomainsService)(viewBillingOperation()),
   );
 
 /** The makeRoute53DomainsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRoute53DomainsClient = /* @__PURE__ */ FxEffect.map(
+export const makeRoute53DomainsClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(route53DomainsService);
@@ -1414,6 +1524,8 @@ export const makeRoute53DomainsClient = /* @__PURE__ */ FxEffect.map(
       resendOperationAuthorization: bindOperation(
         resendOperationAuthorizationOperation(),
       ),
+      /** Restores a domain that has expired, or was deleted, before it becomes available for others to register. The cost of restoring your domain is billed to your Amazon Web Services account. */
+      restoreDomain: bindOperation(restoreDomainOperation()),
       /** This operation returns the authorization code for the domain. To transfer a domain to another registrar, you provide this value to the new registrar. */
       retrieveDomainAuthCode: bindOperation(retrieveDomainAuthCodeOperation()),
       /** Transfers a domain from another registrar to Amazon Route 53. */

@@ -1,3 +1,10 @@
+import {
+  awsRestXmlDocument,
+  awsRestXmlPayload,
+  awsRestXmlRequest,
+  awsRestXmlStructuredEvent,
+  readRestXmlErrorDocument,
+} from "@nomoss/aws-sdk/rest-xml-codecs";
 import { readAwsEventStream } from "@nomoss/aws-sdk-core/event-stream";
 import {
   awsHttpApiClient as AwsClient,
@@ -5,15 +12,250 @@ import {
   awsSessionOperationClient as AwsSessionClient,
   awsPrefixHeaders,
 } from "@nomoss/aws-sdk-core/http-client";
-import * as AwsXml from "@nomoss/aws-sdk/rest-xml-codecs";
-import * as FxEffect from "effect/Effect";
-import * as FxFunction from "effect/Function";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxSchemaGetter from "effect/SchemaGetter";
-import * as FxSchemaTransformation from "effect/SchemaTransformation";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { all, gen, map } from "effect/Effect";
+import { flow } from "effect/Function";
+import {
+  asText,
+  asUint8Array,
+  Empty,
+  encodeToWithHeaders,
+  StreamUint8Array,
+  WithHeaders,
+} from "effect/http-api/HttpApiSchema";
+import {
+  decodeTo,
+  encodeKeys,
+  encodeTo,
+  String as FxSchema_String,
+  Uint8Array as FxSchema_Uint8Array,
+  Literal,
+  optionalKey,
+  Struct,
+  toCodecStringTree,
+  toTaggedUnion,
+  toType,
+  Union,
+} from "effect/Schema";
+import {
+  transform as FxSchemaGetter_transform,
+  forbidden,
+  forbiddenEncoding,
+} from "effect/SchemaGetter";
+import { transform } from "effect/SchemaTransformation";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  AbortMultipartUploadOutput,
+  AbortMultipartUploadRequest,
+  AccessDenied,
+  AnnotationLimitExceeded,
+  AnnotationNameTooLong,
+  BucketAlreadyExists,
+  BucketAlreadyOwnedByYou,
+  CompleteMultipartUploadOutput,
+  CompleteMultipartUploadRequest,
+  CopyObjectOutput,
+  CopyObjectRequest,
+  CreateBucketMetadataConfigurationRequest,
+  CreateBucketMetadataTableConfigurationRequest,
+  CreateBucketOutput,
+  CreateBucketRequest,
+  CreateMultipartUploadOutput,
+  CreateMultipartUploadRequest,
+  CreateSessionOutput,
+  CreateSessionRequest,
+  DeleteBucketAnalyticsConfigurationRequest,
+  DeleteBucketCorsRequest,
+  DeleteBucketEncryptionRequest,
+  DeleteBucketIntelligentTieringConfigurationRequest,
+  DeleteBucketInventoryConfigurationRequest,
+  DeleteBucketLifecycleRequest,
+  DeleteBucketMetadataConfigurationRequest,
+  DeleteBucketMetadataTableConfigurationRequest,
+  DeleteBucketMetricsConfigurationRequest,
+  DeleteBucketOwnershipControlsRequest,
+  DeleteBucketPolicyRequest,
+  DeleteBucketReplicationRequest,
+  DeleteBucketRequest,
+  DeleteBucketTaggingRequest,
+  DeleteBucketWebsiteRequest,
+  DeleteObjectAnnotationOutput,
+  DeleteObjectAnnotationRequest,
+  DeleteObjectOutput,
+  DeleteObjectRequest,
+  DeleteObjectsOutput,
+  DeleteObjectsRequest,
+  DeleteObjectTaggingOutput,
+  DeleteObjectTaggingRequest,
+  DeletePublicAccessBlockRequest,
+  EncryptionTypeMismatch,
+  GetBucketAbacOutput,
+  GetBucketAbacRequest,
+  GetBucketAccelerateConfigurationOutput,
+  GetBucketAccelerateConfigurationRequest,
+  GetBucketAclOutput,
+  GetBucketAclRequest,
+  GetBucketAnalyticsConfigurationOutput,
+  GetBucketAnalyticsConfigurationRequest,
+  GetBucketCorsOutput,
+  GetBucketCorsRequest,
+  GetBucketDefaultStorageClassOutput,
+  GetBucketDefaultStorageClassRequest,
+  GetBucketEncryptionOutput,
+  GetBucketEncryptionRequest,
+  GetBucketIntelligentTieringConfigurationOutput,
+  GetBucketIntelligentTieringConfigurationRequest,
+  GetBucketInventoryConfigurationOutput,
+  GetBucketInventoryConfigurationRequest,
+  GetBucketLifecycleConfigurationOutput,
+  GetBucketLifecycleConfigurationRequest,
+  GetBucketLocationOutput,
+  GetBucketLocationRequest,
+  GetBucketLoggingOutput,
+  GetBucketLoggingRequest,
+  GetBucketMetadataConfigurationOutput,
+  GetBucketMetadataConfigurationRequest,
+  GetBucketMetadataTableConfigurationOutput,
+  GetBucketMetadataTableConfigurationRequest,
+  GetBucketMetricsConfigurationOutput,
+  GetBucketMetricsConfigurationRequest,
+  GetBucketNotificationConfigurationRequest,
+  GetBucketOwnershipControlsOutput,
+  GetBucketOwnershipControlsRequest,
+  GetBucketPolicyOutput,
+  GetBucketPolicyRequest,
+  GetBucketPolicyStatusOutput,
+  GetBucketPolicyStatusRequest,
+  GetBucketReplicationOutput,
+  GetBucketReplicationRequest,
+  GetBucketRequestPaymentOutput,
+  GetBucketRequestPaymentRequest,
+  GetBucketTaggingOutput,
+  GetBucketTaggingRequest,
+  GetBucketVersioningOutput,
+  GetBucketVersioningRequest,
+  GetBucketWebsiteOutput,
+  GetBucketWebsiteRequest,
+  GetObjectAclOutput,
+  GetObjectAclRequest,
+  GetObjectAnnotationOutput,
+  GetObjectAnnotationRequest,
+  GetObjectAttributesOutput,
+  GetObjectAttributesRequest,
+  GetObjectLegalHoldOutput,
+  GetObjectLegalHoldRequest,
+  GetObjectLockConfigurationOutput,
+  GetObjectLockConfigurationRequest,
+  GetObjectOutput,
+  GetObjectRequest,
+  GetObjectRetentionOutput,
+  GetObjectRetentionRequest,
+  GetObjectTaggingOutput,
+  GetObjectTaggingRequest,
+  GetObjectTorrentOutput,
+  GetObjectTorrentRequest,
+  GetPartOutput,
+  GetPartRequest,
+  GetPublicAccessBlockOutput,
+  GetPublicAccessBlockRequest,
+  HeadBucketOutput,
+  HeadBucketRequest,
+  HeadObjectOutput,
+  HeadObjectRequest,
+  IdempotencyParameterMismatch,
+  InvalidAnnotationName,
+  InvalidObjectState,
+  InvalidPrefix,
+  InvalidRequest,
+  InvalidWriteOffset,
+  ListBucketAnalyticsConfigurationsOutput,
+  ListBucketAnalyticsConfigurationsRequest,
+  ListBucketIntelligentTieringConfigurationsOutput,
+  ListBucketIntelligentTieringConfigurationsRequest,
+  ListBucketInventoryConfigurationsOutput,
+  ListBucketInventoryConfigurationsRequest,
+  ListBucketMetricsConfigurationsOutput,
+  ListBucketMetricsConfigurationsRequest,
+  ListBucketsOutput,
+  ListBucketsRequest,
+  ListDirectoryBucketsOutput,
+  ListDirectoryBucketsRequest,
+  ListMultipartUploadsOutput,
+  ListMultipartUploadsRequest,
+  ListObjectAnnotationsOutput,
+  ListObjectAnnotationsRequest,
+  ListObjectsOutput,
+  ListObjectsRequest,
+  ListObjectsV2Output,
+  ListObjectsV2Request,
+  ListObjectVersionsOutput,
+  ListObjectVersionsRequest,
+  ListPartsOutput,
+  ListPartsRequest,
+  NoSuchAnnotation,
+  NoSuchBucket,
+  NoSuchKey,
+  NoSuchPart,
+  NoSuchUpload,
+  NotFound,
+  NotificationConfiguration1,
+  ObjectAlreadyInActiveTierError,
+  ObjectNotInActiveTierError,
+  PutBucketAbacRequest,
+  PutBucketAccelerateConfigurationRequest,
+  PutBucketAclRequest,
+  PutBucketAnalyticsConfigurationRequest,
+  PutBucketCorsRequest,
+  PutBucketDefaultStorageClassRequest,
+  PutBucketEncryptionRequest,
+  PutBucketIntelligentTieringConfigurationRequest,
+  PutBucketInventoryConfigurationRequest,
+  PutBucketLifecycleConfigurationOutput,
+  PutBucketLifecycleConfigurationRequest,
+  PutBucketLoggingRequest,
+  PutBucketMetricsConfigurationRequest,
+  PutBucketNotificationConfigurationRequest,
+  PutBucketOwnershipControlsRequest,
+  PutBucketPolicyRequest,
+  PutBucketReplicationRequest,
+  PutBucketRequestPaymentRequest,
+  PutBucketTaggingRequest,
+  PutBucketVersioningRequest,
+  PutBucketWebsiteRequest,
+  PutObjectAclOutput,
+  PutObjectAclRequest,
+  PutObjectAnnotationOutput,
+  PutObjectAnnotationRequest,
+  PutObjectLegalHoldOutput,
+  PutObjectLegalHoldRequest,
+  PutObjectLockConfigurationOutput,
+  PutObjectLockConfigurationRequest,
+  PutObjectOutput,
+  PutObjectRequest,
+  PutObjectRetentionOutput,
+  PutObjectRetentionRequest,
+  PutObjectTaggingOutput,
+  PutObjectTaggingRequest,
+  PutPublicAccessBlockRequest,
+  RecordsEvent,
+  RenameObjectRequest,
+  RestoreObjectOutput,
+  RestoreObjectRequest,
+  ProgressEvent as Schemas_ProgressEvent,
+  SelectObjectContentRequest,
+  StatsEvent,
+  TooManyParts,
+  UnsupportedMediaType,
+  UpdateBucketMetadataAnnotationTableConfigurationRequest,
+  UpdateBucketMetadataInventoryTableConfigurationRequest,
+  UpdateBucketMetadataJournalTableConfigurationRequest,
+  UpdateObjectEncryptionRequest,
+  UpdateObjectEncryptionResponse,
+  UploadPartCopyOutput,
+  UploadPartCopyRequest,
+  UploadPartOutput,
+  UploadPartRequest,
+  WriteGetObjectResponseRequest,
+} from "./schemas.js";
 import {
   s3Service,
   s3ServiceRoute1,
@@ -28,127 +270,133 @@ import {
 const s3ErrorNoSuchUpload = {
   name: "NoSuchUpload",
   retryable: null,
-  schema: Schemas.NoSuchUpload,
+  schema: NoSuchUpload,
 };
 
 const s3ErrorObjectNotInActiveTierError = {
   name: "ObjectNotInActiveTierError",
   retryable: null,
-  schema: Schemas.ObjectNotInActiveTierError,
+  schema: ObjectNotInActiveTierError,
 };
 
 const s3ErrorBucketAlreadyExists = {
   name: "BucketAlreadyExists",
   retryable: null,
-  schema: Schemas.BucketAlreadyExists,
+  schema: BucketAlreadyExists,
 };
 
 const s3ErrorBucketAlreadyOwnedByYou = {
   name: "BucketAlreadyOwnedByYou",
   retryable: null,
-  schema: Schemas.BucketAlreadyOwnedByYou,
+  schema: BucketAlreadyOwnedByYou,
 };
 
 const s3ErrorNoSuchBucket = {
   name: "NoSuchBucket",
   retryable: null,
-  schema: Schemas.NoSuchBucket,
+  schema: NoSuchBucket,
 };
 
 const s3ErrorNoSuchKey = {
   name: "NoSuchKey",
   retryable: null,
-  schema: Schemas.NoSuchKey,
+  schema: NoSuchKey,
 };
 
 const s3ErrorInvalidObjectState = {
   name: "InvalidObjectState",
   retryable: null,
-  schema: Schemas.InvalidObjectState,
+  schema: InvalidObjectState,
 };
 
 const s3ErrorNoSuchAnnotation = {
   name: "NoSuchAnnotation",
   retryable: null,
-  schema: Schemas.NoSuchAnnotation,
+  schema: NoSuchAnnotation,
+};
+
+const s3ErrorNoSuchPart = {
+  name: "NoSuchPart",
+  retryable: null,
+  schema: NoSuchPart,
 };
 
 const s3ErrorNotFound = {
   name: "NotFound",
   retryable: null,
-  schema: Schemas.NotFound,
+  schema: NotFound,
 };
 
 const s3ErrorInvalidPrefix = {
   name: "InvalidPrefix",
   retryable: null,
-  schema: Schemas.InvalidPrefix,
+  schema: InvalidPrefix,
 };
 
 const s3ErrorEncryptionTypeMismatch = {
   name: "EncryptionTypeMismatch",
   retryable: null,
-  schema: Schemas.EncryptionTypeMismatch,
+  schema: EncryptionTypeMismatch,
 };
 
 const s3ErrorInvalidRequest = {
   name: "InvalidRequest",
   retryable: null,
-  schema: Schemas.InvalidRequest,
+  schema: InvalidRequest,
 };
 
 const s3ErrorInvalidWriteOffset = {
   name: "InvalidWriteOffset",
   retryable: null,
-  schema: Schemas.InvalidWriteOffset,
+  schema: InvalidWriteOffset,
 };
 
 const s3ErrorTooManyParts = {
   name: "TooManyParts",
   retryable: null,
-  schema: Schemas.TooManyParts,
+  schema: TooManyParts,
 };
 
 const s3ErrorAnnotationLimitExceeded = {
   name: "AnnotationLimitExceeded",
   retryable: null,
-  schema: Schemas.AnnotationLimitExceeded,
+  schema: AnnotationLimitExceeded,
 };
 
 const s3ErrorAnnotationNameTooLong = {
   name: "AnnotationNameTooLong",
   retryable: null,
-  schema: Schemas.AnnotationNameTooLong,
+  schema: AnnotationNameTooLong,
 };
 
 const s3ErrorInvalidAnnotationName = {
   name: "InvalidAnnotationName",
   retryable: null,
-  schema: Schemas.InvalidAnnotationName,
+  schema: InvalidAnnotationName,
 };
 
 const s3ErrorUnsupportedMediaType = {
   name: "UnsupportedMediaType",
   retryable: null,
-  schema: Schemas.UnsupportedMediaType,
+  schema: UnsupportedMediaType,
 };
 
 const s3ErrorIdempotencyParameterMismatch = {
   name: "IdempotencyParameterMismatch",
   retryable: null,
-  schema: Schemas.IdempotencyParameterMismatch,
+  schema: IdempotencyParameterMismatch,
 };
 
 const s3ErrorObjectAlreadyInActiveTierError = {
   name: "ObjectAlreadyInActiveTierError",
   retryable: null,
-  schema: Schemas.ObjectAlreadyInActiveTierError,
+  schema: ObjectAlreadyInActiveTierError,
 };
 
 const s3ErrorAccessDenied = {
   name: "AccessDenied",
   retryable: null,
-  schema: Schemas.AccessDenied,
+  schema: AccessDenied,
 };
 
 const abortMultipartUploadOperation = () =>
@@ -158,24 +406,16 @@ const abortMultipartUploadOperation = () =>
     method: "DELETE",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.AbortMultipartUploadRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.AbortMultipartUploadRequest.mapFields(
-        FxStruct.pick(["UploadId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: AbortMultipartUploadRequest.mapFields(pick(["Bucket", "Key"])),
+      query: AbortMultipartUploadRequest.mapFields(pick(["UploadId"])).pipe(
+        encodeKeys({
           UploadId: "uploadId",
         }),
       ),
-      headers: Schemas.AbortMultipartUploadRequest.mapFields(
-        FxStruct.pick([
-          "IfMatchInitiatedTime",
-          "RequestPayer",
-          "ExpectedBucketOwner",
-        ]),
+      headers: AbortMultipartUploadRequest.mapFields(
+        pick(["IfMatchInitiatedTime", "RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatchInitiatedTime: "x-amz-if-match-initiated-time",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -189,29 +429,30 @@ const abortMultipartUploadOperation = () =>
       successBody: "headers",
       status: 204,
     },
-    input: Schemas.AbortMultipartUploadRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(204),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.AbortMultipartUploadOutput.mapFields(
-          FxStruct.pick(["RequestCharged"]),
+    input: AbortMultipartUploadRequest,
+    output: Struct({
+      body: Empty(204),
+      headers: toCodecStringTree(
+        AbortMultipartUploadOutput.mapFields(
+          pick(["RequestCharged", "VersionId"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
+            VersionId: "x-amz-version-id",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.AbortMultipartUploadOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(AbortMultipartUploadOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorNoSuchUpload],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const completeMultipartUploadOperation = () =>
@@ -221,18 +462,14 @@ const completeMultipartUploadOperation = () =>
     method: "POST",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.CompleteMultipartUploadRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.CompleteMultipartUploadRequest.mapFields(
-        FxStruct.pick(["UploadId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: CompleteMultipartUploadRequest.mapFields(pick(["Bucket", "Key"])),
+      query: CompleteMultipartUploadRequest.mapFields(pick(["UploadId"])).pipe(
+        encodeKeys({
           UploadId: "uploadId",
         }),
       ),
-      headers: Schemas.CompleteMultipartUploadRequest.mapFields(
-        FxStruct.pick([
+      headers: CompleteMultipartUploadRequest.mapFields(
+        pick([
           "ChecksumSHA1",
           "ChecksumSHA512",
           "ChecksumXXHASH3",
@@ -254,7 +491,7 @@ const completeMultipartUploadOperation = () =>
           "ChecksumXXHASH64",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumSHA1: "x-amz-checksum-sha1",
           ChecksumSHA512: "x-amz-checksum-sha512",
           ChecksumXXHASH3: "x-amz-checksum-xxhash3",
@@ -277,11 +514,9 @@ const completeMultipartUploadOperation = () =>
           ChecksumXXHASH64: "x-amz-checksum-xxhash64",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CompleteMultipartUploadRequest.mapFields(
-          FxStruct.pick(["MultipartUpload"]),
-        ),
-        Schemas.CompleteMultipartUploadRequest.fields.MultipartUpload,
+      payload: awsRestXmlRequest(
+        CompleteMultipartUploadRequest.mapFields(pick(["MultipartUpload"])),
+        CompleteMultipartUploadRequest.fields.MultipartUpload,
         {
           name: "CompleteMultipartUpload",
           namespace: {
@@ -297,13 +532,13 @@ const completeMultipartUploadOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CompleteMultipartUploadRequest,
-    output: Schemas.CompleteMultipartUploadOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CompleteMultipartUploadRequest,
+    output: CompleteMultipartUploadOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CompleteMultipartUploadResult",
-            Schemas.CompleteMultipartUploadOutput.xmlFields([
+            CompleteMultipartUploadOutput.xmlFields([
               "ChecksumSHA1",
               "ChecksumSHA512",
               "ChecksumXXHASH3",
@@ -322,33 +557,32 @@ const completeMultipartUploadOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-version-id": FxSchema.toCodecStringTree(
-              Schemas.CompleteMultipartUploadOutput.fields.VersionId,
+            "x-amz-version-id": toCodecStringTree(
+              CompleteMultipartUploadOutput.fields.VersionId,
             ),
-            "x-amz-expiration": FxSchema.toCodecStringTree(
-              Schemas.CompleteMultipartUploadOutput.fields.Expiration,
+            "x-amz-expiration": toCodecStringTree(
+              CompleteMultipartUploadOutput.fields.Expiration,
             ),
             "x-amz-server-side-encryption-bucket-key-enabled":
-              FxSchema.toCodecStringTree(
-                Schemas.CompleteMultipartUploadOutput.fields.BucketKeyEnabled,
+              toCodecStringTree(
+                CompleteMultipartUploadOutput.fields.BucketKeyEnabled,
               ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.CompleteMultipartUploadOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              CompleteMultipartUploadOutput.fields.RequestCharged,
             ),
-            "x-amz-server-side-encryption": FxSchema.toCodecStringTree(
-              Schemas.CompleteMultipartUploadOutput.fields.ServerSideEncryption,
+            "x-amz-server-side-encryption": toCodecStringTree(
+              CompleteMultipartUploadOutput.fields.ServerSideEncryption,
             ),
-            "x-amz-server-side-encryption-aws-kms-key-id":
-              FxSchema.toCodecStringTree(
-                Schemas.CompleteMultipartUploadOutput.fields.SSEKMSKeyId,
-              ),
+            "x-amz-server-side-encryption-aws-kms-key-id": toCodecStringTree(
+              CompleteMultipartUploadOutput.fields.SSEKMSKeyId,
+            ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-version-id": "VersionId",
                 "x-amz-expiration": "Expiration",
                 "x-amz-server-side-encryption-bucket-key-enabled":
@@ -359,7 +593,7 @@ const completeMultipartUploadOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "ChecksumSHA1",
               "ChecksumSHA512",
               "ChecksumXXHASH3",
@@ -376,7 +610,7 @@ const completeMultipartUploadOperation = () =>
               "Location",
               "ChecksumXXHASH64",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               VersionId: "x-amz-version-id",
               Expiration: "x-amz-expiration",
               BucketKeyEnabled:
@@ -390,7 +624,7 @@ const completeMultipartUploadOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const copyObjectOperation = () =>
@@ -400,11 +634,9 @@ const copyObjectOperation = () =>
     method: "PUT",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.CopyObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
+      params: CopyObjectRequest.mapFields(pick(["Bucket", "Key"])),
       headers: awsPrefixHeaders(
-        Schemas.CopyObjectRequest,
+        CopyObjectRequest,
         {
           GrantReadACP: "x-amz-grant-read-acp",
           ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
@@ -468,60 +700,52 @@ const copyObjectOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CopyObjectRequest,
-    output: Schemas.CopyObjectOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CopyObjectRequest,
+    output: CopyObjectOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CopyObjectResult",
             "CopyObjectResult",
-            Schemas.CopyObjectOutput.mapFields(
-              FxStruct.pick(["CopyObjectResult"]),
-            ),
+            CopyObjectOutput.mapFields(pick(["CopyObjectResult"])),
             false,
           ),
           headers: {
-            "x-amz-version-id": FxSchema.toCodecStringTree(
-              Schemas.CopyObjectOutput.fields.VersionId,
+            "x-amz-version-id": toCodecStringTree(
+              CopyObjectOutput.fields.VersionId,
             ),
             "x-amz-server-side-encryption-customer-algorithm":
-              FxSchema.toCodecStringTree(
-                Schemas.CopyObjectOutput.fields.SSECustomerAlgorithm,
-              ),
+              toCodecStringTree(CopyObjectOutput.fields.SSECustomerAlgorithm),
             "x-amz-server-side-encryption-bucket-key-enabled":
-              FxSchema.toCodecStringTree(
-                Schemas.CopyObjectOutput.fields.BucketKeyEnabled,
-              ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.CopyObjectOutput.fields.RequestCharged,
+              toCodecStringTree(CopyObjectOutput.fields.BucketKeyEnabled),
+            "x-amz-request-charged": toCodecStringTree(
+              CopyObjectOutput.fields.RequestCharged,
             ),
-            "x-amz-copy-source-version-id": FxSchema.toCodecStringTree(
-              Schemas.CopyObjectOutput.fields.CopySourceVersionId,
+            "x-amz-copy-source-version-id": toCodecStringTree(
+              CopyObjectOutput.fields.CopySourceVersionId,
             ),
-            "x-amz-server-side-encryption-context": FxSchema.toCodecStringTree(
-              Schemas.CopyObjectOutput.fields.SSEKMSEncryptionContext,
+            "x-amz-server-side-encryption-context": toCodecStringTree(
+              CopyObjectOutput.fields.SSEKMSEncryptionContext,
             ),
-            "x-amz-expiration": FxSchema.toCodecStringTree(
-              Schemas.CopyObjectOutput.fields.Expiration,
+            "x-amz-expiration": toCodecStringTree(
+              CopyObjectOutput.fields.Expiration,
             ),
-            "x-amz-server-side-encryption": FxSchema.toCodecStringTree(
-              Schemas.CopyObjectOutput.fields.ServerSideEncryption,
+            "x-amz-server-side-encryption": toCodecStringTree(
+              CopyObjectOutput.fields.ServerSideEncryption,
             ),
-            "x-amz-server-side-encryption-customer-key-md5":
-              FxSchema.toCodecStringTree(
-                Schemas.CopyObjectOutput.fields.SSECustomerKeyMD5,
-              ),
-            "x-amz-server-side-encryption-aws-kms-key-id":
-              FxSchema.toCodecStringTree(
-                Schemas.CopyObjectOutput.fields.SSEKMSKeyId,
-              ),
+            "x-amz-server-side-encryption-customer-key-md5": toCodecStringTree(
+              CopyObjectOutput.fields.SSECustomerKeyMD5,
+            ),
+            "x-amz-server-side-encryption-aws-kms-key-id": toCodecStringTree(
+              CopyObjectOutput.fields.SSEKMSKeyId,
+            ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-version-id": "VersionId",
                 "x-amz-server-side-encryption-customer-algorithm":
                   "SSECustomerAlgorithm",
@@ -539,8 +763,8 @@ const copyObjectOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CopyObjectResult"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CopyObjectResult"]),
+            headers: renameKeys(value, {
               VersionId: "x-amz-version-id",
               SSECustomerAlgorithm:
                 "x-amz-server-side-encryption-customer-algorithm",
@@ -560,7 +784,7 @@ const copyObjectOperation = () =>
       ),
     ),
     errors: [s3ErrorObjectNotInActiveTierError],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const createBucketOperation = () =>
@@ -569,9 +793,9 @@ const createBucketOperation = () =>
     method: "PUT",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.CreateBucketRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.CreateBucketRequest.mapFields(
-        FxStruct.pick([
+      params: CreateBucketRequest.mapFields(pick(["Bucket"])),
+      headers: CreateBucketRequest.mapFields(
+        pick([
           "BucketNamespace",
           "GrantReadACP",
           "GrantFullControl",
@@ -583,7 +807,7 @@ const createBucketOperation = () =>
           "GrantWriteACP",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           BucketNamespace: "x-amz-bucket-namespace",
           GrantReadACP: "x-amz-grant-read-acp",
           GrantFullControl: "x-amz-grant-full-control",
@@ -595,11 +819,9 @@ const createBucketOperation = () =>
           GrantWriteACP: "x-amz-grant-write-acp",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateBucketRequest.mapFields(
-          FxStruct.pick(["CreateBucketConfiguration"]),
-        ),
-        Schemas.CreateBucketRequest.fields.CreateBucketConfiguration,
+      payload: awsRestXmlRequest(
+        CreateBucketRequest.mapFields(pick(["CreateBucketConfiguration"])),
+        CreateBucketRequest.fields.CreateBucketConfiguration,
         {
           name: "CreateBucketConfiguration",
           namespace: {
@@ -615,30 +837,28 @@ const createBucketOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.CreateBucketRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.CreateBucketOutput.mapFields(
-          FxStruct.pick(["BucketArn", "Location"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: CreateBucketRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        CreateBucketOutput.mapFields(pick(["BucketArn", "Location"])).pipe(
+          encodeKeys({
             BucketArn: "x-amz-bucket-arn",
             Location: "location",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.CreateBucketOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(CreateBucketOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorBucketAlreadyExists, s3ErrorBucketAlreadyOwnedByYou],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const createBucketMetadataConfigurationOperation = () =>
@@ -650,28 +870,23 @@ const createBucketMetadataConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.CreateBucketMetadataConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: CreateBucketMetadataConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.CreateBucketMetadataConfigurationRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      headers: CreateBucketMetadataConfigurationRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateBucketMetadataConfigurationRequest.mapFields(
-          FxStruct.pick(["MetadataConfiguration"]),
+      payload: awsRestXmlRequest(
+        CreateBucketMetadataConfigurationRequest.mapFields(
+          pick(["MetadataConfiguration"]),
         ),
-        Schemas.CreateBucketMetadataConfigurationRequest.fields
-          .MetadataConfiguration,
+        CreateBucketMetadataConfigurationRequest.fields.MetadataConfiguration,
         {
           name: "MetadataConfiguration",
           namespace: {
@@ -689,10 +904,10 @@ const createBucketMetadataConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.CreateBucketMetadataConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: CreateBucketMetadataConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const createBucketMetadataTableConfigurationOperation = () =>
@@ -704,27 +919,23 @@ const createBucketMetadataTableConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.CreateBucketMetadataTableConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: CreateBucketMetadataTableConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.CreateBucketMetadataTableConfigurationRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      headers: CreateBucketMetadataTableConfigurationRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateBucketMetadataTableConfigurationRequest.mapFields(
-          FxStruct.pick(["MetadataTableConfiguration"]),
+      payload: awsRestXmlRequest(
+        CreateBucketMetadataTableConfigurationRequest.mapFields(
+          pick(["MetadataTableConfiguration"]),
         ),
-        Schemas.CreateBucketMetadataTableConfigurationRequest.fields
+        CreateBucketMetadataTableConfigurationRequest.fields
           .MetadataTableConfiguration,
         {
           name: "MetadataTableConfiguration",
@@ -743,10 +954,10 @@ const createBucketMetadataTableConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.CreateBucketMetadataTableConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: CreateBucketMetadataTableConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const createMultipartUploadOperation = () =>
@@ -756,11 +967,9 @@ const createMultipartUploadOperation = () =>
     method: "POST",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.CreateMultipartUploadRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
+      params: CreateMultipartUploadRequest.mapFields(pick(["Bucket", "Key"])),
       headers: awsPrefixHeaders(
-        Schemas.CreateMultipartUploadRequest,
+        CreateMultipartUploadRequest,
         {
           GrantReadACP: "x-amz-grant-read-acp",
           ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
@@ -808,64 +1017,65 @@ const createMultipartUploadOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateMultipartUploadRequest,
-    output: Schemas.CreateMultipartUploadOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateMultipartUploadRequest,
+    output: CreateMultipartUploadOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "InitiateMultipartUploadResult",
-            Schemas.CreateMultipartUploadOutput.xmlFields([
+            CreateMultipartUploadOutput.xmlFields([
               "UploadId",
               "Bucket",
               "Key",
             ]),
           ),
           headers: {
-            "x-amz-abort-rule-id": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields.AbortRuleId,
+            "x-amz-version-id": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.VersionId,
             ),
-            "x-amz-checksum-algorithm": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields.ChecksumAlgorithm,
+            "x-amz-abort-rule-id": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.AbortRuleId,
             ),
-            "x-amz-abort-date": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields.AbortDate,
+            "x-amz-checksum-algorithm": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.ChecksumAlgorithm,
             ),
-            "x-amz-checksum-type": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields.ChecksumType,
+            "x-amz-abort-date": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.AbortDate,
+            ),
+            "x-amz-checksum-type": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.ChecksumType,
             ),
             "x-amz-server-side-encryption-customer-algorithm":
-              FxSchema.toCodecStringTree(
-                Schemas.CreateMultipartUploadOutput.fields.SSECustomerAlgorithm,
+              toCodecStringTree(
+                CreateMultipartUploadOutput.fields.SSECustomerAlgorithm,
               ),
             "x-amz-server-side-encryption-bucket-key-enabled":
-              FxSchema.toCodecStringTree(
-                Schemas.CreateMultipartUploadOutput.fields.BucketKeyEnabled,
+              toCodecStringTree(
+                CreateMultipartUploadOutput.fields.BucketKeyEnabled,
               ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.RequestCharged,
             ),
-            "x-amz-server-side-encryption-context": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields
-                .SSEKMSEncryptionContext,
+            "x-amz-server-side-encryption-context": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.SSEKMSEncryptionContext,
             ),
-            "x-amz-server-side-encryption": FxSchema.toCodecStringTree(
-              Schemas.CreateMultipartUploadOutput.fields.ServerSideEncryption,
+            "x-amz-server-side-encryption": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.ServerSideEncryption,
             ),
-            "x-amz-server-side-encryption-customer-key-md5":
-              FxSchema.toCodecStringTree(
-                Schemas.CreateMultipartUploadOutput.fields.SSECustomerKeyMD5,
-              ),
-            "x-amz-server-side-encryption-aws-kms-key-id":
-              FxSchema.toCodecStringTree(
-                Schemas.CreateMultipartUploadOutput.fields.SSEKMSKeyId,
-              ),
+            "x-amz-server-side-encryption-customer-key-md5": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.SSECustomerKeyMD5,
+            ),
+            "x-amz-server-side-encryption-aws-kms-key-id": toCodecStringTree(
+              CreateMultipartUploadOutput.fields.SSEKMSKeyId,
+            ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
+                "x-amz-version-id": "VersionId",
                 "x-amz-abort-rule-id": "AbortRuleId",
                 "x-amz-checksum-algorithm": "ChecksumAlgorithm",
                 "x-amz-abort-date": "AbortDate",
@@ -884,8 +1094,9 @@ const createMultipartUploadOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["UploadId", "Bucket", "Key"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["UploadId", "Bucket", "Key"]),
+            headers: renameKeys(value, {
+              VersionId: "x-amz-version-id",
               AbortRuleId: "x-amz-abort-rule-id",
               ChecksumAlgorithm: "x-amz-checksum-algorithm",
               AbortDate: "x-amz-abort-date",
@@ -906,7 +1117,7 @@ const createMultipartUploadOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const createSessionOperation = () =>
@@ -915,9 +1126,9 @@ const createSessionOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.CreateSessionRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.CreateSessionRequest.mapFields(
-        FxStruct.pick([
+      params: CreateSessionRequest.mapFields(pick(["Bucket"])),
+      headers: CreateSessionRequest.mapFields(
+        pick([
           "BucketKeyEnabled",
           "SessionMode",
           "SSEKMSEncryptionContext",
@@ -925,7 +1136,7 @@ const createSessionOperation = () =>
           "SSEKMSKeyId",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           BucketKeyEnabled: "x-amz-server-side-encryption-bucket-key-enabled",
           SessionMode: "x-amz-create-session-mode",
           SSEKMSEncryptionContext: "x-amz-server-side-encryption-context",
@@ -941,36 +1152,33 @@ const createSessionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateSessionRequest,
-    output: Schemas.CreateSessionOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateSessionRequest,
+    output: CreateSessionOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateSessionResult",
-            Schemas.CreateSessionOutput.xmlFields(["Credentials"]),
+            CreateSessionOutput.xmlFields(["Credentials"]),
           ),
           headers: {
             "x-amz-server-side-encryption-bucket-key-enabled":
-              FxSchema.toCodecStringTree(
-                Schemas.CreateSessionOutput.fields.BucketKeyEnabled,
-              ),
-            "x-amz-server-side-encryption-context": FxSchema.toCodecStringTree(
-              Schemas.CreateSessionOutput.fields.SSEKMSEncryptionContext,
+              toCodecStringTree(CreateSessionOutput.fields.BucketKeyEnabled),
+            "x-amz-server-side-encryption-context": toCodecStringTree(
+              CreateSessionOutput.fields.SSEKMSEncryptionContext,
             ),
-            "x-amz-server-side-encryption": FxSchema.toCodecStringTree(
-              Schemas.CreateSessionOutput.fields.ServerSideEncryption,
+            "x-amz-server-side-encryption": toCodecStringTree(
+              CreateSessionOutput.fields.ServerSideEncryption,
             ),
-            "x-amz-server-side-encryption-aws-kms-key-id":
-              FxSchema.toCodecStringTree(
-                Schemas.CreateSessionOutput.fields.SSEKMSKeyId,
-              ),
+            "x-amz-server-side-encryption-aws-kms-key-id": toCodecStringTree(
+              CreateSessionOutput.fields.SSEKMSKeyId,
+            ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-server-side-encryption-bucket-key-enabled":
                   "BucketKeyEnabled",
                 "x-amz-server-side-encryption-context":
@@ -980,8 +1188,8 @@ const createSessionOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Credentials"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Credentials"]),
+            headers: renameKeys(value, {
               BucketKeyEnabled:
                 "x-amz-server-side-encryption-bucket-key-enabled",
               SSEKMSEncryptionContext: "x-amz-server-side-encryption-context",
@@ -993,7 +1201,7 @@ const createSessionOperation = () =>
       ),
     ),
     errors: [s3ErrorNoSuchBucket],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketOperation = () =>
@@ -1002,11 +1210,11 @@ const deleteBucketOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.DeleteBucketRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1016,10 +1224,10 @@ const deleteBucketOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketAnalyticsConfigurationOperation = () =>
@@ -1028,20 +1236,20 @@ const deleteBucketAnalyticsConfigurationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: DeleteBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.DeleteBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: DeleteBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.DeleteBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: DeleteBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1053,10 +1261,10 @@ const deleteBucketAnalyticsConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketAnalyticsConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketAnalyticsConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketCorsOperation = () =>
@@ -1065,13 +1273,11 @@ const deleteBucketCorsOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketCorsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketCorsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketCorsRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketCorsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1083,10 +1289,10 @@ const deleteBucketCorsOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketCorsRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketCorsRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketEncryptionOperation = () =>
@@ -1095,13 +1301,11 @@ const deleteBucketEncryptionOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketEncryptionRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketEncryptionRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketEncryptionRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketEncryptionRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1113,10 +1317,10 @@ const deleteBucketEncryptionOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketEncryptionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketEncryptionRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketIntelligentTieringConfigurationOperation = () =>
@@ -1125,26 +1329,23 @@ const deleteBucketIntelligentTieringConfigurationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params:
-        Schemas.DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
-          FxStruct.pick(["Bucket"]),
-        ),
-      query:
-        Schemas.DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
-          FxStruct.pick(["Id"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            Id: "id",
-          }),
-        ),
-      headers:
-        Schemas.DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
-          FxStruct.pick(["ExpectedBucketOwner"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-          }),
-        ),
+      params: DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["Bucket"]),
+      ),
+      query: DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["Id"]),
+      ).pipe(
+        encodeKeys({
+          Id: "id",
+        }),
+      ),
+      headers: DeleteBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
     },
     restXml: {
       query: {
@@ -1153,10 +1354,10 @@ const deleteBucketIntelligentTieringConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketIntelligentTieringConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketIntelligentTieringConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketInventoryConfigurationOperation = () =>
@@ -1165,20 +1366,20 @@ const deleteBucketInventoryConfigurationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: DeleteBucketInventoryConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.DeleteBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: DeleteBucketInventoryConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.DeleteBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: DeleteBucketInventoryConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1190,10 +1391,10 @@ const deleteBucketInventoryConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketInventoryConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketInventoryConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketLifecycleOperation = () =>
@@ -1202,13 +1403,11 @@ const deleteBucketLifecycleOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketLifecycleRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketLifecycleRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketLifecycleRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketLifecycleRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1220,10 +1419,10 @@ const deleteBucketLifecycleOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketLifecycleRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketLifecycleRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketMetadataConfigurationOperation = () =>
@@ -1232,13 +1431,13 @@ const deleteBucketMetadataConfigurationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketMetadataConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: DeleteBucketMetadataConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.DeleteBucketMetadataConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: DeleteBucketMetadataConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1250,10 +1449,10 @@ const deleteBucketMetadataConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketMetadataConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketMetadataConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketMetadataTableConfigurationOperation = () =>
@@ -1262,13 +1461,13 @@ const deleteBucketMetadataTableConfigurationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketMetadataTableConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: DeleteBucketMetadataTableConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.DeleteBucketMetadataTableConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: DeleteBucketMetadataTableConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1280,10 +1479,10 @@ const deleteBucketMetadataTableConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketMetadataTableConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketMetadataTableConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketMetricsConfigurationOperation = () =>
@@ -1292,20 +1491,20 @@ const deleteBucketMetricsConfigurationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: DeleteBucketMetricsConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.DeleteBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: DeleteBucketMetricsConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.DeleteBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: DeleteBucketMetricsConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1317,10 +1516,10 @@ const deleteBucketMetricsConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketMetricsConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketMetricsConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketOwnershipControlsOperation = () =>
@@ -1329,13 +1528,11 @@ const deleteBucketOwnershipControlsOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketOwnershipControlsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketOwnershipControlsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketOwnershipControlsRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketOwnershipControlsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1347,10 +1544,10 @@ const deleteBucketOwnershipControlsOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketOwnershipControlsRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketOwnershipControlsRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketPolicyOperation = () =>
@@ -1359,13 +1556,11 @@ const deleteBucketPolicyOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketPolicyRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketPolicyRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketPolicyRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1377,10 +1572,10 @@ const deleteBucketPolicyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketPolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketPolicyRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketReplicationOperation = () =>
@@ -1389,13 +1584,11 @@ const deleteBucketReplicationOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketReplicationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketReplicationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketReplicationRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketReplicationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1407,10 +1600,10 @@ const deleteBucketReplicationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketReplicationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketReplicationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketTaggingOperation = () =>
@@ -1419,13 +1612,11 @@ const deleteBucketTaggingOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketTaggingRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketTaggingRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketTaggingRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1437,10 +1628,10 @@ const deleteBucketTaggingOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketTaggingRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketTaggingRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteBucketWebsiteOperation = () =>
@@ -1449,13 +1640,11 @@ const deleteBucketWebsiteOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeleteBucketWebsiteRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeleteBucketWebsiteRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeleteBucketWebsiteRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteBucketWebsiteRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1467,10 +1656,10 @@ const deleteBucketWebsiteOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeleteBucketWebsiteRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteBucketWebsiteRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteObjectOperation = () =>
@@ -1480,18 +1669,14 @@ const deleteObjectOperation = () =>
     method: "DELETE",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.DeleteObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.DeleteObjectRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteObjectRequest.mapFields(pick(["Bucket", "Key"])),
+      query: DeleteObjectRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.DeleteObjectRequest.mapFields(
-        FxStruct.pick([
+      headers: DeleteObjectRequest.mapFields(
+        pick([
           "IfMatchLastModifiedTime",
           "IfMatch",
           "MFA",
@@ -1501,7 +1686,7 @@ const deleteObjectOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfMatchLastModifiedTime: "x-amz-if-match-last-modified-time",
           IfMatch: "If-Match",
           MFA: "x-amz-mfa",
@@ -1519,14 +1704,14 @@ const deleteObjectOperation = () =>
       successBody: "headers",
       status: 204,
     },
-    input: Schemas.DeleteObjectRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(204),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.DeleteObjectOutput.mapFields(
-          FxStruct.pick(["DeleteMarker", "VersionId", "RequestCharged"]),
+    input: DeleteObjectRequest,
+    output: Struct({
+      body: Empty(204),
+      headers: toCodecStringTree(
+        DeleteObjectOutput.mapFields(
+          pick(["DeleteMarker", "VersionId", "RequestCharged"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             DeleteMarker: "x-amz-delete-marker",
             VersionId: "x-amz-version-id",
             RequestCharged: "x-amz-request-charged",
@@ -1534,16 +1719,16 @@ const deleteObjectOperation = () =>
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.DeleteObjectOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(DeleteObjectOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteObjectAnnotationOperation = () =>
@@ -1553,21 +1738,19 @@ const deleteObjectAnnotationOperation = () =>
     method: "DELETE",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.DeleteObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.DeleteObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["VersionId", "AnnotationName"]),
+      params: DeleteObjectAnnotationRequest.mapFields(pick(["Bucket", "Key"])),
+      query: DeleteObjectAnnotationRequest.mapFields(
+        pick(["VersionId", "AnnotationName"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
           AnnotationName: "annotationName",
         }),
       ),
-      headers: Schemas.DeleteObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["ObjectIfMatch", "RequestPayer", "ExpectedBucketOwner"]),
+      headers: DeleteObjectAnnotationRequest.mapFields(
+        pick(["ObjectIfMatch", "RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ObjectIfMatch: "x-amz-object-if-match",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -1581,30 +1764,30 @@ const deleteObjectAnnotationOperation = () =>
       successBody: "headers",
       status: 204,
     },
-    input: Schemas.DeleteObjectAnnotationRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(204),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.DeleteObjectAnnotationOutput.mapFields(
-          FxStruct.pick(["RequestCharged", "ObjectVersionId"]),
+    input: DeleteObjectAnnotationRequest,
+    output: Struct({
+      body: Empty(204),
+      headers: toCodecStringTree(
+        DeleteObjectAnnotationOutput.mapFields(
+          pick(["RequestCharged", "ObjectVersionId"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
             ObjectVersionId: "x-amz-object-version-id",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.DeleteObjectAnnotationOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(DeleteObjectAnnotationOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorNoSuchBucket, s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteObjectTaggingOperation = () =>
@@ -1614,20 +1797,16 @@ const deleteObjectTaggingOperation = () =>
     method: "DELETE",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.DeleteObjectTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.DeleteObjectTaggingRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteObjectTaggingRequest.mapFields(pick(["Bucket", "Key"])),
+      query: DeleteObjectTaggingRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.DeleteObjectTaggingRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: DeleteObjectTaggingRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1639,29 +1818,27 @@ const deleteObjectTaggingOperation = () =>
       successBody: "headers",
       status: 204,
     },
-    input: Schemas.DeleteObjectTaggingRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(204),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.DeleteObjectTaggingOutput.mapFields(
-          FxStruct.pick(["VersionId"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: DeleteObjectTaggingRequest,
+    output: Struct({
+      body: Empty(204),
+      headers: toCodecStringTree(
+        DeleteObjectTaggingOutput.mapFields(pick(["VersionId"])).pipe(
+          encodeKeys({
             VersionId: "x-amz-version-id",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.DeleteObjectTaggingOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(DeleteObjectTaggingOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deleteObjectsOperation = () =>
@@ -1673,9 +1850,9 @@ const deleteObjectsOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.DeleteObjectsRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.DeleteObjectsRequest.mapFields(
-        FxStruct.pick([
+      params: DeleteObjectsRequest.mapFields(pick(["Bucket"])),
+      headers: DeleteObjectsRequest.mapFields(
+        pick([
           "ChecksumAlgorithm",
           "MFA",
           "BypassGovernanceRetention",
@@ -1683,7 +1860,7 @@ const deleteObjectsOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           MFA: "x-amz-mfa",
           BypassGovernanceRetention: "x-amz-bypass-governance-retention",
@@ -1691,9 +1868,9 @@ const deleteObjectsOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.DeleteObjectsRequest.mapFields(FxStruct.pick(["Delete"])),
-        Schemas.DeleteObjectsRequest.fields.Delete,
+      payload: awsRestXmlRequest(
+        DeleteObjectsRequest.mapFields(pick(["Delete"])),
+        DeleteObjectsRequest.fields.Delete,
         {
           name: "Delete",
           namespace: {
@@ -1711,31 +1888,31 @@ const deleteObjectsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DeleteObjectsRequest,
-    output: Schemas.DeleteObjectsOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: DeleteObjectsRequest,
+    output: DeleteObjectsOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "DeleteResult",
-            Schemas.DeleteObjectsOutput.xmlFields(["Errors", "Deleted"]),
+            DeleteObjectsOutput.xmlFields(["Errors", "Deleted"]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.DeleteObjectsOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              DeleteObjectsOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Errors", "Deleted"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Errors", "Deleted"]),
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -1743,7 +1920,7 @@ const deleteObjectsOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const deletePublicAccessBlockOperation = () =>
@@ -1752,13 +1929,11 @@ const deletePublicAccessBlockOperation = () =>
     method: "DELETE",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.DeletePublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.DeletePublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: DeletePublicAccessBlockRequest.mapFields(pick(["Bucket"])),
+      headers: DeletePublicAccessBlockRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1770,10 +1945,10 @@ const deletePublicAccessBlockOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.DeletePublicAccessBlockRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeletePublicAccessBlockRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketAbacOperation = () =>
@@ -1782,11 +1957,11 @@ const getBucketAbacOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketAbacRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.GetBucketAbacRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketAbacRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketAbacRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1798,15 +1973,15 @@ const getBucketAbacOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketAbacRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketAbacRequest,
+    output: awsRestXmlPayload(
       "AbacStatus",
       "AbacStatus",
-      Schemas.GetBucketAbacOutput.mapFields(FxStruct.pick(["AbacStatus"])),
+      GetBucketAbacOutput.mapFields(pick(["AbacStatus"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketAccelerateConfigurationOperation = () =>
@@ -1815,13 +1990,13 @@ const getBucketAccelerateConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketAccelerateConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketAccelerateConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.GetBucketAccelerateConfigurationRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: GetBucketAccelerateConfigurationRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -1834,34 +2009,31 @@ const getBucketAccelerateConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketAccelerateConfigurationRequest,
-    output: Schemas.GetBucketAccelerateConfigurationOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetBucketAccelerateConfigurationRequest,
+    output: GetBucketAccelerateConfigurationOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "AccelerateConfiguration",
-            Schemas.GetBucketAccelerateConfigurationOutput.xmlFields([
-              "Status",
-            ]),
+            GetBucketAccelerateConfigurationOutput.xmlFields(["Status"]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.GetBucketAccelerateConfigurationOutput.fields
-                .RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              GetBucketAccelerateConfigurationOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Status"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Status"]),
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -1869,7 +2041,7 @@ const getBucketAccelerateConfigurationOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketAclOperation = () =>
@@ -1878,11 +2050,11 @@ const getBucketAclOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketAclRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.GetBucketAclRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketAclRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketAclRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1894,13 +2066,10 @@ const getBucketAclOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketAclRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "AccessControlPolicy",
-      Schemas.GetBucketAclOutput,
-    ),
+    input: GetBucketAclRequest,
+    output: awsRestXmlDocument("AccessControlPolicy", GetBucketAclOutput),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketAnalyticsConfigurationOperation = () =>
@@ -1909,20 +2078,20 @@ const getBucketAnalyticsConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.GetBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: GetBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.GetBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: GetBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1935,17 +2104,17 @@ const getBucketAnalyticsConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketAnalyticsConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketAnalyticsConfigurationRequest,
+    output: awsRestXmlPayload(
       "AnalyticsConfiguration",
       "AnalyticsConfiguration",
-      Schemas.GetBucketAnalyticsConfigurationOutput.mapFields(
-        FxStruct.pick(["AnalyticsConfiguration"]),
+      GetBucketAnalyticsConfigurationOutput.mapFields(
+        pick(["AnalyticsConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketCorsOperation = () =>
@@ -1954,11 +2123,11 @@ const getBucketCorsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketCorsRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.GetBucketCorsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketCorsRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketCorsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -1970,13 +2139,45 @@ const getBucketCorsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketCorsRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "CORSConfiguration",
-      Schemas.GetBucketCorsOutput,
+    input: GetBucketCorsRequest,
+    output: awsRestXmlDocument("CORSConfiguration", GetBucketCorsOutput),
+    errors: [],
+    readErrorDocument: readRestXmlErrorDocument,
+  }) as const;
+
+const getBucketDefaultStorageClassOperation = () =>
+  ({
+    name: "GetBucketDefaultStorageClass",
+    method: "GET",
+    path: "/:Bucket",
+    requestFields: {
+      params: GetBucketDefaultStorageClassRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketDefaultStorageClassRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
+    },
+    restXml: {
+      query: {
+        "default-storage-class": "",
+      },
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: GetBucketDefaultStorageClassRequest,
+    output: awsRestXmlPayload(
+      "DefaultStorageClassConfiguration",
+      "DefaultStorageClassConfiguration",
+      GetBucketDefaultStorageClassOutput.mapFields(
+        pick(["DefaultStorageClassConfiguration"]),
+      ),
+      false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketEncryptionOperation = () =>
@@ -1985,13 +2186,11 @@ const getBucketEncryptionOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketEncryptionRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketEncryptionRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketEncryptionRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketEncryptionRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2003,17 +2202,17 @@ const getBucketEncryptionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketEncryptionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketEncryptionRequest,
+    output: awsRestXmlPayload(
       "ServerSideEncryptionConfiguration",
       "ServerSideEncryptionConfiguration",
-      Schemas.GetBucketEncryptionOutput.mapFields(
-        FxStruct.pick(["ServerSideEncryptionConfiguration"]),
+      GetBucketEncryptionOutput.mapFields(
+        pick(["ServerSideEncryptionConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketIntelligentTieringConfigurationOperation = () =>
@@ -2022,24 +2221,23 @@ const getBucketIntelligentTieringConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketIntelligentTieringConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.GetBucketIntelligentTieringConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: GetBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers:
-        Schemas.GetBucketIntelligentTieringConfigurationRequest.mapFields(
-          FxStruct.pick(["ExpectedBucketOwner"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-          }),
-        ),
+      headers: GetBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
     },
     restXml: {
       query: {
@@ -2049,17 +2247,17 @@ const getBucketIntelligentTieringConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketIntelligentTieringConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketIntelligentTieringConfigurationRequest,
+    output: awsRestXmlPayload(
       "IntelligentTieringConfiguration",
       "IntelligentTieringConfiguration",
-      Schemas.GetBucketIntelligentTieringConfigurationOutput.mapFields(
-        FxStruct.pick(["IntelligentTieringConfiguration"]),
+      GetBucketIntelligentTieringConfigurationOutput.mapFields(
+        pick(["IntelligentTieringConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketInventoryConfigurationOperation = () =>
@@ -2068,20 +2266,20 @@ const getBucketInventoryConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketInventoryConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.GetBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: GetBucketInventoryConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.GetBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: GetBucketInventoryConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2094,17 +2292,17 @@ const getBucketInventoryConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketInventoryConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketInventoryConfigurationRequest,
+    output: awsRestXmlPayload(
       "InventoryConfiguration",
       "InventoryConfiguration",
-      Schemas.GetBucketInventoryConfigurationOutput.mapFields(
-        FxStruct.pick(["InventoryConfiguration"]),
+      GetBucketInventoryConfigurationOutput.mapFields(
+        pick(["InventoryConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketLifecycleConfigurationOperation = () =>
@@ -2113,13 +2311,13 @@ const getBucketLifecycleConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketLifecycleConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.GetBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: GetBucketLifecycleConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2131,34 +2329,33 @@ const getBucketLifecycleConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketLifecycleConfigurationRequest,
-    output: Schemas.GetBucketLifecycleConfigurationOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetBucketLifecycleConfigurationRequest,
+    output: GetBucketLifecycleConfigurationOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "LifecycleConfiguration",
-            Schemas.GetBucketLifecycleConfigurationOutput.xmlFields(["Rules"]),
+            GetBucketLifecycleConfigurationOutput.xmlFields(["Rules"]),
           ),
           headers: {
-            "x-amz-transition-default-minimum-object-size":
-              FxSchema.toCodecStringTree(
-                Schemas.GetBucketLifecycleConfigurationOutput.fields
-                  .TransitionDefaultMinimumObjectSize,
-              ),
+            "x-amz-transition-default-minimum-object-size": toCodecStringTree(
+              GetBucketLifecycleConfigurationOutput.fields
+                .TransitionDefaultMinimumObjectSize,
+            ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-transition-default-minimum-object-size":
                   "TransitionDefaultMinimumObjectSize",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Rules"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Rules"]),
+            headers: renameKeys(value, {
               TransitionDefaultMinimumObjectSize:
                 "x-amz-transition-default-minimum-object-size",
             }),
@@ -2167,7 +2364,7 @@ const getBucketLifecycleConfigurationOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketLocationOperation = () =>
@@ -2176,13 +2373,11 @@ const getBucketLocationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketLocationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketLocationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketLocationRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketLocationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2194,17 +2389,15 @@ const getBucketLocationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketLocationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketLocationRequest,
+    output: awsRestXmlPayload(
       "LocationConstraint",
       "LocationConstraint",
-      Schemas.GetBucketLocationOutput.mapFields(
-        FxStruct.pick(["LocationConstraint"]),
-      ),
+      GetBucketLocationOutput.mapFields(pick(["LocationConstraint"])),
       true,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketLoggingOperation = () =>
@@ -2213,13 +2406,11 @@ const getBucketLoggingOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketLoggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketLoggingRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketLoggingRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketLoggingRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2231,13 +2422,10 @@ const getBucketLoggingOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketLoggingRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "BucketLoggingStatus",
-      Schemas.GetBucketLoggingOutput,
-    ),
+    input: GetBucketLoggingRequest,
+    output: awsRestXmlDocument("BucketLoggingStatus", GetBucketLoggingOutput),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketMetadataConfigurationOperation = () =>
@@ -2246,13 +2434,11 @@ const getBucketMetadataConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketMetadataConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketMetadataConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketMetadataConfigurationRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketMetadataConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2264,17 +2450,17 @@ const getBucketMetadataConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketMetadataConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketMetadataConfigurationRequest,
+    output: awsRestXmlPayload(
       "GetBucketMetadataConfigurationResult",
       "GetBucketMetadataConfigurationResult",
-      Schemas.GetBucketMetadataConfigurationOutput.mapFields(
-        FxStruct.pick(["GetBucketMetadataConfigurationResult"]),
+      GetBucketMetadataConfigurationOutput.mapFields(
+        pick(["GetBucketMetadataConfigurationResult"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketMetadataTableConfigurationOperation = () =>
@@ -2283,13 +2469,13 @@ const getBucketMetadataTableConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketMetadataTableConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketMetadataTableConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.GetBucketMetadataTableConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: GetBucketMetadataTableConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2301,17 +2487,17 @@ const getBucketMetadataTableConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketMetadataTableConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketMetadataTableConfigurationRequest,
+    output: awsRestXmlPayload(
       "GetBucketMetadataTableConfigurationResult",
       "GetBucketMetadataTableConfigurationResult",
-      Schemas.GetBucketMetadataTableConfigurationOutput.mapFields(
-        FxStruct.pick(["GetBucketMetadataTableConfigurationResult"]),
+      GetBucketMetadataTableConfigurationOutput.mapFields(
+        pick(["GetBucketMetadataTableConfigurationResult"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketMetricsConfigurationOperation = () =>
@@ -2320,20 +2506,16 @@ const getBucketMetricsConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      query: Schemas.GetBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetBucketMetricsConfigurationRequest.mapFields(pick(["Bucket"])),
+      query: GetBucketMetricsConfigurationRequest.mapFields(pick(["Id"])).pipe(
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.GetBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: GetBucketMetricsConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2346,17 +2528,17 @@ const getBucketMetricsConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketMetricsConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketMetricsConfigurationRequest,
+    output: awsRestXmlPayload(
       "MetricsConfiguration",
       "MetricsConfiguration",
-      Schemas.GetBucketMetricsConfigurationOutput.mapFields(
-        FxStruct.pick(["MetricsConfiguration"]),
+      GetBucketMetricsConfigurationOutput.mapFields(
+        pick(["MetricsConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketNotificationConfigurationOperation = () =>
@@ -2365,13 +2547,13 @@ const getBucketNotificationConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketNotificationConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: GetBucketNotificationConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.GetBucketNotificationConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: GetBucketNotificationConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2383,13 +2565,13 @@ const getBucketNotificationConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketNotificationConfigurationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketNotificationConfigurationRequest,
+    output: awsRestXmlDocument(
       "NotificationConfiguration",
-      Schemas.NotificationConfiguration1,
+      NotificationConfiguration1,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketOwnershipControlsOperation = () =>
@@ -2398,13 +2580,11 @@ const getBucketOwnershipControlsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketOwnershipControlsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketOwnershipControlsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketOwnershipControlsRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketOwnershipControlsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2416,17 +2596,15 @@ const getBucketOwnershipControlsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketOwnershipControlsRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketOwnershipControlsRequest,
+    output: awsRestXmlPayload(
       "OwnershipControls",
       "OwnershipControls",
-      Schemas.GetBucketOwnershipControlsOutput.mapFields(
-        FxStruct.pick(["OwnershipControls"]),
-      ),
+      GetBucketOwnershipControlsOutput.mapFields(pick(["OwnershipControls"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketPolicyOperation = () =>
@@ -2435,13 +2613,11 @@ const getBucketPolicyOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketPolicyRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketPolicyRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketPolicyRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2453,21 +2629,18 @@ const getBucketPolicyOperation = () =>
       successBody: "payload",
       status: 200,
     },
-    input: Schemas.GetBucketPolicyRequest,
-    output: FxSchema.String.pipe(
-      FxSchema.decodeTo(
-        Schemas.GetBucketPolicyOutput.mapFields(FxStruct.pick(["Policy"])),
-        {
-          decode: FxSchemaGetter.transform((body) => ({ Policy: body })),
-          encode: FxSchemaGetter.forbiddenEncoding,
-        },
-      ),
-      HttpApiSchema.asText({
+    input: GetBucketPolicyRequest,
+    output: FxSchema_String.pipe(
+      decodeTo(GetBucketPolicyOutput.mapFields(pick(["Policy"])), {
+        decode: FxSchemaGetter_transform((body) => ({ Policy: body })),
+        encode: forbiddenEncoding,
+      }),
+      asText({
         contentType: "text/plain",
       }),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketPolicyStatusOperation = () =>
@@ -2476,13 +2649,11 @@ const getBucketPolicyStatusOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketPolicyStatusRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketPolicyStatusRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketPolicyStatusRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketPolicyStatusRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2494,17 +2665,15 @@ const getBucketPolicyStatusOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketPolicyStatusRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketPolicyStatusRequest,
+    output: awsRestXmlPayload(
       "PolicyStatus",
       "PolicyStatus",
-      Schemas.GetBucketPolicyStatusOutput.mapFields(
-        FxStruct.pick(["PolicyStatus"]),
-      ),
+      GetBucketPolicyStatusOutput.mapFields(pick(["PolicyStatus"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketReplicationOperation = () =>
@@ -2513,13 +2682,11 @@ const getBucketReplicationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketReplicationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketReplicationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketReplicationRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketReplicationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2531,17 +2698,15 @@ const getBucketReplicationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketReplicationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetBucketReplicationRequest,
+    output: awsRestXmlPayload(
       "ReplicationConfiguration",
       "ReplicationConfiguration",
-      Schemas.GetBucketReplicationOutput.mapFields(
-        FxStruct.pick(["ReplicationConfiguration"]),
-      ),
+      GetBucketReplicationOutput.mapFields(pick(["ReplicationConfiguration"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketRequestPaymentOperation = () =>
@@ -2550,13 +2715,11 @@ const getBucketRequestPaymentOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketRequestPaymentRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketRequestPaymentRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketRequestPaymentRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketRequestPaymentRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2568,13 +2731,13 @@ const getBucketRequestPaymentOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketRequestPaymentRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketRequestPaymentRequest,
+    output: awsRestXmlDocument(
       "RequestPaymentConfiguration",
-      Schemas.GetBucketRequestPaymentOutput,
+      GetBucketRequestPaymentOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketTaggingOperation = () =>
@@ -2583,13 +2746,11 @@ const getBucketTaggingOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketTaggingRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketTaggingRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketTaggingRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2601,13 +2762,10 @@ const getBucketTaggingOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketTaggingRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "Tagging",
-      Schemas.GetBucketTaggingOutput,
-    ),
+    input: GetBucketTaggingRequest,
+    output: awsRestXmlDocument("Tagging", GetBucketTaggingOutput),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketVersioningOperation = () =>
@@ -2616,13 +2774,11 @@ const getBucketVersioningOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketVersioningRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketVersioningRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketVersioningRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketVersioningRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2634,13 +2790,13 @@ const getBucketVersioningOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketVersioningRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetBucketVersioningRequest,
+    output: awsRestXmlDocument(
       "VersioningConfiguration",
-      Schemas.GetBucketVersioningOutput,
+      GetBucketVersioningOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getBucketWebsiteOperation = () =>
@@ -2649,13 +2805,11 @@ const getBucketWebsiteOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetBucketWebsiteRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetBucketWebsiteRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetBucketWebsiteRequest.mapFields(pick(["Bucket"])),
+      headers: GetBucketWebsiteRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -2667,13 +2821,10 @@ const getBucketWebsiteOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetBucketWebsiteRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "WebsiteConfiguration",
-      Schemas.GetBucketWebsiteOutput,
-    ),
+    input: GetBucketWebsiteRequest,
+    output: awsRestXmlDocument("WebsiteConfiguration", GetBucketWebsiteOutput),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectOperation = () =>
@@ -2683,11 +2834,9 @@ const getObjectOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectRequest.mapFields(
-        FxStruct.pick([
+      params: GetObjectRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectRequest.mapFields(
+        pick([
           "VersionId",
           "ResponseContentDisposition",
           "PartNumber",
@@ -2698,7 +2847,7 @@ const getObjectOperation = () =>
           "ResponseContentLanguage",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
           ResponseContentDisposition: "response-content-disposition",
           PartNumber: "partNumber",
@@ -2709,8 +2858,8 @@ const getObjectOperation = () =>
           ResponseContentLanguage: "response-content-language",
         }),
       ),
-      headers: Schemas.GetObjectRequest.mapFields(
-        FxStruct.pick([
+      headers: GetObjectRequest.mapFields(
+        pick([
           "IfModifiedSince",
           "IfMatch",
           "ChecksumMode",
@@ -2724,7 +2873,7 @@ const getObjectOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfModifiedSince: "If-Modified-Since",
           IfMatch: "If-Match",
           ChecksumMode: "x-amz-checksum-mode",
@@ -2746,11 +2895,11 @@ const getObjectOperation = () =>
       successBody: "stream",
       status: 200,
     },
-    input: Schemas.GetObjectRequest,
-    output: HttpApiSchema.WithHeaders(
-      HttpApiSchema.StreamUint8Array(),
+    input: GetObjectRequest,
+    output: WithHeaders(
+      StreamUint8Array(),
       awsPrefixHeaders(
-        Schemas.GetObjectOutput,
+        GetObjectOutput,
         {
           ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
           ContentRange: "content-range",
@@ -2805,7 +2954,7 @@ const getObjectOperation = () =>
       ),
     ),
     errors: [s3ErrorInvalidObjectState, s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectAclOperation = () =>
@@ -2815,20 +2964,16 @@ const getObjectAclOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectAclRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectAclRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetObjectAclRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectAclRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.GetObjectAclRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: GetObjectAclRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -2841,31 +2986,31 @@ const getObjectAclOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetObjectAclRequest,
-    output: Schemas.GetObjectAclOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetObjectAclRequest,
+    output: GetObjectAclOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "AccessControlPolicy",
-            Schemas.GetObjectAclOutput.xmlFields(["Owner", "Grants"]),
+            GetObjectAclOutput.xmlFields(["Owner", "Grants"]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.GetObjectAclOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              GetObjectAclOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Owner", "Grants"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Owner", "Grants"]),
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -2873,7 +3018,7 @@ const getObjectAclOperation = () =>
       ),
     ),
     errors: [s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectAnnotationOperation = () =>
@@ -2883,21 +3028,19 @@ const getObjectAnnotationOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["VersionId", "AnnotationName"]),
+      params: GetObjectAnnotationRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectAnnotationRequest.mapFields(
+        pick(["VersionId", "AnnotationName"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
           AnnotationName: "annotationName",
         }),
       ),
-      headers: Schemas.GetObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ChecksumMode", "ExpectedBucketOwner"]),
+      headers: GetObjectAnnotationRequest.mapFields(
+        pick(["RequestPayer", "ChecksumMode", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ChecksumMode: "x-amz-checksum-mode",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -2912,12 +3055,12 @@ const getObjectAnnotationOperation = () =>
       successBody: "stream",
       status: 200,
     },
-    input: Schemas.GetObjectAnnotationRequest,
-    output: HttpApiSchema.WithHeaders(
-      HttpApiSchema.StreamUint8Array(),
-      FxSchema.toCodecStringTree(
-        Schemas.GetObjectAnnotationOutput.mapFields(
-          FxStruct.pick([
+    input: GetObjectAnnotationRequest,
+    output: WithHeaders(
+      StreamUint8Array(),
+      toCodecStringTree(
+        GetObjectAnnotationOutput.mapFields(
+          pick([
             "ReplicationStatus",
             "ChecksumSHA1",
             "ChecksumSHA512",
@@ -2938,7 +3081,7 @@ const getObjectAnnotationOperation = () =>
             "ChecksumXXHASH64",
           ]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             ReplicationStatus: "x-amz-replication-status",
             ChecksumSHA1: "x-amz-checksum-sha1",
             ChecksumSHA512: "x-amz-checksum-sha512",
@@ -2962,7 +3105,7 @@ const getObjectAnnotationOperation = () =>
       ),
     ),
     errors: [s3ErrorNoSuchAnnotation, s3ErrorNoSuchBucket, s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectAttributesOperation = () =>
@@ -2972,18 +3115,14 @@ const getObjectAttributesOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectAttributesRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectAttributesRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetObjectAttributesRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectAttributesRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.GetObjectAttributesRequest.mapFields(
-        FxStruct.pick([
+      headers: GetObjectAttributesRequest.mapFields(
+        pick([
           "SSECustomerAlgorithm",
           "PartNumberMarker",
           "SSECustomerKey",
@@ -2994,7 +3133,7 @@ const getObjectAttributesOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           SSECustomerAlgorithm:
             "x-amz-server-side-encryption-customer-algorithm",
           PartNumberMarker: "x-amz-part-number-marker",
@@ -3014,13 +3153,13 @@ const getObjectAttributesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetObjectAttributesRequest,
-    output: Schemas.GetObjectAttributesOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetObjectAttributesRequest,
+    output: GetObjectAttributesOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "GetObjectAttributesResponse",
-            Schemas.GetObjectAttributesOutput.xmlFields([
+            GetObjectAttributesOutput.xmlFields([
               "ETag",
               "Checksum",
               "StorageClass",
@@ -3029,25 +3168,25 @@ const getObjectAttributesOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-delete-marker": FxSchema.toCodecStringTree(
-              Schemas.GetObjectAttributesOutput.fields.DeleteMarker,
+            "x-amz-delete-marker": toCodecStringTree(
+              GetObjectAttributesOutput.fields.DeleteMarker,
             ),
-            "last-modified": FxSchema.toCodecStringTree(
-              Schemas.GetObjectAttributesOutput.fields.LastModified,
+            "last-modified": toCodecStringTree(
+              GetObjectAttributesOutput.fields.LastModified,
             ),
-            "x-amz-version-id": FxSchema.toCodecStringTree(
-              Schemas.GetObjectAttributesOutput.fields.VersionId,
+            "x-amz-version-id": toCodecStringTree(
+              GetObjectAttributesOutput.fields.VersionId,
             ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.GetObjectAttributesOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              GetObjectAttributesOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-delete-marker": "DeleteMarker",
                 "last-modified": "LastModified",
                 "x-amz-version-id": "VersionId",
@@ -3055,14 +3194,14 @@ const getObjectAttributesOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "ETag",
               "Checksum",
               "StorageClass",
               "ObjectSize",
               "ObjectParts",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               DeleteMarker: "x-amz-delete-marker",
               LastModified: "last-modified",
               VersionId: "x-amz-version-id",
@@ -3073,7 +3212,7 @@ const getObjectAttributesOperation = () =>
       ),
     ),
     errors: [s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectLegalHoldOperation = () =>
@@ -3083,20 +3222,16 @@ const getObjectLegalHoldOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectLegalHoldRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectLegalHoldRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetObjectLegalHoldRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectLegalHoldRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.GetObjectLegalHoldRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: GetObjectLegalHoldRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -3109,15 +3244,15 @@ const getObjectLegalHoldOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetObjectLegalHoldRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetObjectLegalHoldRequest,
+    output: awsRestXmlPayload(
       "LegalHold",
       "LegalHold",
-      Schemas.GetObjectLegalHoldOutput.mapFields(FxStruct.pick(["LegalHold"])),
+      GetObjectLegalHoldOutput.mapFields(pick(["LegalHold"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectLockConfigurationOperation = () =>
@@ -3126,13 +3261,11 @@ const getObjectLockConfigurationOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetObjectLockConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetObjectLockConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetObjectLockConfigurationRequest.mapFields(pick(["Bucket"])),
+      headers: GetObjectLockConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -3144,17 +3277,17 @@ const getObjectLockConfigurationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetObjectLockConfigurationRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetObjectLockConfigurationRequest,
+    output: awsRestXmlPayload(
       "ObjectLockConfiguration",
       "ObjectLockConfiguration",
-      Schemas.GetObjectLockConfigurationOutput.mapFields(
-        FxStruct.pick(["ObjectLockConfiguration"]),
+      GetObjectLockConfigurationOutput.mapFields(
+        pick(["ObjectLockConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectRetentionOperation = () =>
@@ -3164,20 +3297,16 @@ const getObjectRetentionOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectRetentionRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectRetentionRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetObjectRetentionRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectRetentionRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.GetObjectRetentionRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: GetObjectRetentionRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -3190,15 +3319,15 @@ const getObjectRetentionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetObjectRetentionRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetObjectRetentionRequest,
+    output: awsRestXmlPayload(
       "Retention",
       "Retention",
-      Schemas.GetObjectRetentionOutput.mapFields(FxStruct.pick(["Retention"])),
+      GetObjectRetentionOutput.mapFields(pick(["Retention"])),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectTaggingOperation = () =>
@@ -3208,20 +3337,16 @@ const getObjectTaggingOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.GetObjectTaggingRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetObjectTaggingRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetObjectTaggingRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.GetObjectTaggingRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: GetObjectTaggingRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -3234,31 +3359,31 @@ const getObjectTaggingOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetObjectTaggingRequest,
-    output: Schemas.GetObjectTaggingOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetObjectTaggingRequest,
+    output: GetObjectTaggingOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "Tagging",
-            Schemas.GetObjectTaggingOutput.xmlFields(["TagSet"]),
+            GetObjectTaggingOutput.xmlFields(["TagSet"]),
           ),
           headers: {
-            "x-amz-version-id": FxSchema.toCodecStringTree(
-              Schemas.GetObjectTaggingOutput.fields.VersionId,
+            "x-amz-version-id": toCodecStringTree(
+              GetObjectTaggingOutput.fields.VersionId,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-version-id": "VersionId",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TagSet"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TagSet"]),
+            headers: renameKeys(value, {
               VersionId: "x-amz-version-id",
             }),
           }),
@@ -3266,7 +3391,7 @@ const getObjectTaggingOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getObjectTorrentOperation = () =>
@@ -3276,13 +3401,11 @@ const getObjectTorrentOperation = () =>
     method: "GET",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.GetObjectTorrentRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      headers: Schemas.GetObjectTorrentRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      params: GetObjectTorrentRequest.mapFields(pick(["Bucket", "Key"])),
+      headers: GetObjectTorrentRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -3295,21 +3418,114 @@ const getObjectTorrentOperation = () =>
       successBody: "stream",
       status: 200,
     },
-    input: Schemas.GetObjectTorrentRequest,
-    output: HttpApiSchema.WithHeaders(
-      HttpApiSchema.StreamUint8Array(),
-      FxSchema.toCodecStringTree(
-        Schemas.GetObjectTorrentOutput.mapFields(
-          FxStruct.pick(["RequestCharged"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: GetObjectTorrentRequest,
+    output: WithHeaders(
+      StreamUint8Array(),
+      toCodecStringTree(
+        GetObjectTorrentOutput.mapFields(pick(["RequestCharged"])).pipe(
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
           }),
         ),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
+  }) as const;
+
+const getPartOperation = () =>
+  ({
+    name: "GetPart",
+    greedyLabelIndex: 1,
+    method: "GET",
+    path: "/:Bucket/:Key",
+    requestFields: {
+      params: GetPartRequest.mapFields(pick(["Bucket", "Key"])),
+      query: GetPartRequest.mapFields(pick(["PartNumber", "UploadId"])).pipe(
+        encodeKeys({
+          PartNumber: "partNumber",
+          UploadId: "uploadId",
+        }),
+      ),
+      headers: GetPartRequest.mapFields(
+        pick(["RequestPayer", "ChecksumMode", "Range", "ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          RequestPayer: "x-amz-request-payer",
+          ChecksumMode: "x-amz-checksum-mode",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
+    },
+    restXml: {
+      query: {
+        part: "",
+      },
+      successBody: "stream",
+      status: 200,
+    },
+    input: GetPartRequest,
+    output: WithHeaders(
+      StreamUint8Array(),
+      toCodecStringTree(
+        GetPartOutput.mapFields(
+          pick([
+            "VersionId",
+            "MultipartUploadStatus",
+            "ContentRange",
+            "StorageClass",
+            "ChecksumSHA1",
+            "ChecksumSHA512",
+            "ChecksumXXHASH3",
+            "ChecksumSHA256",
+            "BucketKeyEnabled",
+            "RequestCharged",
+            "ChecksumXXHASH128",
+            "ChecksumCRC64NVME",
+            "ETag",
+            "ChecksumCRC32C",
+            "ChecksumCRC32",
+            "ServerSideEncryption",
+            "ContentLength",
+            "ChecksumMD5",
+            "SSEKMSKeyId",
+            "AcceptRanges",
+            "ChecksumXXHASH64",
+          ]),
+        ).pipe(
+          encodeKeys({
+            VersionId: "x-amz-version-id",
+            MultipartUploadStatus: "x-amz-multipart-upload-status",
+            ContentRange: "content-range",
+            StorageClass: "x-amz-storage-class",
+            ChecksumSHA1: "x-amz-checksum-sha1",
+            ChecksumSHA512: "x-amz-checksum-sha512",
+            ChecksumXXHASH3: "x-amz-checksum-xxhash3",
+            ChecksumSHA256: "x-amz-checksum-sha256",
+            BucketKeyEnabled: "x-amz-server-side-encryption-bucket-key-enabled",
+            RequestCharged: "x-amz-request-charged",
+            ChecksumXXHASH128: "x-amz-checksum-xxhash128",
+            ChecksumCRC64NVME: "x-amz-checksum-crc64nvme",
+            ETag: "etag",
+            ChecksumCRC32C: "x-amz-checksum-crc32c",
+            ChecksumCRC32: "x-amz-checksum-crc32",
+            ServerSideEncryption: "x-amz-server-side-encryption",
+            ContentLength: "content-length",
+            ChecksumMD5: "x-amz-checksum-md5",
+            SSEKMSKeyId: "x-amz-server-side-encryption-aws-kms-key-id",
+            AcceptRanges: "accept-ranges",
+            ChecksumXXHASH64: "x-amz-checksum-xxhash64",
+          }),
+        ),
+      ),
+    ),
+    errors: [
+      s3ErrorInvalidObjectState,
+      s3ErrorNoSuchBucket,
+      s3ErrorNoSuchPart,
+      s3ErrorNoSuchUpload,
+    ],
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const getPublicAccessBlockOperation = () =>
@@ -3318,13 +3534,11 @@ const getPublicAccessBlockOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.GetPublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.GetPublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      params: GetPublicAccessBlockRequest.mapFields(pick(["Bucket"])),
+      headers: GetPublicAccessBlockRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -3336,17 +3550,17 @@ const getPublicAccessBlockOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetPublicAccessBlockRequest,
-    output: AwsXml.awsRestXmlPayload(
+    input: GetPublicAccessBlockRequest,
+    output: awsRestXmlPayload(
       "PublicAccessBlockConfiguration",
       "PublicAccessBlockConfiguration",
-      Schemas.GetPublicAccessBlockOutput.mapFields(
-        FxStruct.pick(["PublicAccessBlockConfiguration"]),
+      GetPublicAccessBlockOutput.mapFields(
+        pick(["PublicAccessBlockConfiguration"]),
       ),
       false,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const headBucketOperation = () =>
@@ -3355,11 +3569,9 @@ const headBucketOperation = () =>
     method: "HEAD",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.HeadBucketRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.HeadBucketRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: HeadBucketRequest.mapFields(pick(["Bucket"])),
+      headers: HeadBucketRequest.mapFields(pick(["ExpectedBucketOwner"])).pipe(
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -3369,12 +3581,12 @@ const headBucketOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.HeadBucketRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.HeadBucketOutput.mapFields(
-          FxStruct.pick([
+    input: HeadBucketRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        HeadBucketOutput.mapFields(
+          pick([
             "AccessPointAlias",
             "BucketArn",
             "BucketLocationName",
@@ -3382,7 +3594,7 @@ const headBucketOperation = () =>
             "BucketLocationType",
           ]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             AccessPointAlias: "x-amz-access-point-alias",
             BucketArn: "x-amz-bucket-arn",
             BucketLocationName: "x-amz-bucket-location-name",
@@ -3392,16 +3604,16 @@ const headBucketOperation = () =>
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.HeadBucketOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(HeadBucketOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorNotFound],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const headObjectOperation = () =>
@@ -3411,11 +3623,9 @@ const headObjectOperation = () =>
     method: "HEAD",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.HeadObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.HeadObjectRequest.mapFields(
-        FxStruct.pick([
+      params: HeadObjectRequest.mapFields(pick(["Bucket", "Key"])),
+      query: HeadObjectRequest.mapFields(
+        pick([
           "VersionId",
           "ResponseContentDisposition",
           "PartNumber",
@@ -3426,7 +3636,7 @@ const headObjectOperation = () =>
           "ResponseContentLanguage",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
           ResponseContentDisposition: "response-content-disposition",
           PartNumber: "partNumber",
@@ -3437,8 +3647,8 @@ const headObjectOperation = () =>
           ResponseContentLanguage: "response-content-language",
         }),
       ),
-      headers: Schemas.HeadObjectRequest.mapFields(
-        FxStruct.pick([
+      headers: HeadObjectRequest.mapFields(
+        pick([
           "IfModifiedSince",
           "IfMatch",
           "ChecksumMode",
@@ -3452,7 +3662,7 @@ const headObjectOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           IfModifiedSince: "If-Modified-Since",
           IfMatch: "If-Match",
           ChecksumMode: "x-amz-checksum-mode",
@@ -3472,11 +3682,11 @@ const headObjectOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.HeadObjectRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
+    input: HeadObjectRequest,
+    output: Struct({
+      body: Empty(200),
       headers: awsPrefixHeaders(
-        Schemas.HeadObjectOutput,
+        HeadObjectOutput,
         {
           ObjectLockLegalHoldStatus: "x-amz-object-lock-legal-hold",
           ContentType: "content-type",
@@ -3531,16 +3741,16 @@ const headObjectOperation = () =>
         "x-amz-meta-",
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.HeadObjectOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(HeadObjectOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorNotFound],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listBucketAnalyticsConfigurationsOperation = () =>
@@ -3549,20 +3759,20 @@ const listBucketAnalyticsConfigurationsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.ListBucketAnalyticsConfigurationsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: ListBucketAnalyticsConfigurationsRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.ListBucketAnalyticsConfigurationsRequest.mapFields(
-        FxStruct.pick(["ContinuationToken"]),
+      query: ListBucketAnalyticsConfigurationsRequest.mapFields(
+        pick(["ContinuationToken"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinuationToken: "continuation-token",
         }),
       ),
-      headers: Schemas.ListBucketAnalyticsConfigurationsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: ListBucketAnalyticsConfigurationsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -3575,13 +3785,13 @@ const listBucketAnalyticsConfigurationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListBucketAnalyticsConfigurationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListBucketAnalyticsConfigurationsRequest,
+    output: awsRestXmlDocument(
       "ListBucketAnalyticsConfigurationResult",
-      Schemas.ListBucketAnalyticsConfigurationsOutput,
+      ListBucketAnalyticsConfigurationsOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listBucketIntelligentTieringConfigurationsOperation = () =>
@@ -3590,26 +3800,23 @@ const listBucketIntelligentTieringConfigurationsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params:
-        Schemas.ListBucketIntelligentTieringConfigurationsRequest.mapFields(
-          FxStruct.pick(["Bucket"]),
-        ),
-      query:
-        Schemas.ListBucketIntelligentTieringConfigurationsRequest.mapFields(
-          FxStruct.pick(["ContinuationToken"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ContinuationToken: "continuation-token",
-          }),
-        ),
-      headers:
-        Schemas.ListBucketIntelligentTieringConfigurationsRequest.mapFields(
-          FxStruct.pick(["ExpectedBucketOwner"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-          }),
-        ),
+      params: ListBucketIntelligentTieringConfigurationsRequest.mapFields(
+        pick(["Bucket"]),
+      ),
+      query: ListBucketIntelligentTieringConfigurationsRequest.mapFields(
+        pick(["ContinuationToken"]),
+      ).pipe(
+        encodeKeys({
+          ContinuationToken: "continuation-token",
+        }),
+      ),
+      headers: ListBucketIntelligentTieringConfigurationsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
     },
     restXml: {
       query: {
@@ -3619,13 +3826,13 @@ const listBucketIntelligentTieringConfigurationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListBucketIntelligentTieringConfigurationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListBucketIntelligentTieringConfigurationsRequest,
+    output: awsRestXmlDocument(
       "ListBucketIntelligentTieringConfigurationsOutput",
-      Schemas.ListBucketIntelligentTieringConfigurationsOutput,
+      ListBucketIntelligentTieringConfigurationsOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listBucketInventoryConfigurationsOperation = () =>
@@ -3634,20 +3841,20 @@ const listBucketInventoryConfigurationsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.ListBucketInventoryConfigurationsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: ListBucketInventoryConfigurationsRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.ListBucketInventoryConfigurationsRequest.mapFields(
-        FxStruct.pick(["ContinuationToken"]),
+      query: ListBucketInventoryConfigurationsRequest.mapFields(
+        pick(["ContinuationToken"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinuationToken: "continuation-token",
         }),
       ),
-      headers: Schemas.ListBucketInventoryConfigurationsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: ListBucketInventoryConfigurationsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -3660,13 +3867,13 @@ const listBucketInventoryConfigurationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListBucketInventoryConfigurationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListBucketInventoryConfigurationsRequest,
+    output: awsRestXmlDocument(
       "ListInventoryConfigurationsResult",
-      Schemas.ListBucketInventoryConfigurationsOutput,
+      ListBucketInventoryConfigurationsOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listBucketMetricsConfigurationsOperation = () =>
@@ -3675,20 +3882,20 @@ const listBucketMetricsConfigurationsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.ListBucketMetricsConfigurationsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: ListBucketMetricsConfigurationsRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.ListBucketMetricsConfigurationsRequest.mapFields(
-        FxStruct.pick(["ContinuationToken"]),
+      query: ListBucketMetricsConfigurationsRequest.mapFields(
+        pick(["ContinuationToken"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinuationToken: "continuation-token",
         }),
       ),
-      headers: Schemas.ListBucketMetricsConfigurationsRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: ListBucketMetricsConfigurationsRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
@@ -3701,13 +3908,13 @@ const listBucketMetricsConfigurationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListBucketMetricsConfigurationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListBucketMetricsConfigurationsRequest,
+    output: awsRestXmlDocument(
       "ListMetricsConfigurationsResult",
-      Schemas.ListBucketMetricsConfigurationsOutput,
+      ListBucketMetricsConfigurationsOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listBucketsOperation = () =>
@@ -3720,15 +3927,10 @@ const listBucketsOperation = () =>
       outputToken: "ContinuationToken",
     },
     requestFields: {
-      query: Schemas.ListBucketsRequest.mapFields(
-        FxStruct.pick([
-          "ContinuationToken",
-          "BucketRegion",
-          "Prefix",
-          "MaxBuckets",
-        ]),
+      query: ListBucketsRequest.mapFields(
+        pick(["ContinuationToken", "BucketRegion", "Prefix", "MaxBuckets"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinuationToken: "continuation-token",
           BucketRegion: "bucket-region",
           Prefix: "prefix",
@@ -3743,13 +3945,10 @@ const listBucketsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListBucketsRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "ListAllMyBucketsResult",
-      Schemas.ListBucketsOutput,
-    ),
+    input: ListBucketsRequest,
+    output: awsRestXmlDocument("ListAllMyBucketsResult", ListBucketsOutput),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listDirectoryBucketsOperation = () =>
@@ -3762,10 +3961,10 @@ const listDirectoryBucketsOperation = () =>
       outputToken: "ContinuationToken",
     },
     requestFields: {
-      query: Schemas.ListDirectoryBucketsRequest.mapFields(
-        FxStruct.pick(["ContinuationToken", "MaxDirectoryBuckets"]),
+      query: ListDirectoryBucketsRequest.mapFields(
+        pick(["ContinuationToken", "MaxDirectoryBuckets"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinuationToken: "continuation-token",
           MaxDirectoryBuckets: "max-directory-buckets",
         }),
@@ -3778,13 +3977,13 @@ const listDirectoryBucketsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListDirectoryBucketsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListDirectoryBucketsRequest,
+    output: awsRestXmlDocument(
       "ListAllMyDirectoryBucketsResult",
-      Schemas.ListDirectoryBucketsOutput,
+      ListDirectoryBucketsOutput,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listMultipartUploadsOperation = () =>
@@ -3793,11 +3992,9 @@ const listMultipartUploadsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.ListMultipartUploadsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      query: Schemas.ListMultipartUploadsRequest.mapFields(
-        FxStruct.pick([
+      params: ListMultipartUploadsRequest.mapFields(pick(["Bucket"])),
+      query: ListMultipartUploadsRequest.mapFields(
+        pick([
           "UploadIdMarker",
           "Delimiter",
           "MaxUploads",
@@ -3806,7 +4003,7 @@ const listMultipartUploadsOperation = () =>
           "KeyMarker",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           UploadIdMarker: "upload-id-marker",
           Delimiter: "delimiter",
           MaxUploads: "max-uploads",
@@ -3815,10 +4012,10 @@ const listMultipartUploadsOperation = () =>
           KeyMarker: "key-marker",
         }),
       ),
-      headers: Schemas.ListMultipartUploadsRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: ListMultipartUploadsRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -3831,13 +4028,13 @@ const listMultipartUploadsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListMultipartUploadsRequest,
-    output: Schemas.ListMultipartUploadsOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: ListMultipartUploadsRequest,
+    output: ListMultipartUploadsOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "ListMultipartUploadsResult",
-            Schemas.ListMultipartUploadsOutput.xmlFields([
+            ListMultipartUploadsOutput.xmlFields([
               "CommonPrefixes",
               "UploadIdMarker",
               "NextKeyMarker",
@@ -3853,21 +4050,21 @@ const listMultipartUploadsOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.ListMultipartUploadsOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              ListMultipartUploadsOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "CommonPrefixes",
               "UploadIdMarker",
               "NextKeyMarker",
@@ -3881,7 +4078,7 @@ const listMultipartUploadsOperation = () =>
               "Bucket",
               "KeyMarker",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -3889,7 +4086,7 @@ const listMultipartUploadsOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listObjectAnnotationsOperation = () =>
@@ -3903,28 +4100,26 @@ const listObjectAnnotationsOperation = () =>
       outputToken: "NextContinuationToken",
     },
     requestFields: {
-      params: Schemas.ListObjectAnnotationsRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.ListObjectAnnotationsRequest.mapFields(
-        FxStruct.pick([
+      params: ListObjectAnnotationsRequest.mapFields(pick(["Bucket", "Key"])),
+      query: ListObjectAnnotationsRequest.mapFields(
+        pick([
           "VersionId",
           "ContinuationToken",
           "AnnotationPrefix",
           "MaxAnnotationResults",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
           ContinuationToken: "continuation-token",
           AnnotationPrefix: "annotation-prefix",
           MaxAnnotationResults: "max-annotation-results",
         }),
       ),
-      headers: Schemas.ListObjectAnnotationsRequest.mapFields(
-        FxStruct.pick(["RequestPayer", "ExpectedBucketOwner"]),
+      headers: ListObjectAnnotationsRequest.mapFields(
+        pick(["RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
@@ -3938,13 +4133,13 @@ const listObjectAnnotationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListObjectAnnotationsRequest,
-    output: Schemas.ListObjectAnnotationsOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: ListObjectAnnotationsRequest,
+    output: ListObjectAnnotationsOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "ListObjectAnnotationsOutput",
-            Schemas.ListObjectAnnotationsOutput.xmlFields([
+            ListObjectAnnotationsOutput.xmlFields([
               "NextContinuationToken",
               "Annotations",
               "ContinuationToken",
@@ -3956,25 +4151,25 @@ const listObjectAnnotationsOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.ListObjectAnnotationsOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              ListObjectAnnotationsOutput.fields.RequestCharged,
             ),
-            "x-amz-object-version-id": FxSchema.toCodecStringTree(
-              Schemas.ListObjectAnnotationsOutput.fields.ObjectVersionId,
+            "x-amz-object-version-id": toCodecStringTree(
+              ListObjectAnnotationsOutput.fields.ObjectVersionId,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
                 "x-amz-object-version-id": "ObjectVersionId",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "NextContinuationToken",
               "Annotations",
               "ContinuationToken",
@@ -3984,7 +4179,7 @@ const listObjectAnnotationsOperation = () =>
               "MaxAnnotationResults",
               "Key",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
               ObjectVersionId: "x-amz-object-version-id",
             }),
@@ -3993,7 +4188,7 @@ const listObjectAnnotationsOperation = () =>
       ),
     ),
     errors: [s3ErrorInvalidPrefix, s3ErrorNoSuchBucket, s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listObjectVersionsOperation = () =>
@@ -4002,11 +4197,9 @@ const listObjectVersionsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.ListObjectVersionsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      query: Schemas.ListObjectVersionsRequest.mapFields(
-        FxStruct.pick([
+      params: ListObjectVersionsRequest.mapFields(pick(["Bucket"])),
+      query: ListObjectVersionsRequest.mapFields(
+        pick([
           "VersionIdMarker",
           "Delimiter",
           "EncodingType",
@@ -4015,7 +4208,7 @@ const listObjectVersionsOperation = () =>
           "KeyMarker",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionIdMarker: "version-id-marker",
           Delimiter: "delimiter",
           EncodingType: "encoding-type",
@@ -4024,14 +4217,14 @@ const listObjectVersionsOperation = () =>
           KeyMarker: "key-marker",
         }),
       ),
-      headers: Schemas.ListObjectVersionsRequest.mapFields(
-        FxStruct.pick([
+      headers: ListObjectVersionsRequest.mapFields(
+        pick([
           "OptionalObjectAttributes",
           "RequestPayer",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           OptionalObjectAttributes: "x-amz-optional-object-attributes",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -4045,13 +4238,13 @@ const listObjectVersionsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListObjectVersionsRequest,
-    output: Schemas.ListObjectVersionsOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: ListObjectVersionsRequest,
+    output: ListObjectVersionsOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "ListVersionsResult",
-            Schemas.ListObjectVersionsOutput.xmlFields([
+            ListObjectVersionsOutput.xmlFields([
               "CommonPrefixes",
               "NextKeyMarker",
               "Delimiter",
@@ -4068,21 +4261,21 @@ const listObjectVersionsOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.ListObjectVersionsOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              ListObjectVersionsOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "CommonPrefixes",
               "NextKeyMarker",
               "Delimiter",
@@ -4097,7 +4290,7 @@ const listObjectVersionsOperation = () =>
               "DeleteMarkers",
               "KeyMarker",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -4105,7 +4298,7 @@ const listObjectVersionsOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listObjectsOperation = () =>
@@ -4114,17 +4307,11 @@ const listObjectsOperation = () =>
     method: "GET",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.ListObjectsRequest.mapFields(FxStruct.pick(["Bucket"])),
-      query: Schemas.ListObjectsRequest.mapFields(
-        FxStruct.pick([
-          "Delimiter",
-          "EncodingType",
-          "Marker",
-          "Prefix",
-          "MaxKeys",
-        ]),
+      params: ListObjectsRequest.mapFields(pick(["Bucket"])),
+      query: ListObjectsRequest.mapFields(
+        pick(["Delimiter", "EncodingType", "Marker", "Prefix", "MaxKeys"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Delimiter: "delimiter",
           EncodingType: "encoding-type",
           Marker: "marker",
@@ -4132,14 +4319,14 @@ const listObjectsOperation = () =>
           MaxKeys: "max-keys",
         }),
       ),
-      headers: Schemas.ListObjectsRequest.mapFields(
-        FxStruct.pick([
+      headers: ListObjectsRequest.mapFields(
+        pick([
           "OptionalObjectAttributes",
           "RequestPayer",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           OptionalObjectAttributes: "x-amz-optional-object-attributes",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -4151,13 +4338,13 @@ const listObjectsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListObjectsRequest,
-    output: Schemas.ListObjectsOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: ListObjectsRequest,
+    output: ListObjectsOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "ListBucketResult",
-            Schemas.ListObjectsOutput.xmlFields([
+            ListObjectsOutput.xmlFields([
               "CommonPrefixes",
               "Contents",
               "Delimiter",
@@ -4171,21 +4358,21 @@ const listObjectsOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.ListObjectsOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              ListObjectsOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "CommonPrefixes",
               "Contents",
               "Delimiter",
@@ -4197,7 +4384,7 @@ const listObjectsOperation = () =>
               "MaxKeys",
               "Name",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -4205,7 +4392,7 @@ const listObjectsOperation = () =>
       ),
     ),
     errors: [s3ErrorNoSuchBucket],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listObjectsV2Operation = () =>
@@ -4218,9 +4405,9 @@ const listObjectsV2Operation = () =>
       outputToken: "NextContinuationToken",
     },
     requestFields: {
-      params: Schemas.ListObjectsV2Request.mapFields(FxStruct.pick(["Bucket"])),
-      query: Schemas.ListObjectsV2Request.mapFields(
-        FxStruct.pick([
+      params: ListObjectsV2Request.mapFields(pick(["Bucket"])),
+      query: ListObjectsV2Request.mapFields(
+        pick([
           "ContinuationToken",
           "Delimiter",
           "FetchOwner",
@@ -4230,7 +4417,7 @@ const listObjectsV2Operation = () =>
           "MaxKeys",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinuationToken: "continuation-token",
           Delimiter: "delimiter",
           FetchOwner: "fetch-owner",
@@ -4240,14 +4427,14 @@ const listObjectsV2Operation = () =>
           MaxKeys: "max-keys",
         }),
       ),
-      headers: Schemas.ListObjectsV2Request.mapFields(
-        FxStruct.pick([
+      headers: ListObjectsV2Request.mapFields(
+        pick([
           "OptionalObjectAttributes",
           "RequestPayer",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           OptionalObjectAttributes: "x-amz-optional-object-attributes",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
@@ -4261,13 +4448,13 @@ const listObjectsV2Operation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListObjectsV2Request,
-    output: Schemas.ListObjectsV2Output.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: ListObjectsV2Request,
+    output: ListObjectsV2Output.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "ListBucketResult",
-            Schemas.ListObjectsV2Output.xmlFields([
+            ListObjectsV2Output.xmlFields([
               "CommonPrefixes",
               "NextContinuationToken",
               "ContinuationToken",
@@ -4283,21 +4470,21 @@ const listObjectsV2Operation = () =>
             ]),
           ),
           headers: {
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.ListObjectsV2Output.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              ListObjectsV2Output.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "CommonPrefixes",
               "NextContinuationToken",
               "ContinuationToken",
@@ -4311,7 +4498,7 @@ const listObjectsV2Operation = () =>
               "MaxKeys",
               "KeyCount",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               RequestCharged: "x-amz-request-charged",
             }),
           }),
@@ -4319,7 +4506,7 @@ const listObjectsV2Operation = () =>
       ),
     ),
     errors: [s3ErrorNoSuchBucket],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const listPartsOperation = () =>
@@ -4333,20 +4520,18 @@ const listPartsOperation = () =>
       outputToken: "NextPartNumberMarker",
     },
     requestFields: {
-      params: Schemas.ListPartsRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.ListPartsRequest.mapFields(
-        FxStruct.pick(["PartNumberMarker", "MaxParts", "UploadId"]),
+      params: ListPartsRequest.mapFields(pick(["Bucket", "Key"])),
+      query: ListPartsRequest.mapFields(
+        pick(["PartNumberMarker", "MaxParts", "UploadId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           PartNumberMarker: "part-number-marker",
           MaxParts: "max-parts",
           UploadId: "uploadId",
         }),
       ),
-      headers: Schemas.ListPartsRequest.mapFields(
-        FxStruct.pick([
+      headers: ListPartsRequest.mapFields(
+        pick([
           "SSECustomerAlgorithm",
           "SSECustomerKey",
           "SSECustomerKeyMD5",
@@ -4354,7 +4539,7 @@ const listPartsOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           SSECustomerAlgorithm:
             "x-amz-server-side-encryption-customer-algorithm",
           SSECustomerKey: "x-amz-server-side-encryption-customer-key",
@@ -4371,13 +4556,13 @@ const listPartsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListPartsRequest,
-    output: Schemas.ListPartsOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: ListPartsRequest,
+    output: ListPartsOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "ListPartsResult",
-            Schemas.ListPartsOutput.xmlFields([
+            ListPartsOutput.xmlFields([
               "Owner",
               "NextPartNumberMarker",
               "StorageClass",
@@ -4394,29 +4579,33 @@ const listPartsOperation = () =>
             ]),
           ),
           headers: {
-            "x-amz-abort-rule-id": FxSchema.toCodecStringTree(
-              Schemas.ListPartsOutput.fields.AbortRuleId,
+            "x-amz-version-id": toCodecStringTree(
+              ListPartsOutput.fields.VersionId,
             ),
-            "x-amz-abort-date": FxSchema.toCodecStringTree(
-              Schemas.ListPartsOutput.fields.AbortDate,
+            "x-amz-abort-rule-id": toCodecStringTree(
+              ListPartsOutput.fields.AbortRuleId,
             ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.ListPartsOutput.fields.RequestCharged,
+            "x-amz-abort-date": toCodecStringTree(
+              ListPartsOutput.fields.AbortDate,
+            ),
+            "x-amz-request-charged": toCodecStringTree(
+              ListPartsOutput.fields.RequestCharged,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
+                "x-amz-version-id": "VersionId",
                 "x-amz-abort-rule-id": "AbortRuleId",
                 "x-amz-abort-date": "AbortDate",
                 "x-amz-request-charged": "RequestCharged",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "Owner",
               "NextPartNumberMarker",
               "StorageClass",
@@ -4431,7 +4620,8 @@ const listPartsOperation = () =>
               "Initiator",
               "Key",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
+              VersionId: "x-amz-version-id",
               AbortRuleId: "x-amz-abort-rule-id",
               AbortDate: "x-amz-abort-date",
               RequestCharged: "x-amz-request-charged",
@@ -4441,7 +4631,7 @@ const listPartsOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketAbacOperation = () =>
@@ -4454,23 +4644,19 @@ const putBucketAbacOperation = () =>
       whenSpecified: true,
     },
     requestFields: {
-      params: Schemas.PutBucketAbacRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.PutBucketAbacRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketAbacRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketAbacRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketAbacRequest.mapFields(FxStruct.pick(["AbacStatus"])),
-        Schemas.PutBucketAbacRequest.fields.AbacStatus,
+      payload: awsRestXmlRequest(
+        PutBucketAbacRequest.mapFields(pick(["AbacStatus"])),
+        PutBucketAbacRequest.fields.AbacStatus,
         {
           name: "AbacStatus",
           namespace: {
@@ -4488,10 +4674,10 @@ const putBucketAbacOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketAbacRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketAbacRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketAccelerateConfigurationOperation = () =>
@@ -4504,23 +4690,22 @@ const putBucketAccelerateConfigurationOperation = () =>
       whenSpecified: true,
     },
     requestFields: {
-      params: Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketAccelerateConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
-        FxStruct.pick(["ChecksumAlgorithm", "ExpectedBucketOwner"]),
+      headers: PutBucketAccelerateConfigurationRequest.mapFields(
+        pick(["ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketAccelerateConfigurationRequest.mapFields(
-          FxStruct.pick(["AccelerateConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketAccelerateConfigurationRequest.mapFields(
+          pick(["AccelerateConfiguration"]),
         ),
-        Schemas.PutBucketAccelerateConfigurationRequest.fields
-          .AccelerateConfiguration,
+        PutBucketAccelerateConfigurationRequest.fields.AccelerateConfiguration,
         {
           name: "AccelerateConfiguration",
           namespace: {
@@ -4538,10 +4723,10 @@ const putBucketAccelerateConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketAccelerateConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketAccelerateConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketAclOperation = () =>
@@ -4553,9 +4738,9 @@ const putBucketAclOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketAclRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.PutBucketAclRequest.mapFields(
-        FxStruct.pick([
+      params: PutBucketAclRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketAclRequest.mapFields(
+        pick([
           "GrantReadACP",
           "ContentMD5",
           "GrantFullControl",
@@ -4567,7 +4752,7 @@ const putBucketAclOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GrantReadACP: "x-amz-grant-read-acp",
           ContentMD5: "Content-MD5",
           GrantFullControl: "x-amz-grant-full-control",
@@ -4579,11 +4764,9 @@ const putBucketAclOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketAclRequest.mapFields(
-          FxStruct.pick(["AccessControlPolicy"]),
-        ),
-        Schemas.PutBucketAclRequest.fields.AccessControlPolicy,
+      payload: awsRestXmlRequest(
+        PutBucketAclRequest.mapFields(pick(["AccessControlPolicy"])),
+        PutBucketAclRequest.fields.AccessControlPolicy,
         {
           name: "AccessControlPolicy",
           namespace: {
@@ -4601,10 +4784,10 @@ const putBucketAclOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketAclRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketAclRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketAnalyticsConfigurationOperation = () =>
@@ -4613,29 +4796,28 @@ const putBucketAnalyticsConfigurationOperation = () =>
     method: "PUT",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: PutBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: PutBucketAnalyticsConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketAnalyticsConfigurationRequest.mapFields(
-          FxStruct.pick(["AnalyticsConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketAnalyticsConfigurationRequest.mapFields(
+          pick(["AnalyticsConfiguration"]),
         ),
-        Schemas.PutBucketAnalyticsConfigurationRequest.fields
-          .AnalyticsConfiguration,
+        PutBucketAnalyticsConfigurationRequest.fields.AnalyticsConfiguration,
         {
           name: "AnalyticsConfiguration",
           namespace: {
@@ -4653,10 +4835,10 @@ const putBucketAnalyticsConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.PutBucketAnalyticsConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: PutBucketAnalyticsConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketCorsOperation = () =>
@@ -4668,25 +4850,19 @@ const putBucketCorsOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketCorsRequest.mapFields(FxStruct.pick(["Bucket"])),
-      headers: Schemas.PutBucketCorsRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketCorsRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketCorsRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketCorsRequest.mapFields(
-          FxStruct.pick(["CORSConfiguration"]),
-        ),
-        Schemas.PutBucketCorsRequest.fields.CORSConfiguration,
+      payload: awsRestXmlRequest(
+        PutBucketCorsRequest.mapFields(pick(["CORSConfiguration"])),
+        PutBucketCorsRequest.fields.CORSConfiguration,
         {
           name: "CORSConfiguration",
           namespace: {
@@ -4704,10 +4880,58 @@ const putBucketCorsOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketCorsRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketCorsRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
+  }) as const;
+
+const putBucketDefaultStorageClassOperation = () =>
+  ({
+    name: "PutBucketDefaultStorageClass",
+    method: "PUT",
+    path: "/:Bucket",
+    requestChecksum: {
+      algorithmHeader: "x-amz-sdk-checksum-algorithm",
+    },
+    requestFields: {
+      params: PutBucketDefaultStorageClassRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketDefaultStorageClassRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ContentMD5: "Content-MD5",
+          ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
+      payload: awsRestXmlRequest(
+        PutBucketDefaultStorageClassRequest.mapFields(
+          pick(["DefaultStorageClassConfiguration"]),
+        ),
+        PutBucketDefaultStorageClassRequest.fields
+          .DefaultStorageClassConfiguration,
+        {
+          name: "DefaultStorageClassConfiguration",
+          namespace: {
+            uri: "http://s3.amazonaws.com/doc/2006-03-01/",
+          },
+        },
+        "application/xml",
+        (value) => value.DefaultStorageClassConfiguration,
+      ),
+    },
+    restXml: {
+      query: {
+        "default-storage-class": "",
+      },
+      successBody: "empty",
+      status: 200,
+    },
+    input: PutBucketDefaultStorageClassRequest,
+    output: Empty(200),
+    errors: [],
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketEncryptionOperation = () =>
@@ -4719,28 +4943,21 @@ const putBucketEncryptionOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketEncryptionRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketEncryptionRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketEncryptionRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketEncryptionRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketEncryptionRequest.mapFields(
-          FxStruct.pick(["ServerSideEncryptionConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketEncryptionRequest.mapFields(
+          pick(["ServerSideEncryptionConfiguration"]),
         ),
-        Schemas.PutBucketEncryptionRequest.fields
-          .ServerSideEncryptionConfiguration,
+        PutBucketEncryptionRequest.fields.ServerSideEncryptionConfiguration,
         {
           name: "ServerSideEncryptionConfiguration",
           namespace: {
@@ -4758,10 +4975,10 @@ const putBucketEncryptionOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketEncryptionRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketEncryptionRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketIntelligentTieringConfigurationOperation = () =>
@@ -4770,29 +4987,28 @@ const putBucketIntelligentTieringConfigurationOperation = () =>
     method: "PUT",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: PutBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers:
-        Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
-          FxStruct.pick(["ExpectedBucketOwner"]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-          }),
+      headers: PutBucketIntelligentTieringConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
+      payload: awsRestXmlRequest(
+        PutBucketIntelligentTieringConfigurationRequest.mapFields(
+          pick(["IntelligentTieringConfiguration"]),
         ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketIntelligentTieringConfigurationRequest.mapFields(
-          FxStruct.pick(["IntelligentTieringConfiguration"]),
-        ),
-        Schemas.PutBucketIntelligentTieringConfigurationRequest.fields
+        PutBucketIntelligentTieringConfigurationRequest.fields
           .IntelligentTieringConfiguration,
         {
           name: "IntelligentTieringConfiguration",
@@ -4811,10 +5027,10 @@ const putBucketIntelligentTieringConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketIntelligentTieringConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketIntelligentTieringConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketInventoryConfigurationOperation = () =>
@@ -4823,29 +5039,28 @@ const putBucketInventoryConfigurationOperation = () =>
     method: "PUT",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.PutBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketInventoryConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      query: Schemas.PutBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      query: PutBucketInventoryConfigurationRequest.mapFields(
+        pick(["Id"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.PutBucketInventoryConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: PutBucketInventoryConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketInventoryConfigurationRequest.mapFields(
-          FxStruct.pick(["InventoryConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketInventoryConfigurationRequest.mapFields(
+          pick(["InventoryConfiguration"]),
         ),
-        Schemas.PutBucketInventoryConfigurationRequest.fields
-          .InventoryConfiguration,
+        PutBucketInventoryConfigurationRequest.fields.InventoryConfiguration,
         {
           name: "InventoryConfiguration",
           namespace: {
@@ -4863,10 +5078,10 @@ const putBucketInventoryConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketInventoryConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketInventoryConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketLifecycleConfigurationOperation = () =>
@@ -4878,29 +5093,28 @@ const putBucketLifecycleConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketLifecycleConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick([
+      headers: PutBucketLifecycleConfigurationRequest.mapFields(
+        pick([
           "ChecksumAlgorithm",
           "TransitionDefaultMinimumObjectSize",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           TransitionDefaultMinimumObjectSize:
             "x-amz-transition-default-minimum-object-size",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketLifecycleConfigurationRequest.mapFields(
-          FxStruct.pick(["LifecycleConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketLifecycleConfigurationRequest.mapFields(
+          pick(["LifecycleConfiguration"]),
         ),
-        Schemas.PutBucketLifecycleConfigurationRequest.fields
-          .LifecycleConfiguration,
+        PutBucketLifecycleConfigurationRequest.fields.LifecycleConfiguration,
         {
           name: "LifecycleConfiguration",
           namespace: {
@@ -4918,30 +5132,30 @@ const putBucketLifecycleConfigurationOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutBucketLifecycleConfigurationRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutBucketLifecycleConfigurationOutput.mapFields(
-          FxStruct.pick(["TransitionDefaultMinimumObjectSize"]),
+    input: PutBucketLifecycleConfigurationRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutBucketLifecycleConfigurationOutput.mapFields(
+          pick(["TransitionDefaultMinimumObjectSize"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             TransitionDefaultMinimumObjectSize:
               "x-amz-transition-default-minimum-object-size",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutBucketLifecycleConfigurationOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutBucketLifecycleConfigurationOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketLoggingOperation = () =>
@@ -4953,27 +5167,19 @@ const putBucketLoggingOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketLoggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketLoggingRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketLoggingRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketLoggingRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketLoggingRequest.mapFields(
-          FxStruct.pick(["BucketLoggingStatus"]),
-        ),
-        Schemas.PutBucketLoggingRequest.fields.BucketLoggingStatus,
+      payload: awsRestXmlRequest(
+        PutBucketLoggingRequest.mapFields(pick(["BucketLoggingStatus"])),
+        PutBucketLoggingRequest.fields.BucketLoggingStatus,
         {
           name: "BucketLoggingStatus",
           namespace: {
@@ -4991,10 +5197,10 @@ const putBucketLoggingOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketLoggingRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketLoggingRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketMetricsConfigurationOperation = () =>
@@ -5003,29 +5209,24 @@ const putBucketMetricsConfigurationOperation = () =>
     method: "PUT",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.PutBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      query: Schemas.PutBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutBucketMetricsConfigurationRequest.mapFields(pick(["Bucket"])),
+      query: PutBucketMetricsConfigurationRequest.mapFields(pick(["Id"])).pipe(
+        encodeKeys({
           Id: "id",
         }),
       ),
-      headers: Schemas.PutBucketMetricsConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner"]),
+      headers: PutBucketMetricsConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketMetricsConfigurationRequest.mapFields(
-          FxStruct.pick(["MetricsConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketMetricsConfigurationRequest.mapFields(
+          pick(["MetricsConfiguration"]),
         ),
-        Schemas.PutBucketMetricsConfigurationRequest.fields
-          .MetricsConfiguration,
+        PutBucketMetricsConfigurationRequest.fields.MetricsConfiguration,
         {
           name: "MetricsConfiguration",
           namespace: {
@@ -5043,10 +5244,10 @@ const putBucketMetricsConfigurationOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.PutBucketMetricsConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: PutBucketMetricsConfigurationRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketNotificationConfigurationOperation = () =>
@@ -5055,22 +5256,22 @@ const putBucketNotificationConfigurationOperation = () =>
     method: "PUT",
     path: "/:Bucket",
     requestFields: {
-      params: Schemas.PutBucketNotificationConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
+      params: PutBucketNotificationConfigurationRequest.mapFields(
+        pick(["Bucket"]),
       ),
-      headers: Schemas.PutBucketNotificationConfigurationRequest.mapFields(
-        FxStruct.pick(["ExpectedBucketOwner", "SkipDestinationValidation"]),
+      headers: PutBucketNotificationConfigurationRequest.mapFields(
+        pick(["ExpectedBucketOwner", "SkipDestinationValidation"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
           SkipDestinationValidation: "x-amz-skip-destination-validation",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketNotificationConfigurationRequest.mapFields(
-          FxStruct.pick(["NotificationConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketNotificationConfigurationRequest.mapFields(
+          pick(["NotificationConfiguration"]),
         ),
-        Schemas.PutBucketNotificationConfigurationRequest.fields
+        PutBucketNotificationConfigurationRequest.fields
           .NotificationConfiguration,
         {
           name: "NotificationConfiguration",
@@ -5089,10 +5290,10 @@ const putBucketNotificationConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketNotificationConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketNotificationConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketOwnershipControlsOperation = () =>
@@ -5104,27 +5305,21 @@ const putBucketOwnershipControlsOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketOwnershipControlsRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketOwnershipControlsRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketOwnershipControlsRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketOwnershipControlsRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketOwnershipControlsRequest.mapFields(
-          FxStruct.pick(["OwnershipControls"]),
+      payload: awsRestXmlRequest(
+        PutBucketOwnershipControlsRequest.mapFields(
+          pick(["OwnershipControls"]),
         ),
-        Schemas.PutBucketOwnershipControlsRequest.fields.OwnershipControls,
+        PutBucketOwnershipControlsRequest.fields.OwnershipControls,
         {
           name: "OwnershipControls",
           namespace: {
@@ -5142,10 +5337,10 @@ const putBucketOwnershipControlsOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketOwnershipControlsRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketOwnershipControlsRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketPolicyOperation = () =>
@@ -5157,18 +5352,16 @@ const putBucketPolicyOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketPolicyRequest.mapFields(
-        FxStruct.pick([
+      params: PutBucketPolicyRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketPolicyRequest.mapFields(
+        pick([
           "ConfirmRemoveSelfBucketAccess",
           "ContentMD5",
           "ChecksumAlgorithm",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ConfirmRemoveSelfBucketAccess:
             "x-amz-confirm-remove-self-bucket-access",
           ContentMD5: "Content-MD5",
@@ -5176,14 +5369,12 @@ const putBucketPolicyOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: Schemas.PutBucketPolicyRequest.mapFields(
-        FxStruct.pick(["Policy"]),
-      ).pipe(
-        FxSchema.encodeTo(FxSchema.String, {
-          encode: FxSchemaGetter.transform((value) => value.Policy ?? ""),
-          decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+      payload: PutBucketPolicyRequest.mapFields(pick(["Policy"])).pipe(
+        encodeTo(FxSchema_String, {
+          encode: FxSchemaGetter_transform((value) => value.Policy ?? ""),
+          decode: forbidden(() => "Request encoder only"),
         }),
-        HttpApiSchema.asText({
+        asText({
           contentType: "text/plain",
         }),
       ),
@@ -5195,10 +5386,10 @@ const putBucketPolicyOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.PutBucketPolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: PutBucketPolicyRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketReplicationOperation = () =>
@@ -5210,29 +5401,27 @@ const putBucketReplicationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketReplicationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketReplicationRequest.mapFields(
-        FxStruct.pick([
+      params: PutBucketReplicationRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketReplicationRequest.mapFields(
+        pick([
           "ContentMD5",
           "ChecksumAlgorithm",
           "Token",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           Token: "x-amz-bucket-object-lock-token",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketReplicationRequest.mapFields(
-          FxStruct.pick(["ReplicationConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketReplicationRequest.mapFields(
+          pick(["ReplicationConfiguration"]),
         ),
-        Schemas.PutBucketReplicationRequest.fields.ReplicationConfiguration,
+        PutBucketReplicationRequest.fields.ReplicationConfiguration,
         {
           name: "ReplicationConfiguration",
           namespace: {
@@ -5250,10 +5439,10 @@ const putBucketReplicationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketReplicationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketReplicationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketRequestPaymentOperation = () =>
@@ -5265,28 +5454,21 @@ const putBucketRequestPaymentOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketRequestPaymentRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketRequestPaymentRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketRequestPaymentRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketRequestPaymentRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketRequestPaymentRequest.mapFields(
-          FxStruct.pick(["RequestPaymentConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutBucketRequestPaymentRequest.mapFields(
+          pick(["RequestPaymentConfiguration"]),
         ),
-        Schemas.PutBucketRequestPaymentRequest.fields
-          .RequestPaymentConfiguration,
+        PutBucketRequestPaymentRequest.fields.RequestPaymentConfiguration,
         {
           name: "RequestPaymentConfiguration",
           namespace: {
@@ -5304,10 +5486,10 @@ const putBucketRequestPaymentOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketRequestPaymentRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketRequestPaymentRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketTaggingOperation = () =>
@@ -5319,25 +5501,19 @@ const putBucketTaggingOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketTaggingRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketTaggingRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketTaggingRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketTaggingRequest.mapFields(FxStruct.pick(["Tagging"])),
-        Schemas.PutBucketTaggingRequest.fields.Tagging,
+      payload: awsRestXmlRequest(
+        PutBucketTaggingRequest.mapFields(pick(["Tagging"])),
+        PutBucketTaggingRequest.fields.Tagging,
         {
           name: "Tagging",
           namespace: {
@@ -5355,10 +5531,10 @@ const putBucketTaggingOperation = () =>
       successBody: "empty",
       status: 204,
     },
-    input: Schemas.PutBucketTaggingRequest,
-    output: HttpApiSchema.Empty(204),
+    input: PutBucketTaggingRequest,
+    output: Empty(204),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketVersioningOperation = () =>
@@ -5370,29 +5546,20 @@ const putBucketVersioningOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketVersioningRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketVersioningRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "MFA",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketVersioningRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketVersioningRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "MFA", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           MFA: "x-amz-mfa",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketVersioningRequest.mapFields(
-          FxStruct.pick(["VersioningConfiguration"]),
-        ),
-        Schemas.PutBucketVersioningRequest.fields.VersioningConfiguration,
+      payload: awsRestXmlRequest(
+        PutBucketVersioningRequest.mapFields(pick(["VersioningConfiguration"])),
+        PutBucketVersioningRequest.fields.VersioningConfiguration,
         {
           name: "VersioningConfiguration",
           namespace: {
@@ -5410,10 +5577,10 @@ const putBucketVersioningOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketVersioningRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketVersioningRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putBucketWebsiteOperation = () =>
@@ -5425,27 +5592,19 @@ const putBucketWebsiteOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutBucketWebsiteRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutBucketWebsiteRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutBucketWebsiteRequest.mapFields(pick(["Bucket"])),
+      headers: PutBucketWebsiteRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutBucketWebsiteRequest.mapFields(
-          FxStruct.pick(["WebsiteConfiguration"]),
-        ),
-        Schemas.PutBucketWebsiteRequest.fields.WebsiteConfiguration,
+      payload: awsRestXmlRequest(
+        PutBucketWebsiteRequest.mapFields(pick(["WebsiteConfiguration"])),
+        PutBucketWebsiteRequest.fields.WebsiteConfiguration,
         {
           name: "WebsiteConfiguration",
           namespace: {
@@ -5463,10 +5622,10 @@ const putBucketWebsiteOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutBucketWebsiteRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutBucketWebsiteRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectOperation = () =>
@@ -5480,11 +5639,9 @@ const putObjectOperation = () =>
       whenSpecified: true,
     },
     requestFields: {
-      params: Schemas.PutObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
+      params: PutObjectRequest.mapFields(pick(["Bucket", "Key"])),
       headers: awsPrefixHeaders(
-        Schemas.PutObjectRequest,
+        PutObjectRequest,
         {
           GrantReadACP: "x-amz-grant-read-acp",
           ContentType: "Content-Type",
@@ -5538,25 +5695,23 @@ const putObjectOperation = () =>
         "Metadata",
         "x-amz-meta-",
       ),
-      payload: Schemas.PutObjectRequest.mapFields(FxStruct.pick(["Body"]))
-        .mapFields(
-          FxStruct.assign({ Body: FxSchema.optionalKey(FxSchema.Uint8Array) }),
-        )
+      payload: PutObjectRequest.mapFields(pick(["Body"]))
+        .mapFields(assign({ Body: optionalKey(FxSchema_Uint8Array) }))
         .pipe(
-          FxSchema.encodeTo(FxSchema.Uint8Array, {
-            encode: FxSchemaGetter.transform(
+          encodeTo(FxSchema_Uint8Array, {
+            encode: FxSchemaGetter_transform(
               (value) => value.Body ?? new Uint8Array(),
             ),
-            decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+            decode: forbidden(() => "Request encoder only"),
           }),
-          HttpApiSchema.asUint8Array({
+          asUint8Array({
             contentType: "application/octet-stream",
           }),
         ),
       streamPayload: {
         member: "Body",
-        input: Schemas.PutObjectRequest.mapFields(FxStruct.pick(["Body"])),
-        schema: HttpApiSchema.StreamUint8Array({
+        input: PutObjectRequest.mapFields(pick(["Body"])),
+        schema: StreamUint8Array({
           contentType: "application/octet-stream",
         }),
       },
@@ -5568,12 +5723,12 @@ const putObjectOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutObjectRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutObjectOutput.mapFields(
-          FxStruct.pick([
+    input: PutObjectRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutObjectOutput.mapFields(
+          pick([
             "VersionId",
             "Size",
             "ChecksumSHA1",
@@ -5598,7 +5753,7 @@ const putObjectOperation = () =>
             "ChecksumXXHASH64",
           ]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             VersionId: "x-amz-version-id",
             Size: "x-amz-object-size",
             ChecksumSHA1: "x-amz-checksum-sha1",
@@ -5626,9 +5781,9 @@ const putObjectOperation = () =>
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutObjectOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutObjectOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
@@ -5640,7 +5795,7 @@ const putObjectOperation = () =>
       s3ErrorInvalidWriteOffset,
       s3ErrorTooManyParts,
     ],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectAclOperation = () =>
@@ -5653,18 +5808,14 @@ const putObjectAclOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutObjectAclRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.PutObjectAclRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutObjectAclRequest.mapFields(pick(["Bucket", "Key"])),
+      query: PutObjectAclRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.PutObjectAclRequest.mapFields(
-        FxStruct.pick([
+      headers: PutObjectAclRequest.mapFields(
+        pick([
           "GrantReadACP",
           "ChecksumAlgorithm",
           "GrantRead",
@@ -5677,7 +5828,7 @@ const putObjectAclOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GrantReadACP: "x-amz-grant-read-acp",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           GrantRead: "x-amz-grant-read",
@@ -5690,11 +5841,9 @@ const putObjectAclOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutObjectAclRequest.mapFields(
-          FxStruct.pick(["AccessControlPolicy"]),
-        ),
-        Schemas.PutObjectAclRequest.fields.AccessControlPolicy,
+      payload: awsRestXmlRequest(
+        PutObjectAclRequest.mapFields(pick(["AccessControlPolicy"])),
+        PutObjectAclRequest.fields.AccessControlPolicy,
         {
           name: "AccessControlPolicy",
           namespace: {
@@ -5712,29 +5861,27 @@ const putObjectAclOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutObjectAclRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutObjectAclOutput.mapFields(
-          FxStruct.pick(["RequestCharged"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: PutObjectAclRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutObjectAclOutput.mapFields(pick(["RequestCharged"])).pipe(
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutObjectAclOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutObjectAclOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectAnnotationOperation = () =>
@@ -5748,19 +5895,17 @@ const putObjectAnnotationOperation = () =>
       whenSpecified: true,
     },
     requestFields: {
-      params: Schemas.PutObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.PutObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["VersionId", "AnnotationName"]),
+      params: PutObjectAnnotationRequest.mapFields(pick(["Bucket", "Key"])),
+      query: PutObjectAnnotationRequest.mapFields(
+        pick(["VersionId", "AnnotationName"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VersionId: "versionId",
           AnnotationName: "annotationName",
         }),
       ),
-      headers: Schemas.PutObjectAnnotationRequest.mapFields(
-        FxStruct.pick([
+      headers: PutObjectAnnotationRequest.mapFields(
+        pick([
           "ChecksumAlgorithm",
           "ChecksumSHA1",
           "ChecksumSHA512",
@@ -5778,7 +5923,7 @@ const putObjectAnnotationOperation = () =>
           "ChecksumXXHASH64",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ChecksumSHA1: "x-amz-checksum-sha1",
           ChecksumSHA512: "x-amz-checksum-sha512",
@@ -5796,27 +5941,25 @@ const putObjectAnnotationOperation = () =>
           ChecksumXXHASH64: "x-amz-checksum-xxhash64",
         }),
       ),
-      payload: Schemas.PutObjectAnnotationRequest.mapFields(
-        FxStruct.pick(["AnnotationPayload"]),
-      )
-        .mapFields(FxStruct.assign({ AnnotationPayload: FxSchema.Uint8Array }))
+      payload: PutObjectAnnotationRequest.mapFields(pick(["AnnotationPayload"]))
+        .mapFields(assign({ AnnotationPayload: FxSchema_Uint8Array }))
         .pipe(
-          FxSchema.encodeTo(FxSchema.Uint8Array, {
-            encode: FxSchemaGetter.transform(
+          encodeTo(FxSchema_Uint8Array, {
+            encode: FxSchemaGetter_transform(
               (value) => value.AnnotationPayload ?? new Uint8Array(),
             ),
-            decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+            decode: forbidden(() => "Request encoder only"),
           }),
-          HttpApiSchema.asUint8Array({
+          asUint8Array({
             contentType: "application/octet-stream",
           }),
         ),
       streamPayload: {
         member: "AnnotationPayload",
-        input: Schemas.PutObjectAnnotationRequest.mapFields(
-          FxStruct.pick(["AnnotationPayload"]),
+        input: PutObjectAnnotationRequest.mapFields(
+          pick(["AnnotationPayload"]),
         ),
-        schema: HttpApiSchema.StreamUint8Array({
+        schema: StreamUint8Array({
           contentType: "application/octet-stream",
         }),
       },
@@ -5828,70 +5971,65 @@ const putObjectAnnotationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.PutObjectAnnotationRequest,
-    output: Schemas.PutObjectAnnotationOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: PutObjectAnnotationRequest,
+    output: PutObjectAnnotationOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "PutObjectAnnotationOutput",
-            Schemas.PutObjectAnnotationOutput.xmlFields([
-              "Key",
-              "AnnotationName",
-            ]),
+            PutObjectAnnotationOutput.xmlFields(["Key", "AnnotationName"]),
           ),
           headers: {
-            "x-amz-checksum-sha1": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumSHA1,
+            "x-amz-checksum-sha1": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumSHA1,
             ),
-            "x-amz-checksum-sha512": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumSHA512,
+            "x-amz-checksum-sha512": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumSHA512,
             ),
-            "x-amz-checksum-xxhash3": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumXXHASH3,
+            "x-amz-checksum-xxhash3": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumXXHASH3,
             ),
-            "x-amz-object-version-id": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ObjectVersionId,
+            "x-amz-object-version-id": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ObjectVersionId,
             ),
-            "x-amz-checksum-type": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumType,
+            "x-amz-checksum-type": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumType,
             ),
-            "x-amz-checksum-sha256": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumSHA256,
+            "x-amz-checksum-sha256": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumSHA256,
             ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.RequestCharged,
+            "x-amz-request-charged": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.RequestCharged,
             ),
-            "x-amz-checksum-xxhash128": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumXXHASH128,
+            "x-amz-checksum-xxhash128": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumXXHASH128,
             ),
-            "x-amz-checksum-crc64nvme": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumCRC64NVME,
+            "x-amz-checksum-crc64nvme": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumCRC64NVME,
             ),
-            etag: FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ETag,
+            etag: toCodecStringTree(PutObjectAnnotationOutput.fields.ETag),
+            "x-amz-checksum-crc32c": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumCRC32C,
             ),
-            "x-amz-checksum-crc32c": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumCRC32C,
+            "x-amz-checksum-crc32": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumCRC32,
             ),
-            "x-amz-checksum-crc32": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumCRC32,
+            "x-amz-server-side-encryption": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ServerSideEncryption,
             ),
-            "x-amz-server-side-encryption": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ServerSideEncryption,
+            "x-amz-checksum-md5": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumMD5,
             ),
-            "x-amz-checksum-md5": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumMD5,
-            ),
-            "x-amz-checksum-xxhash64": FxSchema.toCodecStringTree(
-              Schemas.PutObjectAnnotationOutput.fields.ChecksumXXHASH64,
+            "x-amz-checksum-xxhash64": toCodecStringTree(
+              PutObjectAnnotationOutput.fields.ChecksumXXHASH64,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-checksum-sha1": "ChecksumSHA1",
                 "x-amz-checksum-sha512": "ChecksumSHA512",
                 "x-amz-checksum-xxhash3": "ChecksumXXHASH3",
@@ -5910,8 +6048,8 @@ const putObjectAnnotationOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Key", "AnnotationName"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Key", "AnnotationName"]),
+            headers: renameKeys(value, {
               ChecksumSHA1: "x-amz-checksum-sha1",
               ChecksumSHA512: "x-amz-checksum-sha512",
               ChecksumXXHASH3: "x-amz-checksum-xxhash3",
@@ -5941,7 +6079,7 @@ const putObjectAnnotationOperation = () =>
       s3ErrorNoSuchKey,
       s3ErrorUnsupportedMediaType,
     ],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectLegalHoldOperation = () =>
@@ -5954,36 +6092,30 @@ const putObjectLegalHoldOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutObjectLegalHoldRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.PutObjectLegalHoldRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutObjectLegalHoldRequest.mapFields(pick(["Bucket", "Key"])),
+      query: PutObjectLegalHoldRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.PutObjectLegalHoldRequest.mapFields(
-        FxStruct.pick([
+      headers: PutObjectLegalHoldRequest.mapFields(
+        pick([
           "ContentMD5",
           "ChecksumAlgorithm",
           "RequestPayer",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutObjectLegalHoldRequest.mapFields(
-          FxStruct.pick(["LegalHold"]),
-        ),
-        Schemas.PutObjectLegalHoldRequest.fields.LegalHold,
+      payload: awsRestXmlRequest(
+        PutObjectLegalHoldRequest.mapFields(pick(["LegalHold"])),
+        PutObjectLegalHoldRequest.fields.LegalHold,
         {
           name: "LegalHold",
           namespace: {
@@ -6001,29 +6133,27 @@ const putObjectLegalHoldOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutObjectLegalHoldRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutObjectLegalHoldOutput.mapFields(
-          FxStruct.pick(["RequestCharged"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: PutObjectLegalHoldRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutObjectLegalHoldOutput.mapFields(pick(["RequestCharged"])).pipe(
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutObjectLegalHoldOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutObjectLegalHoldOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectLockConfigurationOperation = () =>
@@ -6035,11 +6165,9 @@ const putObjectLockConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutObjectLockConfigurationRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutObjectLockConfigurationRequest.mapFields(
-        FxStruct.pick([
+      params: PutObjectLockConfigurationRequest.mapFields(pick(["Bucket"])),
+      headers: PutObjectLockConfigurationRequest.mapFields(
+        pick([
           "ContentMD5",
           "ChecksumAlgorithm",
           "Token",
@@ -6047,7 +6175,7 @@ const putObjectLockConfigurationOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           Token: "x-amz-bucket-object-lock-token",
@@ -6055,12 +6183,11 @@ const putObjectLockConfigurationOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutObjectLockConfigurationRequest.mapFields(
-          FxStruct.pick(["ObjectLockConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutObjectLockConfigurationRequest.mapFields(
+          pick(["ObjectLockConfiguration"]),
         ),
-        Schemas.PutObjectLockConfigurationRequest.fields
-          .ObjectLockConfiguration,
+        PutObjectLockConfigurationRequest.fields.ObjectLockConfiguration,
         {
           name: "ObjectLockConfiguration",
           namespace: {
@@ -6078,29 +6205,29 @@ const putObjectLockConfigurationOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutObjectLockConfigurationRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutObjectLockConfigurationOutput.mapFields(
-          FxStruct.pick(["RequestCharged"]),
+    input: PutObjectLockConfigurationRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutObjectLockConfigurationOutput.mapFields(
+          pick(["RequestCharged"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutObjectLockConfigurationOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutObjectLockConfigurationOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectRetentionOperation = () =>
@@ -6113,18 +6240,14 @@ const putObjectRetentionOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutObjectRetentionRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.PutObjectRetentionRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutObjectRetentionRequest.mapFields(pick(["Bucket", "Key"])),
+      query: PutObjectRetentionRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.PutObjectRetentionRequest.mapFields(
-        FxStruct.pick([
+      headers: PutObjectRetentionRequest.mapFields(
+        pick([
           "ContentMD5",
           "ChecksumAlgorithm",
           "BypassGovernanceRetention",
@@ -6132,7 +6255,7 @@ const putObjectRetentionOperation = () =>
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           BypassGovernanceRetention: "x-amz-bypass-governance-retention",
@@ -6140,11 +6263,9 @@ const putObjectRetentionOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutObjectRetentionRequest.mapFields(
-          FxStruct.pick(["Retention"]),
-        ),
-        Schemas.PutObjectRetentionRequest.fields.Retention,
+      payload: awsRestXmlRequest(
+        PutObjectRetentionRequest.mapFields(pick(["Retention"])),
+        PutObjectRetentionRequest.fields.Retention,
         {
           name: "Retention",
           namespace: {
@@ -6162,29 +6283,27 @@ const putObjectRetentionOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutObjectRetentionRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutObjectRetentionOutput.mapFields(
-          FxStruct.pick(["RequestCharged"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: PutObjectRetentionRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutObjectRetentionOutput.mapFields(pick(["RequestCharged"])).pipe(
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutObjectRetentionOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutObjectRetentionOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putObjectTaggingOperation = () =>
@@ -6197,34 +6316,30 @@ const putObjectTaggingOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutObjectTaggingRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.PutObjectTaggingRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: PutObjectTaggingRequest.mapFields(pick(["Bucket", "Key"])),
+      query: PutObjectTaggingRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.PutObjectTaggingRequest.mapFields(
-        FxStruct.pick([
+      headers: PutObjectTaggingRequest.mapFields(
+        pick([
           "ContentMD5",
           "ChecksumAlgorithm",
           "RequestPayer",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutObjectTaggingRequest.mapFields(FxStruct.pick(["Tagging"])),
-        Schemas.PutObjectTaggingRequest.fields.Tagging,
+      payload: awsRestXmlRequest(
+        PutObjectTaggingRequest.mapFields(pick(["Tagging"])),
+        PutObjectTaggingRequest.fields.Tagging,
         {
           name: "Tagging",
           namespace: {
@@ -6242,29 +6357,27 @@ const putObjectTaggingOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.PutObjectTaggingRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.PutObjectTaggingOutput.mapFields(
-          FxStruct.pick(["VersionId"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: PutObjectTaggingRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        PutObjectTaggingOutput.mapFields(pick(["VersionId"])).pipe(
+          encodeKeys({
             VersionId: "x-amz-version-id",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.PutObjectTaggingOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(PutObjectTaggingOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const putPublicAccessBlockOperation = () =>
@@ -6276,28 +6389,21 @@ const putPublicAccessBlockOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.PutPublicAccessBlockRequest.mapFields(
-        FxStruct.pick(["Bucket"]),
-      ),
-      headers: Schemas.PutPublicAccessBlockRequest.mapFields(
-        FxStruct.pick([
-          "ContentMD5",
-          "ChecksumAlgorithm",
-          "ExpectedBucketOwner",
-        ]),
+      params: PutPublicAccessBlockRequest.mapFields(pick(["Bucket"])),
+      headers: PutPublicAccessBlockRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.PutPublicAccessBlockRequest.mapFields(
-          FxStruct.pick(["PublicAccessBlockConfiguration"]),
+      payload: awsRestXmlRequest(
+        PutPublicAccessBlockRequest.mapFields(
+          pick(["PublicAccessBlockConfiguration"]),
         ),
-        Schemas.PutPublicAccessBlockRequest.fields
-          .PublicAccessBlockConfiguration,
+        PutPublicAccessBlockRequest.fields.PublicAccessBlockConfiguration,
         {
           name: "PublicAccessBlockConfiguration",
           namespace: {
@@ -6315,10 +6421,10 @@ const putPublicAccessBlockOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.PutPublicAccessBlockRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutPublicAccessBlockRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const renameObjectOperation = () =>
@@ -6329,11 +6435,9 @@ const renameObjectOperation = () =>
     path: "/:Bucket/:Key",
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      params: Schemas.RenameObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      headers: Schemas.RenameObjectRequest.mapFields(
-        FxStruct.pick([
+      params: RenameObjectRequest.mapFields(pick(["Bucket", "Key"])),
+      headers: RenameObjectRequest.mapFields(
+        pick([
           "RenameSource",
           "SourceIfNoneMatch",
           "DestinationIfMatch",
@@ -6346,7 +6450,7 @@ const renameObjectOperation = () =>
           "SourceIfModifiedSince",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RenameSource: "x-amz-rename-source",
           SourceIfNoneMatch: "x-amz-rename-source-if-none-match",
           DestinationIfMatch: "If-Match",
@@ -6367,10 +6471,10 @@ const renameObjectOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.RenameObjectRequest,
-    output: HttpApiSchema.Empty(200),
+    input: RenameObjectRequest,
+    output: Empty(200),
     errors: [s3ErrorIdempotencyParameterMismatch],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const restoreObjectOperation = () =>
@@ -6384,34 +6488,24 @@ const restoreObjectOperation = () =>
       whenSpecified: true,
     },
     requestFields: {
-      params: Schemas.RestoreObjectRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.RestoreObjectRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: RestoreObjectRequest.mapFields(pick(["Bucket", "Key"])),
+      query: RestoreObjectRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.RestoreObjectRequest.mapFields(
-        FxStruct.pick([
-          "ChecksumAlgorithm",
-          "RequestPayer",
-          "ExpectedBucketOwner",
-        ]),
+      headers: RestoreObjectRequest.mapFields(
+        pick(["ChecksumAlgorithm", "RequestPayer", "ExpectedBucketOwner"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.RestoreObjectRequest.mapFields(
-          FxStruct.pick(["RestoreRequest"]),
-        ),
-        Schemas.RestoreObjectRequest.fields.RestoreRequest,
+      payload: awsRestXmlRequest(
+        RestoreObjectRequest.mapFields(pick(["RestoreRequest"])),
+        RestoreObjectRequest.fields.RestoreRequest,
         {
           name: "RestoreRequest",
           namespace: {
@@ -6429,30 +6523,30 @@ const restoreObjectOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.RestoreObjectRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.RestoreObjectOutput.mapFields(
-          FxStruct.pick(["RequestCharged", "RestoreOutputPath"]),
+    input: RestoreObjectRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        RestoreObjectOutput.mapFields(
+          pick(["RequestCharged", "RestoreOutputPath"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
             RestoreOutputPath: "x-amz-restore-output-path",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.RestoreObjectOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(RestoreObjectOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorObjectAlreadyInActiveTierError],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const selectObjectContentOperation = () =>
@@ -6462,18 +6556,16 @@ const selectObjectContentOperation = () =>
     method: "POST",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.SelectObjectContentRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      headers: Schemas.SelectObjectContentRequest.mapFields(
-        FxStruct.pick([
+      params: SelectObjectContentRequest.mapFields(pick(["Bucket", "Key"])),
+      headers: SelectObjectContentRequest.mapFields(
+        pick([
           "SSECustomerAlgorithm",
           "SSECustomerKey",
           "SSECustomerKeyMD5",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           SSECustomerAlgorithm:
             "x-amz-server-side-encryption-customer-algorithm",
           SSECustomerKey: "x-amz-server-side-encryption-customer-key",
@@ -6481,9 +6573,9 @@ const selectObjectContentOperation = () =>
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.SelectObjectContentRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        SelectObjectContentRequest.mapFields(
+          pick([
             "RequestProgress",
             "Expression",
             "ScanRange",
@@ -6492,7 +6584,7 @@ const selectObjectContentOperation = () =>
             "OutputSerialization",
           ]),
         ),
-        Schemas.SelectObjectContentRequest.xmlFields([
+        SelectObjectContentRequest.xmlFields([
           "RequestProgress",
           "Expression",
           "ScanRange",
@@ -6517,12 +6609,12 @@ const selectObjectContentOperation = () =>
       successBody: "stream",
       status: 200,
     },
-    input: Schemas.SelectObjectContentRequest,
-    output: HttpApiSchema.StreamUint8Array({
+    input: SelectObjectContentRequest,
+    output: StreamUint8Array({
       contentType: "application/vnd.amazon.eventstream",
     }),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const updateBucketMetadataAnnotationTableConfigurationOperation = () =>
@@ -6534,29 +6626,24 @@ const updateBucketMetadataAnnotationTableConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params:
-        Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
-          FxStruct.pick(["Bucket"]),
-        ),
+      params: UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
+        pick(["Bucket"]),
+      ),
       headers:
-        Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
-          FxStruct.pick([
-            "ContentMD5",
-            "ChecksumAlgorithm",
-            "ExpectedBucketOwner",
-          ]),
+        UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
+          pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             ContentMD5: "Content-MD5",
             ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
             ExpectedBucketOwner: "x-amz-expected-bucket-owner",
           }),
         ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
-          FxStruct.pick(["AnnotationTableConfiguration"]),
+      payload: awsRestXmlRequest(
+        UpdateBucketMetadataAnnotationTableConfigurationRequest.mapFields(
+          pick(["AnnotationTableConfiguration"]),
         ),
-        Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest.fields
+        UpdateBucketMetadataAnnotationTableConfigurationRequest.fields
           .AnnotationTableConfiguration,
         {
           name: "AnnotationTableConfiguration",
@@ -6575,10 +6662,10 @@ const updateBucketMetadataAnnotationTableConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.UpdateBucketMetadataAnnotationTableConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UpdateBucketMetadataAnnotationTableConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const updateBucketMetadataInventoryTableConfigurationOperation = () =>
@@ -6590,29 +6677,23 @@ const updateBucketMetadataInventoryTableConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params:
-        Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
-          FxStruct.pick(["Bucket"]),
+      params: UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
+        pick(["Bucket"]),
+      ),
+      headers: UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ContentMD5: "Content-MD5",
+          ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
+      payload: awsRestXmlRequest(
+        UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
+          pick(["InventoryTableConfiguration"]),
         ),
-      headers:
-        Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
-          FxStruct.pick([
-            "ContentMD5",
-            "ChecksumAlgorithm",
-            "ExpectedBucketOwner",
-          ]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ContentMD5: "Content-MD5",
-            ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
-            ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-          }),
-        ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.mapFields(
-          FxStruct.pick(["InventoryTableConfiguration"]),
-        ),
-        Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest.fields
+        UpdateBucketMetadataInventoryTableConfigurationRequest.fields
           .InventoryTableConfiguration,
         {
           name: "InventoryTableConfiguration",
@@ -6631,10 +6712,10 @@ const updateBucketMetadataInventoryTableConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.UpdateBucketMetadataInventoryTableConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UpdateBucketMetadataInventoryTableConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const updateBucketMetadataJournalTableConfigurationOperation = () =>
@@ -6646,29 +6727,23 @@ const updateBucketMetadataJournalTableConfigurationOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params:
-        Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
-          FxStruct.pick(["Bucket"]),
+      params: UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
+        pick(["Bucket"]),
+      ),
+      headers: UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
+        pick(["ContentMD5", "ChecksumAlgorithm", "ExpectedBucketOwner"]),
+      ).pipe(
+        encodeKeys({
+          ContentMD5: "Content-MD5",
+          ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
+          ExpectedBucketOwner: "x-amz-expected-bucket-owner",
+        }),
+      ),
+      payload: awsRestXmlRequest(
+        UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
+          pick(["JournalTableConfiguration"]),
         ),
-      headers:
-        Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
-          FxStruct.pick([
-            "ContentMD5",
-            "ChecksumAlgorithm",
-            "ExpectedBucketOwner",
-          ]),
-        ).pipe(
-          FxSchema.encodeKeys({
-            ContentMD5: "Content-MD5",
-            ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
-            ExpectedBucketOwner: "x-amz-expected-bucket-owner",
-          }),
-        ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.mapFields(
-          FxStruct.pick(["JournalTableConfiguration"]),
-        ),
-        Schemas.UpdateBucketMetadataJournalTableConfigurationRequest.fields
+        UpdateBucketMetadataJournalTableConfigurationRequest.fields
           .JournalTableConfiguration,
         {
           name: "JournalTableConfiguration",
@@ -6687,10 +6762,10 @@ const updateBucketMetadataJournalTableConfigurationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.UpdateBucketMetadataJournalTableConfigurationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UpdateBucketMetadataJournalTableConfigurationRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const updateObjectEncryptionOperation = () =>
@@ -6703,36 +6778,30 @@ const updateObjectEncryptionOperation = () =>
       algorithmHeader: "x-amz-sdk-checksum-algorithm",
     },
     requestFields: {
-      params: Schemas.UpdateObjectEncryptionRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.UpdateObjectEncryptionRequest.mapFields(
-        FxStruct.pick(["VersionId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UpdateObjectEncryptionRequest.mapFields(pick(["Bucket", "Key"])),
+      query: UpdateObjectEncryptionRequest.mapFields(pick(["VersionId"])).pipe(
+        encodeKeys({
           VersionId: "versionId",
         }),
       ),
-      headers: Schemas.UpdateObjectEncryptionRequest.mapFields(
-        FxStruct.pick([
+      headers: UpdateObjectEncryptionRequest.mapFields(
+        pick([
           "ContentMD5",
           "ChecksumAlgorithm",
           "RequestPayer",
           "ExpectedBucketOwner",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContentMD5: "Content-MD5",
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           RequestPayer: "x-amz-request-payer",
           ExpectedBucketOwner: "x-amz-expected-bucket-owner",
         }),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateObjectEncryptionRequest.mapFields(
-          FxStruct.pick(["ObjectEncryption"]),
-        ),
-        Schemas.UpdateObjectEncryptionRequest.fields.ObjectEncryption,
+      payload: awsRestXmlRequest(
+        UpdateObjectEncryptionRequest.mapFields(pick(["ObjectEncryption"])),
+        UpdateObjectEncryptionRequest.fields.ObjectEncryption,
         {
           name: "ObjectEncryption",
           namespace: {
@@ -6750,29 +6819,27 @@ const updateObjectEncryptionOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.UpdateObjectEncryptionRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.UpdateObjectEncryptionResponse.mapFields(
-          FxStruct.pick(["RequestCharged"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+    input: UpdateObjectEncryptionRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        UpdateObjectEncryptionResponse.mapFields(pick(["RequestCharged"])).pipe(
+          encodeKeys({
             RequestCharged: "x-amz-request-charged",
           }),
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.UpdateObjectEncryptionResponse),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(UpdateObjectEncryptionResponse),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [s3ErrorAccessDenied, s3ErrorInvalidRequest, s3ErrorNoSuchKey],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const uploadPartOperation = () =>
@@ -6786,19 +6853,15 @@ const uploadPartOperation = () =>
       whenSpecified: true,
     },
     requestFields: {
-      params: Schemas.UploadPartRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.UploadPartRequest.mapFields(
-        FxStruct.pick(["PartNumber", "UploadId"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UploadPartRequest.mapFields(pick(["Bucket", "Key"])),
+      query: UploadPartRequest.mapFields(pick(["PartNumber", "UploadId"])).pipe(
+        encodeKeys({
           PartNumber: "partNumber",
           UploadId: "uploadId",
         }),
       ),
-      headers: Schemas.UploadPartRequest.mapFields(
-        FxStruct.pick([
+      headers: UploadPartRequest.mapFields(
+        pick([
           "ChecksumAlgorithm",
           "ChecksumSHA1",
           "ChecksumSHA512",
@@ -6819,7 +6882,7 @@ const uploadPartOperation = () =>
           "ChecksumXXHASH64",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ChecksumAlgorithm: "x-amz-sdk-checksum-algorithm",
           ChecksumSHA1: "x-amz-checksum-sha1",
           ChecksumSHA512: "x-amz-checksum-sha512",
@@ -6841,25 +6904,23 @@ const uploadPartOperation = () =>
           ChecksumXXHASH64: "x-amz-checksum-xxhash64",
         }),
       ),
-      payload: Schemas.UploadPartRequest.mapFields(FxStruct.pick(["Body"]))
-        .mapFields(
-          FxStruct.assign({ Body: FxSchema.optionalKey(FxSchema.Uint8Array) }),
-        )
+      payload: UploadPartRequest.mapFields(pick(["Body"]))
+        .mapFields(assign({ Body: optionalKey(FxSchema_Uint8Array) }))
         .pipe(
-          FxSchema.encodeTo(FxSchema.Uint8Array, {
-            encode: FxSchemaGetter.transform(
+          encodeTo(FxSchema_Uint8Array, {
+            encode: FxSchemaGetter_transform(
               (value) => value.Body ?? new Uint8Array(),
             ),
-            decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+            decode: forbidden(() => "Request encoder only"),
           }),
-          HttpApiSchema.asUint8Array({
+          asUint8Array({
             contentType: "application/octet-stream",
           }),
         ),
       streamPayload: {
         member: "Body",
-        input: Schemas.UploadPartRequest.mapFields(FxStruct.pick(["Body"])),
-        schema: HttpApiSchema.StreamUint8Array({
+        input: UploadPartRequest.mapFields(pick(["Body"])),
+        schema: StreamUint8Array({
           contentType: "application/octet-stream",
         }),
       },
@@ -6871,12 +6932,13 @@ const uploadPartOperation = () =>
       successBody: "headers",
       status: 200,
     },
-    input: Schemas.UploadPartRequest,
-    output: FxSchema.Struct({
-      body: HttpApiSchema.Empty(200),
-      headers: FxSchema.toCodecStringTree(
-        Schemas.UploadPartOutput.mapFields(
-          FxStruct.pick([
+    input: UploadPartRequest,
+    output: Struct({
+      body: Empty(200),
+      headers: toCodecStringTree(
+        UploadPartOutput.mapFields(
+          pick([
+            "VersionId",
             "ChecksumSHA1",
             "ChecksumSHA512",
             "ChecksumXXHASH3",
@@ -6896,7 +6958,8 @@ const uploadPartOperation = () =>
             "ChecksumXXHASH64",
           ]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
+            VersionId: "x-amz-version-id",
             ChecksumSHA1: "x-amz-checksum-sha1",
             ChecksumSHA512: "x-amz-checksum-sha512",
             ChecksumXXHASH3: "x-amz-checksum-xxhash3",
@@ -6919,16 +6982,16 @@ const uploadPartOperation = () =>
         ),
       ),
     }).pipe(
-      FxSchema.decodeTo(
-        FxSchema.toType(Schemas.UploadPartOutput),
-        FxSchemaTransformation.transform({
+      decodeTo(
+        toType(UploadPartOutput),
+        transform({
           decode: (response) => response.headers,
           encode: (headers) => ({ body: undefined, headers }),
         }),
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const uploadPartCopyOperation = () =>
@@ -6938,19 +7001,17 @@ const uploadPartCopyOperation = () =>
     method: "PUT",
     path: "/:Bucket/:Key",
     requestFields: {
-      params: Schemas.UploadPartCopyRequest.mapFields(
-        FxStruct.pick(["Bucket", "Key"]),
-      ),
-      query: Schemas.UploadPartCopyRequest.mapFields(
-        FxStruct.pick(["PartNumber", "UploadId"]),
+      params: UploadPartCopyRequest.mapFields(pick(["Bucket", "Key"])),
+      query: UploadPartCopyRequest.mapFields(
+        pick(["PartNumber", "UploadId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           PartNumber: "partNumber",
           UploadId: "uploadId",
         }),
       ),
-      headers: Schemas.UploadPartCopyRequest.mapFields(
-        FxStruct.pick([
+      headers: UploadPartCopyRequest.mapFields(
+        pick([
           "CopySourceIfModifiedSince",
           "CopySourceSSECustomerAlgorithm",
           "CopySourceSSECustomerKey",
@@ -6968,7 +7029,7 @@ const uploadPartCopyOperation = () =>
           "CopySource",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           CopySourceIfModifiedSince: "x-amz-copy-source-if-modified-since",
           CopySourceSSECustomerAlgorithm:
             "x-amz-copy-source-server-side-encryption-customer-algorithm",
@@ -6998,56 +7059,54 @@ const uploadPartCopyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UploadPartCopyRequest,
-    output: Schemas.UploadPartCopyOutput.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: UploadPartCopyRequest,
+    output: UploadPartCopyOutput.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlPayload(
+          body: awsRestXmlPayload(
             "CopyPartResult",
             "CopyPartResult",
-            Schemas.UploadPartCopyOutput.mapFields(
-              FxStruct.pick(["CopyPartResult"]),
-            ),
+            UploadPartCopyOutput.mapFields(pick(["CopyPartResult"])),
             false,
           ),
           headers: {
             "x-amz-server-side-encryption-customer-algorithm":
-              FxSchema.toCodecStringTree(
-                Schemas.UploadPartCopyOutput.fields.SSECustomerAlgorithm,
+              toCodecStringTree(
+                UploadPartCopyOutput.fields.SSECustomerAlgorithm,
               ),
             "x-amz-server-side-encryption-bucket-key-enabled":
-              FxSchema.toCodecStringTree(
-                Schemas.UploadPartCopyOutput.fields.BucketKeyEnabled,
-              ),
-            "x-amz-request-charged": FxSchema.toCodecStringTree(
-              Schemas.UploadPartCopyOutput.fields.RequestCharged,
+              toCodecStringTree(UploadPartCopyOutput.fields.BucketKeyEnabled),
+            "x-amz-request-charged": toCodecStringTree(
+              UploadPartCopyOutput.fields.RequestCharged,
             ),
-            "x-amz-copy-source-version-id": FxSchema.toCodecStringTree(
-              Schemas.UploadPartCopyOutput.fields.CopySourceVersionId,
+            "x-amz-version-id": toCodecStringTree(
+              UploadPartCopyOutput.fields.VersionId,
             ),
-            "x-amz-server-side-encryption": FxSchema.toCodecStringTree(
-              Schemas.UploadPartCopyOutput.fields.ServerSideEncryption,
+            "x-amz-copy-source-version-id": toCodecStringTree(
+              UploadPartCopyOutput.fields.CopySourceVersionId,
             ),
-            "x-amz-server-side-encryption-customer-key-md5":
-              FxSchema.toCodecStringTree(
-                Schemas.UploadPartCopyOutput.fields.SSECustomerKeyMD5,
-              ),
-            "x-amz-server-side-encryption-aws-kms-key-id":
-              FxSchema.toCodecStringTree(
-                Schemas.UploadPartCopyOutput.fields.SSEKMSKeyId,
-              ),
+            "x-amz-server-side-encryption": toCodecStringTree(
+              UploadPartCopyOutput.fields.ServerSideEncryption,
+            ),
+            "x-amz-server-side-encryption-customer-key-md5": toCodecStringTree(
+              UploadPartCopyOutput.fields.SSECustomerKeyMD5,
+            ),
+            "x-amz-server-side-encryption-aws-kms-key-id": toCodecStringTree(
+              UploadPartCopyOutput.fields.SSEKMSKeyId,
+            ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-server-side-encryption-customer-algorithm":
                   "SSECustomerAlgorithm",
                 "x-amz-server-side-encryption-bucket-key-enabled":
                   "BucketKeyEnabled",
                 "x-amz-request-charged": "RequestCharged",
+                "x-amz-version-id": "VersionId",
                 "x-amz-copy-source-version-id": "CopySourceVersionId",
                 "x-amz-server-side-encryption": "ServerSideEncryption",
                 "x-amz-server-side-encryption-customer-key-md5":
@@ -7056,13 +7115,14 @@ const uploadPartCopyOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["CopyPartResult"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["CopyPartResult"]),
+            headers: renameKeys(value, {
               SSECustomerAlgorithm:
                 "x-amz-server-side-encryption-customer-algorithm",
               BucketKeyEnabled:
                 "x-amz-server-side-encryption-bucket-key-enabled",
               RequestCharged: "x-amz-request-charged",
+              VersionId: "x-amz-version-id",
               CopySourceVersionId: "x-amz-copy-source-version-id",
               ServerSideEncryption: "x-amz-server-side-encryption",
               SSECustomerKeyMD5:
@@ -7074,18 +7134,19 @@ const uploadPartCopyOperation = () =>
       ),
     ),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
 const writeGetObjectResponseOperation = () =>
   ({
     hostPrefix: "{RequestRoute}.",
     name: "WriteGetObjectResponse",
+    unsignedPayload: true,
     method: "POST",
     path: "/WriteGetObjectResponse",
     requestFields: {
       headers: awsPrefixHeaders(
-        Schemas.WriteGetObjectResponseRequest,
+        WriteGetObjectResponseRequest,
         {
           ObjectLockLegalHoldStatus:
             "x-amz-fwd-header-x-amz-object-lock-legal-hold",
@@ -7141,29 +7202,23 @@ const writeGetObjectResponseOperation = () =>
         "Metadata",
         "x-amz-meta-",
       ),
-      payload: Schemas.WriteGetObjectResponseRequest.mapFields(
-        FxStruct.pick(["Body"]),
-      )
-        .mapFields(
-          FxStruct.assign({ Body: FxSchema.optionalKey(FxSchema.Uint8Array) }),
-        )
+      payload: WriteGetObjectResponseRequest.mapFields(pick(["Body"]))
+        .mapFields(assign({ Body: optionalKey(FxSchema_Uint8Array) }))
         .pipe(
-          FxSchema.encodeTo(FxSchema.Uint8Array, {
-            encode: FxSchemaGetter.transform(
+          encodeTo(FxSchema_Uint8Array, {
+            encode: FxSchemaGetter_transform(
               (value) => value.Body ?? new Uint8Array(),
             ),
-            decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+            decode: forbidden(() => "Request encoder only"),
           }),
-          HttpApiSchema.asUint8Array({
+          asUint8Array({
             contentType: "application/octet-stream",
           }),
         ),
       streamPayload: {
         member: "Body",
-        input: Schemas.WriteGetObjectResponseRequest.mapFields(
-          FxStruct.pick(["Body"]),
-        ),
-        schema: HttpApiSchema.StreamUint8Array({
+        input: WriteGetObjectResponseRequest.mapFields(pick(["Body"])),
+        schema: StreamUint8Array({
           contentType: "application/octet-stream",
         }),
       },
@@ -7173,13 +7228,13 @@ const writeGetObjectResponseOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.WriteGetObjectResponseRequest,
-    output: HttpApiSchema.Empty(200),
+    input: WriteGetObjectResponseRequest,
+    output: Empty(200),
     errors: [],
-    readErrorDocument: AwsXml.readRestXmlErrorDocument,
+    readErrorDocument: readRestXmlErrorDocument,
   }) as const;
 
-const sessionContext = /* @__PURE__ */ FxEffect.gen(function* () {
+const sessionContext = /* @__PURE__ */ gen(function* () {
   const aws = yield* AwsSessionClient;
   const createSession = aws.bindOperation(s3ServiceRoute2)(
     createSessionOperation(),
@@ -7190,11 +7245,8 @@ const sessionContext = /* @__PURE__ */ FxEffect.gen(function* () {
 
 /** This operation aborts a multipart upload. After a multipart upload is aborted, no additional parts can be uploaded using that upload ID. The storage consumed by any previously uploaded parts will be freed. However, if any part uploads are currently in progress, those part uploads might or might not succeed. As a result, it might be necessary to abort a given multipart upload multiple times in order to completely free all storage consumed by all parts. */
 export const makeAbortMultipartUpload = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7204,11 +7256,8 @@ export const makeAbortMultipartUpload = () =>
 
 /** Completes a multipart upload by assembling previously uploaded parts. */
 export const makeCompleteMultipartUpload = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7218,33 +7267,24 @@ export const makeCompleteMultipartUpload = () =>
 
 /** Creates a copy of an object that is already stored in Amazon S3. */
 export const makeCopyObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute2, sessions)(copyObjectOperation()),
   );
 
 /** This action creates an Amazon S3 bucket. To create an Amazon S3 on Outposts bucket, see CreateBucket . */
 export const makeCreateBucket = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute3, sessions)(createBucketOperation()),
   );
 
 /** Creates an S3 Metadata V2 metadata configuration for a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide. Success means AWS accepted the request. */
 export const makeCreateBucketMetadataConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7254,11 +7294,8 @@ export const makeCreateBucketMetadataConfiguration = () =>
 
 /** We recommend that you create your S3 Metadata configurations by using the V2 CreateBucketMetadataConfiguration API operation. We no longer recommend using the V1 CreateBucketMetadataTableConfiguration API operation. Success means AWS accepted the request. */
 export const makeCreateBucketMetadataTableConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7268,11 +7305,8 @@ export const makeCreateBucketMetadataTableConfiguration = () =>
 
 /** End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an HTTP 405 (Method Not Allowed) error. */
 export const makeCreateMultipartUpload = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7282,28 +7316,22 @@ export const makeCreateMultipartUpload = () =>
 
 /** Creates a session that establishes temporary security credentials to support fast authentication and authorization for the Zonal endpoint API operations on directory buckets. For more information about Zonal endpoint API operations that include the Availability Zone in the request endpoint, see S3 Express One Zone APIs in the Amazon S3 User Guide. */
 export const makeCreateSession = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3ServiceRoute2)(createSessionOperation()),
   );
 
 /** Deletes the S3 bucket. All objects (including all object versions and delete markers) in the bucket must be deleted before the bucket itself can be deleted. Success means AWS accepted the request. */
 export const makeDeleteBucket = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(deleteBucketOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketAnalyticsConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7313,22 +7341,16 @@ export const makeDeleteBucketAnalyticsConfiguration = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketCors = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(deleteBucketCorsOperation()),
   );
 
 /** This implementation of the DELETE action resets the default encryption for the bucket as server-side encryption with Amazon S3 managed keys (SSE-S3). Success means AWS accepted the request. */
 export const makeDeleteBucketEncryption = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7338,11 +7360,8 @@ export const makeDeleteBucketEncryption = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketIntelligentTieringConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7352,11 +7371,8 @@ export const makeDeleteBucketIntelligentTieringConfiguration = () =>
 
 /** Deletes an S3 Inventory configuration (identified by the inventory ID) from the bucket. Success means AWS accepted the request. */
 export const makeDeleteBucketInventoryConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7366,11 +7382,8 @@ export const makeDeleteBucketInventoryConfiguration = () =>
 
 /** Deletes the lifecycle configuration from the specified bucket. Amazon S3 removes all the lifecycle configuration rules in the lifecycle subresource associated with the bucket. Your objects never expire, and Amazon S3 no longer automatically deletes any objects on the basis of rules contained in the deleted lifecycle configuration. Success means AWS accepted the request. */
 export const makeDeleteBucketLifecycle = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7380,11 +7393,8 @@ export const makeDeleteBucketLifecycle = () =>
 
 /** Deletes an S3 Metadata configuration from a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide. Success means AWS accepted the request. */
 export const makeDeleteBucketMetadataConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7392,13 +7402,10 @@ export const makeDeleteBucketMetadataConfiguration = () =>
       )(deleteBucketMetadataConfigurationOperation()),
   );
 
-/** We recommend that you delete your S3 Metadata configurations by using the V2 DeleteBucketMetadataTableConfiguration API operation. We no longer recommend using the V1 DeleteBucketMetadataTableConfiguration API operation. Success means AWS accepted the request. */
+/** We recommend that you delete your S3 Metadata configurations by using the V2 DeleteBucketMetadataConfiguration API operation. We no longer recommend using the V1 DeleteBucketMetadataTableConfiguration API operation. Success means AWS accepted the request. */
 export const makeDeleteBucketMetadataTableConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7408,11 +7415,8 @@ export const makeDeleteBucketMetadataTableConfiguration = () =>
 
 /** Deletes a metrics configuration for the Amazon CloudWatch request metrics (specified by the metrics configuration ID) from the bucket. Note that this doesn't include the daily storage metrics. Success means AWS accepted the request. */
 export const makeDeleteBucketMetricsConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7422,11 +7426,8 @@ export const makeDeleteBucketMetricsConfiguration = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketOwnershipControls = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7436,11 +7437,8 @@ export const makeDeleteBucketOwnershipControls = () =>
 
 /** Deletes the policy of a specified bucket. Success means AWS accepted the request. */
 export const makeDeleteBucketPolicy = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7450,11 +7448,8 @@ export const makeDeleteBucketPolicy = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketReplication = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7464,11 +7459,8 @@ export const makeDeleteBucketReplication = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketTagging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7478,11 +7470,8 @@ export const makeDeleteBucketTagging = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeleteBucketWebsite = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7492,22 +7481,16 @@ export const makeDeleteBucketWebsite = () =>
 
 /** Removes an object from a bucket. The behavior depends on the bucket's versioning state: */
 export const makeDeleteObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(deleteObjectOperation()),
   );
 
 /** Deletes a specific annotation from an Amazon S3 object. Use the x-amz-object-if-match header to perform a conditional delete that only succeeds if the object's ETag matches the provided value, preventing race conditions during concurrent updates. */
 export const makeDeleteObjectAnnotation = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7517,11 +7500,8 @@ export const makeDeleteObjectAnnotation = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeDeleteObjectTagging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7531,22 +7511,16 @@ export const makeDeleteObjectTagging = () =>
 
 /** This operation enables you to delete multiple objects from a bucket using a single HTTP request. If you know the object keys that you want to delete, then this operation provides a suitable alternative to sending individual delete requests, reducing per-request overhead. */
 export const makeDeleteObjects = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(deleteObjectsOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeDeletePublicAccessBlock = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7556,22 +7530,16 @@ export const makeDeletePublicAccessBlock = () =>
 
 /** Returns the attribute-based access control (ABAC) property of the general purpose bucket. If ABAC is enabled on your bucket, you can use tags on the bucket for access control. For more information, see Enabling ABAC in general purpose buckets. */
 export const makeGetBucketAbac = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(getBucketAbacOperation()),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketAccelerateConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7581,22 +7549,16 @@ export const makeGetBucketAccelerateConfiguration = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketAcl = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(getBucketAclOperation()),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketAnalyticsConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7606,22 +7568,27 @@ export const makeGetBucketAnalyticsConfiguration = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketCors = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(getBucketCorsOperation()),
   );
 
+/** This operation is not supported for directory buckets. */
+export const makeGetBucketDefaultStorageClass = () =>
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
+    ({ aws, session: { sessions } }) =>
+      aws.bindOperation(
+        s3ServiceRoute4,
+        sessions,
+      )(getBucketDefaultStorageClassOperation()),
+  );
+
 /** Returns the default encryption configuration for an Amazon S3 bucket. By default, all buckets have a default encryption configuration that uses server-side encryption with Amazon S3 managed keys (SSE-S3). This operation also returns the BucketKeyEnabled and BlockedEncryptionTypes statuses. */
 export const makeGetBucketEncryption = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7631,11 +7598,8 @@ export const makeGetBucketEncryption = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketIntelligentTieringConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7645,11 +7609,8 @@ export const makeGetBucketIntelligentTieringConfiguration = () =>
 
 /** Returns an S3 Inventory configuration (identified by the inventory configuration ID) from the bucket. */
 export const makeGetBucketInventoryConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7659,11 +7620,8 @@ export const makeGetBucketInventoryConfiguration = () =>
 
 /** Returns the lifecycle configuration information set on the bucket. For information about lifecycle configuration, see Object Lifecycle Management. */
 export const makeGetBucketLifecycleConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7673,11 +7631,8 @@ export const makeGetBucketLifecycleConfiguration = () =>
 
 /** Using the GetBucketLocation operation is no longer a best practice. To return the Region that a bucket resides in, we recommend that you use the HeadBucket operation instead. For backward compatibility, Amazon S3 continues to support the GetBucketLocation operation. */
 export const makeGetBucketLocation = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7687,22 +7642,16 @@ export const makeGetBucketLocation = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketLogging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(getBucketLoggingOperation()),
   );
 
 /** Retrieves the S3 Metadata configuration for a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide. */
 export const makeGetBucketMetadataConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7710,13 +7659,10 @@ export const makeGetBucketMetadataConfiguration = () =>
       )(getBucketMetadataConfigurationOperation()),
   );
 
-/** We recommend that you retrieve your S3 Metadata configurations by using the V2 GetBucketMetadataTableConfiguration API operation. We no longer recommend using the V1 GetBucketMetadataTableConfiguration API operation. */
+/** We recommend that you retrieve your S3 Metadata configurations by using the V2 GetBucketMetadataConfiguration API operation. We no longer recommend using the V1 GetBucketMetadataTableConfiguration API operation. */
 export const makeGetBucketMetadataTableConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7726,11 +7672,8 @@ export const makeGetBucketMetadataTableConfiguration = () =>
 
 /** Gets a metrics configuration (specified by the metrics configuration ID) from the bucket. Note that this doesn't include the daily storage metrics. */
 export const makeGetBucketMetricsConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7740,11 +7683,8 @@ export const makeGetBucketMetricsConfiguration = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketNotificationConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7754,11 +7694,8 @@ export const makeGetBucketNotificationConfiguration = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketOwnershipControls = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7768,22 +7705,16 @@ export const makeGetBucketOwnershipControls = () =>
 
 /** Returns the policy of a specified bucket. */
 export const makeGetBucketPolicy = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(getBucketPolicyOperation()),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketPolicyStatus = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7793,11 +7724,8 @@ export const makeGetBucketPolicyStatus = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketReplication = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7807,11 +7735,8 @@ export const makeGetBucketReplication = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketRequestPayment = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7821,22 +7746,16 @@ export const makeGetBucketRequestPayment = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketTagging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(getBucketTaggingOperation()),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketVersioning = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7846,67 +7765,54 @@ export const makeGetBucketVersioning = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetBucketWebsite = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(getBucketWebsiteOperation()),
   );
 
 /** Retrieves an object from Amazon S3. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeGetObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({ aws: AwsClient, session: sessionContext }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
-      FxFunction.flow(
+      flow(
         aws.bindStreamingOperation(
           s3ServiceRoute1,
           sessions,
         )(getObjectOperation()),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, { Body: response.body }),
-        ),
+        map((response) => assign(response.headers, { Body: response.body })),
       ),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeGetObjectAcl = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(getObjectAclOperation()),
   );
 
 /** Retrieves an annotation from an Amazon S3 object. To use this operation, you must have the s3:GetObjectAnnotation permission. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeGetObjectAnnotation = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({ aws: AwsClient, session: sessionContext }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
-      FxFunction.flow(
+      flow(
         aws.bindStreamingOperation(
           s3ServiceRoute1,
           sessions,
         )(getObjectAnnotationOperation()),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, {
-            AnnotationPayload: response.body,
-          }),
+        map((response) =>
+          assign(response.headers, { AnnotationPayload: response.body }),
         ),
       ),
   );
 
 /** Retrieves all of the metadata from an object without returning the object itself. This operation is useful if you're interested only in an object's metadata. */
 export const makeGetObjectAttributes = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7916,11 +7822,8 @@ export const makeGetObjectAttributes = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetObjectLegalHold = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7930,11 +7833,8 @@ export const makeGetObjectLegalHold = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetObjectLockConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7944,11 +7844,8 @@ export const makeGetObjectLockConfiguration = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetObjectRetention = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -7958,38 +7855,44 @@ export const makeGetObjectRetention = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeGetObjectTagging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(getObjectTaggingOperation()),
   );
 
 /** This operation is not supported for directory buckets. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeGetObjectTorrent = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({ aws: AwsClient, session: sessionContext }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
-      FxFunction.flow(
+      flow(
         aws.bindStreamingOperation(
           s3ServiceRoute1,
           sessions,
         )(getObjectTorrentOperation()),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, { Body: response.body }),
-        ),
+        map((response) => assign(response.headers, { Body: response.body })),
+      ),
+  );
+
+/** Retrieves a single part of an in-progress or completed multipart upload. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
+export const makeGetPart = () =>
+  map(
+    /* @__PURE__ */ all({ aws: AwsClient, session: sessionContext }),
+    ({ aws, session: { sessions } }) =>
+      flow(
+        aws.bindStreamingOperation(
+          s3ServiceRoute1,
+          sessions,
+        )(getPartOperation()),
+        map((response) => assign(response.headers, { Body: response.body })),
       ),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeGetPublicAccessBlock = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -7999,33 +7902,24 @@ export const makeGetPublicAccessBlock = () =>
 
 /** You can use this operation to determine if a bucket exists and if you have permission to access it. The action returns a 200 OK HTTP status code if the bucket exists and you have permission to access it. You can make a HeadBucket call on any bucket name to any Region in the partition, and regardless of the permissions on the bucket, you will receive a response header with the correct bucket location so that you can then make a proper, signed request to the appropriate Regional endpoint. */
 export const makeHeadBucket = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(headBucketOperation()),
   );
 
 /** The HEAD operation retrieves metadata from an object without returning the object itself. This operation is useful if you're interested only in an object's metadata. */
 export const makeHeadObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(headObjectOperation()),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeListBucketAnalyticsConfigurations = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8035,11 +7929,8 @@ export const makeListBucketAnalyticsConfigurations = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeListBucketIntelligentTieringConfigurations = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8049,11 +7940,8 @@ export const makeListBucketIntelligentTieringConfigurations = () =>
 
 /** Returns a list of S3 Inventory configurations for the bucket. You can have up to 1,000 inventory configurations per bucket. */
 export const makeListBucketInventoryConfigurations = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8063,11 +7951,8 @@ export const makeListBucketInventoryConfigurations = () =>
 
 /** Lists the metrics configurations for the bucket. The metrics configurations are only for the request metrics of the bucket and do not provide information on daily storage metrics. You can have up to 1,000 configurations per bucket. */
 export const makeListBucketMetricsConfigurations = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8077,22 +7962,16 @@ export const makeListBucketMetricsConfigurations = () =>
 
 /** This operation is not supported for directory buckets. This call returns one page. Use listBucketsPages to read subsequent pages. */
 export const makeListBuckets = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute5, sessions)(listBucketsOperation()),
   );
 
 /** Returns a list of all Amazon S3 directory buckets owned by the authenticated sender of the request. For more information about directory buckets, see Directory buckets in the Amazon S3 User Guide. This call returns one page. Use listDirectoryBucketsPages to read subsequent pages. */
 export const makeListDirectoryBuckets = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute6,
@@ -8102,11 +7981,8 @@ export const makeListDirectoryBuckets = () =>
 
 /** This operation lists in-progress multipart uploads in a bucket. An in-progress multipart upload is a multipart upload that has been initiated by the CreateMultipartUpload request, but has not yet been completed or aborted. */
 export const makeListMultipartUploads = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8116,11 +7992,8 @@ export const makeListMultipartUploads = () =>
 
 /** Lists the annotations attached to an Amazon S3 object. Results are paginated, with a maximum of 1,000 annotations per object. Use the AnnotationPrefix parameter to filter the results by name prefix. This call returns one page. Use listObjectAnnotationsPages to read subsequent pages. */
 export const makeListObjectAnnotations = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8130,11 +8003,8 @@ export const makeListObjectAnnotations = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeListObjectVersions = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8144,55 +8014,40 @@ export const makeListObjectVersions = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makeListObjects = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(listObjectsOperation()),
   );
 
 /** Returns some or all (up to 1,000) of the objects in a bucket with each request. You can use the request parameters as selection criteria to return a subset of the objects in a bucket. A 200 OK response can contain valid or invalid XML. Make sure to design your application to parse the contents of the response and handle it appropriately. For more information about listing objects, see Listing object keys programmatically in the Amazon S3 User Guide. To get a list of your buckets, see ListBuckets. This call returns one page. Use listObjectsV2Pages to read subsequent pages. */
 export const makeListObjectsV2 = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(listObjectsV2Operation()),
   );
 
 /** Lists the parts that have been uploaded for a specific multipart upload. This call returns one page. Use listPartsPages to read subsequent pages. */
 export const makeListParts = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(listPartsOperation()),
   );
 
 /** Sets the attribute-based access control (ABAC) property of the general purpose bucket. You must have s3:PutBucketABAC permission to perform this action. When you enable ABAC, you can use tags for access control on your buckets. Additionally, when ABAC is enabled, you must use the TagResource and UntagResource actions to manage tags on your buckets. You can nolonger use the PutBucketTagging and DeleteBucketTagging actions to tag your bucket. For more information, see Enabling ABAC in general purpose buckets. Success means AWS accepted the request. */
 export const makePutBucketAbac = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(putBucketAbacOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketAccelerateConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8202,22 +8057,16 @@ export const makePutBucketAccelerateConfiguration = () =>
 
 /** End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an HTTP 405 (Method Not Allowed) error. Success means AWS accepted the request. */
 export const makePutBucketAcl = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(putBucketAclOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketAnalyticsConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8227,22 +8076,27 @@ export const makePutBucketAnalyticsConfiguration = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketCors = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(putBucketCorsOperation()),
   );
 
+/** This operation is not supported for directory buckets. Success means AWS accepted the request. */
+export const makePutBucketDefaultStorageClass = () =>
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
+    ({ aws, session: { sessions } }) =>
+      aws.bindOperation(
+        s3ServiceRoute4,
+        sessions,
+      )(putBucketDefaultStorageClassOperation()),
+  );
+
 /** This operation configures default encryption and Amazon S3 Bucket Keys for an existing bucket. You can also block encryption types using this operation. Success means AWS accepted the request. */
 export const makePutBucketEncryption = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8252,11 +8106,8 @@ export const makePutBucketEncryption = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketIntelligentTieringConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8266,11 +8117,8 @@ export const makePutBucketIntelligentTieringConfiguration = () =>
 
 /** This implementation of the PUT action adds an S3 Inventory configuration (identified by the inventory ID) to the bucket. You can have up to 1,000 inventory configurations per bucket. Success means AWS accepted the request. */
 export const makePutBucketInventoryConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8280,11 +8128,8 @@ export const makePutBucketInventoryConfiguration = () =>
 
 /** Creates a new lifecycle configuration for the bucket or replaces an existing lifecycle configuration. Keep in mind that this will overwrite an existing lifecycle configuration, so if you want to retain any configuration details, they must be included in the new lifecycle configuration. For information about lifecycle configuration, see Managing your storage lifecycle. */
 export const makePutBucketLifecycleConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8294,22 +8139,16 @@ export const makePutBucketLifecycleConfiguration = () =>
 
 /** End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an HTTP 405 (Method Not Allowed) error. Success means AWS accepted the request. */
 export const makePutBucketLogging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(putBucketLoggingOperation()),
   );
 
 /** Sets a metrics configuration (specified by the metrics configuration ID) for the bucket. You can have up to 1,000 metrics configurations per bucket. If you're updating an existing metrics configuration, note that this is a full replacement of the existing metrics configuration. If you don't include the elements you want to keep, they are erased. Success means AWS accepted the request. */
 export const makePutBucketMetricsConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8319,11 +8158,8 @@ export const makePutBucketMetricsConfiguration = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketNotificationConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8333,11 +8169,8 @@ export const makePutBucketNotificationConfiguration = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketOwnershipControls = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8347,22 +8180,16 @@ export const makePutBucketOwnershipControls = () =>
 
 /** Applies an Amazon S3 bucket policy to an Amazon S3 bucket. Success means AWS accepted the request. */
 export const makePutBucketPolicy = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(putBucketPolicyOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketReplication = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8372,11 +8199,8 @@ export const makePutBucketReplication = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketRequestPayment = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8386,22 +8210,16 @@ export const makePutBucketRequestPayment = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketTagging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(putBucketTaggingOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketVersioning = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8411,44 +8229,32 @@ export const makePutBucketVersioning = () =>
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutBucketWebsite = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute4, sessions)(putBucketWebsiteOperation()),
   );
 
 /** End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an HTTP 405 (Method Not Allowed) error. */
 export const makePutObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(putObjectOperation()),
   );
 
 /** End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an HTTP 405 (Method Not Allowed) error. */
 export const makePutObjectAcl = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(putObjectAclOperation()),
   );
 
 /** Attaches an annotation to an Amazon S3 object. An annotation is a named payload of 1 byte to 1 MiB that you can associate with a specific object or object version. Each object can have up to 1,000 annotations. */
 export const makePutObjectAnnotation = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8458,11 +8264,8 @@ export const makePutObjectAnnotation = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makePutObjectLegalHold = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8472,11 +8275,8 @@ export const makePutObjectLegalHold = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makePutObjectLockConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8486,11 +8286,8 @@ export const makePutObjectLockConfiguration = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makePutObjectRetention = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8500,22 +8297,16 @@ export const makePutObjectRetention = () =>
 
 /** This operation is not supported for directory buckets. */
 export const makePutObjectTagging = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(putObjectTaggingOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makePutPublicAccessBlock = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8525,72 +8316,57 @@ export const makePutPublicAccessBlock = () =>
 
 /** Renames an existing object in a directory bucket that uses the S3 Express One Zone storage class. You can use RenameObject by specifying an existing object’s name as the source and the new name of the object as the destination within the same directory bucket. */
 export const makeRenameObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(renameObjectOperation()),
   );
 
 /** This operation is not supported for directory buckets. */
 export const makeRestoreObject = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(restoreObjectOperation()),
   );
 
 /** This operation is not supported for directory buckets. Reading the stream starts the request. Stop reading to release the response. */
 export const makeSelectObjectContent = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({ aws: AwsClient, session: sessionContext }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindEventStreamOperation(s3ServiceRoute1, sessions)(
         selectObjectContentOperation(),
-        FxSchema.Union([
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Cont"),
-            payload: FxSchema.Uint8Array,
-          }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("End"),
-            payload: FxSchema.Uint8Array,
-          }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Progress"),
-            payload: AwsXml.awsRestXmlStructuredEvent(
+        Union([
+          Struct({ eventType: Literal("Cont"), payload: FxSchema_Uint8Array }),
+          Struct({ eventType: Literal("End"), payload: FxSchema_Uint8Array }),
+          Struct({
+            eventType: Literal("Progress"),
+            payload: awsRestXmlStructuredEvent(
               "Progress",
-              Schemas.ProgressEvent.fields.Details.schema,
+              Schemas_ProgressEvent.fields.Details.schema,
             ),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Records"),
-            payload: Schemas.RecordsEvent.fields.Payload.schema,
+          Struct({
+            eventType: Literal("Records"),
+            payload: RecordsEvent.fields.Payload.schema,
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Stats"),
-            payload: AwsXml.awsRestXmlStructuredEvent(
+          Struct({
+            eventType: Literal("Stats"),
+            payload: awsRestXmlStructuredEvent(
               "Stats",
-              Schemas.StatsEvent.fields.Details.schema,
+              StatsEvent.fields.Details.schema,
             ),
           }),
-        ]).pipe(FxSchema.toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
   );
 
 /** Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. Use this operation to enable or disable the annotation table, or to update its associated IAM role. Success means AWS accepted the request. */
 export const makeUpdateBucketMetadataAnnotationTableConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8600,11 +8376,8 @@ export const makeUpdateBucketMetadataAnnotationTableConfiguration = () =>
 
 /** Enables or disables a live inventory table for an S3 Metadata configuration on a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide. Success means AWS accepted the request. */
 export const makeUpdateBucketMetadataInventoryTableConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8614,11 +8387,8 @@ export const makeUpdateBucketMetadataInventoryTableConfiguration = () =>
 
 /** Enables or disables journal table record expiration for an S3 Metadata configuration on a general purpose bucket. For more information, see Accelerating data discovery with S3 Metadata in the Amazon S3 User Guide. Success means AWS accepted the request. */
 export const makeUpdateBucketMetadataJournalTableConfiguration = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute4,
@@ -8628,11 +8398,8 @@ export const makeUpdateBucketMetadataJournalTableConfiguration = () =>
 
 /** This operation is not supported for directory buckets or Amazon S3 on Outposts buckets. */
 export const makeUpdateObjectEncryption = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute1,
@@ -8642,33 +8409,24 @@ export const makeUpdateObjectEncryption = () =>
 
 /** Uploads a part in a multipart upload. */
 export const makeUploadPart = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute1, sessions)(uploadPartOperation()),
   );
 
 /** Uploads a part by copying data from an existing object as data source. To specify the data source, you add the request header x-amz-copy-source in your request. To specify a byte range, you add the request header x-amz-copy-source-range in your request. */
 export const makeUploadPartCopy = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(s3ServiceRoute2, sessions)(uploadPartCopyOperation()),
   );
 
 /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
 export const makeWriteGetObjectResponse = () =>
-  FxEffect.map(
-    /* @__PURE__ */ FxEffect.all({
-      aws: AwsOperationClient,
-      session: sessionContext,
-    }),
+  map(
+    /* @__PURE__ */ all({ aws: AwsOperationClient, session: sessionContext }),
     ({ aws, session: { sessions } }) =>
       aws.bindOperation(
         s3ServiceRoute7,
@@ -8677,8 +8435,8 @@ export const makeWriteGetObjectResponse = () =>
   );
 
 /** The makeS3Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeS3Client = /* @__PURE__ */ FxEffect.map(
-  /* @__PURE__ */ FxEffect.all({ aws: AwsClient, session: sessionContext }),
+export const makeS3Client = /* @__PURE__ */ map(
+  /* @__PURE__ */ all({ aws: AwsClient, session: sessionContext }),
   ({ aws, session: { sessions, createSession } }) => {
     const bindOperation = aws.bindOperation(s3Service, sessions);
     const bindStreamingOperation = aws.bindStreamingOperation(
@@ -8744,7 +8502,7 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       deleteBucketMetadataConfiguration: bindOperation(
         deleteBucketMetadataConfigurationOperation(),
       ),
-      /** We recommend that you delete your S3 Metadata configurations by using the V2 DeleteBucketMetadataTableConfiguration API operation. We no longer recommend using the V1 DeleteBucketMetadataTableConfiguration API operation. Success means AWS accepted the request. */
+      /** We recommend that you delete your S3 Metadata configurations by using the V2 DeleteBucketMetadataConfiguration API operation. We no longer recommend using the V1 DeleteBucketMetadataTableConfiguration API operation. Success means AWS accepted the request. */
       deleteBucketMetadataTableConfiguration: bindOperation(
         deleteBucketMetadataTableConfigurationOperation(),
       ),
@@ -8792,6 +8550,10 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       ),
       /** This operation is not supported for directory buckets. */
       getBucketCors: bindOperation(getBucketCorsOperation()),
+      /** This operation is not supported for directory buckets. */
+      getBucketDefaultStorageClass: bindOperation(
+        getBucketDefaultStorageClassOperation(),
+      ),
       /** Returns the default encryption configuration for an Amazon S3 bucket. By default, all buckets have a default encryption configuration that uses server-side encryption with Amazon S3 managed keys (SSE-S3). This operation also returns the BucketKeyEnabled and BlockedEncryptionTypes statuses. */
       getBucketEncryption: bindOperation(getBucketEncryptionOperation()),
       /** This operation is not supported for directory buckets. */
@@ -8814,7 +8576,7 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       getBucketMetadataConfiguration: bindOperation(
         getBucketMetadataConfigurationOperation(),
       ),
-      /** We recommend that you retrieve your S3 Metadata configurations by using the V2 GetBucketMetadataTableConfiguration API operation. We no longer recommend using the V1 GetBucketMetadataTableConfiguration API operation. */
+      /** We recommend that you retrieve your S3 Metadata configurations by using the V2 GetBucketMetadataConfiguration API operation. We no longer recommend using the V1 GetBucketMetadataTableConfiguration API operation. */
       getBucketMetadataTableConfiguration: bindOperation(
         getBucketMetadataTableConfigurationOperation(),
       ),
@@ -8847,21 +8609,17 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       /** This operation is not supported for directory buckets. */
       getBucketWebsite: bindOperation(getBucketWebsiteOperation()),
       /** Retrieves an object from Amazon S3. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      getObject: FxFunction.flow(
+      getObject: flow(
         bindStreamingOperation(getObjectOperation()),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, { Body: response.body }),
-        ),
+        map((response) => assign(response.headers, { Body: response.body })),
       ),
       /** This operation is not supported for directory buckets. */
       getObjectAcl: bindOperation(getObjectAclOperation()),
       /** Retrieves an annotation from an Amazon S3 object. To use this operation, you must have the s3:GetObjectAnnotation permission. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      getObjectAnnotation: FxFunction.flow(
+      getObjectAnnotation: flow(
         bindStreamingOperation(getObjectAnnotationOperation()),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, {
-            AnnotationPayload: response.body,
-          }),
+        map((response) =>
+          assign(response.headers, { AnnotationPayload: response.body }),
         ),
       ),
       /** Retrieves all of the metadata from an object without returning the object itself. This operation is useful if you're interested only in an object's metadata. */
@@ -8877,11 +8635,14 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       /** This operation is not supported for directory buckets. */
       getObjectTagging: bindOperation(getObjectTaggingOperation()),
       /** This operation is not supported for directory buckets. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      getObjectTorrent: FxFunction.flow(
+      getObjectTorrent: flow(
         bindStreamingOperation(getObjectTorrentOperation()),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, { Body: response.body }),
-        ),
+        map((response) => assign(response.headers, { Body: response.body })),
+      ),
+      /** Retrieves a single part of an in-progress or completed multipart upload. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
+      getPart: flow(
+        bindStreamingOperation(getPartOperation()),
+        map((response) => assign(response.headers, { Body: response.body })),
       ),
       /** This operation is not supported for directory buckets. */
       getPublicAccessBlock: bindOperation(getPublicAccessBlockOperation()),
@@ -8939,6 +8700,10 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       ),
       /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
       putBucketCors: bindOperation(putBucketCorsOperation()),
+      /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
+      putBucketDefaultStorageClass: bindOperation(
+        putBucketDefaultStorageClassOperation(),
+      ),
       /** This operation configures default encryption and Amazon S3 Bucket Keys for an existing bucket. You can also block encryption types using this operation. Success means AWS accepted the request. */
       putBucketEncryption: bindOperation(putBucketEncryptionOperation()),
       /** This operation is not supported for directory buckets. Success means AWS accepted the request. */
@@ -9006,34 +8771,28 @@ export const makeS3Client = /* @__PURE__ */ FxEffect.map(
       /** This operation is not supported for directory buckets. Reading the stream starts the request. Stop reading to release the response. */
       selectObjectContent: bindEventStreamOperation(
         selectObjectContentOperation(),
-        FxSchema.Union([
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Cont"),
-            payload: FxSchema.Uint8Array,
-          }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("End"),
-            payload: FxSchema.Uint8Array,
-          }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Progress"),
-            payload: AwsXml.awsRestXmlStructuredEvent(
+        Union([
+          Struct({ eventType: Literal("Cont"), payload: FxSchema_Uint8Array }),
+          Struct({ eventType: Literal("End"), payload: FxSchema_Uint8Array }),
+          Struct({
+            eventType: Literal("Progress"),
+            payload: awsRestXmlStructuredEvent(
               "Progress",
-              Schemas.ProgressEvent.fields.Details.schema,
+              Schemas_ProgressEvent.fields.Details.schema,
             ),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Records"),
-            payload: Schemas.RecordsEvent.fields.Payload.schema,
+          Struct({
+            eventType: Literal("Records"),
+            payload: RecordsEvent.fields.Payload.schema,
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("Stats"),
-            payload: AwsXml.awsRestXmlStructuredEvent(
+          Struct({
+            eventType: Literal("Stats"),
+            payload: awsRestXmlStructuredEvent(
               "Stats",
-              Schemas.StatsEvent.fields.Details.schema,
+              StatsEvent.fields.Details.schema,
             ),
           }),
-        ]).pipe(FxSchema.toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
       /** Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. Use this operation to enable or disable the annotation table, or to update its associated IAM role. Success means AWS accepted the request. */

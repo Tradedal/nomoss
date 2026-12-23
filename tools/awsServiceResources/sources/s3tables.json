@@ -2,8 +2,8 @@
   "serviceName": "S3Tables",
   "smithy": {
     "specification": "refs/aws-api-models/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "00a893d515358093aa28ebcc612c348a8659cee5cda75d2f314710d8ef130293",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "7898306b2e31ea3e5b56cba8015fc12652ca06eebc0d43817c120582c3358cb3",
     "serviceId": "com.amazonaws.s3tables#S3TableBuckets"
   }
 }

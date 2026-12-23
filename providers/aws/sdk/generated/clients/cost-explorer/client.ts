@@ -4,114 +4,114 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AnalysisNotFoundException as Schemas_AnalysisNotFoundException,
-  BackfillLimitExceededException as Schemas_BackfillLimitExceededException,
-  BillExpirationException as Schemas_BillExpirationException,
-  BillingViewHealthStatusException as Schemas_BillingViewHealthStatusException,
-  CreateAnomalyMonitorRequest as Schemas_CreateAnomalyMonitorRequest,
-  CreateAnomalyMonitorResponse as Schemas_CreateAnomalyMonitorResponse,
-  CreateAnomalySubscriptionRequest as Schemas_CreateAnomalySubscriptionRequest,
-  CreateAnomalySubscriptionResponse as Schemas_CreateAnomalySubscriptionResponse,
-  CreateCostCategoryDefinitionRequest as Schemas_CreateCostCategoryDefinitionRequest,
-  CreateCostCategoryDefinitionResponse as Schemas_CreateCostCategoryDefinitionResponse,
-  DataUnavailableException as Schemas_DataUnavailableException,
-  DeleteAnomalyMonitorRequest as Schemas_DeleteAnomalyMonitorRequest,
-  DeleteAnomalySubscriptionRequest as Schemas_DeleteAnomalySubscriptionRequest,
-  DeleteCostCategoryDefinitionRequest as Schemas_DeleteCostCategoryDefinitionRequest,
-  DeleteCostCategoryDefinitionResponse as Schemas_DeleteCostCategoryDefinitionResponse,
-  DescribeCostCategoryDefinitionRequest as Schemas_DescribeCostCategoryDefinitionRequest,
-  DescribeCostCategoryDefinitionResponse as Schemas_DescribeCostCategoryDefinitionResponse,
-  GenerationExistsException as Schemas_GenerationExistsException,
-  GetAnomaliesRequest as Schemas_GetAnomaliesRequest,
-  GetAnomaliesResponse as Schemas_GetAnomaliesResponse,
-  GetAnomalyMonitorsRequest as Schemas_GetAnomalyMonitorsRequest,
-  GetAnomalyMonitorsResponse as Schemas_GetAnomalyMonitorsResponse,
-  GetAnomalySubscriptionsRequest as Schemas_GetAnomalySubscriptionsRequest,
-  GetAnomalySubscriptionsResponse as Schemas_GetAnomalySubscriptionsResponse,
-  GetApproximateUsageRecordsRequest as Schemas_GetApproximateUsageRecordsRequest,
-  GetApproximateUsageRecordsResponse as Schemas_GetApproximateUsageRecordsResponse,
-  GetCommitmentPurchaseAnalysisRequest as Schemas_GetCommitmentPurchaseAnalysisRequest,
-  GetCommitmentPurchaseAnalysisResponse as Schemas_GetCommitmentPurchaseAnalysisResponse,
-  GetCostAndUsageComparisonsRequest as Schemas_GetCostAndUsageComparisonsRequest,
-  GetCostAndUsageComparisonsResponse as Schemas_GetCostAndUsageComparisonsResponse,
-  GetCostAndUsageRequest as Schemas_GetCostAndUsageRequest,
-  GetCostAndUsageResponse as Schemas_GetCostAndUsageResponse,
-  GetCostAndUsageWithResourcesRequest as Schemas_GetCostAndUsageWithResourcesRequest,
-  GetCostAndUsageWithResourcesResponse as Schemas_GetCostAndUsageWithResourcesResponse,
-  GetCostCategoriesRequest as Schemas_GetCostCategoriesRequest,
-  GetCostCategoriesResponse as Schemas_GetCostCategoriesResponse,
-  GetCostComparisonDriversRequest as Schemas_GetCostComparisonDriversRequest,
-  GetCostComparisonDriversResponse as Schemas_GetCostComparisonDriversResponse,
-  GetCostForecastRequest as Schemas_GetCostForecastRequest,
-  GetCostForecastResponse as Schemas_GetCostForecastResponse,
-  GetDimensionValuesRequest as Schemas_GetDimensionValuesRequest,
-  GetDimensionValuesResponse as Schemas_GetDimensionValuesResponse,
-  GetReservationCoverageRequest as Schemas_GetReservationCoverageRequest,
-  GetReservationCoverageResponse as Schemas_GetReservationCoverageResponse,
-  GetReservationPurchaseRecommendationRequest as Schemas_GetReservationPurchaseRecommendationRequest,
-  GetReservationPurchaseRecommendationResponse as Schemas_GetReservationPurchaseRecommendationResponse,
-  GetReservationUtilizationRequest as Schemas_GetReservationUtilizationRequest,
-  GetReservationUtilizationResponse as Schemas_GetReservationUtilizationResponse,
-  GetRightsizingRecommendationRequest as Schemas_GetRightsizingRecommendationRequest,
-  GetRightsizingRecommendationResponse as Schemas_GetRightsizingRecommendationResponse,
-  GetSavingsPlanPurchaseRecommendationDetailsRequest as Schemas_GetSavingsPlanPurchaseRecommendationDetailsRequest,
-  GetSavingsPlanPurchaseRecommendationDetailsResponse as Schemas_GetSavingsPlanPurchaseRecommendationDetailsResponse,
-  GetSavingsPlansCoverageRequest as Schemas_GetSavingsPlansCoverageRequest,
-  GetSavingsPlansCoverageResponse as Schemas_GetSavingsPlansCoverageResponse,
-  GetSavingsPlansPurchaseRecommendationRequest as Schemas_GetSavingsPlansPurchaseRecommendationRequest,
-  GetSavingsPlansPurchaseRecommendationResponse as Schemas_GetSavingsPlansPurchaseRecommendationResponse,
-  GetSavingsPlansUtilizationDetailsRequest as Schemas_GetSavingsPlansUtilizationDetailsRequest,
-  GetSavingsPlansUtilizationDetailsResponse as Schemas_GetSavingsPlansUtilizationDetailsResponse,
-  GetSavingsPlansUtilizationRequest as Schemas_GetSavingsPlansUtilizationRequest,
-  GetSavingsPlansUtilizationResponse as Schemas_GetSavingsPlansUtilizationResponse,
-  GetTagsRequest as Schemas_GetTagsRequest,
-  GetTagsResponse as Schemas_GetTagsResponse,
-  GetUsageForecastRequest as Schemas_GetUsageForecastRequest,
-  GetUsageForecastResponse as Schemas_GetUsageForecastResponse,
-  InvalidNextTokenException as Schemas_InvalidNextTokenException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListCommitmentPurchaseAnalysesRequest as Schemas_ListCommitmentPurchaseAnalysesRequest,
-  ListCommitmentPurchaseAnalysesResponse as Schemas_ListCommitmentPurchaseAnalysesResponse,
-  ListCostAllocationTagBackfillHistoryRequest as Schemas_ListCostAllocationTagBackfillHistoryRequest,
-  ListCostAllocationTagBackfillHistoryResponse as Schemas_ListCostAllocationTagBackfillHistoryResponse,
-  ListCostAllocationTagsRequest as Schemas_ListCostAllocationTagsRequest,
-  ListCostAllocationTagsResponse as Schemas_ListCostAllocationTagsResponse,
-  ListCostCategoryDefinitionsRequest as Schemas_ListCostCategoryDefinitionsRequest,
-  ListCostCategoryDefinitionsResponse as Schemas_ListCostCategoryDefinitionsResponse,
-  ListCostCategoryResourceAssociationsRequest as Schemas_ListCostCategoryResourceAssociationsRequest,
-  ListCostCategoryResourceAssociationsResponse as Schemas_ListCostCategoryResourceAssociationsResponse,
-  ListSavingsPlansPurchaseRecommendationGenerationRequest as Schemas_ListSavingsPlansPurchaseRecommendationGenerationRequest,
-  ListSavingsPlansPurchaseRecommendationGenerationResponse as Schemas_ListSavingsPlansPurchaseRecommendationGenerationResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ProvideAnomalyFeedbackRequest as Schemas_ProvideAnomalyFeedbackRequest,
-  ProvideAnomalyFeedbackResponse as Schemas_ProvideAnomalyFeedbackResponse,
-  RequestChangedException as Schemas_RequestChangedException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartCommitmentPurchaseAnalysisRequest as Schemas_StartCommitmentPurchaseAnalysisRequest,
-  StartCommitmentPurchaseAnalysisResponse as Schemas_StartCommitmentPurchaseAnalysisResponse,
-  StartCostAllocationTagBackfillRequest as Schemas_StartCostAllocationTagBackfillRequest,
-  StartCostAllocationTagBackfillResponse as Schemas_StartCostAllocationTagBackfillResponse,
-  StartSavingsPlansPurchaseRecommendationGenerationRequest as Schemas_StartSavingsPlansPurchaseRecommendationGenerationRequest,
-  StartSavingsPlansPurchaseRecommendationGenerationResponse as Schemas_StartSavingsPlansPurchaseRecommendationGenerationResponse,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UnknownMonitorException as Schemas_UnknownMonitorException,
-  UnknownSubscriptionException as Schemas_UnknownSubscriptionException,
-  UnresolvableUsageUnitException as Schemas_UnresolvableUsageUnitException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAnomalyMonitorRequest as Schemas_UpdateAnomalyMonitorRequest,
-  UpdateAnomalyMonitorResponse as Schemas_UpdateAnomalyMonitorResponse,
-  UpdateAnomalySubscriptionRequest as Schemas_UpdateAnomalySubscriptionRequest,
-  UpdateAnomalySubscriptionResponse as Schemas_UpdateAnomalySubscriptionResponse,
-  UpdateCostAllocationTagsStatusRequest as Schemas_UpdateCostAllocationTagsStatusRequest,
-  UpdateCostAllocationTagsStatusResponse as Schemas_UpdateCostAllocationTagsStatusResponse,
-  UpdateCostCategoryDefinitionRequest as Schemas_UpdateCostCategoryDefinitionRequest,
-  UpdateCostCategoryDefinitionResponse as Schemas_UpdateCostCategoryDefinitionResponse,
+  AnalysisNotFoundException,
+  BackfillLimitExceededException,
+  BillExpirationException,
+  BillingViewHealthStatusException,
+  CreateAnomalyMonitorRequest,
+  CreateAnomalyMonitorResponse,
+  CreateAnomalySubscriptionRequest,
+  CreateAnomalySubscriptionResponse,
+  CreateCostCategoryDefinitionRequest,
+  CreateCostCategoryDefinitionResponse,
+  DataUnavailableException,
+  DeleteAnomalyMonitorRequest,
+  DeleteAnomalySubscriptionRequest,
+  DeleteCostCategoryDefinitionRequest,
+  DeleteCostCategoryDefinitionResponse,
+  DescribeCostCategoryDefinitionRequest,
+  DescribeCostCategoryDefinitionResponse,
+  GenerationExistsException,
+  GetAnomaliesRequest,
+  GetAnomaliesResponse,
+  GetAnomalyMonitorsRequest,
+  GetAnomalyMonitorsResponse,
+  GetAnomalySubscriptionsRequest,
+  GetAnomalySubscriptionsResponse,
+  GetApproximateUsageRecordsRequest,
+  GetApproximateUsageRecordsResponse,
+  GetCommitmentPurchaseAnalysisRequest,
+  GetCommitmentPurchaseAnalysisResponse,
+  GetCostAndUsageComparisonsRequest,
+  GetCostAndUsageComparisonsResponse,
+  GetCostAndUsageRequest,
+  GetCostAndUsageResponse,
+  GetCostAndUsageWithResourcesRequest,
+  GetCostAndUsageWithResourcesResponse,
+  GetCostCategoriesRequest,
+  GetCostCategoriesResponse,
+  GetCostComparisonDriversRequest,
+  GetCostComparisonDriversResponse,
+  GetCostForecastRequest,
+  GetCostForecastResponse,
+  GetDimensionValuesRequest,
+  GetDimensionValuesResponse,
+  GetReservationCoverageRequest,
+  GetReservationCoverageResponse,
+  GetReservationPurchaseRecommendationRequest,
+  GetReservationPurchaseRecommendationResponse,
+  GetReservationUtilizationRequest,
+  GetReservationUtilizationResponse,
+  GetRightsizingRecommendationRequest,
+  GetRightsizingRecommendationResponse,
+  GetSavingsPlanPurchaseRecommendationDetailsRequest,
+  GetSavingsPlanPurchaseRecommendationDetailsResponse,
+  GetSavingsPlansCoverageRequest,
+  GetSavingsPlansCoverageResponse,
+  GetSavingsPlansPurchaseRecommendationRequest,
+  GetSavingsPlansPurchaseRecommendationResponse,
+  GetSavingsPlansUtilizationDetailsRequest,
+  GetSavingsPlansUtilizationDetailsResponse,
+  GetSavingsPlansUtilizationRequest,
+  GetSavingsPlansUtilizationResponse,
+  GetTagsRequest,
+  GetTagsResponse,
+  GetUsageForecastRequest,
+  GetUsageForecastResponse,
+  InvalidNextTokenException,
+  LimitExceededException,
+  ListCommitmentPurchaseAnalysesRequest,
+  ListCommitmentPurchaseAnalysesResponse,
+  ListCostAllocationTagBackfillHistoryRequest,
+  ListCostAllocationTagBackfillHistoryResponse,
+  ListCostAllocationTagsRequest,
+  ListCostAllocationTagsResponse,
+  ListCostCategoryDefinitionsRequest,
+  ListCostCategoryDefinitionsResponse,
+  ListCostCategoryResourceAssociationsRequest,
+  ListCostCategoryResourceAssociationsResponse,
+  ListSavingsPlansPurchaseRecommendationGenerationRequest,
+  ListSavingsPlansPurchaseRecommendationGenerationResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ProvideAnomalyFeedbackRequest,
+  ProvideAnomalyFeedbackResponse,
+  RequestChangedException,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartCommitmentPurchaseAnalysisRequest,
+  StartCommitmentPurchaseAnalysisResponse,
+  StartCostAllocationTagBackfillRequest,
+  StartCostAllocationTagBackfillResponse,
+  StartSavingsPlansPurchaseRecommendationGenerationRequest,
+  StartSavingsPlansPurchaseRecommendationGenerationResponse,
+  TagResourceRequest,
+  TooManyTagsException,
+  UnknownMonitorException,
+  UnknownSubscriptionException,
+  UnresolvableUsageUnitException,
+  UntagResourceRequest,
+  UpdateAnomalyMonitorRequest,
+  UpdateAnomalyMonitorResponse,
+  UpdateAnomalySubscriptionRequest,
+  UpdateAnomalySubscriptionResponse,
+  UpdateCostAllocationTagsStatusRequest,
+  UpdateCostAllocationTagsStatusResponse,
+  UpdateCostCategoryDefinitionRequest,
+  UpdateCostCategoryDefinitionResponse,
 } from "./schemas.js";
 
 export const costExplorerService: AwsServiceDefinition = {
@@ -364,91 +364,91 @@ export const costExplorerService: AwsServiceDefinition = {
 const costExplorerErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const costExplorerErrorUnknownMonitorException = {
   name: "UnknownMonitorException",
   retryable: null,
-  schema: Schemas_UnknownMonitorException,
+  schema: UnknownMonitorException,
 };
 
 const costExplorerErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const costExplorerErrorUnknownSubscriptionException = {
   name: "UnknownSubscriptionException",
   retryable: null,
-  schema: Schemas_UnknownSubscriptionException,
+  schema: UnknownSubscriptionException,
 };
 
 const costExplorerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const costExplorerErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas_InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const costExplorerErrorDataUnavailableException = {
   name: "DataUnavailableException",
   retryable: null,
-  schema: Schemas_DataUnavailableException,
+  schema: DataUnavailableException,
 };
 
 const costExplorerErrorAnalysisNotFoundException = {
   name: "AnalysisNotFoundException",
   retryable: null,
-  schema: Schemas_AnalysisNotFoundException,
+  schema: AnalysisNotFoundException,
 };
 
 const costExplorerErrorBillExpirationException = {
   name: "BillExpirationException",
   retryable: null,
-  schema: Schemas_BillExpirationException,
+  schema: BillExpirationException,
 };
 
 const costExplorerErrorBillingViewHealthStatusException = {
   name: "BillingViewHealthStatusException",
   retryable: null,
-  schema: Schemas_BillingViewHealthStatusException,
+  schema: BillingViewHealthStatusException,
 };
 
 const costExplorerErrorRequestChangedException = {
   name: "RequestChangedException",
   retryable: null,
-  schema: Schemas_RequestChangedException,
+  schema: RequestChangedException,
 };
 
 const costExplorerErrorUnresolvableUsageUnitException = {
   name: "UnresolvableUsageUnitException",
   retryable: null,
-  schema: Schemas_UnresolvableUsageUnitException,
+  schema: UnresolvableUsageUnitException,
 };
 
 const costExplorerErrorGenerationExistsException = {
   name: "GenerationExistsException",
   retryable: null,
-  schema: Schemas_GenerationExistsException,
+  schema: GenerationExistsException,
 };
 
 const costExplorerErrorBackfillLimitExceededException = {
   name: "BackfillLimitExceededException",
   retryable: null,
-  schema: Schemas_BackfillLimitExceededException,
+  schema: BackfillLimitExceededException,
 };
 
 const costExplorerErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const createAnomalyMonitorOperation = () =>
@@ -461,14 +461,14 @@ const createAnomalyMonitorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateAnomalyMonitorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAnomalyMonitorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAnomalyMonitorRequest,
-    output: Schemas_CreateAnomalyMonitorResponse,
+    input: CreateAnomalyMonitorRequest,
+    output: CreateAnomalyMonitorResponse,
     errors: [costExplorerErrorLimitExceededException],
   }) as const;
 
@@ -482,14 +482,14 @@ const createAnomalySubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateAnomalySubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAnomalySubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAnomalySubscriptionRequest,
-    output: Schemas_CreateAnomalySubscriptionResponse,
+    input: CreateAnomalySubscriptionRequest,
+    output: CreateAnomalySubscriptionResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorUnknownMonitorException,
@@ -506,14 +506,14 @@ const createCostCategoryDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateCostCategoryDefinitionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCostCategoryDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCostCategoryDefinitionRequest,
-    output: Schemas_CreateCostCategoryDefinitionResponse,
+    input: CreateCostCategoryDefinitionRequest,
+    output: CreateCostCategoryDefinitionResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorServiceQuotaExceededException,
@@ -530,13 +530,13 @@ const deleteAnomalyMonitorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAnomalyMonitorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAnomalyMonitorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAnomalyMonitorRequest,
+    input: DeleteAnomalyMonitorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       costExplorerErrorLimitExceededException,
@@ -554,13 +554,13 @@ const deleteAnomalySubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAnomalySubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAnomalySubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAnomalySubscriptionRequest,
+    input: DeleteAnomalySubscriptionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       costExplorerErrorLimitExceededException,
@@ -578,14 +578,14 @@ const deleteCostCategoryDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCostCategoryDefinitionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCostCategoryDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCostCategoryDefinitionRequest,
-    output: Schemas_DeleteCostCategoryDefinitionResponse,
+    input: DeleteCostCategoryDefinitionRequest,
+    output: DeleteCostCategoryDefinitionResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorResourceNotFoundException,
@@ -602,14 +602,14 @@ const describeCostCategoryDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCostCategoryDefinitionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCostCategoryDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCostCategoryDefinitionRequest,
-    output: Schemas_DescribeCostCategoryDefinitionResponse,
+    input: DescribeCostCategoryDefinitionRequest,
+    output: DescribeCostCategoryDefinitionResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorResourceNotFoundException,
@@ -630,14 +630,14 @@ const getAnomaliesOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetAnomaliesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAnomaliesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAnomaliesRequest,
-    output: Schemas_GetAnomaliesResponse,
+    input: GetAnomaliesRequest,
+    output: GetAnomaliesResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -658,14 +658,14 @@ const getAnomalyMonitorsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetAnomalyMonitorsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAnomalyMonitorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAnomalyMonitorsRequest,
-    output: Schemas_GetAnomalyMonitorsResponse,
+    input: GetAnomalyMonitorsRequest,
+    output: GetAnomalyMonitorsResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -687,14 +687,14 @@ const getAnomalySubscriptionsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetAnomalySubscriptionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAnomalySubscriptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAnomalySubscriptionsRequest,
-    output: Schemas_GetAnomalySubscriptionsResponse,
+    input: GetAnomalySubscriptionsRequest,
+    output: GetAnomalySubscriptionsResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -712,14 +712,14 @@ const getApproximateUsageRecordsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetApproximateUsageRecordsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetApproximateUsageRecordsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetApproximateUsageRecordsRequest,
-    output: Schemas_GetApproximateUsageRecordsResponse,
+    input: GetApproximateUsageRecordsRequest,
+    output: GetApproximateUsageRecordsResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorLimitExceededException,
@@ -736,14 +736,14 @@ const getCommitmentPurchaseAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCommitmentPurchaseAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCommitmentPurchaseAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCommitmentPurchaseAnalysisRequest,
-    output: Schemas_GetCommitmentPurchaseAnalysisResponse,
+    input: GetCommitmentPurchaseAnalysisRequest,
+    output: GetCommitmentPurchaseAnalysisResponse,
     errors: [
       costExplorerErrorAnalysisNotFoundException,
       costExplorerErrorDataUnavailableException,
@@ -761,14 +761,14 @@ const getCostAndUsageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCostAndUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostAndUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostAndUsageRequest,
-    output: Schemas_GetCostAndUsageResponse,
+    input: GetCostAndUsageRequest,
+    output: GetCostAndUsageResponse,
     errors: [
       costExplorerErrorBillExpirationException,
       costExplorerErrorBillingViewHealthStatusException,
@@ -794,14 +794,14 @@ const getCostAndUsageComparisonsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetCostAndUsageComparisonsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostAndUsageComparisonsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostAndUsageComparisonsRequest,
-    output: Schemas_GetCostAndUsageComparisonsResponse,
+    input: GetCostAndUsageComparisonsRequest,
+    output: GetCostAndUsageComparisonsResponse,
     errors: [
       costExplorerErrorBillingViewHealthStatusException,
       costExplorerErrorDataUnavailableException,
@@ -821,14 +821,14 @@ const getCostAndUsageWithResourcesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCostAndUsageWithResourcesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostAndUsageWithResourcesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostAndUsageWithResourcesRequest,
-    output: Schemas_GetCostAndUsageWithResourcesResponse,
+    input: GetCostAndUsageWithResourcesRequest,
+    output: GetCostAndUsageWithResourcesResponse,
     errors: [
       costExplorerErrorBillExpirationException,
       costExplorerErrorBillingViewHealthStatusException,
@@ -850,14 +850,14 @@ const getCostCategoriesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCostCategoriesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostCategoriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostCategoriesRequest,
-    output: Schemas_GetCostCategoriesResponse,
+    input: GetCostCategoriesRequest,
+    output: GetCostCategoriesResponse,
     errors: [
       costExplorerErrorBillExpirationException,
       costExplorerErrorBillingViewHealthStatusException,
@@ -883,14 +883,14 @@ const getCostComparisonDriversOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetCostComparisonDriversRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostComparisonDriversRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostComparisonDriversRequest,
-    output: Schemas_GetCostComparisonDriversResponse,
+    input: GetCostComparisonDriversRequest,
+    output: GetCostComparisonDriversResponse,
     errors: [
       costExplorerErrorBillingViewHealthStatusException,
       costExplorerErrorDataUnavailableException,
@@ -910,14 +910,14 @@ const getCostForecastOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCostForecastRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCostForecastRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCostForecastRequest,
-    output: Schemas_GetCostForecastResponse,
+    input: GetCostForecastRequest,
+    output: GetCostForecastResponse,
     errors: [
       costExplorerErrorBillingViewHealthStatusException,
       costExplorerErrorDataUnavailableException,
@@ -936,14 +936,14 @@ const getDimensionValuesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDimensionValuesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDimensionValuesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDimensionValuesRequest,
-    output: Schemas_GetDimensionValuesResponse,
+    input: GetDimensionValuesRequest,
+    output: GetDimensionValuesResponse,
     errors: [
       costExplorerErrorBillExpirationException,
       costExplorerErrorBillingViewHealthStatusException,
@@ -965,14 +965,14 @@ const getReservationCoverageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetReservationCoverageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetReservationCoverageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetReservationCoverageRequest,
-    output: Schemas_GetReservationCoverageResponse,
+    input: GetReservationCoverageRequest,
+    output: GetReservationCoverageResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -995,14 +995,14 @@ const getReservationPurchaseRecommendationOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetReservationPurchaseRecommendationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetReservationPurchaseRecommendationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetReservationPurchaseRecommendationRequest,
-    output: Schemas_GetReservationPurchaseRecommendationResponse,
+    input: GetReservationPurchaseRecommendationRequest,
+    output: GetReservationPurchaseRecommendationResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -1020,14 +1020,14 @@ const getReservationUtilizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetReservationUtilizationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetReservationUtilizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetReservationUtilizationRequest,
-    output: Schemas_GetReservationUtilizationResponse,
+    input: GetReservationUtilizationRequest,
+    output: GetReservationUtilizationResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -1049,14 +1049,14 @@ const getRightsizingRecommendationOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetRightsizingRecommendationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRightsizingRecommendationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRightsizingRecommendationRequest,
-    output: Schemas_GetRightsizingRecommendationResponse,
+    input: GetRightsizingRecommendationRequest,
+    output: GetRightsizingRecommendationResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -1074,14 +1074,14 @@ const getSavingsPlanPurchaseRecommendationDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSavingsPlanPurchaseRecommendationDetailsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSavingsPlanPurchaseRecommendationDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSavingsPlanPurchaseRecommendationDetailsRequest,
-    output: Schemas_GetSavingsPlanPurchaseRecommendationDetailsResponse,
+    input: GetSavingsPlanPurchaseRecommendationDetailsRequest,
+    output: GetSavingsPlanPurchaseRecommendationDetailsResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorLimitExceededException,
@@ -1102,14 +1102,14 @@ const getSavingsPlansCoverageOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_GetSavingsPlansCoverageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSavingsPlansCoverageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSavingsPlansCoverageRequest,
-    output: Schemas_GetSavingsPlansCoverageResponse,
+    input: GetSavingsPlansCoverageRequest,
+    output: GetSavingsPlansCoverageResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -1128,14 +1128,14 @@ const getSavingsPlansPurchaseRecommendationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSavingsPlansPurchaseRecommendationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSavingsPlansPurchaseRecommendationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSavingsPlansPurchaseRecommendationRequest,
-    output: Schemas_GetSavingsPlansPurchaseRecommendationResponse,
+    input: GetSavingsPlansPurchaseRecommendationRequest,
+    output: GetSavingsPlansPurchaseRecommendationResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -1152,14 +1152,14 @@ const getSavingsPlansUtilizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSavingsPlansUtilizationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSavingsPlansUtilizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSavingsPlansUtilizationRequest,
-    output: Schemas_GetSavingsPlansUtilizationResponse,
+    input: GetSavingsPlansUtilizationRequest,
+    output: GetSavingsPlansUtilizationResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorLimitExceededException,
@@ -1181,14 +1181,14 @@ const getSavingsPlansUtilizationDetailsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_GetSavingsPlansUtilizationDetailsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSavingsPlansUtilizationDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSavingsPlansUtilizationDetailsRequest,
-    output: Schemas_GetSavingsPlansUtilizationDetailsResponse,
+    input: GetSavingsPlansUtilizationDetailsRequest,
+    output: GetSavingsPlansUtilizationDetailsResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -1206,14 +1206,14 @@ const getTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetTagsRequest,
-    output: Schemas_GetTagsResponse,
+    input: GetTagsRequest,
+    output: GetTagsResponse,
     errors: [
       costExplorerErrorBillExpirationException,
       costExplorerErrorBillingViewHealthStatusException,
@@ -1235,14 +1235,14 @@ const getUsageForecastOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetUsageForecastRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetUsageForecastRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetUsageForecastRequest,
-    output: Schemas_GetUsageForecastResponse,
+    input: GetUsageForecastRequest,
+    output: GetUsageForecastResponse,
     errors: [
       costExplorerErrorBillingViewHealthStatusException,
       costExplorerErrorDataUnavailableException,
@@ -1266,14 +1266,14 @@ const listCommitmentPurchaseAnalysesOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListCommitmentPurchaseAnalysesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCommitmentPurchaseAnalysesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCommitmentPurchaseAnalysesRequest,
-    output: Schemas_ListCommitmentPurchaseAnalysesResponse,
+    input: ListCommitmentPurchaseAnalysesRequest,
+    output: ListCommitmentPurchaseAnalysesResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -1296,14 +1296,14 @@ const listCostAllocationTagBackfillHistoryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCostAllocationTagBackfillHistoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCostAllocationTagBackfillHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCostAllocationTagBackfillHistoryRequest,
-    output: Schemas_ListCostAllocationTagBackfillHistoryResponse,
+    input: ListCostAllocationTagBackfillHistoryRequest,
+    output: ListCostAllocationTagBackfillHistoryResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -1324,14 +1324,14 @@ const listCostAllocationTagsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCostAllocationTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCostAllocationTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCostAllocationTagsRequest,
-    output: Schemas_ListCostAllocationTagsResponse,
+    input: ListCostAllocationTagsRequest,
+    output: ListCostAllocationTagsResponse,
     errors: [
       costExplorerErrorInvalidNextTokenException,
       costExplorerErrorLimitExceededException,
@@ -1352,14 +1352,14 @@ const listCostCategoryDefinitionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCostCategoryDefinitionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCostCategoryDefinitionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCostCategoryDefinitionsRequest,
-    output: Schemas_ListCostCategoryDefinitionsResponse,
+    input: ListCostCategoryDefinitionsRequest,
+    output: ListCostCategoryDefinitionsResponse,
     errors: [costExplorerErrorLimitExceededException],
   }) as const;
 
@@ -1378,14 +1378,14 @@ const listCostCategoryResourceAssociationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCostCategoryResourceAssociationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCostCategoryResourceAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCostCategoryResourceAssociationsRequest,
-    output: Schemas_ListCostCategoryResourceAssociationsResponse,
+    input: ListCostCategoryResourceAssociationsRequest,
+    output: ListCostCategoryResourceAssociationsResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorResourceNotFoundException,
@@ -1407,15 +1407,14 @@ const listSavingsPlansPurchaseRecommendationGenerationOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload:
-        Schemas_ListSavingsPlansPurchaseRecommendationGenerationRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: ListSavingsPlansPurchaseRecommendationGenerationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_ListSavingsPlansPurchaseRecommendationGenerationRequest,
-    output: Schemas_ListSavingsPlansPurchaseRecommendationGenerationResponse,
+    input: ListSavingsPlansPurchaseRecommendationGenerationRequest,
+    output: ListSavingsPlansPurchaseRecommendationGenerationResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorInvalidNextTokenException,
@@ -1433,14 +1432,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorResourceNotFoundException,
@@ -1457,14 +1456,14 @@ const provideAnomalyFeedbackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ProvideAnomalyFeedbackRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ProvideAnomalyFeedbackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ProvideAnomalyFeedbackRequest,
-    output: Schemas_ProvideAnomalyFeedbackResponse,
+    input: ProvideAnomalyFeedbackRequest,
+    output: ProvideAnomalyFeedbackResponse,
     errors: [costExplorerErrorLimitExceededException],
   }) as const;
 
@@ -1478,14 +1477,14 @@ const startCommitmentPurchaseAnalysisOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartCommitmentPurchaseAnalysisRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartCommitmentPurchaseAnalysisRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartCommitmentPurchaseAnalysisRequest,
-    output: Schemas_StartCommitmentPurchaseAnalysisResponse,
+    input: StartCommitmentPurchaseAnalysisRequest,
+    output: StartCommitmentPurchaseAnalysisResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorGenerationExistsException,
@@ -1504,14 +1503,14 @@ const startCostAllocationTagBackfillOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartCostAllocationTagBackfillRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartCostAllocationTagBackfillRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartCostAllocationTagBackfillRequest,
-    output: Schemas_StartCostAllocationTagBackfillResponse,
+    input: StartCostAllocationTagBackfillRequest,
+    output: StartCostAllocationTagBackfillResponse,
     errors: [
       costExplorerErrorBackfillLimitExceededException,
       costExplorerErrorLimitExceededException,
@@ -1529,15 +1528,14 @@ const startSavingsPlansPurchaseRecommendationGenerationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload:
-        Schemas_StartSavingsPlansPurchaseRecommendationGenerationRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: StartSavingsPlansPurchaseRecommendationGenerationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_StartSavingsPlansPurchaseRecommendationGenerationRequest,
-    output: Schemas_StartSavingsPlansPurchaseRecommendationGenerationResponse,
+    input: StartSavingsPlansPurchaseRecommendationGenerationRequest,
+    output: StartSavingsPlansPurchaseRecommendationGenerationResponse,
     errors: [
       costExplorerErrorDataUnavailableException,
       costExplorerErrorGenerationExistsException,
@@ -1556,13 +1554,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       costExplorerErrorLimitExceededException,
@@ -1581,13 +1579,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       costExplorerErrorLimitExceededException,
@@ -1605,14 +1603,14 @@ const updateAnomalyMonitorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateAnomalyMonitorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAnomalyMonitorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateAnomalyMonitorRequest,
-    output: Schemas_UpdateAnomalyMonitorResponse,
+    input: UpdateAnomalyMonitorRequest,
+    output: UpdateAnomalyMonitorResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorUnknownMonitorException,
@@ -1629,14 +1627,14 @@ const updateAnomalySubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateAnomalySubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAnomalySubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateAnomalySubscriptionRequest,
-    output: Schemas_UpdateAnomalySubscriptionResponse,
+    input: UpdateAnomalySubscriptionRequest,
+    output: UpdateAnomalySubscriptionResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorUnknownMonitorException,
@@ -1654,14 +1652,14 @@ const updateCostAllocationTagsStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCostAllocationTagsStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCostAllocationTagsStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCostAllocationTagsStatusRequest,
-    output: Schemas_UpdateCostAllocationTagsStatusResponse,
+    input: UpdateCostAllocationTagsStatusRequest,
+    output: UpdateCostAllocationTagsStatusResponse,
     errors: [costExplorerErrorLimitExceededException],
   }) as const;
 
@@ -1675,14 +1673,14 @@ const updateCostCategoryDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCostCategoryDefinitionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCostCategoryDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCostCategoryDefinitionRequest,
-    output: Schemas_UpdateCostCategoryDefinitionResponse,
+    input: UpdateCostCategoryDefinitionRequest,
+    output: UpdateCostCategoryDefinitionResponse,
     errors: [
       costExplorerErrorLimitExceededException,
       costExplorerErrorServiceQuotaExceededException,
@@ -1692,13 +1690,13 @@ const updateCostCategoryDefinitionOperation = () =>
 
 /** Creates a new cost anomaly detection monitor with the requested type and monitor specification. */
 export const makeCreateAnomalyMonitor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(createAnomalyMonitorOperation()),
   );
 
 /** Adds an alert subscription to a cost anomaly detection monitor. You can use each subscription to define subscribers with email or SNS notifications. Email subscribers can set an absolute or percentage threshold and a time frequency for receiving notifications. */
 export const makeCreateAnomalySubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       createAnomalySubscriptionOperation(),
     ),
@@ -1706,7 +1704,7 @@ export const makeCreateAnomalySubscription = () =>
 
 /** Creates a new cost category with the requested name and rules. */
 export const makeCreateCostCategoryDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       createCostCategoryDefinitionOperation(),
     ),
@@ -1714,13 +1712,13 @@ export const makeCreateCostCategoryDefinition = () =>
 
 /** Deletes a cost anomaly monitor. Success means AWS accepted the request. */
 export const makeDeleteAnomalyMonitor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(deleteAnomalyMonitorOperation()),
   );
 
 /** Deletes a cost anomaly subscription. Success means AWS accepted the request. */
 export const makeDeleteAnomalySubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       deleteAnomalySubscriptionOperation(),
     ),
@@ -1728,7 +1726,7 @@ export const makeDeleteAnomalySubscription = () =>
 
 /** Deletes a cost category. Expenses from this month going forward will no longer be categorized with this cost category. */
 export const makeDeleteCostCategoryDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       deleteCostCategoryDefinitionOperation(),
     ),
@@ -1736,7 +1734,7 @@ export const makeDeleteCostCategoryDefinition = () =>
 
 /** Returns the name, Amazon Resource Name (ARN), rules, definition, and effective dates of a cost category that's defined in the account. */
 export const makeDescribeCostCategoryDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       describeCostCategoryDefinitionOperation(),
     ),
@@ -1744,25 +1742,25 @@ export const makeDescribeCostCategoryDefinition = () =>
 
 /** Retrieves all of the cost anomalies detected on your account during the time period that's specified by the DateInterval object. Anomalies are available for up to 90 days. This call returns one page. Use getAnomaliesPages to read subsequent pages. */
 export const makeGetAnomalies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getAnomaliesOperation()),
   );
 
 /** Retrieves the cost anomaly monitor definitions for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs). This call returns one page. Use getAnomalyMonitorsPages to read subsequent pages. */
 export const makeGetAnomalyMonitors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getAnomalyMonitorsOperation()),
   );
 
 /** Retrieves the cost anomaly subscription objects for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs). This call returns one page. Use getAnomalySubscriptionsPages to read subsequent pages. */
 export const makeGetAnomalySubscriptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getAnomalySubscriptionsOperation()),
   );
 
 /** Retrieves estimated usage records for hourly granularity or resource-level data at daily granularity. */
 export const makeGetApproximateUsageRecords = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getApproximateUsageRecordsOperation(),
     ),
@@ -1770,7 +1768,7 @@ export const makeGetApproximateUsageRecords = () =>
 
 /** Retrieves a commitment purchase analysis result based on the AnalysisId. */
 export const makeGetCommitmentPurchaseAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getCommitmentPurchaseAnalysisOperation(),
     ),
@@ -1778,13 +1776,13 @@ export const makeGetCommitmentPurchaseAnalysis = () =>
 
 /** Retrieves cost and usage metrics for your account. You can specify which cost and usage-related metric that you want the request to return. For example, you can specify BlendedCosts or UsageQuantity. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. */
 export const makeGetCostAndUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getCostAndUsageOperation()),
   );
 
 /** Retrieves cost and usage comparisons for your account between two periods within the last 13 months. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months. This call returns one page. Use getCostAndUsageComparisonsPages to read subsequent pages. */
 export const makeGetCostAndUsageComparisons = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getCostAndUsageComparisonsOperation(),
     ),
@@ -1792,7 +1790,7 @@ export const makeGetCostAndUsageComparisons = () =>
 
 /** Retrieves cost and usage metrics with resources for your account. You can specify which cost and usage-related metric, such as BlendedCosts or UsageQuantity, that you want the request to return. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. */
 export const makeGetCostAndUsageWithResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getCostAndUsageWithResourcesOperation(),
     ),
@@ -1800,37 +1798,37 @@ export const makeGetCostAndUsageWithResources = () =>
 
 /** Retrieves an array of cost category names and values incurred cost. */
 export const makeGetCostCategories = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getCostCategoriesOperation()),
   );
 
 /** Retrieves key factors driving cost changes between two time periods within the last 13 months, such as usage changes, discount changes, and commitment-based savings. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months. This call returns one page. Use getCostComparisonDriversPages to read subsequent pages. */
 export const makeGetCostComparisonDrivers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getCostComparisonDriversOperation()),
   );
 
 /** Retrieves a forecast for how much Amazon Web Services predicts that you will spend over the forecast time period that you select, based on your past costs. */
 export const makeGetCostForecast = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getCostForecastOperation()),
   );
 
 /** Retrieves all available filter values for a specified filter over a period of time. You can search the dimension values for an arbitrary string. */
 export const makeGetDimensionValues = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getDimensionValuesOperation()),
   );
 
-/** Retrieves the reservation coverage for your account, which you can use to see how much of your Amazon Elastic Compute Cloud, Amazon ElastiCache, Amazon Relational Database Service, or Amazon Redshift usage is covered by a reservation. An organization's management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data about reservation usage by the following dimensions: */
+/** Retrieves the reservation coverage for your account, which you can use to see how much of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon OpenSearch Service usage a reservation covers. An organization's management account can see the coverage of the associated member accounts. The filter supports dimensions, tags, and cost categories, combined with one level of And or Not. For any time period, you can filter data about reservation usage by the following dimensions: */
 export const makeGetReservationCoverage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getReservationCoverageOperation()),
   );
 
 /** Gets recommendations for reservation purchases. These recommendations might help you to reduce your costs. Reservations provide a discounted hourly rate (up to 75%) compared to On-Demand pricing. This call returns one page. Use getReservationPurchaseRecommendationPages to read subsequent pages. */
 export const makeGetReservationPurchaseRecommendation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getReservationPurchaseRecommendationOperation(),
     ),
@@ -1838,7 +1836,7 @@ export const makeGetReservationPurchaseRecommendation = () =>
 
 /** Retrieves the reservation utilization for your account. Management account in an organization have access to member accounts. You can filter data by dimensions in a time period. You can use GetDimensionValues to determine the possible dimension values. Currently, you can group only by SUBSCRIPTION_ID. */
 export const makeGetReservationUtilization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getReservationUtilizationOperation(),
     ),
@@ -1846,7 +1844,7 @@ export const makeGetReservationUtilization = () =>
 
 /** Creates recommendations that help you save cost by identifying idle and underutilized Amazon EC2 instances. This call returns one page. Use getRightsizingRecommendationPages to read subsequent pages. */
 export const makeGetRightsizingRecommendation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getRightsizingRecommendationOperation(),
     ),
@@ -1854,21 +1852,21 @@ export const makeGetRightsizingRecommendation = () =>
 
 /** Retrieves the details for a Savings Plan recommendation. These details include the hourly data-points that construct the cost, coverage, and utilization charts. */
 export const makeGetSavingsPlanPurchaseRecommendationDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getSavingsPlanPurchaseRecommendationDetailsOperation(),
     ),
   );
 
-/** Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data for Savings Plans usage with the following dimensions: This call returns one page. Use getSavingsPlansCoveragePages to read subsequent pages. */
+/** Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. The filter supports dimensions and cost categories, combined with one level of And or Not. For details, see Filter. For any time period, you can filter data for Savings Plans usage with the following dimensions: This call returns one page. Use getSavingsPlansCoveragePages to read subsequent pages. */
 export const makeGetSavingsPlansCoverage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getSavingsPlansCoverageOperation()),
   );
 
 /** Retrieves the Savings Plans recommendations for your account. First use StartSavingsPlansPurchaseRecommendationGeneration to generate a new set of recommendations, and then use GetSavingsPlansPurchaseRecommendation to retrieve them. */
 export const makeGetSavingsPlansPurchaseRecommendation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getSavingsPlansPurchaseRecommendationOperation(),
     ),
@@ -1876,7 +1874,7 @@ export const makeGetSavingsPlansPurchaseRecommendation = () =>
 
 /** Retrieves the Savings Plans utilization for your account across date ranges with daily or monthly granularity. Management account in an organization have access to member accounts. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values. */
 export const makeGetSavingsPlansUtilization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getSavingsPlansUtilizationOperation(),
     ),
@@ -1884,7 +1882,7 @@ export const makeGetSavingsPlansUtilization = () =>
 
 /** Retrieves attribute data along with aggregate utilization and savings data for a given time period. This doesn't support granular or grouped data (daily/monthly) in response. You can't retrieve data by dates in a single response similar to GetSavingsPlanUtilization, but you have the option to make multiple calls to GetSavingsPlanUtilizationDetails by providing individual dates. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values. This call returns one page. Use getSavingsPlansUtilizationDetailsPages to read subsequent pages. */
 export const makeGetSavingsPlansUtilizationDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       getSavingsPlansUtilizationDetailsOperation(),
     ),
@@ -1892,49 +1890,49 @@ export const makeGetSavingsPlansUtilizationDetails = () =>
 
 /** Queries for available tag keys and tag values for a specified period. You can search the tag values for an arbitrary string. */
 export const makeGetTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getTagsOperation()),
   );
 
 /** Retrieves a forecast for how much Amazon Web Services predicts that you will use over the forecast time period that you select, based on your past usage. */
 export const makeGetUsageForecast = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(getUsageForecastOperation()),
   );
 
 /** Lists the commitment purchase analyses for your account. This call returns one page. Use listCommitmentPurchaseAnalysesPages to read subsequent pages. */
 export const makeListCommitmentPurchaseAnalyses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       listCommitmentPurchaseAnalysesOperation(),
     ),
   );
 
-/** Retrieves a list of your historical cost allocation tag backfill requests. This call returns one page. Use listCostAllocationTagBackfillHistoryPages to read subsequent pages. */
+/** Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request. This call returns one page. Use listCostAllocationTagBackfillHistoryPages to read subsequent pages. */
 export const makeListCostAllocationTagBackfillHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       listCostAllocationTagBackfillHistoryOperation(),
     ),
   );
 
-/** Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By default, all cost allocation tags are returned. This call returns one page. Use listCostAllocationTagsPages to read subsequent pages. */
+/** Lists cost allocation tags. All inputs in the API are optional and serve as filters. By default, the operation returns all cost allocation tags. This call returns one page. Use listCostAllocationTagsPages to read subsequent pages. */
 export const makeListCostAllocationTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(listCostAllocationTagsOperation()),
   );
 
 /** Returns the name, Amazon Resource Name (ARN), NumberOfRules and effective dates of all cost categories defined in the account. You have the option to use EffectiveOn and SupportedResourceTypes to return a list of cost categories that were active on a specific date. If there is no EffectiveOn specified, you’ll see cost categories that are effective on the current date. If cost category is still effective, EffectiveEnd is omitted in the response. ListCostCategoryDefinitions supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryDefinitionsPages to read subsequent pages. */
 export const makeListCostCategoryDefinitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       listCostCategoryDefinitionsOperation(),
     ),
   );
 
-/** Returns resource associations of all cost categories defined in the account. You have the option to use CostCategoryArn to get the association for a specific cost category. ListCostCategoryResourceAssociations supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryResourceAssociationsPages to read subsequent pages. */
+/** Returns resource associations of all cost categories defined in the account. You have the option to use CostCategoryArn to get the association for a specific cost category. For benefit level sharing, the resource ARN is arn:aws:billing:::benefitlevelsharing/// or arn:aws:billing:::benefitlevelsharing/credit/. For a Reserved Instance, is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the resource ARN is arn:aws:billing:::benefitgroupsharing//. ListCostCategoryResourceAssociations supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryResourceAssociationsPages to read subsequent pages. */
 export const makeListCostCategoryResourceAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       listCostCategoryResourceAssociationsOperation(),
     ),
@@ -1942,7 +1940,7 @@ export const makeListCostCategoryResourceAssociations = () =>
 
 /** Retrieves a list of your historical recommendation generations within the past 30 days. This call returns one page. Use listSavingsPlansPurchaseRecommendationGenerationPages to read subsequent pages. */
 export const makeListSavingsPlansPurchaseRecommendationGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       listSavingsPlansPurchaseRecommendationGenerationOperation(),
     ),
@@ -1950,27 +1948,27 @@ export const makeListSavingsPlansPurchaseRecommendationGeneration = () =>
 
 /** Returns a list of resource tags associated with the resource specified by the Amazon Resource Name (ARN). */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(listTagsForResourceOperation()),
   );
 
 /** Modifies the feedback property of a given cost anomaly. */
 export const makeProvideAnomalyFeedback = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(provideAnomalyFeedbackOperation()),
   );
 
 /** Specifies the parameters of a planned commitment purchase and starts the generation of the analysis. This enables you to estimate the cost, coverage, and utilization impact of your planned commitment purchases. */
 export const makeStartCommitmentPurchaseAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       startCommitmentPurchaseAnalysisOperation(),
     ),
   );
 
-/** Request a cost allocation tag backfill. This will backfill the activation status (either active or inactive) for all tag keys from para:BackfillFrom up to the time this request is made. */
+/** Backfills the activation status (either active or inactive) of all tag keys from BackfillFrom up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a BackfillLimitExceededException. */
 export const makeStartCostAllocationTagBackfill = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       startCostAllocationTagBackfillOperation(),
     ),
@@ -1978,7 +1976,7 @@ export const makeStartCostAllocationTagBackfill = () =>
 
 /** Requests a Savings Plans recommendation generation. This enables you to calculate a fresh set of Savings Plans recommendations that takes your latest usage data and current Savings Plans inventory into account. You can refresh Savings Plans recommendations up to three times daily for a consolidated billing family. */
 export const makeStartSavingsPlansPurchaseRecommendationGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       startSavingsPlansPurchaseRecommendationGenerationOperation(),
     ),
@@ -1986,295 +1984,292 @@ export const makeStartSavingsPlansPurchaseRecommendationGeneration = () =>
 
 /** An API operation for adding one or more tags (key-value pairs) to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(untagResourceOperation()),
   );
 
 /** Updates an existing cost anomaly monitor. The changes made are applied going forward, and doesn't change anomalies detected in the past. */
 export const makeUpdateAnomalyMonitor = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(updateAnomalyMonitorOperation()),
   );
 
 /** Updates an existing cost anomaly subscription. Specify the fields that you want to update. Omitted fields are unchanged. */
 export const makeUpdateAnomalySubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       updateAnomalySubscriptionOperation(),
     ),
   );
 
-/** Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't have any effect on the tag status (for example, activating the active tag). */
+/** Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't change the tag status (for example, activating the active tag). If some tag keys in the request don't exist, the operation updates the other tag keys and returns an entry in Errors for each missing key. */
 export const makeUpdateCostAllocationTagsStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       updateCostAllocationTagsStatusOperation(),
     ),
   );
 
-/** Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months. */
+/** Updates an existing cost category. Changes apply from EffectiveStart, or from the first day of the current month if you don't specify it. To apply changes to earlier months, set EffectiveStart to the first day of a month in the previous 12 months. */
 export const makeUpdateCostCategoryDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(costExplorerService)(
       updateCostCategoryDefinitionOperation(),
     ),
   );
 
 /** The makeCostExplorerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCostExplorerClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(costExplorerService);
-    const bindOperationPages = aws.bindOperationPages(costExplorerService);
-    const getAnomaliesOperationDefinition = getAnomaliesOperation();
-    const getAnomalyMonitorsOperationDefinition = getAnomalyMonitorsOperation();
-    const getAnomalySubscriptionsOperationDefinition =
-      getAnomalySubscriptionsOperation();
-    const getCostAndUsageComparisonsOperationDefinition =
-      getCostAndUsageComparisonsOperation();
-    const getCostComparisonDriversOperationDefinition =
-      getCostComparisonDriversOperation();
-    const getReservationPurchaseRecommendationOperationDefinition =
-      getReservationPurchaseRecommendationOperation();
-    const getRightsizingRecommendationOperationDefinition =
-      getRightsizingRecommendationOperation();
-    const getSavingsPlansCoverageOperationDefinition =
-      getSavingsPlansCoverageOperation();
-    const getSavingsPlansUtilizationDetailsOperationDefinition =
-      getSavingsPlansUtilizationDetailsOperation();
-    const listCommitmentPurchaseAnalysesOperationDefinition =
-      listCommitmentPurchaseAnalysesOperation();
-    const listCostAllocationTagBackfillHistoryOperationDefinition =
-      listCostAllocationTagBackfillHistoryOperation();
-    const listCostAllocationTagsOperationDefinition =
-      listCostAllocationTagsOperation();
-    const listCostCategoryDefinitionsOperationDefinition =
-      listCostCategoryDefinitionsOperation();
-    const listCostCategoryResourceAssociationsOperationDefinition =
-      listCostCategoryResourceAssociationsOperation();
-    const listSavingsPlansPurchaseRecommendationGenerationOperationDefinition =
-      listSavingsPlansPurchaseRecommendationGenerationOperation();
-    return {
-      /** Creates a new cost anomaly detection monitor with the requested type and monitor specification. */
-      createAnomalyMonitor: bindOperation(createAnomalyMonitorOperation()),
-      /** Adds an alert subscription to a cost anomaly detection monitor. You can use each subscription to define subscribers with email or SNS notifications. Email subscribers can set an absolute or percentage threshold and a time frequency for receiving notifications. */
-      createAnomalySubscription: bindOperation(
-        createAnomalySubscriptionOperation(),
-      ),
-      /** Creates a new cost category with the requested name and rules. */
-      createCostCategoryDefinition: bindOperation(
-        createCostCategoryDefinitionOperation(),
-      ),
-      /** Deletes a cost anomaly monitor. Success means AWS accepted the request. */
-      deleteAnomalyMonitor: bindOperation(deleteAnomalyMonitorOperation()),
-      /** Deletes a cost anomaly subscription. Success means AWS accepted the request. */
-      deleteAnomalySubscription: bindOperation(
-        deleteAnomalySubscriptionOperation(),
-      ),
-      /** Deletes a cost category. Expenses from this month going forward will no longer be categorized with this cost category. */
-      deleteCostCategoryDefinition: bindOperation(
-        deleteCostCategoryDefinitionOperation(),
-      ),
-      /** Returns the name, Amazon Resource Name (ARN), rules, definition, and effective dates of a cost category that's defined in the account. */
-      describeCostCategoryDefinition: bindOperation(
-        describeCostCategoryDefinitionOperation(),
-      ),
-      /** Retrieves all of the cost anomalies detected on your account during the time period that's specified by the DateInterval object. Anomalies are available for up to 90 days. This call returns one page. Use getAnomaliesPages to read subsequent pages. */
-      getAnomalies: bindOperation(getAnomaliesOperationDefinition),
-      /** Retrieves the cost anomaly monitor definitions for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs). This call returns one page. Use getAnomalyMonitorsPages to read subsequent pages. */
-      getAnomalyMonitors: bindOperation(getAnomalyMonitorsOperationDefinition),
-      /** Retrieves the cost anomaly subscription objects for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs). This call returns one page. Use getAnomalySubscriptionsPages to read subsequent pages. */
-      getAnomalySubscriptions: bindOperation(
-        getAnomalySubscriptionsOperationDefinition,
-      ),
-      /** Retrieves estimated usage records for hourly granularity or resource-level data at daily granularity. */
-      getApproximateUsageRecords: bindOperation(
-        getApproximateUsageRecordsOperation(),
-      ),
-      /** Retrieves a commitment purchase analysis result based on the AnalysisId. */
-      getCommitmentPurchaseAnalysis: bindOperation(
-        getCommitmentPurchaseAnalysisOperation(),
-      ),
-      /** Retrieves cost and usage metrics for your account. You can specify which cost and usage-related metric that you want the request to return. For example, you can specify BlendedCosts or UsageQuantity. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. */
-      getCostAndUsage: bindOperation(getCostAndUsageOperation()),
-      /** Retrieves cost and usage comparisons for your account between two periods within the last 13 months. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months. This call returns one page. Use getCostAndUsageComparisonsPages to read subsequent pages. */
-      getCostAndUsageComparisons: bindOperation(
-        getCostAndUsageComparisonsOperationDefinition,
-      ),
-      /** Retrieves cost and usage metrics with resources for your account. You can specify which cost and usage-related metric, such as BlendedCosts or UsageQuantity, that you want the request to return. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. */
-      getCostAndUsageWithResources: bindOperation(
-        getCostAndUsageWithResourcesOperation(),
-      ),
-      /** Retrieves an array of cost category names and values incurred cost. */
-      getCostCategories: bindOperation(getCostCategoriesOperation()),
-      /** Retrieves key factors driving cost changes between two time periods within the last 13 months, such as usage changes, discount changes, and commitment-based savings. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months. This call returns one page. Use getCostComparisonDriversPages to read subsequent pages. */
-      getCostComparisonDrivers: bindOperation(
-        getCostComparisonDriversOperationDefinition,
-      ),
-      /** Retrieves a forecast for how much Amazon Web Services predicts that you will spend over the forecast time period that you select, based on your past costs. */
-      getCostForecast: bindOperation(getCostForecastOperation()),
-      /** Retrieves all available filter values for a specified filter over a period of time. You can search the dimension values for an arbitrary string. */
-      getDimensionValues: bindOperation(getDimensionValuesOperation()),
-      /** Retrieves the reservation coverage for your account, which you can use to see how much of your Amazon Elastic Compute Cloud, Amazon ElastiCache, Amazon Relational Database Service, or Amazon Redshift usage is covered by a reservation. An organization's management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data about reservation usage by the following dimensions: */
-      getReservationCoverage: bindOperation(getReservationCoverageOperation()),
-      /** Gets recommendations for reservation purchases. These recommendations might help you to reduce your costs. Reservations provide a discounted hourly rate (up to 75%) compared to On-Demand pricing. This call returns one page. Use getReservationPurchaseRecommendationPages to read subsequent pages. */
-      getReservationPurchaseRecommendation: bindOperation(
-        getReservationPurchaseRecommendationOperationDefinition,
-      ),
-      /** Retrieves the reservation utilization for your account. Management account in an organization have access to member accounts. You can filter data by dimensions in a time period. You can use GetDimensionValues to determine the possible dimension values. Currently, you can group only by SUBSCRIPTION_ID. */
-      getReservationUtilization: bindOperation(
-        getReservationUtilizationOperation(),
-      ),
-      /** Creates recommendations that help you save cost by identifying idle and underutilized Amazon EC2 instances. This call returns one page. Use getRightsizingRecommendationPages to read subsequent pages. */
-      getRightsizingRecommendation: bindOperation(
-        getRightsizingRecommendationOperationDefinition,
-      ),
-      /** Retrieves the details for a Savings Plan recommendation. These details include the hourly data-points that construct the cost, coverage, and utilization charts. */
-      getSavingsPlanPurchaseRecommendationDetails: bindOperation(
-        getSavingsPlanPurchaseRecommendationDetailsOperation(),
-      ),
-      /** Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data for Savings Plans usage with the following dimensions: This call returns one page. Use getSavingsPlansCoveragePages to read subsequent pages. */
-      getSavingsPlansCoverage: bindOperation(
-        getSavingsPlansCoverageOperationDefinition,
-      ),
-      /** Retrieves the Savings Plans recommendations for your account. First use StartSavingsPlansPurchaseRecommendationGeneration to generate a new set of recommendations, and then use GetSavingsPlansPurchaseRecommendation to retrieve them. */
-      getSavingsPlansPurchaseRecommendation: bindOperation(
-        getSavingsPlansPurchaseRecommendationOperation(),
-      ),
-      /** Retrieves the Savings Plans utilization for your account across date ranges with daily or monthly granularity. Management account in an organization have access to member accounts. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values. */
-      getSavingsPlansUtilization: bindOperation(
-        getSavingsPlansUtilizationOperation(),
-      ),
-      /** Retrieves attribute data along with aggregate utilization and savings data for a given time period. This doesn't support granular or grouped data (daily/monthly) in response. You can't retrieve data by dates in a single response similar to GetSavingsPlanUtilization, but you have the option to make multiple calls to GetSavingsPlanUtilizationDetails by providing individual dates. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values. This call returns one page. Use getSavingsPlansUtilizationDetailsPages to read subsequent pages. */
-      getSavingsPlansUtilizationDetails: bindOperation(
-        getSavingsPlansUtilizationDetailsOperationDefinition,
-      ),
-      /** Queries for available tag keys and tag values for a specified period. You can search the tag values for an arbitrary string. */
-      getTags: bindOperation(getTagsOperation()),
-      /** Retrieves a forecast for how much Amazon Web Services predicts that you will use over the forecast time period that you select, based on your past usage. */
-      getUsageForecast: bindOperation(getUsageForecastOperation()),
-      /** Lists the commitment purchase analyses for your account. This call returns one page. Use listCommitmentPurchaseAnalysesPages to read subsequent pages. */
-      listCommitmentPurchaseAnalyses: bindOperation(
-        listCommitmentPurchaseAnalysesOperationDefinition,
-      ),
-      /** Retrieves a list of your historical cost allocation tag backfill requests. This call returns one page. Use listCostAllocationTagBackfillHistoryPages to read subsequent pages. */
-      listCostAllocationTagBackfillHistory: bindOperation(
-        listCostAllocationTagBackfillHistoryOperationDefinition,
-      ),
-      /** Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By default, all cost allocation tags are returned. This call returns one page. Use listCostAllocationTagsPages to read subsequent pages. */
-      listCostAllocationTags: bindOperation(
-        listCostAllocationTagsOperationDefinition,
-      ),
-      /** Returns the name, Amazon Resource Name (ARN), NumberOfRules and effective dates of all cost categories defined in the account. You have the option to use EffectiveOn and SupportedResourceTypes to return a list of cost categories that were active on a specific date. If there is no EffectiveOn specified, you’ll see cost categories that are effective on the current date. If cost category is still effective, EffectiveEnd is omitted in the response. ListCostCategoryDefinitions supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryDefinitionsPages to read subsequent pages. */
-      listCostCategoryDefinitions: bindOperation(
-        listCostCategoryDefinitionsOperationDefinition,
-      ),
-      /** Returns resource associations of all cost categories defined in the account. You have the option to use CostCategoryArn to get the association for a specific cost category. ListCostCategoryResourceAssociations supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryResourceAssociationsPages to read subsequent pages. */
-      listCostCategoryResourceAssociations: bindOperation(
-        listCostCategoryResourceAssociationsOperationDefinition,
-      ),
-      /** Retrieves a list of your historical recommendation generations within the past 30 days. This call returns one page. Use listSavingsPlansPurchaseRecommendationGenerationPages to read subsequent pages. */
-      listSavingsPlansPurchaseRecommendationGeneration: bindOperation(
-        listSavingsPlansPurchaseRecommendationGenerationOperationDefinition,
-      ),
-      /** Returns a list of resource tags associated with the resource specified by the Amazon Resource Name (ARN). */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Modifies the feedback property of a given cost anomaly. */
-      provideAnomalyFeedback: bindOperation(provideAnomalyFeedbackOperation()),
-      /** Specifies the parameters of a planned commitment purchase and starts the generation of the analysis. This enables you to estimate the cost, coverage, and utilization impact of your planned commitment purchases. */
-      startCommitmentPurchaseAnalysis: bindOperation(
-        startCommitmentPurchaseAnalysisOperation(),
-      ),
-      /** Request a cost allocation tag backfill. This will backfill the activation status (either active or inactive) for all tag keys from para:BackfillFrom up to the time this request is made. */
-      startCostAllocationTagBackfill: bindOperation(
-        startCostAllocationTagBackfillOperation(),
-      ),
-      /** Requests a Savings Plans recommendation generation. This enables you to calculate a fresh set of Savings Plans recommendations that takes your latest usage data and current Savings Plans inventory into account. You can refresh Savings Plans recommendations up to three times daily for a consolidated billing family. */
-      startSavingsPlansPurchaseRecommendationGeneration: bindOperation(
-        startSavingsPlansPurchaseRecommendationGenerationOperation(),
-      ),
-      /** An API operation for adding one or more tags (key-value pairs) to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an existing cost anomaly monitor. The changes made are applied going forward, and doesn't change anomalies detected in the past. */
-      updateAnomalyMonitor: bindOperation(updateAnomalyMonitorOperation()),
-      /** Updates an existing cost anomaly subscription. Specify the fields that you want to update. Omitted fields are unchanged. */
-      updateAnomalySubscription: bindOperation(
-        updateAnomalySubscriptionOperation(),
-      ),
-      /** Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't have any effect on the tag status (for example, activating the active tag). */
-      updateCostAllocationTagsStatus: bindOperation(
-        updateCostAllocationTagsStatusOperation(),
-      ),
-      /** Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months. */
-      updateCostCategoryDefinition: bindOperation(
-        updateCostCategoryDefinitionOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAnomaliesPages: bindOperationPages(getAnomaliesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAnomalyMonitorsPages: bindOperationPages(
-        getAnomalyMonitorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAnomalySubscriptionsPages: bindOperationPages(
-        getAnomalySubscriptionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getCostAndUsageComparisonsPages: bindOperationPages(
-        getCostAndUsageComparisonsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getCostComparisonDriversPages: bindOperationPages(
-        getCostComparisonDriversOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getReservationPurchaseRecommendationPages: bindOperationPages(
-        getReservationPurchaseRecommendationOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getRightsizingRecommendationPages: bindOperationPages(
-        getRightsizingRecommendationOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getSavingsPlansCoveragePages: bindOperationPages(
-        getSavingsPlansCoverageOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getSavingsPlansUtilizationDetailsPages: bindOperationPages(
-        getSavingsPlansUtilizationDetailsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCommitmentPurchaseAnalysesPages: bindOperationPages(
-        listCommitmentPurchaseAnalysesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCostAllocationTagBackfillHistoryPages: bindOperationPages(
-        listCostAllocationTagBackfillHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCostAllocationTagsPages: bindOperationPages(
-        listCostAllocationTagsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCostCategoryDefinitionsPages: bindOperationPages(
-        listCostCategoryDefinitionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCostCategoryResourceAssociationsPages: bindOperationPages(
-        listCostCategoryResourceAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSavingsPlansPurchaseRecommendationGenerationPages: bindOperationPages(
-        listSavingsPlansPurchaseRecommendationGenerationOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeCostExplorerClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(costExplorerService);
+  const bindOperationPages = aws.bindOperationPages(costExplorerService);
+  const getAnomaliesOperationDefinition = getAnomaliesOperation();
+  const getAnomalyMonitorsOperationDefinition = getAnomalyMonitorsOperation();
+  const getAnomalySubscriptionsOperationDefinition =
+    getAnomalySubscriptionsOperation();
+  const getCostAndUsageComparisonsOperationDefinition =
+    getCostAndUsageComparisonsOperation();
+  const getCostComparisonDriversOperationDefinition =
+    getCostComparisonDriversOperation();
+  const getReservationPurchaseRecommendationOperationDefinition =
+    getReservationPurchaseRecommendationOperation();
+  const getRightsizingRecommendationOperationDefinition =
+    getRightsizingRecommendationOperation();
+  const getSavingsPlansCoverageOperationDefinition =
+    getSavingsPlansCoverageOperation();
+  const getSavingsPlansUtilizationDetailsOperationDefinition =
+    getSavingsPlansUtilizationDetailsOperation();
+  const listCommitmentPurchaseAnalysesOperationDefinition =
+    listCommitmentPurchaseAnalysesOperation();
+  const listCostAllocationTagBackfillHistoryOperationDefinition =
+    listCostAllocationTagBackfillHistoryOperation();
+  const listCostAllocationTagsOperationDefinition =
+    listCostAllocationTagsOperation();
+  const listCostCategoryDefinitionsOperationDefinition =
+    listCostCategoryDefinitionsOperation();
+  const listCostCategoryResourceAssociationsOperationDefinition =
+    listCostCategoryResourceAssociationsOperation();
+  const listSavingsPlansPurchaseRecommendationGenerationOperationDefinition =
+    listSavingsPlansPurchaseRecommendationGenerationOperation();
+  return {
+    /** Creates a new cost anomaly detection monitor with the requested type and monitor specification. */
+    createAnomalyMonitor: bindOperation(createAnomalyMonitorOperation()),
+    /** Adds an alert subscription to a cost anomaly detection monitor. You can use each subscription to define subscribers with email or SNS notifications. Email subscribers can set an absolute or percentage threshold and a time frequency for receiving notifications. */
+    createAnomalySubscription: bindOperation(
+      createAnomalySubscriptionOperation(),
+    ),
+    /** Creates a new cost category with the requested name and rules. */
+    createCostCategoryDefinition: bindOperation(
+      createCostCategoryDefinitionOperation(),
+    ),
+    /** Deletes a cost anomaly monitor. Success means AWS accepted the request. */
+    deleteAnomalyMonitor: bindOperation(deleteAnomalyMonitorOperation()),
+    /** Deletes a cost anomaly subscription. Success means AWS accepted the request. */
+    deleteAnomalySubscription: bindOperation(
+      deleteAnomalySubscriptionOperation(),
+    ),
+    /** Deletes a cost category. Expenses from this month going forward will no longer be categorized with this cost category. */
+    deleteCostCategoryDefinition: bindOperation(
+      deleteCostCategoryDefinitionOperation(),
+    ),
+    /** Returns the name, Amazon Resource Name (ARN), rules, definition, and effective dates of a cost category that's defined in the account. */
+    describeCostCategoryDefinition: bindOperation(
+      describeCostCategoryDefinitionOperation(),
+    ),
+    /** Retrieves all of the cost anomalies detected on your account during the time period that's specified by the DateInterval object. Anomalies are available for up to 90 days. This call returns one page. Use getAnomaliesPages to read subsequent pages. */
+    getAnomalies: bindOperation(getAnomaliesOperationDefinition),
+    /** Retrieves the cost anomaly monitor definitions for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs). This call returns one page. Use getAnomalyMonitorsPages to read subsequent pages. */
+    getAnomalyMonitors: bindOperation(getAnomalyMonitorsOperationDefinition),
+    /** Retrieves the cost anomaly subscription objects for your account. You can filter using a list of cost anomaly monitor Amazon Resource Names (ARNs). This call returns one page. Use getAnomalySubscriptionsPages to read subsequent pages. */
+    getAnomalySubscriptions: bindOperation(
+      getAnomalySubscriptionsOperationDefinition,
+    ),
+    /** Retrieves estimated usage records for hourly granularity or resource-level data at daily granularity. */
+    getApproximateUsageRecords: bindOperation(
+      getApproximateUsageRecordsOperation(),
+    ),
+    /** Retrieves a commitment purchase analysis result based on the AnalysisId. */
+    getCommitmentPurchaseAnalysis: bindOperation(
+      getCommitmentPurchaseAnalysisOperation(),
+    ),
+    /** Retrieves cost and usage metrics for your account. You can specify which cost and usage-related metric that you want the request to return. For example, you can specify BlendedCosts or UsageQuantity. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. */
+    getCostAndUsage: bindOperation(getCostAndUsageOperation()),
+    /** Retrieves cost and usage comparisons for your account between two periods within the last 13 months. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months. This call returns one page. Use getCostAndUsageComparisonsPages to read subsequent pages. */
+    getCostAndUsageComparisons: bindOperation(
+      getCostAndUsageComparisonsOperationDefinition,
+    ),
+    /** Retrieves cost and usage metrics with resources for your account. You can specify which cost and usage-related metric, such as BlendedCosts or UsageQuantity, that you want the request to return. You can also filter and group your data by various dimensions, such as SERVICE or AZ, in a specific time range. For a complete list of valid dimensions, see the GetDimensionValues operation. Management account in an organization in Organizations have access to all member accounts. */
+    getCostAndUsageWithResources: bindOperation(
+      getCostAndUsageWithResourcesOperation(),
+    ),
+    /** Retrieves an array of cost category names and values incurred cost. */
+    getCostCategories: bindOperation(getCostCategoriesOperation()),
+    /** Retrieves key factors driving cost changes between two time periods within the last 13 months, such as usage changes, discount changes, and commitment-based savings. If you have enabled multi-year data at monthly granularity, you can go back up to 38 months. This call returns one page. Use getCostComparisonDriversPages to read subsequent pages. */
+    getCostComparisonDrivers: bindOperation(
+      getCostComparisonDriversOperationDefinition,
+    ),
+    /** Retrieves a forecast for how much Amazon Web Services predicts that you will spend over the forecast time period that you select, based on your past costs. */
+    getCostForecast: bindOperation(getCostForecastOperation()),
+    /** Retrieves all available filter values for a specified filter over a period of time. You can search the dimension values for an arbitrary string. */
+    getDimensionValues: bindOperation(getDimensionValuesOperation()),
+    /** Retrieves the reservation coverage for your account, which you can use to see how much of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon OpenSearch Service usage a reservation covers. An organization's management account can see the coverage of the associated member accounts. The filter supports dimensions, tags, and cost categories, combined with one level of And or Not. For any time period, you can filter data about reservation usage by the following dimensions: */
+    getReservationCoverage: bindOperation(getReservationCoverageOperation()),
+    /** Gets recommendations for reservation purchases. These recommendations might help you to reduce your costs. Reservations provide a discounted hourly rate (up to 75%) compared to On-Demand pricing. This call returns one page. Use getReservationPurchaseRecommendationPages to read subsequent pages. */
+    getReservationPurchaseRecommendation: bindOperation(
+      getReservationPurchaseRecommendationOperationDefinition,
+    ),
+    /** Retrieves the reservation utilization for your account. Management account in an organization have access to member accounts. You can filter data by dimensions in a time period. You can use GetDimensionValues to determine the possible dimension values. Currently, you can group only by SUBSCRIPTION_ID. */
+    getReservationUtilization: bindOperation(
+      getReservationUtilizationOperation(),
+    ),
+    /** Creates recommendations that help you save cost by identifying idle and underutilized Amazon EC2 instances. This call returns one page. Use getRightsizingRecommendationPages to read subsequent pages. */
+    getRightsizingRecommendation: bindOperation(
+      getRightsizingRecommendationOperationDefinition,
+    ),
+    /** Retrieves the details for a Savings Plan recommendation. These details include the hourly data-points that construct the cost, coverage, and utilization charts. */
+    getSavingsPlanPurchaseRecommendationDetails: bindOperation(
+      getSavingsPlanPurchaseRecommendationDetailsOperation(),
+    ),
+    /** Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. The filter supports dimensions and cost categories, combined with one level of And or Not. For details, see Filter. For any time period, you can filter data for Savings Plans usage with the following dimensions: This call returns one page. Use getSavingsPlansCoveragePages to read subsequent pages. */
+    getSavingsPlansCoverage: bindOperation(
+      getSavingsPlansCoverageOperationDefinition,
+    ),
+    /** Retrieves the Savings Plans recommendations for your account. First use StartSavingsPlansPurchaseRecommendationGeneration to generate a new set of recommendations, and then use GetSavingsPlansPurchaseRecommendation to retrieve them. */
+    getSavingsPlansPurchaseRecommendation: bindOperation(
+      getSavingsPlansPurchaseRecommendationOperation(),
+    ),
+    /** Retrieves the Savings Plans utilization for your account across date ranges with daily or monthly granularity. Management account in an organization have access to member accounts. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values. */
+    getSavingsPlansUtilization: bindOperation(
+      getSavingsPlansUtilizationOperation(),
+    ),
+    /** Retrieves attribute data along with aggregate utilization and savings data for a given time period. This doesn't support granular or grouped data (daily/monthly) in response. You can't retrieve data by dates in a single response similar to GetSavingsPlanUtilization, but you have the option to make multiple calls to GetSavingsPlanUtilizationDetails by providing individual dates. You can use GetDimensionValues in SAVINGS_PLANS to determine the possible dimension values. This call returns one page. Use getSavingsPlansUtilizationDetailsPages to read subsequent pages. */
+    getSavingsPlansUtilizationDetails: bindOperation(
+      getSavingsPlansUtilizationDetailsOperationDefinition,
+    ),
+    /** Queries for available tag keys and tag values for a specified period. You can search the tag values for an arbitrary string. */
+    getTags: bindOperation(getTagsOperation()),
+    /** Retrieves a forecast for how much Amazon Web Services predicts that you will use over the forecast time period that you select, based on your past usage. */
+    getUsageForecast: bindOperation(getUsageForecastOperation()),
+    /** Lists the commitment purchase analyses for your account. This call returns one page. Use listCommitmentPurchaseAnalysesPages to read subsequent pages. */
+    listCommitmentPurchaseAnalyses: bindOperation(
+      listCommitmentPurchaseAnalysesOperationDefinition,
+    ),
+    /** Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request. This call returns one page. Use listCostAllocationTagBackfillHistoryPages to read subsequent pages. */
+    listCostAllocationTagBackfillHistory: bindOperation(
+      listCostAllocationTagBackfillHistoryOperationDefinition,
+    ),
+    /** Lists cost allocation tags. All inputs in the API are optional and serve as filters. By default, the operation returns all cost allocation tags. This call returns one page. Use listCostAllocationTagsPages to read subsequent pages. */
+    listCostAllocationTags: bindOperation(
+      listCostAllocationTagsOperationDefinition,
+    ),
+    /** Returns the name, Amazon Resource Name (ARN), NumberOfRules and effective dates of all cost categories defined in the account. You have the option to use EffectiveOn and SupportedResourceTypes to return a list of cost categories that were active on a specific date. If there is no EffectiveOn specified, you’ll see cost categories that are effective on the current date. If cost category is still effective, EffectiveEnd is omitted in the response. ListCostCategoryDefinitions supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryDefinitionsPages to read subsequent pages. */
+    listCostCategoryDefinitions: bindOperation(
+      listCostCategoryDefinitionsOperationDefinition,
+    ),
+    /** Returns resource associations of all cost categories defined in the account. You have the option to use CostCategoryArn to get the association for a specific cost category. For benefit level sharing, the resource ARN is arn:aws:billing:::benefitlevelsharing/// or arn:aws:billing:::benefitlevelsharing/credit/. For a Reserved Instance, is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the resource ARN is arn:aws:billing:::benefitgroupsharing//. ListCostCategoryResourceAssociations supports pagination. The request can have a MaxResults range up to 100. This call returns one page. Use listCostCategoryResourceAssociationsPages to read subsequent pages. */
+    listCostCategoryResourceAssociations: bindOperation(
+      listCostCategoryResourceAssociationsOperationDefinition,
+    ),
+    /** Retrieves a list of your historical recommendation generations within the past 30 days. This call returns one page. Use listSavingsPlansPurchaseRecommendationGenerationPages to read subsequent pages. */
+    listSavingsPlansPurchaseRecommendationGeneration: bindOperation(
+      listSavingsPlansPurchaseRecommendationGenerationOperationDefinition,
+    ),
+    /** Returns a list of resource tags associated with the resource specified by the Amazon Resource Name (ARN). */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Modifies the feedback property of a given cost anomaly. */
+    provideAnomalyFeedback: bindOperation(provideAnomalyFeedbackOperation()),
+    /** Specifies the parameters of a planned commitment purchase and starts the generation of the analysis. This enables you to estimate the cost, coverage, and utilization impact of your planned commitment purchases. */
+    startCommitmentPurchaseAnalysis: bindOperation(
+      startCommitmentPurchaseAnalysisOperation(),
+    ),
+    /** Backfills the activation status (either active or inactive) of all tag keys from BackfillFrom up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a BackfillLimitExceededException. */
+    startCostAllocationTagBackfill: bindOperation(
+      startCostAllocationTagBackfillOperation(),
+    ),
+    /** Requests a Savings Plans recommendation generation. This enables you to calculate a fresh set of Savings Plans recommendations that takes your latest usage data and current Savings Plans inventory into account. You can refresh Savings Plans recommendations up to three times daily for a consolidated billing family. */
+    startSavingsPlansPurchaseRecommendationGeneration: bindOperation(
+      startSavingsPlansPurchaseRecommendationGenerationOperation(),
+    ),
+    /** An API operation for adding one or more tags (key-value pairs) to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an existing cost anomaly monitor. The changes made are applied going forward, and doesn't change anomalies detected in the past. */
+    updateAnomalyMonitor: bindOperation(updateAnomalyMonitorOperation()),
+    /** Updates an existing cost anomaly subscription. Specify the fields that you want to update. Omitted fields are unchanged. */
+    updateAnomalySubscription: bindOperation(
+      updateAnomalySubscriptionOperation(),
+    ),
+    /** Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't change the tag status (for example, activating the active tag). If some tag keys in the request don't exist, the operation updates the other tag keys and returns an entry in Errors for each missing key. */
+    updateCostAllocationTagsStatus: bindOperation(
+      updateCostAllocationTagsStatusOperation(),
+    ),
+    /** Updates an existing cost category. Changes apply from EffectiveStart, or from the first day of the current month if you don't specify it. To apply changes to earlier months, set EffectiveStart to the first day of a month in the previous 12 months. */
+    updateCostCategoryDefinition: bindOperation(
+      updateCostCategoryDefinitionOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAnomaliesPages: bindOperationPages(getAnomaliesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAnomalyMonitorsPages: bindOperationPages(
+      getAnomalyMonitorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAnomalySubscriptionsPages: bindOperationPages(
+      getAnomalySubscriptionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCostAndUsageComparisonsPages: bindOperationPages(
+      getCostAndUsageComparisonsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCostComparisonDriversPages: bindOperationPages(
+      getCostComparisonDriversOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getReservationPurchaseRecommendationPages: bindOperationPages(
+      getReservationPurchaseRecommendationOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getRightsizingRecommendationPages: bindOperationPages(
+      getRightsizingRecommendationOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getSavingsPlansCoveragePages: bindOperationPages(
+      getSavingsPlansCoverageOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getSavingsPlansUtilizationDetailsPages: bindOperationPages(
+      getSavingsPlansUtilizationDetailsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCommitmentPurchaseAnalysesPages: bindOperationPages(
+      listCommitmentPurchaseAnalysesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCostAllocationTagBackfillHistoryPages: bindOperationPages(
+      listCostAllocationTagBackfillHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCostAllocationTagsPages: bindOperationPages(
+      listCostAllocationTagsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCostCategoryDefinitionsPages: bindOperationPages(
+      listCostCategoryDefinitionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCostCategoryResourceAssociationsPages: bindOperationPages(
+      listCostCategoryResourceAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSavingsPlansPurchaseRecommendationGenerationPages: bindOperationPages(
+      listSavingsPlansPurchaseRecommendationGenerationOperationDefinition,
+    ),
+  };
+});

@@ -3,208 +3,279 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AcceptAttachmentRequest as Schemas_AcceptAttachmentRequest,
-  AcceptAttachmentResponseContent as Schemas_AcceptAttachmentResponseContent,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateConnectPeerRequest as Schemas_AssociateConnectPeerRequest,
-  AssociateConnectPeerResponseContent as Schemas_AssociateConnectPeerResponseContent,
-  AssociateCustomerGatewayRequest as Schemas_AssociateCustomerGatewayRequest,
-  AssociateCustomerGatewayResponseContent as Schemas_AssociateCustomerGatewayResponseContent,
-  AssociateLinkRequest as Schemas_AssociateLinkRequest,
-  AssociateLinkResponseContent as Schemas_AssociateLinkResponseContent,
-  AssociateTransitGatewayConnectPeerRequest as Schemas_AssociateTransitGatewayConnectPeerRequest,
-  AssociateTransitGatewayConnectPeerResponseContent as Schemas_AssociateTransitGatewayConnectPeerResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CoreNetworkPolicyException as Schemas_CoreNetworkPolicyException,
-  CreateConnectAttachmentRequest as Schemas_CreateConnectAttachmentRequest,
-  CreateConnectAttachmentResponseContent as Schemas_CreateConnectAttachmentResponseContent,
-  CreateConnectionRequest as Schemas_CreateConnectionRequest,
-  CreateConnectionResponseContent as Schemas_CreateConnectionResponseContent,
-  CreateConnectPeerRequest as Schemas_CreateConnectPeerRequest,
-  CreateConnectPeerResponseContent as Schemas_CreateConnectPeerResponseContent,
-  CreateCoreNetworkPrefixListAssociationRequest as Schemas_CreateCoreNetworkPrefixListAssociationRequest,
-  CreateCoreNetworkPrefixListAssociationResponseContent as Schemas_CreateCoreNetworkPrefixListAssociationResponseContent,
-  CreateCoreNetworkRequest as Schemas_CreateCoreNetworkRequest,
-  CreateCoreNetworkResponseContent as Schemas_CreateCoreNetworkResponseContent,
-  CreateDeviceRequest as Schemas_CreateDeviceRequest,
-  CreateDeviceResponseContent as Schemas_CreateDeviceResponseContent,
-  CreateDirectConnectGatewayAttachmentRequest as Schemas_CreateDirectConnectGatewayAttachmentRequest,
-  CreateDirectConnectGatewayAttachmentResponseContent as Schemas_CreateDirectConnectGatewayAttachmentResponseContent,
-  CreateGlobalNetworkRequest as Schemas_CreateGlobalNetworkRequest,
-  CreateGlobalNetworkResponseContent as Schemas_CreateGlobalNetworkResponseContent,
-  CreateLinkRequest as Schemas_CreateLinkRequest,
-  CreateLinkResponseContent as Schemas_CreateLinkResponseContent,
-  CreateSiteRequest as Schemas_CreateSiteRequest,
-  CreateSiteResponseContent as Schemas_CreateSiteResponseContent,
-  CreateSiteToSiteVpnAttachmentRequest as Schemas_CreateSiteToSiteVpnAttachmentRequest,
-  CreateSiteToSiteVpnAttachmentResponseContent as Schemas_CreateSiteToSiteVpnAttachmentResponseContent,
-  CreateTransitGatewayPeeringRequest as Schemas_CreateTransitGatewayPeeringRequest,
-  CreateTransitGatewayPeeringResponseContent as Schemas_CreateTransitGatewayPeeringResponseContent,
-  CreateTransitGatewayRouteTableAttachmentRequest as Schemas_CreateTransitGatewayRouteTableAttachmentRequest,
-  CreateTransitGatewayRouteTableAttachmentResponseContent as Schemas_CreateTransitGatewayRouteTableAttachmentResponseContent,
-  CreateVpcAttachmentRequest as Schemas_CreateVpcAttachmentRequest,
-  CreateVpcAttachmentResponseContent as Schemas_CreateVpcAttachmentResponseContent,
-  DeleteAttachmentRequest as Schemas_DeleteAttachmentRequest,
-  DeleteAttachmentResponseContent as Schemas_DeleteAttachmentResponseContent,
-  DeleteConnectionRequest as Schemas_DeleteConnectionRequest,
-  DeleteConnectionResponseContent as Schemas_DeleteConnectionResponseContent,
-  DeleteConnectPeerRequest as Schemas_DeleteConnectPeerRequest,
-  DeleteConnectPeerResponseContent as Schemas_DeleteConnectPeerResponseContent,
-  DeleteCoreNetworkPolicyVersionRequest as Schemas_DeleteCoreNetworkPolicyVersionRequest,
-  DeleteCoreNetworkPolicyVersionResponseContent as Schemas_DeleteCoreNetworkPolicyVersionResponseContent,
-  DeleteCoreNetworkPrefixListAssociationRequest as Schemas_DeleteCoreNetworkPrefixListAssociationRequest,
-  DeleteCoreNetworkPrefixListAssociationResponseContent as Schemas_DeleteCoreNetworkPrefixListAssociationResponseContent,
-  DeleteCoreNetworkRequest as Schemas_DeleteCoreNetworkRequest,
-  DeleteCoreNetworkResponseContent as Schemas_DeleteCoreNetworkResponseContent,
-  DeleteDeviceRequest as Schemas_DeleteDeviceRequest,
-  DeleteDeviceResponseContent as Schemas_DeleteDeviceResponseContent,
-  DeleteGlobalNetworkRequest as Schemas_DeleteGlobalNetworkRequest,
-  DeleteGlobalNetworkResponseContent as Schemas_DeleteGlobalNetworkResponseContent,
-  DeleteLinkRequest as Schemas_DeleteLinkRequest,
-  DeleteLinkResponseContent as Schemas_DeleteLinkResponseContent,
-  DeletePeeringRequest as Schemas_DeletePeeringRequest,
-  DeletePeeringResponseContent as Schemas_DeletePeeringResponseContent,
-  DeleteResourcePolicyRequest as Schemas_DeleteResourcePolicyRequest,
-  DeleteSiteRequest as Schemas_DeleteSiteRequest,
-  DeleteSiteResponseContent as Schemas_DeleteSiteResponseContent,
-  DeregisterTransitGatewayRequest as Schemas_DeregisterTransitGatewayRequest,
-  DeregisterTransitGatewayResponseContent as Schemas_DeregisterTransitGatewayResponseContent,
-  DescribeGlobalNetworksRequest as Schemas_DescribeGlobalNetworksRequest,
-  DescribeGlobalNetworksResponseContent as Schemas_DescribeGlobalNetworksResponseContent,
-  DisassociateConnectPeerRequest as Schemas_DisassociateConnectPeerRequest,
-  DisassociateConnectPeerResponseContent as Schemas_DisassociateConnectPeerResponseContent,
-  DisassociateCustomerGatewayRequest as Schemas_DisassociateCustomerGatewayRequest,
-  DisassociateCustomerGatewayResponseContent as Schemas_DisassociateCustomerGatewayResponseContent,
-  DisassociateLinkRequest as Schemas_DisassociateLinkRequest,
-  DisassociateLinkResponseContent as Schemas_DisassociateLinkResponseContent,
-  DisassociateTransitGatewayConnectPeerRequest as Schemas_DisassociateTransitGatewayConnectPeerRequest,
-  DisassociateTransitGatewayConnectPeerResponseContent as Schemas_DisassociateTransitGatewayConnectPeerResponseContent,
-  ExecuteCoreNetworkChangeSetRequest as Schemas_ExecuteCoreNetworkChangeSetRequest,
-  GetConnectAttachmentRequest as Schemas_GetConnectAttachmentRequest,
-  GetConnectAttachmentResponseContent as Schemas_GetConnectAttachmentResponseContent,
-  GetConnectionsRequest as Schemas_GetConnectionsRequest,
-  GetConnectionsResponseContent as Schemas_GetConnectionsResponseContent,
-  GetConnectPeerAssociationsRequest as Schemas_GetConnectPeerAssociationsRequest,
-  GetConnectPeerAssociationsResponseContent as Schemas_GetConnectPeerAssociationsResponseContent,
-  GetConnectPeerRequest as Schemas_GetConnectPeerRequest,
-  GetConnectPeerResponseContent as Schemas_GetConnectPeerResponseContent,
-  GetCoreNetworkChangeEventsRequest as Schemas_GetCoreNetworkChangeEventsRequest,
-  GetCoreNetworkChangeEventsResponseContent as Schemas_GetCoreNetworkChangeEventsResponseContent,
-  GetCoreNetworkChangeSetRequest as Schemas_GetCoreNetworkChangeSetRequest,
-  GetCoreNetworkChangeSetResponseContent as Schemas_GetCoreNetworkChangeSetResponseContent,
-  GetCoreNetworkPolicyRequest as Schemas_GetCoreNetworkPolicyRequest,
-  GetCoreNetworkPolicyResponseContent as Schemas_GetCoreNetworkPolicyResponseContent,
-  GetCoreNetworkRequest as Schemas_GetCoreNetworkRequest,
-  GetCoreNetworkResponseContent as Schemas_GetCoreNetworkResponseContent,
-  GetCustomerGatewayAssociationsRequest as Schemas_GetCustomerGatewayAssociationsRequest,
-  GetCustomerGatewayAssociationsResponseContent as Schemas_GetCustomerGatewayAssociationsResponseContent,
-  GetDevicesRequest as Schemas_GetDevicesRequest,
-  GetDevicesResponseContent as Schemas_GetDevicesResponseContent,
-  GetDirectConnectGatewayAttachmentRequest as Schemas_GetDirectConnectGatewayAttachmentRequest,
-  GetDirectConnectGatewayAttachmentResponseContent as Schemas_GetDirectConnectGatewayAttachmentResponseContent,
-  GetLinkAssociationsRequest as Schemas_GetLinkAssociationsRequest,
-  GetLinkAssociationsResponseContent as Schemas_GetLinkAssociationsResponseContent,
-  GetLinksRequest as Schemas_GetLinksRequest,
-  GetLinksResponseContent as Schemas_GetLinksResponseContent,
-  GetNetworkResourceCountsRequest as Schemas_GetNetworkResourceCountsRequest,
-  GetNetworkResourceCountsResponseContent as Schemas_GetNetworkResourceCountsResponseContent,
-  GetNetworkResourceRelationshipsRequest as Schemas_GetNetworkResourceRelationshipsRequest,
-  GetNetworkResourceRelationshipsResponseContent as Schemas_GetNetworkResourceRelationshipsResponseContent,
-  GetNetworkResourcesRequest as Schemas_GetNetworkResourcesRequest,
-  GetNetworkResourcesResponseContent as Schemas_GetNetworkResourcesResponseContent,
-  GetNetworkRoutesRequest as Schemas_GetNetworkRoutesRequest,
-  GetNetworkRoutesResponseContent as Schemas_GetNetworkRoutesResponseContent,
-  GetNetworkTelemetryRequest as Schemas_GetNetworkTelemetryRequest,
-  GetNetworkTelemetryResponseContent as Schemas_GetNetworkTelemetryResponseContent,
-  GetResourcePolicyRequest as Schemas_GetResourcePolicyRequest,
-  GetResourcePolicyResponseContent as Schemas_GetResourcePolicyResponseContent,
-  GetRouteAnalysisRequest as Schemas_GetRouteAnalysisRequest,
-  GetRouteAnalysisResponseContent as Schemas_GetRouteAnalysisResponseContent,
-  GetSitesRequest as Schemas_GetSitesRequest,
-  GetSitesResponseContent as Schemas_GetSitesResponseContent,
-  GetSiteToSiteVpnAttachmentRequest as Schemas_GetSiteToSiteVpnAttachmentRequest,
-  GetSiteToSiteVpnAttachmentResponseContent as Schemas_GetSiteToSiteVpnAttachmentResponseContent,
-  GetTransitGatewayConnectPeerAssociationsRequest as Schemas_GetTransitGatewayConnectPeerAssociationsRequest,
-  GetTransitGatewayConnectPeerAssociationsResponseContent as Schemas_GetTransitGatewayConnectPeerAssociationsResponseContent,
-  GetTransitGatewayPeeringRequest as Schemas_GetTransitGatewayPeeringRequest,
-  GetTransitGatewayPeeringResponseContent as Schemas_GetTransitGatewayPeeringResponseContent,
-  GetTransitGatewayRegistrationsRequest as Schemas_GetTransitGatewayRegistrationsRequest,
-  GetTransitGatewayRegistrationsResponseContent as Schemas_GetTransitGatewayRegistrationsResponseContent,
-  GetTransitGatewayRouteTableAttachmentRequest as Schemas_GetTransitGatewayRouteTableAttachmentRequest,
-  GetTransitGatewayRouteTableAttachmentResponseContent as Schemas_GetTransitGatewayRouteTableAttachmentResponseContent,
-  GetVpcAttachmentRequest as Schemas_GetVpcAttachmentRequest,
-  GetVpcAttachmentResponseContent as Schemas_GetVpcAttachmentResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAttachmentNatConfigurationsRequest as Schemas_ListAttachmentNatConfigurationsRequest,
-  ListAttachmentNatConfigurationsResponseContent as Schemas_ListAttachmentNatConfigurationsResponseContent,
-  ListAttachmentRoutingPolicyAssociationsRequest as Schemas_ListAttachmentRoutingPolicyAssociationsRequest,
-  ListAttachmentRoutingPolicyAssociationsResponseContent as Schemas_ListAttachmentRoutingPolicyAssociationsResponseContent,
-  ListAttachmentsRequest as Schemas_ListAttachmentsRequest,
-  ListAttachmentsResponseContent as Schemas_ListAttachmentsResponseContent,
-  ListConnectPeersRequest as Schemas_ListConnectPeersRequest,
-  ListConnectPeersResponseContent as Schemas_ListConnectPeersResponseContent,
-  ListCoreNetworkPolicyVersionsRequest as Schemas_ListCoreNetworkPolicyVersionsRequest,
-  ListCoreNetworkPolicyVersionsResponseContent as Schemas_ListCoreNetworkPolicyVersionsResponseContent,
-  ListCoreNetworkPrefixListAssociationsRequest as Schemas_ListCoreNetworkPrefixListAssociationsRequest,
-  ListCoreNetworkPrefixListAssociationsResponseContent as Schemas_ListCoreNetworkPrefixListAssociationsResponseContent,
-  ListCoreNetworkRoutingInformationRequest as Schemas_ListCoreNetworkRoutingInformationRequest,
-  ListCoreNetworkRoutingInformationResponseContent as Schemas_ListCoreNetworkRoutingInformationResponseContent,
-  ListCoreNetworksRequest as Schemas_ListCoreNetworksRequest,
-  ListCoreNetworksResponseContent as Schemas_ListCoreNetworksResponseContent,
-  ListOrganizationServiceAccessStatusRequest as Schemas_ListOrganizationServiceAccessStatusRequest,
-  ListOrganizationServiceAccessStatusResponseContent as Schemas_ListOrganizationServiceAccessStatusResponseContent,
-  ListPeeringsRequest as Schemas_ListPeeringsRequest,
-  ListPeeringsResponseContent as Schemas_ListPeeringsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutAttachmentRoutingPolicyLabelRequest as Schemas_PutAttachmentRoutingPolicyLabelRequest,
-  PutAttachmentRoutingPolicyLabelResponseContent as Schemas_PutAttachmentRoutingPolicyLabelResponseContent,
-  PutCoreNetworkPolicyRequest as Schemas_PutCoreNetworkPolicyRequest,
-  PutCoreNetworkPolicyResponseContent as Schemas_PutCoreNetworkPolicyResponseContent,
-  PutResourcePolicyRequest as Schemas_PutResourcePolicyRequest,
-  RegisterTransitGatewayRequest as Schemas_RegisterTransitGatewayRequest,
-  RegisterTransitGatewayResponseContent as Schemas_RegisterTransitGatewayResponseContent,
-  RejectAttachmentRequest as Schemas_RejectAttachmentRequest,
-  RejectAttachmentResponseContent as Schemas_RejectAttachmentResponseContent,
-  RemoveAttachmentRoutingPolicyLabelRequest as Schemas_RemoveAttachmentRoutingPolicyLabelRequest,
-  RemoveAttachmentRoutingPolicyLabelResponseContent as Schemas_RemoveAttachmentRoutingPolicyLabelResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestoreCoreNetworkPolicyVersionRequest as Schemas_RestoreCoreNetworkPolicyVersionRequest,
-  RestoreCoreNetworkPolicyVersionResponseContent as Schemas_RestoreCoreNetworkPolicyVersionResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartOrganizationServiceAccessUpdateRequest as Schemas_StartOrganizationServiceAccessUpdateRequest,
-  StartOrganizationServiceAccessUpdateResponseContent as Schemas_StartOrganizationServiceAccessUpdateResponseContent,
-  StartRouteAnalysisRequest as Schemas_StartRouteAnalysisRequest,
-  StartRouteAnalysisResponseContent as Schemas_StartRouteAnalysisResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAttachmentNatConfigurationRequest as Schemas_UpdateAttachmentNatConfigurationRequest,
-  UpdateAttachmentNatConfigurationResponseContent as Schemas_UpdateAttachmentNatConfigurationResponseContent,
-  UpdateConnectionRequest as Schemas_UpdateConnectionRequest,
-  UpdateConnectionResponseContent as Schemas_UpdateConnectionResponseContent,
-  UpdateCoreNetworkRequest as Schemas_UpdateCoreNetworkRequest,
-  UpdateCoreNetworkResponseContent as Schemas_UpdateCoreNetworkResponseContent,
-  UpdateDeviceRequest as Schemas_UpdateDeviceRequest,
-  UpdateDeviceResponseContent as Schemas_UpdateDeviceResponseContent,
-  UpdateDirectConnectGatewayAttachmentRequest as Schemas_UpdateDirectConnectGatewayAttachmentRequest,
-  UpdateDirectConnectGatewayAttachmentResponseContent as Schemas_UpdateDirectConnectGatewayAttachmentResponseContent,
-  UpdateGlobalNetworkRequest as Schemas_UpdateGlobalNetworkRequest,
-  UpdateGlobalNetworkResponseContent as Schemas_UpdateGlobalNetworkResponseContent,
-  UpdateLinkRequest as Schemas_UpdateLinkRequest,
-  UpdateLinkResponseContent as Schemas_UpdateLinkResponseContent,
-  UpdateNetworkResourceMetadataRequest as Schemas_UpdateNetworkResourceMetadataRequest,
-  UpdateNetworkResourceMetadataResponseContent as Schemas_UpdateNetworkResourceMetadataResponseContent,
-  UpdateSiteRequest as Schemas_UpdateSiteRequest,
-  UpdateSiteResponseContent as Schemas_UpdateSiteResponseContent,
-  UpdateVpcAttachmentRequest as Schemas_UpdateVpcAttachmentRequest,
-  UpdateVpcAttachmentResponseContent as Schemas_UpdateVpcAttachmentResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AcceptAttachmentRequest,
+  AcceptAttachmentResponseContent,
+  AccessDeniedException,
+  AssociateConnectPeerRequest,
+  AssociateConnectPeerResponseContent,
+  AssociateContextStoreRequest,
+  AssociateContextStoreResponseContent,
+  AssociateCustomerGatewayRequest,
+  AssociateCustomerGatewayResponseContent,
+  AssociateLinkRequest,
+  AssociateLinkResponseContent,
+  AssociateNetworkScopePrincipalRequest,
+  AssociateNetworkScopePrincipalResponseContent,
+  AssociateTransitGatewayConnectPeerRequest,
+  AssociateTransitGatewayConnectPeerResponseContent,
+  ConflictException,
+  CoreNetworkPolicyException,
+  CreateConnectAttachmentRequest,
+  CreateConnectAttachmentResponseContent,
+  CreateConnectionRequest,
+  CreateConnectionResponseContent,
+  CreateConnectPeerRequest,
+  CreateConnectPeerResponseContent,
+  CreateContextStoreRequest,
+  CreateContextStoreResponseContent,
+  CreateCoreNetworkPrefixListAssociationRequest,
+  CreateCoreNetworkPrefixListAssociationResponseContent,
+  CreateCoreNetworkRequest,
+  CreateCoreNetworkResponseContent,
+  CreateDeviceRequest,
+  CreateDeviceResponseContent,
+  CreateDirectConnectGatewayAttachmentRequest,
+  CreateDirectConnectGatewayAttachmentResponseContent,
+  CreateGlobalNetworkRequest,
+  CreateGlobalNetworkResponseContent,
+  CreateLinkRequest,
+  CreateLinkResponseContent,
+  CreateNetworkScopeRequest,
+  CreateNetworkScopeResponseContent,
+  CreateSiteRequest,
+  CreateSiteResponseContent,
+  CreateSiteToSiteVpnAttachmentRequest,
+  CreateSiteToSiteVpnAttachmentResponseContent,
+  CreateSseConnectAttachmentRequest,
+  CreateSseConnectAttachmentResponseContent,
+  CreateSseConnectRequest,
+  CreateSseConnectResponseContent,
+  CreateSseConnectTransitGatewayAttachmentRequest,
+  CreateSseConnectTransitGatewayAttachmentResponseContent,
+  CreateTransitGatewayPeeringRequest,
+  CreateTransitGatewayPeeringResponseContent,
+  CreateTransitGatewayRouteTableAttachmentRequest,
+  CreateTransitGatewayRouteTableAttachmentResponseContent,
+  CreateVpcAttachmentRequest,
+  CreateVpcAttachmentResponseContent,
+  DeleteAttachmentRequest,
+  DeleteAttachmentResponseContent,
+  DeleteConnectionRequest,
+  DeleteConnectionResponseContent,
+  DeleteConnectPeerRequest,
+  DeleteConnectPeerResponseContent,
+  DeleteContextStoreRequest,
+  DeleteContextStoreResponseContent,
+  DeleteCoreNetworkPolicyVersionRequest,
+  DeleteCoreNetworkPolicyVersionResponseContent,
+  DeleteCoreNetworkPrefixListAssociationRequest,
+  DeleteCoreNetworkPrefixListAssociationResponseContent,
+  DeleteCoreNetworkRequest,
+  DeleteCoreNetworkResponseContent,
+  DeleteDeviceRequest,
+  DeleteDeviceResponseContent,
+  DeleteGlobalNetworkRequest,
+  DeleteGlobalNetworkResponseContent,
+  DeleteLinkRequest,
+  DeleteLinkResponseContent,
+  DeleteNetworkScopeRequest,
+  DeleteNetworkScopeResponseContent,
+  DeletePeeringRequest,
+  DeletePeeringResponseContent,
+  DeleteResourcePolicyRequest,
+  DeleteSiteRequest,
+  DeleteSiteResponseContent,
+  DeleteSseConnectRequest,
+  DeleteSseConnectResponseContent,
+  DeleteSseConnectTransitGatewayAttachmentRequest,
+  DeleteSseConnectTransitGatewayAttachmentResponseContent,
+  DeregisterTransitGatewayRequest,
+  DeregisterTransitGatewayResponseContent,
+  DescribeGlobalNetworksRequest,
+  DescribeGlobalNetworksResponseContent,
+  DisassociateConnectPeerRequest,
+  DisassociateConnectPeerResponseContent,
+  DisassociateContextStoreRequest,
+  DisassociateContextStoreResponseContent,
+  DisassociateCustomerGatewayRequest,
+  DisassociateCustomerGatewayResponseContent,
+  DisassociateLinkRequest,
+  DisassociateLinkResponseContent,
+  DisassociateNetworkScopePrincipalRequest,
+  DisassociateNetworkScopePrincipalResponseContent,
+  DisassociateTransitGatewayConnectPeerRequest,
+  DisassociateTransitGatewayConnectPeerResponseContent,
+  DryRunOperation,
+  ExecuteCoreNetworkChangeSetRequest,
+  GetConnectAttachmentRequest,
+  GetConnectAttachmentResponseContent,
+  GetConnectionsRequest,
+  GetConnectionsResponseContent,
+  GetConnectPeerAssociationsRequest,
+  GetConnectPeerAssociationsResponseContent,
+  GetConnectPeerRequest,
+  GetConnectPeerResponseContent,
+  GetContextStoreAssociationRequest,
+  GetContextStoreAssociationResponseContent,
+  GetContextStoreRequest,
+  GetContextStoreResponseContent,
+  GetContextVersionRequest,
+  GetContextVersionResponseContent,
+  GetCoreNetworkChangeEventsRequest,
+  GetCoreNetworkChangeEventsResponseContent,
+  GetCoreNetworkChangeSetRequest,
+  GetCoreNetworkChangeSetResponseContent,
+  GetCoreNetworkPolicyRequest,
+  GetCoreNetworkPolicyResponseContent,
+  GetCoreNetworkRequest,
+  GetCoreNetworkResponseContent,
+  GetCustomerGatewayAssociationsRequest,
+  GetCustomerGatewayAssociationsResponseContent,
+  GetDevicesRequest,
+  GetDevicesResponseContent,
+  GetDirectConnectGatewayAttachmentRequest,
+  GetDirectConnectGatewayAttachmentResponseContent,
+  GetLinkAssociationsRequest,
+  GetLinkAssociationsResponseContent,
+  GetLinksRequest,
+  GetLinksResponseContent,
+  GetNetworkResourceCountsRequest,
+  GetNetworkResourceCountsResponseContent,
+  GetNetworkResourceRelationshipsRequest,
+  GetNetworkResourceRelationshipsResponseContent,
+  GetNetworkResourcesRequest,
+  GetNetworkResourcesResponseContent,
+  GetNetworkRoutesRequest,
+  GetNetworkRoutesResponseContent,
+  GetNetworkScopeRequest,
+  GetNetworkScopeResponseContent,
+  GetNetworkTelemetryRequest,
+  GetNetworkTelemetryResponseContent,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponseContent,
+  GetRouteAnalysisRequest,
+  GetRouteAnalysisResponseContent,
+  GetSitesRequest,
+  GetSitesResponseContent,
+  GetSiteToSiteVpnAttachmentRequest,
+  GetSiteToSiteVpnAttachmentResponseContent,
+  GetSseConnectAttachmentRequest,
+  GetSseConnectAttachmentResponseContent,
+  GetSseConnectRequest,
+  GetSseConnectResponseContent,
+  GetSseConnectRoutesRequest,
+  GetSseConnectRoutesResponseContent,
+  GetSseConnectTransitGatewayAttachmentRequest,
+  GetSseConnectTransitGatewayAttachmentResponseContent,
+  GetTransitGatewayConnectPeerAssociationsRequest,
+  GetTransitGatewayConnectPeerAssociationsResponseContent,
+  GetTransitGatewayPeeringRequest,
+  GetTransitGatewayPeeringResponseContent,
+  GetTransitGatewayRegistrationsRequest,
+  GetTransitGatewayRegistrationsResponseContent,
+  GetTransitGatewayRouteTableAttachmentRequest,
+  GetTransitGatewayRouteTableAttachmentResponseContent,
+  GetVpcAttachmentRequest,
+  GetVpcAttachmentResponseContent,
+  InternalServerException,
+  ListAttachmentNatConfigurationsRequest,
+  ListAttachmentNatConfigurationsResponseContent,
+  ListAttachmentRoutingPolicyAssociationsRequest,
+  ListAttachmentRoutingPolicyAssociationsResponseContent,
+  ListAttachmentsRequest,
+  ListAttachmentsResponseContent,
+  ListConnectPeersRequest,
+  ListConnectPeersResponseContent,
+  ListContextChangesRequest,
+  ListContextChangesResponseContent,
+  ListContextStoreAssociationsRequest,
+  ListContextStoreAssociationsResponseContent,
+  ListContextStoresRequest,
+  ListContextStoresResponseContent,
+  ListContextsRequest,
+  ListContextsResponseContent,
+  ListCoreNetworkDryRunRoutesRequest,
+  ListCoreNetworkDryRunRoutesResponseContent,
+  ListCoreNetworkPolicyVersionsRequest,
+  ListCoreNetworkPolicyVersionsResponseContent,
+  ListCoreNetworkPrefixListAssociationsRequest,
+  ListCoreNetworkPrefixListAssociationsResponseContent,
+  ListCoreNetworkRoutingInformationRequest,
+  ListCoreNetworkRoutingInformationResponseContent,
+  ListCoreNetworksRequest,
+  ListCoreNetworksResponseContent,
+  ListNetworkScopePrincipalsRequest,
+  ListNetworkScopePrincipalsResponseContent,
+  ListNetworkScopesRequest,
+  ListNetworkScopesResponseContent,
+  ListOrganizationServiceAccessStatusRequest,
+  ListOrganizationServiceAccessStatusResponseContent,
+  ListPeeringsRequest,
+  ListPeeringsResponseContent,
+  ListSSERegionsRequest,
+  ListSSERegionsResponseContent,
+  ListSseConnectsRequest,
+  ListSseConnectsResponseContent,
+  ListSseConnectTransitGatewayAttachmentsRequest,
+  ListSseConnectTransitGatewayAttachmentsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutAttachmentRoutingPolicyLabelRequest,
+  PutAttachmentRoutingPolicyLabelResponseContent,
+  PutCoreNetworkPolicyRequest,
+  PutCoreNetworkPolicyResponseContent,
+  PutResourcePolicyRequest,
+  RegisterTransitGatewayRequest,
+  RegisterTransitGatewayResponseContent,
+  RejectAttachmentRequest,
+  RejectAttachmentResponseContent,
+  RemoveAttachmentRoutingPolicyLabelRequest,
+  RemoveAttachmentRoutingPolicyLabelResponseContent,
+  ResourceNotFoundException,
+  RestoreCoreNetworkPolicyVersionRequest,
+  RestoreCoreNetworkPolicyVersionResponseContent,
+  ServiceQuotaExceededException,
+  StartCoreNetworkPolicyDryRunRequest,
+  StartCoreNetworkPolicyDryRunResponseContent,
+  StartOrganizationServiceAccessUpdateRequest,
+  StartOrganizationServiceAccessUpdateResponseContent,
+  StartRouteAnalysisRequest,
+  StartRouteAnalysisResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateAttachmentNatConfigurationRequest,
+  UpdateAttachmentNatConfigurationResponseContent,
+  UpdateConnectionRequest,
+  UpdateConnectionResponseContent,
+  UpdateContextStoreRequest,
+  UpdateContextStoreResponseContent,
+  UpdateCoreNetworkRequest,
+  UpdateCoreNetworkResponseContent,
+  UpdateDeviceRequest,
+  UpdateDeviceResponseContent,
+  UpdateDirectConnectGatewayAttachmentRequest,
+  UpdateDirectConnectGatewayAttachmentResponseContent,
+  UpdateGlobalNetworkRequest,
+  UpdateGlobalNetworkResponseContent,
+  UpdateLinkRequest,
+  UpdateLinkResponseContent,
+  UpdateNetworkResourceMetadataRequest,
+  UpdateNetworkResourceMetadataResponseContent,
+  UpdateNetworkScopeRequest,
+  UpdateNetworkScopeResponseContent,
+  UpdateSiteRequest,
+  UpdateSiteResponseContent,
+  UpdateSseConnectRequest,
+  UpdateSseConnectResponseContent,
+  UpdateVpcAttachmentRequest,
+  UpdateVpcAttachmentResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const networkManagerService: AwsServiceDefinition = {
@@ -212,302 +283,570 @@ export const networkManagerService: AwsServiceDefinition = {
   version: "2019-07-05",
   protocol: "restJson1",
   signingName: "networkmanager",
-  routes: {
-    standard: [
-      {
-        locations: ["aws"],
-        url: "https://networkmanager.us-west-2.amazonaws.com",
-        signingRegion: "us-west-2",
-      },
-      {
-        locations: ["us-west-2", "us-gov-west-1"],
-        url: "https://networkmanager.{region}.amazonaws.com",
-      },
-      {
-        locations: ["aws-us-gov"],
-        url: "https://networkmanager.us-gov-west-1.amazonaws.com",
-        signingRegion: "us-gov-west-1",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://networkmanager.cn-northwest-1.amazonaws.com.cn",
-        signingRegion: "cn-northwest-1",
-      },
-      {
-        locations: ["cn-northwest-1"],
-        url: "https://networkmanager.{region}.amazonaws.com.cn",
-      },
-      {
-        locations: ["us-iso-east-1"],
-        url: "https://networkmanager.{region}.c2s.ic.gov",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://networkmanager.us-iso-east-1.c2s.ic.gov",
-        signingRegion: "us-iso-east-1",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://networkmanager.{region}.sc2s.sgov.gov",
-      },
-      {
-        locations: ["aws-iso-b-global"],
-        url: "https://networkmanager.us-isob-east-1.sc2s.sgov.gov",
-        signingRegion: "us-isob-east-1",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://networkmanager.us-isof-south-1.csp.hci.ic.gov",
-        signingRegion: "us-isof-south-1",
-      },
-      {
-        locations: ["us-isof-south-1"],
-        url: "https://networkmanager.{region}.csp.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://networkmanager.{region}.amazonaws.eu",
-      },
-    ],
-    fips: [
-      {
-        locations: ["aws"],
-        url: "https://networkmanager-fips.us-west-2.amazonaws.com",
-        signingRegion: "us-west-2",
-      },
-      {
-        locations: ["us-west-2"],
-        url: "https://networkmanager-fips.{region}.amazonaws.com",
-      },
-      {
-        locations: ["us-gov-west-1"],
-        url: "https://networkmanager.{region}.amazonaws.com",
-      },
-      {
-        locations: ["aws-us-gov"],
-        url: "https://networkmanager.us-gov-west-1.amazonaws.com",
-        signingRegion: "us-gov-west-1",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn",
-        signingRegion: "cn-northwest-1",
-      },
-      {
-        locations: ["cn-northwest-1"],
-        url: "https://networkmanager-fips.{region}.amazonaws.com.cn",
-      },
-      {
-        locations: ["us-iso-east-1"],
-        url: "https://networkmanager-fips.{region}.c2s.ic.gov",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://networkmanager-fips.us-iso-east-1.c2s.ic.gov",
-        signingRegion: "us-iso-east-1",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://networkmanager-fips.{region}.sc2s.sgov.gov",
-      },
-      {
-        locations: ["aws-iso-b-global"],
-        url: "https://networkmanager-fips.us-isob-east-1.sc2s.sgov.gov",
-        signingRegion: "us-isob-east-1",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://networkmanager-fips.us-isof-south-1.csp.hci.ic.gov",
-        signingRegion: "us-isof-south-1",
-      },
-      {
-        locations: ["us-isof-south-1"],
-        url: "https://networkmanager-fips.{region}.csp.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://networkmanager-fips.{region}.amazonaws.eu",
-      },
-    ],
-    dualStack: [
-      {
-        locations: ["aws"],
-        url: "https://networkmanager.us-west-2.api.aws",
-        signingRegion: "us-west-2",
-      },
-      {
-        locations: ["us-west-2", "us-gov-west-1"],
-        url: "https://networkmanager.{region}.api.aws",
-      },
-      {
-        locations: ["aws-us-gov"],
-        url: "https://networkmanager.us-gov-west-1.api.aws",
-        signingRegion: "us-gov-west-1",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn",
-        signingRegion: "cn-northwest-1",
-      },
-      {
-        locations: ["cn-northwest-1"],
-        url: "https://networkmanager.{region}.api.amazonwebservices.com.cn",
-      },
-      {
-        locations: ["us-iso-east-1"],
-        url: "https://networkmanager.{region}.api.aws.ic.gov",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://networkmanager.us-iso-east-1.api.aws.ic.gov",
-        signingRegion: "us-iso-east-1",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://networkmanager.{region}.api.aws.scloud",
-      },
-      {
-        locations: ["aws-iso-b-global"],
-        url: "https://networkmanager.us-isob-east-1.api.aws.scloud",
-        signingRegion: "us-isob-east-1",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://networkmanager.us-isof-south-1.api.aws.hci.ic.gov",
-        signingRegion: "us-isof-south-1",
-      },
-      {
-        locations: ["us-isof-south-1"],
-        url: "https://networkmanager.{region}.api.aws.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://networkmanager.{region}.api.amazonwebservices.eu",
-      },
-    ],
-    fipsDualStack: [
-      {
-        locations: ["aws"],
-        url: "https://networkmanager-fips.us-west-2.api.aws",
-        signingRegion: "us-west-2",
-      },
-      {
-        locations: ["us-west-2"],
-        url: "https://networkmanager-fips.{region}.api.aws",
-      },
-      {
-        locations: ["us-gov-west-1"],
-        url: "https://networkmanager.{region}.api.aws",
-      },
-      {
-        locations: ["aws-us-gov"],
-        url: "https://networkmanager.us-gov-west-1.api.aws",
-        signingRegion: "us-gov-west-1",
-      },
-      {
-        locations: ["aws-cn"],
-        url: "https://networkmanager-fips.cn-northwest-1.api.amazonwebservices.com.cn",
-        signingRegion: "cn-northwest-1",
-      },
-      {
-        locations: ["cn-northwest-1"],
-        url: "https://networkmanager-fips.{region}.api.amazonwebservices.com.cn",
-      },
-      {
-        locations: ["us-iso-east-1"],
-        url: "https://networkmanager-fips.{region}.api.aws.ic.gov",
-      },
-      {
-        locations: ["aws-iso"],
-        url: "https://networkmanager-fips.us-iso-east-1.api.aws.ic.gov",
-        signingRegion: "us-iso-east-1",
-      },
-      {
-        locations: ["aws-iso-b"],
-        url: "https://networkmanager-fips.{region}.api.aws.scloud",
-      },
-      {
-        locations: ["aws-iso-b-global"],
-        url: "https://networkmanager-fips.us-isob-east-1.api.aws.scloud",
-        signingRegion: "us-isob-east-1",
-      },
-      {
-        locations: ["aws-iso-f"],
-        url: "https://networkmanager-fips.us-isof-south-1.api.aws.hci.ic.gov",
-        signingRegion: "us-isof-south-1",
-      },
-      {
-        locations: ["us-isof-south-1"],
-        url: "https://networkmanager-fips.{region}.api.aws.hci.ic.gov",
-      },
-      {
-        locations: ["aws-eusc"],
-        url: "https://networkmanager-fips.{region}.api.amazonwebservices.eu",
-      },
-    ],
-    custom: [
-      {
-        locations: [
-          "aws",
-          "aws-us-gov",
-          "aws-cn",
-          "aws-iso",
-          "aws-iso-b",
-          "aws-iso-f",
-          "aws-eusc",
+  routes: [
+    {
+      operations: [
+        "AcceptAttachment",
+        "AssociateConnectPeer",
+        "AssociateContextStore",
+        "AssociateCustomerGateway",
+        "AssociateLink",
+        "AssociateTransitGatewayConnectPeer",
+        "CreateConnectAttachment",
+        "CreateConnection",
+        "CreateConnectPeer",
+        "CreateContextStore",
+        "CreateCoreNetwork",
+        "CreateCoreNetworkPrefixListAssociation",
+        "CreateDevice",
+        "CreateDirectConnectGatewayAttachment",
+        "CreateGlobalNetwork",
+        "CreateLink",
+        "CreateSite",
+        "CreateSiteToSiteVpnAttachment",
+        "CreateSseConnect",
+        "CreateSseConnectAttachment",
+        "CreateSseConnectTransitGatewayAttachment",
+        "CreateTransitGatewayPeering",
+        "CreateTransitGatewayRouteTableAttachment",
+        "CreateVpcAttachment",
+        "DeleteAttachment",
+        "DeleteConnection",
+        "DeleteConnectPeer",
+        "DeleteContextStore",
+        "DeleteCoreNetwork",
+        "DeleteCoreNetworkPolicyVersion",
+        "DeleteCoreNetworkPrefixListAssociation",
+        "DeleteDevice",
+        "DeleteGlobalNetwork",
+        "DeleteLink",
+        "DeletePeering",
+        "DeleteResourcePolicy",
+        "DeleteSite",
+        "DeleteSseConnect",
+        "DeleteSseConnectTransitGatewayAttachment",
+        "DeregisterTransitGateway",
+        "DescribeGlobalNetworks",
+        "DisassociateConnectPeer",
+        "DisassociateContextStore",
+        "DisassociateCustomerGateway",
+        "DisassociateLink",
+        "DisassociateTransitGatewayConnectPeer",
+        "ExecuteCoreNetworkChangeSet",
+        "GetConnectAttachment",
+        "GetConnections",
+        "GetConnectPeer",
+        "GetConnectPeerAssociations",
+        "GetContextStore",
+        "GetContextStoreAssociation",
+        "GetContextVersion",
+        "GetCoreNetwork",
+        "GetCoreNetworkChangeEvents",
+        "GetCoreNetworkChangeSet",
+        "GetCoreNetworkPolicy",
+        "GetCustomerGatewayAssociations",
+        "GetDevices",
+        "GetDirectConnectGatewayAttachment",
+        "GetLinkAssociations",
+        "GetLinks",
+        "GetNetworkResourceCounts",
+        "GetNetworkResourceRelationships",
+        "GetNetworkResources",
+        "GetNetworkRoutes",
+        "GetNetworkTelemetry",
+        "GetResourcePolicy",
+        "GetRouteAnalysis",
+        "GetSites",
+        "GetSiteToSiteVpnAttachment",
+        "GetSseConnect",
+        "GetSseConnectAttachment",
+        "GetSseConnectRoutes",
+        "GetSseConnectTransitGatewayAttachment",
+        "GetTransitGatewayConnectPeerAssociations",
+        "GetTransitGatewayPeering",
+        "GetTransitGatewayRegistrations",
+        "GetTransitGatewayRouteTableAttachment",
+        "GetVpcAttachment",
+        "ListAttachmentNatConfigurations",
+        "ListAttachmentRoutingPolicyAssociations",
+        "ListAttachments",
+        "ListConnectPeers",
+        "ListContextChanges",
+        "ListContexts",
+        "ListContextStoreAssociations",
+        "ListContextStores",
+        "ListCoreNetworkDryRunRoutes",
+        "ListCoreNetworkPolicyVersions",
+        "ListCoreNetworkPrefixListAssociations",
+        "ListCoreNetworkRoutingInformation",
+        "ListCoreNetworks",
+        "ListOrganizationServiceAccessStatus",
+        "ListPeerings",
+        "ListSseConnects",
+        "ListSseConnectTransitGatewayAttachments",
+        "ListSSERegions",
+        "PutAttachmentRoutingPolicyLabel",
+        "PutCoreNetworkPolicy",
+        "PutResourcePolicy",
+        "RegisterTransitGateway",
+        "RejectAttachment",
+        "RemoveAttachmentRoutingPolicyLabel",
+        "RestoreCoreNetworkPolicyVersion",
+        "StartCoreNetworkPolicyDryRun",
+        "StartOrganizationServiceAccessUpdate",
+        "StartRouteAnalysis",
+        "UpdateAttachmentNatConfiguration",
+        "UpdateConnection",
+        "UpdateContextStore",
+        "UpdateCoreNetwork",
+        "UpdateDevice",
+        "UpdateDirectConnectGatewayAttachment",
+        "UpdateGlobalNetwork",
+        "UpdateLink",
+        "UpdateNetworkResourceMetadata",
+        "UpdateSite",
+        "UpdateSseConnect",
+        "UpdateVpcAttachment",
+        "ListTagsForResource",
+        "TagResource",
+        "UntagResource",
+      ],
+      routes: {
+        standard: [
+          {
+            locations: ["aws"],
+            url: "https://networkmanager.us-west-2.amazonaws.com",
+            signingRegion: "us-west-2",
+          },
+          {
+            locations: ["us-west-2", "us-gov-west-1"],
+            url: "https://networkmanager.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-us-gov"],
+            url: "https://networkmanager.us-gov-west-1.amazonaws.com",
+            signingRegion: "us-gov-west-1",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager.cn-northwest-1.amazonaws.com.cn",
+            signingRegion: "cn-northwest-1",
+          },
+          {
+            locations: ["cn-northwest-1"],
+            url: "https://networkmanager.{region}.amazonaws.com.cn",
+          },
+          {
+            locations: ["us-iso-east-1"],
+            url: "https://networkmanager.{region}.c2s.ic.gov",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager.us-iso-east-1.c2s.ic.gov",
+            signingRegion: "us-iso-east-1",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager.{region}.sc2s.sgov.gov",
+          },
+          {
+            locations: ["aws-iso-b-global"],
+            url: "https://networkmanager.us-isob-east-1.sc2s.sgov.gov",
+            signingRegion: "us-isob-east-1",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager.us-isof-south-1.csp.hci.ic.gov",
+            signingRegion: "us-isof-south-1",
+          },
+          {
+            locations: ["us-isof-south-1"],
+            url: "https://networkmanager.{region}.csp.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager.{region}.amazonaws.eu",
+          },
         ],
-        url: "{url}",
+        fips: [
+          {
+            locations: ["aws"],
+            url: "https://networkmanager-fips.us-west-2.amazonaws.com",
+            signingRegion: "us-west-2",
+          },
+          {
+            locations: ["us-west-2"],
+            url: "https://networkmanager-fips.{region}.amazonaws.com",
+          },
+          {
+            locations: ["us-gov-west-1"],
+            url: "https://networkmanager.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-us-gov"],
+            url: "https://networkmanager.us-gov-west-1.amazonaws.com",
+            signingRegion: "us-gov-west-1",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn",
+            signingRegion: "cn-northwest-1",
+          },
+          {
+            locations: ["cn-northwest-1"],
+            url: "https://networkmanager-fips.{region}.amazonaws.com.cn",
+          },
+          {
+            locations: ["us-iso-east-1"],
+            url: "https://networkmanager-fips.{region}.c2s.ic.gov",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager-fips.us-iso-east-1.c2s.ic.gov",
+            signingRegion: "us-iso-east-1",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager-fips.{region}.sc2s.sgov.gov",
+          },
+          {
+            locations: ["aws-iso-b-global"],
+            url: "https://networkmanager-fips.us-isob-east-1.sc2s.sgov.gov",
+            signingRegion: "us-isob-east-1",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager-fips.us-isof-south-1.csp.hci.ic.gov",
+            signingRegion: "us-isof-south-1",
+          },
+          {
+            locations: ["us-isof-south-1"],
+            url: "https://networkmanager-fips.{region}.csp.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager-fips.{region}.amazonaws.eu",
+          },
+        ],
+        dualStack: [
+          {
+            locations: ["aws"],
+            url: "https://networkmanager.us-west-2.api.aws",
+            signingRegion: "us-west-2",
+          },
+          {
+            locations: ["us-west-2", "us-gov-west-1"],
+            url: "https://networkmanager.{region}.api.aws",
+          },
+          {
+            locations: ["aws-us-gov"],
+            url: "https://networkmanager.us-gov-west-1.api.aws",
+            signingRegion: "us-gov-west-1",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn",
+            signingRegion: "cn-northwest-1",
+          },
+          {
+            locations: ["cn-northwest-1"],
+            url: "https://networkmanager.{region}.api.amazonwebservices.com.cn",
+          },
+          {
+            locations: ["us-iso-east-1"],
+            url: "https://networkmanager.{region}.api.aws.ic.gov",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager.us-iso-east-1.api.aws.ic.gov",
+            signingRegion: "us-iso-east-1",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager.{region}.api.aws.scloud",
+          },
+          {
+            locations: ["aws-iso-b-global"],
+            url: "https://networkmanager.us-isob-east-1.api.aws.scloud",
+            signingRegion: "us-isob-east-1",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager.us-isof-south-1.api.aws.hci.ic.gov",
+            signingRegion: "us-isof-south-1",
+          },
+          {
+            locations: ["us-isof-south-1"],
+            url: "https://networkmanager.{region}.api.aws.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager.{region}.api.amazonwebservices.eu",
+          },
+        ],
+        fipsDualStack: [
+          {
+            locations: ["aws"],
+            url: "https://networkmanager-fips.us-west-2.api.aws",
+            signingRegion: "us-west-2",
+          },
+          {
+            locations: ["us-west-2"],
+            url: "https://networkmanager-fips.{region}.api.aws",
+          },
+          {
+            locations: ["us-gov-west-1"],
+            url: "https://networkmanager.{region}.api.aws",
+          },
+          {
+            locations: ["aws-us-gov"],
+            url: "https://networkmanager.us-gov-west-1.api.aws",
+            signingRegion: "us-gov-west-1",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager-fips.cn-northwest-1.api.amazonwebservices.com.cn",
+            signingRegion: "cn-northwest-1",
+          },
+          {
+            locations: ["cn-northwest-1"],
+            url: "https://networkmanager-fips.{region}.api.amazonwebservices.com.cn",
+          },
+          {
+            locations: ["us-iso-east-1"],
+            url: "https://networkmanager-fips.{region}.api.aws.ic.gov",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager-fips.us-iso-east-1.api.aws.ic.gov",
+            signingRegion: "us-iso-east-1",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager-fips.{region}.api.aws.scloud",
+          },
+          {
+            locations: ["aws-iso-b-global"],
+            url: "https://networkmanager-fips.us-isob-east-1.api.aws.scloud",
+            signingRegion: "us-isob-east-1",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager-fips.us-isof-south-1.api.aws.hci.ic.gov",
+            signingRegion: "us-isof-south-1",
+          },
+          {
+            locations: ["us-isof-south-1"],
+            url: "https://networkmanager-fips.{region}.api.aws.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager-fips.{region}.api.amazonwebservices.eu",
+          },
+        ],
+        custom: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
       },
-    ],
-  },
+    },
+    {
+      operations: [
+        "AssociateNetworkScopePrincipal",
+        "CreateNetworkScope",
+        "DeleteNetworkScope",
+        "DisassociateNetworkScopePrincipal",
+        "GetNetworkScope",
+        "ListNetworkScopePrincipals",
+        "ListNetworkScopes",
+        "UpdateNetworkScope",
+      ],
+      routes: {
+        standard: [
+          {
+            locations: ["aws", "aws-us-gov"],
+            url: "https://networkmanager.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager.{region}.amazonaws.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager.{region}.c2s.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager.{region}.sc2s.sgov.gov",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager.{region}.csp.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager.{region}.amazonaws.eu",
+          },
+        ],
+        fips: [
+          {
+            locations: ["aws", "aws-us-gov"],
+            url: "https://networkmanager-fips.{region}.amazonaws.com",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager-fips.{region}.amazonaws.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager-fips.{region}.c2s.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager-fips.{region}.sc2s.sgov.gov",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager-fips.{region}.csp.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager-fips.{region}.amazonaws.eu",
+          },
+        ],
+        dualStack: [
+          {
+            locations: ["aws", "aws-us-gov"],
+            url: "https://networkmanager.{region}.api.aws",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager.{region}.api.amazonwebservices.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager.{region}.api.aws.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager.{region}.api.aws.scloud",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager.{region}.api.aws.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager.{region}.api.amazonwebservices.eu",
+          },
+        ],
+        fipsDualStack: [
+          {
+            locations: ["aws", "aws-us-gov"],
+            url: "https://networkmanager-fips.{region}.api.aws",
+          },
+          {
+            locations: ["aws-cn"],
+            url: "https://networkmanager-fips.{region}.api.amazonwebservices.com.cn",
+          },
+          {
+            locations: ["aws-iso"],
+            url: "https://networkmanager-fips.{region}.api.aws.ic.gov",
+          },
+          {
+            locations: ["aws-iso-b"],
+            url: "https://networkmanager-fips.{region}.api.aws.scloud",
+          },
+          {
+            locations: ["aws-iso-f"],
+            url: "https://networkmanager-fips.{region}.api.aws.hci.ic.gov",
+          },
+          {
+            locations: ["aws-eusc"],
+            url: "https://networkmanager-fips.{region}.api.amazonwebservices.eu",
+          },
+        ],
+        custom: [
+          {
+            locations: [
+              "aws",
+              "aws-us-gov",
+              "aws-cn",
+              "aws-iso",
+              "aws-iso-b",
+              "aws-iso-f",
+              "aws-eusc",
+            ],
+            url: "{url}",
+          },
+        ],
+      },
+    },
+  ],
 };
 
 const networkManagerErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const networkManagerErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const networkManagerErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const networkManagerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const networkManagerErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const networkManagerErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const networkManagerErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const networkManagerErrorCoreNetworkPolicyException = {
   name: "CoreNetworkPolicyException",
   retryable: null,
-  schema: Schemas_CoreNetworkPolicyException,
+  schema: CoreNetworkPolicyException,
+};
+
+const networkManagerErrorDryRunOperation = {
+  name: "DryRunOperation",
+  retryable: null,
+  schema: DryRunOperation,
 };
 
 const acceptAttachmentOperation = () =>
@@ -519,12 +858,10 @@ const acceptAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AcceptAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
-      ),
+      params: AcceptAttachmentRequest.mapFields(pick(["AttachmentId"])),
     },
-    input: Schemas_AcceptAttachmentRequest,
-    output: Schemas_AcceptAttachmentResponseContent,
+    input: AcceptAttachmentRequest,
+    output: AcceptAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -544,21 +881,45 @@ const associateConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateConnectPeerRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_AssociateConnectPeerRequest.mapFields(
-        FxStruct_pick(["DeviceId", "ConnectPeerId", "LinkId"]),
+      params: AssociateConnectPeerRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: AssociateConnectPeerRequest.mapFields(
+        pick(["DeviceId", "ConnectPeerId", "LinkId"]),
       ),
     },
-    input: Schemas_AssociateConnectPeerRequest,
-    output: Schemas_AssociateConnectPeerResponseContent,
+    input: AssociateConnectPeerRequest,
+    output: AssociateConnectPeerResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
       networkManagerErrorInternalServerException,
       networkManagerErrorResourceNotFoundException,
       networkManagerErrorServiceQuotaExceededException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const associateContextStoreOperation = () =>
+  ({
+    name: "AssociateContextStore",
+    method: "POST",
+    path: "/context-stores/:ContextStoreId/associations",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: AssociateContextStoreRequest.mapFields(pick(["ContextStoreId"])),
+      payload: AssociateContextStoreRequest.mapFields(
+        pick(["TransitGatewayArn"]),
+      ),
+    },
+    input: AssociateContextStoreRequest,
+    output: AssociateContextStoreResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
       networkManagerErrorThrottlingException,
       networkManagerErrorValidationException,
     ],
@@ -573,15 +934,15 @@ const associateCustomerGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateCustomerGatewayRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: AssociateCustomerGatewayRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      payload: Schemas_AssociateCustomerGatewayRequest.mapFields(
-        FxStruct_pick(["DeviceId", "CustomerGatewayArn", "LinkId"]),
+      payload: AssociateCustomerGatewayRequest.mapFields(
+        pick(["DeviceId", "CustomerGatewayArn", "LinkId"]),
       ),
     },
-    input: Schemas_AssociateCustomerGatewayRequest,
-    output: Schemas_AssociateCustomerGatewayResponseContent,
+    input: AssociateCustomerGatewayRequest,
+    output: AssociateCustomerGatewayResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -602,15 +963,40 @@ const associateLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateLinkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: AssociateLinkRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: AssociateLinkRequest.mapFields(pick(["DeviceId", "LinkId"])),
+    },
+    input: AssociateLinkRequest,
+    output: AssociateLinkResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorServiceQuotaExceededException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const associateNetworkScopePrincipalOperation = () =>
+  ({
+    name: "AssociateNetworkScopePrincipal",
+    method: "POST",
+    path: "/network-scopes/:NetworkScopeId/principals",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: AssociateNetworkScopePrincipalRequest.mapFields(
+        pick(["NetworkScopeId"]),
       ),
-      payload: Schemas_AssociateLinkRequest.mapFields(
-        FxStruct_pick(["DeviceId", "LinkId"]),
+      payload: AssociateNetworkScopePrincipalRequest.mapFields(
+        pick(["Principal"]),
       ),
     },
-    input: Schemas_AssociateLinkRequest,
-    output: Schemas_AssociateLinkResponseContent,
+    input: AssociateNetworkScopePrincipalRequest,
+    output: AssociateNetworkScopePrincipalResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -631,15 +1017,15 @@ const associateTransitGatewayConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateTransitGatewayConnectPeerRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: AssociateTransitGatewayConnectPeerRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      payload: Schemas_AssociateTransitGatewayConnectPeerRequest.mapFields(
-        FxStruct_pick(["DeviceId", "TransitGatewayConnectPeerArn", "LinkId"]),
+      payload: AssociateTransitGatewayConnectPeerRequest.mapFields(
+        pick(["DeviceId", "TransitGatewayConnectPeerArn", "LinkId"]),
       ),
     },
-    input: Schemas_AssociateTransitGatewayConnectPeerRequest,
-    output: Schemas_AssociateTransitGatewayConnectPeerResponseContent,
+    input: AssociateTransitGatewayConnectPeerRequest,
+    output: AssociateTransitGatewayConnectPeerResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -661,8 +1047,8 @@ const createConnectAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConnectAttachmentRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConnectAttachmentRequest.mapFields(
+        pick([
           "TransportAttachmentId",
           "Options",
           "CoreNetworkId",
@@ -675,8 +1061,8 @@ const createConnectAttachmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConnectAttachmentRequest,
-    output: Schemas_CreateConnectAttachmentResponseContent,
+    input: CreateConnectAttachmentRequest,
+    output: CreateConnectAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -697,8 +1083,8 @@ const createConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConnectPeerRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConnectPeerRequest.mapFields(
+        pick([
           "ConnectAttachmentId",
           "PeerAddress",
           "SubnetArn",
@@ -710,8 +1096,8 @@ const createConnectPeerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConnectPeerRequest,
-    output: Schemas_CreateConnectPeerResponseContent,
+    input: CreateConnectPeerRequest,
+    output: CreateConnectPeerResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -731,11 +1117,9 @@ const createConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateConnectionRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_CreateConnectionRequest.mapFields(
-        FxStruct_pick([
+      params: CreateConnectionRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: CreateConnectionRequest.mapFields(
+        pick([
           "ConnectedDeviceId",
           "ConnectedLinkId",
           "Description",
@@ -745,12 +1129,40 @@ const createConnectionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConnectionRequest,
-    output: Schemas_CreateConnectionResponseContent,
+    input: CreateConnectionRequest,
+    output: CreateConnectionResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
       networkManagerErrorInternalServerException,
+      networkManagerErrorServiceQuotaExceededException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const createContextStoreOperation = () =>
+  ({
+    name: "CreateContextStore",
+    method: "POST",
+    path: "/global-networks/:GlobalNetworkId/context-stores",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CreateContextStoreRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: CreateContextStoreRequest.mapFields(
+        pick(["Description", "ClientToken", "Tags"]),
+      ),
+    },
+    input: CreateContextStoreRequest,
+    output: CreateContextStoreResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
       networkManagerErrorServiceQuotaExceededException,
       networkManagerErrorThrottlingException,
       networkManagerErrorValidationException,
@@ -767,8 +1179,8 @@ const createCoreNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCoreNetworkRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateCoreNetworkRequest.mapFields(
+        pick([
           "GlobalNetworkId",
           "Description",
           "PolicyDocument",
@@ -777,8 +1189,8 @@ const createCoreNetworkOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCoreNetworkRequest,
-    output: Schemas_CreateCoreNetworkResponseContent,
+    input: CreateCoreNetworkRequest,
+    output: CreateCoreNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -800,8 +1212,8 @@ const createCoreNetworkPrefixListAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCoreNetworkPrefixListAssociationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateCoreNetworkPrefixListAssociationRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "PrefixListArn",
           "PrefixListAlias",
@@ -809,8 +1221,8 @@ const createCoreNetworkPrefixListAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCoreNetworkPrefixListAssociationRequest,
-    output: Schemas_CreateCoreNetworkPrefixListAssociationResponseContent,
+    input: CreateCoreNetworkPrefixListAssociationRequest,
+    output: CreateCoreNetworkPrefixListAssociationResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -831,11 +1243,9 @@ const createDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateDeviceRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_CreateDeviceRequest.mapFields(
-        FxStruct_pick([
+      params: CreateDeviceRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: CreateDeviceRequest.mapFields(
+        pick([
           "AWSLocation",
           "Type",
           "SiteId",
@@ -848,8 +1258,8 @@ const createDeviceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDeviceRequest,
-    output: Schemas_CreateDeviceResponseContent,
+    input: CreateDeviceRequest,
+    output: CreateDeviceResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -871,8 +1281,8 @@ const createDirectConnectGatewayAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateDirectConnectGatewayAttachmentRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateDirectConnectGatewayAttachmentRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "NatGatewaySupport",
           "NatGatewayRules",
@@ -885,8 +1295,8 @@ const createDirectConnectGatewayAttachmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDirectConnectGatewayAttachmentRequest,
-    output: Schemas_CreateDirectConnectGatewayAttachmentResponseContent,
+    input: CreateDirectConnectGatewayAttachmentRequest,
+    output: CreateDirectConnectGatewayAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -906,12 +1316,12 @@ const createGlobalNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateGlobalNetworkRequest.mapFields(
-        FxStruct_pick(["Description", "Tags"]),
+      payload: CreateGlobalNetworkRequest.mapFields(
+        pick(["Description", "Tags"]),
       ),
     },
-    input: Schemas_CreateGlobalNetworkRequest,
-    output: Schemas_CreateGlobalNetworkResponseContent,
+    input: CreateGlobalNetworkRequest,
+    output: CreateGlobalNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -931,11 +1341,9 @@ const createLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateLinkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_CreateLinkRequest.mapFields(
-        FxStruct_pick([
+      params: CreateLinkRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: CreateLinkRequest.mapFields(
+        pick([
           "Type",
           "SiteId",
           "Description",
@@ -945,13 +1353,45 @@ const createLinkOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateLinkRequest,
-    output: Schemas_CreateLinkResponseContent,
+    input: CreateLinkRequest,
+    output: CreateLinkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
       networkManagerErrorInternalServerException,
       networkManagerErrorResourceNotFoundException,
+      networkManagerErrorServiceQuotaExceededException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const createNetworkScopeOperation = () =>
+  ({
+    name: "CreateNetworkScope",
+    method: "POST",
+    path: "/network-scopes",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateNetworkScopeRequest.mapFields(
+        pick([
+          "AccessMode",
+          "ClientToken",
+          "NetworkScopeRegions",
+          "Tags",
+          "Name",
+        ]),
+      ),
+    },
+    input: CreateNetworkScopeRequest,
+    output: CreateNetworkScopeResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
       networkManagerErrorServiceQuotaExceededException,
       networkManagerErrorThrottlingException,
       networkManagerErrorValidationException,
@@ -967,15 +1407,13 @@ const createSiteOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateSiteRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_CreateSiteRequest.mapFields(
-        FxStruct_pick(["Description", "Tags", "Location"]),
+      params: CreateSiteRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: CreateSiteRequest.mapFields(
+        pick(["Description", "Tags", "Location"]),
       ),
     },
-    input: Schemas_CreateSiteRequest,
-    output: Schemas_CreateSiteResponseContent,
+    input: CreateSiteRequest,
+    output: CreateSiteResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -997,8 +1435,8 @@ const createSiteToSiteVpnAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateSiteToSiteVpnAttachmentRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateSiteToSiteVpnAttachmentRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "NatGatewaySupport",
           "NatGatewayRules",
@@ -1010,13 +1448,108 @@ const createSiteToSiteVpnAttachmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSiteToSiteVpnAttachmentRequest,
-    output: Schemas_CreateSiteToSiteVpnAttachmentResponseContent,
+    input: CreateSiteToSiteVpnAttachmentRequest,
+    output: CreateSiteToSiteVpnAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
       networkManagerErrorInternalServerException,
       networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const createSseConnectOperation = () =>
+  ({
+    name: "CreateSseConnect",
+    method: "POST",
+    path: "/sse-connects",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateSseConnectRequest.mapFields(
+        pick([
+          "SseLicenseModel",
+          "Description",
+          "SseRegions",
+          "DryRun",
+          "ClientToken",
+          "SseVendor",
+          "Tags",
+        ]),
+      ),
+    },
+    input: CreateSseConnectRequest,
+    output: CreateSseConnectResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorDryRunOperation,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorServiceQuotaExceededException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const createSseConnectAttachmentOperation = () =>
+  ({
+    name: "CreateSseConnectAttachment",
+    method: "POST",
+    path: "/sse-connect-attachments",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateSseConnectAttachmentRequest.mapFields(
+        pick(["SseConnectArn", "CoreNetworkId", "ClientToken", "Tags"]),
+      ),
+    },
+    input: CreateSseConnectAttachmentRequest,
+    output: CreateSseConnectAttachmentResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const createSseConnectTransitGatewayAttachmentOperation = () =>
+  ({
+    name: "CreateSseConnectTransitGatewayAttachment",
+    method: "POST",
+    path: "/sse-connect-tgw-attachments",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateSseConnectTransitGatewayAttachmentRequest.mapFields(
+        pick([
+          "DryRun",
+          "TransitGatewayArn",
+          "SseConnectId",
+          "ClientToken",
+          "Tags",
+        ]),
+      ),
+    },
+    input: CreateSseConnectTransitGatewayAttachmentRequest,
+    output: CreateSseConnectTransitGatewayAttachmentResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorDryRunOperation,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorServiceQuotaExceededException,
       networkManagerErrorThrottlingException,
       networkManagerErrorValidationException,
     ],
@@ -1032,17 +1565,12 @@ const createTransitGatewayPeeringOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateTransitGatewayPeeringRequest.mapFields(
-        FxStruct_pick([
-          "CoreNetworkId",
-          "TransitGatewayArn",
-          "ClientToken",
-          "Tags",
-        ]),
+      payload: CreateTransitGatewayPeeringRequest.mapFields(
+        pick(["CoreNetworkId", "TransitGatewayArn", "ClientToken", "Tags"]),
       ),
     },
-    input: Schemas_CreateTransitGatewayPeeringRequest,
-    output: Schemas_CreateTransitGatewayPeeringResponseContent,
+    input: CreateTransitGatewayPeeringRequest,
+    output: CreateTransitGatewayPeeringResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1063,19 +1591,18 @@ const createTransitGatewayRouteTableAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_CreateTransitGatewayRouteTableAttachmentRequest.mapFields(
-          FxStruct_pick([
-            "TransitGatewayRouteTableArn",
-            "PeeringId",
-            "RoutingPolicyLabel",
-            "ClientToken",
-            "Tags",
-          ]),
-        ),
+      payload: CreateTransitGatewayRouteTableAttachmentRequest.mapFields(
+        pick([
+          "TransitGatewayRouteTableArn",
+          "PeeringId",
+          "RoutingPolicyLabel",
+          "ClientToken",
+          "Tags",
+        ]),
+      ),
     },
-    input: Schemas_CreateTransitGatewayRouteTableAttachmentRequest,
-    output: Schemas_CreateTransitGatewayRouteTableAttachmentResponseContent,
+    input: CreateTransitGatewayRouteTableAttachmentRequest,
+    output: CreateTransitGatewayRouteTableAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1096,8 +1623,8 @@ const createVpcAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateVpcAttachmentRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateVpcAttachmentRequest.mapFields(
+        pick([
           "SubnetArns",
           "Options",
           "CoreNetworkId",
@@ -1110,8 +1637,8 @@ const createVpcAttachmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateVpcAttachmentRequest,
-    output: Schemas_CreateVpcAttachmentResponseContent,
+    input: CreateVpcAttachmentRequest,
+    output: CreateVpcAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1131,12 +1658,10 @@ const deleteAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
-      ),
+      params: DeleteAttachmentRequest.mapFields(pick(["AttachmentId"])),
     },
-    input: Schemas_DeleteAttachmentRequest,
-    output: Schemas_DeleteAttachmentResponseContent,
+    input: DeleteAttachmentRequest,
+    output: DeleteAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1156,12 +1681,10 @@ const deleteConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteConnectPeerRequest.mapFields(
-        FxStruct_pick(["ConnectPeerId"]),
-      ),
+      params: DeleteConnectPeerRequest.mapFields(pick(["ConnectPeerId"])),
     },
-    input: Schemas_DeleteConnectPeerRequest,
-    output: Schemas_DeleteConnectPeerResponseContent,
+    input: DeleteConnectPeerRequest,
+    output: DeleteConnectPeerResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1181,12 +1704,35 @@ const deleteConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteConnectionRequest.mapFields(
-        FxStruct_pick(["ConnectionId", "GlobalNetworkId"]),
+      params: DeleteConnectionRequest.mapFields(
+        pick(["ConnectionId", "GlobalNetworkId"]),
       ),
     },
-    input: Schemas_DeleteConnectionRequest,
-    output: Schemas_DeleteConnectionResponseContent,
+    input: DeleteConnectionRequest,
+    output: DeleteConnectionResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const deleteContextStoreOperation = () =>
+  ({
+    name: "DeleteContextStore",
+    method: "DELETE",
+    path: "/context-stores/:ContextStoreId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteContextStoreRequest.mapFields(pick(["ContextStoreId"])),
+    },
+    input: DeleteContextStoreRequest,
+    output: DeleteContextStoreResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1206,12 +1752,10 @@ const deleteCoreNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCoreNetworkRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
-      ),
+      params: DeleteCoreNetworkRequest.mapFields(pick(["CoreNetworkId"])),
     },
-    input: Schemas_DeleteCoreNetworkRequest,
-    output: Schemas_DeleteCoreNetworkResponseContent,
+    input: DeleteCoreNetworkRequest,
+    output: DeleteCoreNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1231,12 +1775,12 @@ const deleteCoreNetworkPolicyVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCoreNetworkPolicyVersionRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "PolicyVersionId"]),
+      params: DeleteCoreNetworkPolicyVersionRequest.mapFields(
+        pick(["CoreNetworkId", "PolicyVersionId"]),
       ),
     },
-    input: Schemas_DeleteCoreNetworkPolicyVersionRequest,
-    output: Schemas_DeleteCoreNetworkPolicyVersionResponseContent,
+    input: DeleteCoreNetworkPolicyVersionRequest,
+    output: DeleteCoreNetworkPolicyVersionResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1256,12 +1800,12 @@ const deleteCoreNetworkPrefixListAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCoreNetworkPrefixListAssociationRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "PrefixListArn"]),
+      params: DeleteCoreNetworkPrefixListAssociationRequest.mapFields(
+        pick(["CoreNetworkId", "PrefixListArn"]),
       ),
     },
-    input: Schemas_DeleteCoreNetworkPrefixListAssociationRequest,
-    output: Schemas_DeleteCoreNetworkPrefixListAssociationResponseContent,
+    input: DeleteCoreNetworkPrefixListAssociationRequest,
+    output: DeleteCoreNetworkPrefixListAssociationResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1282,12 +1826,12 @@ const deleteDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteDeviceRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "DeviceId"]),
+      params: DeleteDeviceRequest.mapFields(
+        pick(["GlobalNetworkId", "DeviceId"]),
       ),
     },
-    input: Schemas_DeleteDeviceRequest,
-    output: Schemas_DeleteDeviceResponseContent,
+    input: DeleteDeviceRequest,
+    output: DeleteDeviceResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1307,12 +1851,10 @@ const deleteGlobalNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteGlobalNetworkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
+      params: DeleteGlobalNetworkRequest.mapFields(pick(["GlobalNetworkId"])),
     },
-    input: Schemas_DeleteGlobalNetworkRequest,
-    output: Schemas_DeleteGlobalNetworkResponseContent,
+    input: DeleteGlobalNetworkRequest,
+    output: DeleteGlobalNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1332,12 +1874,33 @@ const deleteLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLinkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "LinkId"]),
-      ),
+      params: DeleteLinkRequest.mapFields(pick(["GlobalNetworkId", "LinkId"])),
     },
-    input: Schemas_DeleteLinkRequest,
-    output: Schemas_DeleteLinkResponseContent,
+    input: DeleteLinkRequest,
+    output: DeleteLinkResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const deleteNetworkScopeOperation = () =>
+  ({
+    name: "DeleteNetworkScope",
+    method: "DELETE",
+    path: "/network-scopes/:NetworkScopeId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteNetworkScopeRequest.mapFields(pick(["NetworkScopeId"])),
+    },
+    input: DeleteNetworkScopeRequest,
+    output: DeleteNetworkScopeResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1357,12 +1920,10 @@ const deletePeeringOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeletePeeringRequest.mapFields(
-        FxStruct_pick(["PeeringId"]),
-      ),
+      params: DeletePeeringRequest.mapFields(pick(["PeeringId"])),
     },
-    input: Schemas_DeletePeeringRequest,
-    output: Schemas_DeletePeeringResponseContent,
+    input: DeletePeeringRequest,
+    output: DeletePeeringResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1382,12 +1943,10 @@ const deleteResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteResourcePolicyRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: DeleteResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_DeleteResourcePolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteResourcePolicyRequest,
+    output: Empty(200),
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1406,15 +1965,75 @@ const deleteSiteOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteSiteRequest.mapFields(
-        FxStruct_pick(["SiteId", "GlobalNetworkId"]),
-      ),
+      params: DeleteSiteRequest.mapFields(pick(["SiteId", "GlobalNetworkId"])),
     },
-    input: Schemas_DeleteSiteRequest,
-    output: Schemas_DeleteSiteResponseContent,
+    input: DeleteSiteRequest,
+    output: DeleteSiteResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const deleteSseConnectOperation = () =>
+  ({
+    name: "DeleteSseConnect",
+    method: "DELETE",
+    path: "/sse-connects/:SseConnectId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteSseConnectRequest.mapFields(pick(["SseConnectId"])),
+      query: DeleteSseConnectRequest.mapFields(pick(["DryRun"])).pipe(
+        encodeKeys({
+          DryRun: "dryRun",
+        }),
+      ),
+    },
+    input: DeleteSseConnectRequest,
+    output: DeleteSseConnectResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorDryRunOperation,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const deleteSseConnectTransitGatewayAttachmentOperation = () =>
+  ({
+    name: "DeleteSseConnectTransitGatewayAttachment",
+    method: "DELETE",
+    path: "/sse-connect-tgw-attachments/:SseConnectTransitGatewayAttachmentId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteSseConnectTransitGatewayAttachmentRequest.mapFields(
+        pick(["SseConnectTransitGatewayAttachmentId"]),
+      ),
+      query: DeleteSseConnectTransitGatewayAttachmentRequest.mapFields(
+        pick(["DryRun"]),
+      ).pipe(
+        encodeKeys({
+          DryRun: "dryRun",
+        }),
+      ),
+    },
+    input: DeleteSseConnectTransitGatewayAttachmentRequest,
+    output: DeleteSseConnectTransitGatewayAttachmentResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorDryRunOperation,
       networkManagerErrorInternalServerException,
       networkManagerErrorResourceNotFoundException,
       networkManagerErrorThrottlingException,
@@ -1431,12 +2050,12 @@ const deregisterTransitGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeregisterTransitGatewayRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "TransitGatewayArn"]),
+      params: DeregisterTransitGatewayRequest.mapFields(
+        pick(["GlobalNetworkId", "TransitGatewayArn"]),
       ),
     },
-    input: Schemas_DeregisterTransitGatewayRequest,
-    output: Schemas_DeregisterTransitGatewayResponseContent,
+    input: DeregisterTransitGatewayRequest,
+    output: DeregisterTransitGatewayResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1460,18 +2079,18 @@ const describeGlobalNetworksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DescribeGlobalNetworksRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "GlobalNetworkIds"]),
+      query: DescribeGlobalNetworksRequest.mapFields(
+        pick(["NextToken", "MaxResults", "GlobalNetworkIds"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           GlobalNetworkIds: "globalNetworkIds",
         }),
       ),
     },
-    input: Schemas_DescribeGlobalNetworksRequest,
-    output: Schemas_DescribeGlobalNetworksResponseContent,
+    input: DescribeGlobalNetworksRequest,
+    output: DescribeGlobalNetworksResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1490,12 +2109,37 @@ const disassociateConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateConnectPeerRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "ConnectPeerId"]),
+      params: DisassociateConnectPeerRequest.mapFields(
+        pick(["GlobalNetworkId", "ConnectPeerId"]),
       ),
     },
-    input: Schemas_DisassociateConnectPeerRequest,
-    output: Schemas_DisassociateConnectPeerResponseContent,
+    input: DisassociateConnectPeerRequest,
+    output: DisassociateConnectPeerResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const disassociateContextStoreOperation = () =>
+  ({
+    name: "DisassociateContextStore",
+    method: "DELETE",
+    path: "/context-stores/:ContextStoreId/associations/:TransitGatewayArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DisassociateContextStoreRequest.mapFields(
+        pick(["TransitGatewayArn", "ContextStoreId"]),
+      ),
+    },
+    input: DisassociateContextStoreRequest,
+    output: DisassociateContextStoreResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1515,12 +2159,12 @@ const disassociateCustomerGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateCustomerGatewayRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "CustomerGatewayArn"]),
+      params: DisassociateCustomerGatewayRequest.mapFields(
+        pick(["GlobalNetworkId", "CustomerGatewayArn"]),
       ),
     },
-    input: Schemas_DisassociateCustomerGatewayRequest,
-    output: Schemas_DisassociateCustomerGatewayResponseContent,
+    input: DisassociateCustomerGatewayRequest,
+    output: DisassociateCustomerGatewayResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1540,20 +2184,43 @@ const disassociateLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateLinkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_DisassociateLinkRequest.mapFields(
-        FxStruct_pick(["DeviceId", "LinkId"]),
+      params: DisassociateLinkRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: DisassociateLinkRequest.mapFields(
+        pick(["DeviceId", "LinkId"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           DeviceId: "deviceId",
           LinkId: "linkId",
         }),
       ),
     },
-    input: Schemas_DisassociateLinkRequest,
-    output: Schemas_DisassociateLinkResponseContent,
+    input: DisassociateLinkRequest,
+    output: DisassociateLinkResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const disassociateNetworkScopePrincipalOperation = () =>
+  ({
+    name: "DisassociateNetworkScopePrincipal",
+    method: "DELETE",
+    path: "/network-scopes/:NetworkScopeId/principals/:Principal",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DisassociateNetworkScopePrincipalRequest.mapFields(
+        pick(["NetworkScopeId", "Principal"]),
+      ),
+    },
+    input: DisassociateNetworkScopePrincipalRequest,
+    output: DisassociateNetworkScopePrincipalResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1573,12 +2240,12 @@ const disassociateTransitGatewayConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateTransitGatewayConnectPeerRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "TransitGatewayConnectPeerArn"]),
+      params: DisassociateTransitGatewayConnectPeerRequest.mapFields(
+        pick(["GlobalNetworkId", "TransitGatewayConnectPeerArn"]),
       ),
     },
-    input: Schemas_DisassociateTransitGatewayConnectPeerRequest,
-    output: Schemas_DisassociateTransitGatewayConnectPeerResponseContent,
+    input: DisassociateTransitGatewayConnectPeerRequest,
+    output: DisassociateTransitGatewayConnectPeerResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1598,12 +2265,12 @@ const executeCoreNetworkChangeSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ExecuteCoreNetworkChangeSetRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "PolicyVersionId"]),
+      params: ExecuteCoreNetworkChangeSetRequest.mapFields(
+        pick(["CoreNetworkId", "PolicyVersionId"]),
       ),
     },
-    input: Schemas_ExecuteCoreNetworkChangeSetRequest,
-    output: HttpApiSchema_Empty(200),
+    input: ExecuteCoreNetworkChangeSetRequest,
+    output: Empty(200),
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1623,12 +2290,10 @@ const getConnectAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
-      ),
+      params: GetConnectAttachmentRequest.mapFields(pick(["AttachmentId"])),
     },
-    input: Schemas_GetConnectAttachmentRequest,
-    output: Schemas_GetConnectAttachmentResponseContent,
+    input: GetConnectAttachmentRequest,
+    output: GetConnectAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1647,12 +2312,10 @@ const getConnectPeerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectPeerRequest.mapFields(
-        FxStruct_pick(["ConnectPeerId"]),
-      ),
+      params: GetConnectPeerRequest.mapFields(pick(["ConnectPeerId"])),
     },
-    input: Schemas_GetConnectPeerRequest,
-    output: Schemas_GetConnectPeerResponseContent,
+    input: GetConnectPeerRequest,
+    output: GetConnectPeerResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1675,21 +2338,21 @@ const getConnectPeerAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectPeerAssociationsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: GetConnectPeerAssociationsRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      query: Schemas_GetConnectPeerAssociationsRequest.mapFields(
-        FxStruct_pick(["ConnectPeerIds", "NextToken", "MaxResults"]),
+      query: GetConnectPeerAssociationsRequest.mapFields(
+        pick(["ConnectPeerIds", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ConnectPeerIds: "connectPeerIds",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_GetConnectPeerAssociationsRequest,
-    output: Schemas_GetConnectPeerAssociationsResponseContent,
+    input: GetConnectPeerAssociationsRequest,
+    output: GetConnectPeerAssociationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1713,13 +2376,11 @@ const getConnectionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectionsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetConnectionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "DeviceId", "MaxResults", "ConnectionIds"]),
+      params: GetConnectionsRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetConnectionsRequest.mapFields(
+        pick(["NextToken", "DeviceId", "MaxResults", "ConnectionIds"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           DeviceId: "deviceId",
           MaxResults: "maxResults",
@@ -1727,8 +2388,76 @@ const getConnectionsOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetConnectionsRequest,
-    output: Schemas_GetConnectionsResponseContent,
+    input: GetConnectionsRequest,
+    output: GetConnectionsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getContextStoreOperation = () =>
+  ({
+    name: "GetContextStore",
+    method: "GET",
+    path: "/context-stores/:ContextStoreId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetContextStoreRequest.mapFields(pick(["ContextStoreId"])),
+    },
+    input: GetContextStoreRequest,
+    output: GetContextStoreResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getContextStoreAssociationOperation = () =>
+  ({
+    name: "GetContextStoreAssociation",
+    method: "GET",
+    path: "/context-stores/:ContextStoreId/associations/:TransitGatewayArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetContextStoreAssociationRequest.mapFields(
+        pick(["TransitGatewayArn", "ContextStoreId"]),
+      ),
+    },
+    input: GetContextStoreAssociationRequest,
+    output: GetContextStoreAssociationResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getContextVersionOperation = () =>
+  ({
+    name: "GetContextVersion",
+    method: "GET",
+    path: "/context-stores/:ContextStoreId/context-version",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetContextVersionRequest.mapFields(pick(["ContextStoreId"])),
+    },
+    input: GetContextVersionRequest,
+    output: GetContextVersionResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1747,12 +2476,10 @@ const getCoreNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCoreNetworkRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
-      ),
+      params: GetCoreNetworkRequest.mapFields(pick(["CoreNetworkId"])),
     },
-    input: Schemas_GetCoreNetworkRequest,
-    output: Schemas_GetCoreNetworkResponseContent,
+    input: GetCoreNetworkRequest,
+    output: GetCoreNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1775,20 +2502,20 @@ const getCoreNetworkChangeEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCoreNetworkChangeEventsRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "PolicyVersionId"]),
+      params: GetCoreNetworkChangeEventsRequest.mapFields(
+        pick(["CoreNetworkId", "PolicyVersionId"]),
       ),
-      query: Schemas_GetCoreNetworkChangeEventsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: GetCoreNetworkChangeEventsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_GetCoreNetworkChangeEventsRequest,
-    output: Schemas_GetCoreNetworkChangeEventsResponseContent,
+    input: GetCoreNetworkChangeEventsRequest,
+    output: GetCoreNetworkChangeEventsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1811,20 +2538,20 @@ const getCoreNetworkChangeSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCoreNetworkChangeSetRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "PolicyVersionId"]),
+      params: GetCoreNetworkChangeSetRequest.mapFields(
+        pick(["CoreNetworkId", "PolicyVersionId"]),
       ),
-      query: Schemas_GetCoreNetworkChangeSetRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: GetCoreNetworkChangeSetRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_GetCoreNetworkChangeSetRequest,
-    output: Schemas_GetCoreNetworkChangeSetResponseContent,
+    input: GetCoreNetworkChangeSetRequest,
+    output: GetCoreNetworkChangeSetResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1843,20 +2570,18 @@ const getCoreNetworkPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCoreNetworkPolicyRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
-      ),
-      query: Schemas_GetCoreNetworkPolicyRequest.mapFields(
-        FxStruct_pick(["Alias", "PolicyVersionId"]),
+      params: GetCoreNetworkPolicyRequest.mapFields(pick(["CoreNetworkId"])),
+      query: GetCoreNetworkPolicyRequest.mapFields(
+        pick(["Alias", "PolicyVersionId"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           Alias: "alias",
           PolicyVersionId: "policyVersionId",
         }),
       ),
     },
-    input: Schemas_GetCoreNetworkPolicyRequest,
-    output: Schemas_GetCoreNetworkPolicyResponseContent,
+    input: GetCoreNetworkPolicyRequest,
+    output: GetCoreNetworkPolicyResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1879,21 +2604,21 @@ const getCustomerGatewayAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCustomerGatewayAssociationsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: GetCustomerGatewayAssociationsRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      query: Schemas_GetCustomerGatewayAssociationsRequest.mapFields(
-        FxStruct_pick(["CustomerGatewayArns", "NextToken", "MaxResults"]),
+      query: GetCustomerGatewayAssociationsRequest.mapFields(
+        pick(["CustomerGatewayArns", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           CustomerGatewayArns: "customerGatewayArns",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_GetCustomerGatewayAssociationsRequest,
-    output: Schemas_GetCustomerGatewayAssociationsResponseContent,
+    input: GetCustomerGatewayAssociationsRequest,
+    output: GetCustomerGatewayAssociationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -1917,13 +2642,11 @@ const getDevicesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDevicesRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetDevicesRequest.mapFields(
-        FxStruct_pick(["DeviceIds", "SiteId", "NextToken", "MaxResults"]),
+      params: GetDevicesRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetDevicesRequest.mapFields(
+        pick(["DeviceIds", "SiteId", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           DeviceIds: "deviceIds",
           SiteId: "siteId",
           NextToken: "nextToken",
@@ -1931,8 +2654,8 @@ const getDevicesOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetDevicesRequest,
-    output: Schemas_GetDevicesResponseContent,
+    input: GetDevicesRequest,
+    output: GetDevicesResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1951,12 +2674,12 @@ const getDirectConnectGatewayAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDirectConnectGatewayAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
+      params: GetDirectConnectGatewayAttachmentRequest.mapFields(
+        pick(["AttachmentId"]),
       ),
     },
-    input: Schemas_GetDirectConnectGatewayAttachmentRequest,
-    output: Schemas_GetDirectConnectGatewayAttachmentResponseContent,
+    input: GetDirectConnectGatewayAttachmentRequest,
+    output: GetDirectConnectGatewayAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -1979,13 +2702,11 @@ const getLinkAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLinkAssociationsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetLinkAssociationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "DeviceId", "MaxResults", "LinkId"]),
+      params: GetLinkAssociationsRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetLinkAssociationsRequest.mapFields(
+        pick(["NextToken", "DeviceId", "MaxResults", "LinkId"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           DeviceId: "deviceId",
           MaxResults: "maxResults",
@@ -1993,8 +2714,8 @@ const getLinkAssociationsOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetLinkAssociationsRequest,
-    output: Schemas_GetLinkAssociationsResponseContent,
+    input: GetLinkAssociationsRequest,
+    output: GetLinkAssociationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2017,11 +2738,9 @@ const getLinksOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLinksRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetLinksRequest.mapFields(
-        FxStruct_pick([
+      params: GetLinksRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetLinksRequest.mapFields(
+        pick([
           "SiteId",
           "Type",
           "NextToken",
@@ -2030,7 +2749,7 @@ const getLinksOperation = () =>
           "Provider",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           SiteId: "siteId",
           Type: "type",
           NextToken: "nextToken",
@@ -2040,8 +2759,8 @@ const getLinksOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetLinksRequest,
-    output: Schemas_GetLinksResponseContent,
+    input: GetLinksRequest,
+    output: GetLinksResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2064,21 +2783,21 @@ const getNetworkResourceCountsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNetworkResourceCountsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: GetNetworkResourceCountsRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      query: Schemas_GetNetworkResourceCountsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "ResourceType"]),
+      query: GetNetworkResourceCountsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "ResourceType"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           ResourceType: "resourceType",
         }),
       ),
     },
-    input: Schemas_GetNetworkResourceCountsRequest,
-    output: Schemas_GetNetworkResourceCountsResponseContent,
+    input: GetNetworkResourceCountsRequest,
+    output: GetNetworkResourceCountsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2100,11 +2819,11 @@ const getNetworkResourceRelationshipsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNetworkResourceRelationshipsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: GetNetworkResourceRelationshipsRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      query: Schemas_GetNetworkResourceRelationshipsRequest.mapFields(
-        FxStruct_pick([
+      query: GetNetworkResourceRelationshipsRequest.mapFields(
+        pick([
           "ResourceArn",
           "CoreNetworkId",
           "AccountId",
@@ -2115,7 +2834,7 @@ const getNetworkResourceRelationshipsOperation = () =>
           "ResourceType",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ResourceArn: "resourceArn",
           CoreNetworkId: "coreNetworkId",
           AccountId: "accountId",
@@ -2127,8 +2846,8 @@ const getNetworkResourceRelationshipsOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetNetworkResourceRelationshipsRequest,
-    output: Schemas_GetNetworkResourceRelationshipsResponseContent,
+    input: GetNetworkResourceRelationshipsRequest,
+    output: GetNetworkResourceRelationshipsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2151,11 +2870,9 @@ const getNetworkResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNetworkResourcesRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetNetworkResourcesRequest.mapFields(
-        FxStruct_pick([
+      params: GetNetworkResourcesRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetNetworkResourcesRequest.mapFields(
+        pick([
           "ResourceArn",
           "CoreNetworkId",
           "AccountId",
@@ -2166,7 +2883,7 @@ const getNetworkResourcesOperation = () =>
           "ResourceType",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ResourceArn: "resourceArn",
           CoreNetworkId: "coreNetworkId",
           AccountId: "accountId",
@@ -2178,8 +2895,8 @@ const getNetworkResourcesOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetNetworkResourcesRequest,
-    output: Schemas_GetNetworkResourcesResponseContent,
+    input: GetNetworkResourcesRequest,
+    output: GetNetworkResourcesResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2202,11 +2919,9 @@ const getNetworkRoutesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNetworkRoutesRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_GetNetworkRoutesRequest.mapFields(
-        FxStruct_pick([
+      params: GetNetworkRoutesRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: GetNetworkRoutesRequest.mapFields(
+        pick([
           "States",
           "ExactCidrMatches",
           "Types",
@@ -2221,8 +2936,30 @@ const getNetworkRoutesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetNetworkRoutesRequest,
-    output: Schemas_GetNetworkRoutesResponseContent,
+    input: GetNetworkRoutesRequest,
+    output: GetNetworkRoutesResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getNetworkScopeOperation = () =>
+  ({
+    name: "GetNetworkScope",
+    method: "GET",
+    path: "/network-scopes/:NetworkScopeId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetNetworkScopeRequest.mapFields(pick(["NetworkScopeId"])),
+    },
+    input: GetNetworkScopeRequest,
+    output: GetNetworkScopeResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2245,11 +2982,9 @@ const getNetworkTelemetryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNetworkTelemetryRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetNetworkTelemetryRequest.mapFields(
-        FxStruct_pick([
+      params: GetNetworkTelemetryRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetNetworkTelemetryRequest.mapFields(
+        pick([
           "ResourceArn",
           "CoreNetworkId",
           "AccountId",
@@ -2260,7 +2995,7 @@ const getNetworkTelemetryOperation = () =>
           "ResourceType",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ResourceArn: "resourceArn",
           CoreNetworkId: "coreNetworkId",
           AccountId: "accountId",
@@ -2272,8 +3007,8 @@ const getNetworkTelemetryOperation = () =>
         }),
       ),
     },
-    input: Schemas_GetNetworkTelemetryRequest,
-    output: Schemas_GetNetworkTelemetryResponseContent,
+    input: GetNetworkTelemetryRequest,
+    output: GetNetworkTelemetryResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2292,12 +3027,10 @@ const getResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetResourcePolicyRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: GetResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_GetResourcePolicyRequest,
-    output: Schemas_GetResourcePolicyResponseContent,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2315,12 +3048,12 @@ const getRouteAnalysisOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRouteAnalysisRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "RouteAnalysisId"]),
+      params: GetRouteAnalysisRequest.mapFields(
+        pick(["GlobalNetworkId", "RouteAnalysisId"]),
       ),
     },
-    input: Schemas_GetRouteAnalysisRequest,
-    output: Schemas_GetRouteAnalysisResponseContent,
+    input: GetRouteAnalysisRequest,
+    output: GetRouteAnalysisResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2339,12 +3072,12 @@ const getSiteToSiteVpnAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSiteToSiteVpnAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
+      params: GetSiteToSiteVpnAttachmentRequest.mapFields(
+        pick(["AttachmentId"]),
       ),
     },
-    input: Schemas_GetSiteToSiteVpnAttachmentRequest,
-    output: Schemas_GetSiteToSiteVpnAttachmentResponseContent,
+    input: GetSiteToSiteVpnAttachmentRequest,
+    output: GetSiteToSiteVpnAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2367,21 +3100,122 @@ const getSitesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSitesRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      query: Schemas_GetSitesRequest.mapFields(
-        FxStruct_pick(["SiteIds", "NextToken", "MaxResults"]),
+      params: GetSitesRequest.mapFields(pick(["GlobalNetworkId"])),
+      query: GetSitesRequest.mapFields(
+        pick(["SiteIds", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           SiteIds: "siteIds",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_GetSitesRequest,
-    output: Schemas_GetSitesResponseContent,
+    input: GetSitesRequest,
+    output: GetSitesResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getSseConnectOperation = () =>
+  ({
+    name: "GetSseConnect",
+    method: "GET",
+    path: "/sse-connects/:SseConnectId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetSseConnectRequest.mapFields(pick(["SseConnectId"])),
+    },
+    input: GetSseConnectRequest,
+    output: GetSseConnectResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getSseConnectAttachmentOperation = () =>
+  ({
+    name: "GetSseConnectAttachment",
+    method: "GET",
+    path: "/sse-connect-attachments/:AttachmentId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetSseConnectAttachmentRequest.mapFields(pick(["AttachmentId"])),
+    },
+    input: GetSseConnectAttachmentRequest,
+    output: GetSseConnectAttachmentResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getSseConnectRoutesOperation = () =>
+  ({
+    name: "GetSseConnectRoutes",
+    method: "POST",
+    path: "/sse-connects/:SseConnectId/routes",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetSseConnectRoutesRequest.mapFields(pick(["SseConnectId"])),
+      payload: GetSseConnectRoutesRequest.mapFields(
+        pick([
+          "ExactCidrMatches",
+          "NextToken",
+          "RegionName",
+          "MaxResults",
+          "DestinationFilters",
+        ]),
+      ),
+    },
+    input: GetSseConnectRoutesRequest,
+    output: GetSseConnectRoutesResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const getSseConnectTransitGatewayAttachmentOperation = () =>
+  ({
+    name: "GetSseConnectTransitGatewayAttachment",
+    method: "GET",
+    path: "/sse-connect-tgw-attachments/:SseConnectTransitGatewayAttachmentId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetSseConnectTransitGatewayAttachmentRequest.mapFields(
+        pick(["SseConnectTransitGatewayAttachmentId"]),
+      ),
+    },
+    input: GetSseConnectTransitGatewayAttachmentRequest,
+    output: GetSseConnectTransitGatewayAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2404,25 +3238,21 @@ const getTransitGatewayConnectPeerAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTransitGatewayConnectPeerAssociationsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: GetTransitGatewayConnectPeerAssociationsRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      query: Schemas_GetTransitGatewayConnectPeerAssociationsRequest.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "MaxResults",
-          "TransitGatewayConnectPeerArns",
-        ]),
+      query: GetTransitGatewayConnectPeerAssociationsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "TransitGatewayConnectPeerArns"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           TransitGatewayConnectPeerArns: "transitGatewayConnectPeerArns",
         }),
       ),
     },
-    input: Schemas_GetTransitGatewayConnectPeerAssociationsRequest,
-    output: Schemas_GetTransitGatewayConnectPeerAssociationsResponseContent,
+    input: GetTransitGatewayConnectPeerAssociationsRequest,
+    output: GetTransitGatewayConnectPeerAssociationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -2442,12 +3272,10 @@ const getTransitGatewayPeeringOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTransitGatewayPeeringRequest.mapFields(
-        FxStruct_pick(["PeeringId"]),
-      ),
+      params: GetTransitGatewayPeeringRequest.mapFields(pick(["PeeringId"])),
     },
-    input: Schemas_GetTransitGatewayPeeringRequest,
-    output: Schemas_GetTransitGatewayPeeringResponseContent,
+    input: GetTransitGatewayPeeringRequest,
+    output: GetTransitGatewayPeeringResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2470,21 +3298,21 @@ const getTransitGatewayRegistrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTransitGatewayRegistrationsRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: GetTransitGatewayRegistrationsRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      query: Schemas_GetTransitGatewayRegistrationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "TransitGatewayArns"]),
+      query: GetTransitGatewayRegistrationsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "TransitGatewayArns"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           TransitGatewayArns: "transitGatewayArns",
         }),
       ),
     },
-    input: Schemas_GetTransitGatewayRegistrationsRequest,
-    output: Schemas_GetTransitGatewayRegistrationsResponseContent,
+    input: GetTransitGatewayRegistrationsRequest,
+    output: GetTransitGatewayRegistrationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2503,12 +3331,12 @@ const getTransitGatewayRouteTableAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTransitGatewayRouteTableAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
+      params: GetTransitGatewayRouteTableAttachmentRequest.mapFields(
+        pick(["AttachmentId"]),
       ),
     },
-    input: Schemas_GetTransitGatewayRouteTableAttachmentRequest,
-    output: Schemas_GetTransitGatewayRouteTableAttachmentResponseContent,
+    input: GetTransitGatewayRouteTableAttachmentRequest,
+    output: GetTransitGatewayRouteTableAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2527,12 +3355,10 @@ const getVpcAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetVpcAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
-      ),
+      params: GetVpcAttachmentRequest.mapFields(pick(["AttachmentId"])),
     },
-    input: Schemas_GetVpcAttachmentRequest,
-    output: Schemas_GetVpcAttachmentResponseContent,
+    input: GetVpcAttachmentRequest,
+    output: GetVpcAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2555,8 +3381,8 @@ const listAttachmentNatConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListAttachmentNatConfigurationsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListAttachmentNatConfigurationsRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "Filters",
           "NextToken",
@@ -2565,8 +3391,8 @@ const listAttachmentNatConfigurationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListAttachmentNatConfigurationsRequest,
-    output: Schemas_ListAttachmentNatConfigurationsResponseContent,
+    input: ListAttachmentNatConfigurationsRequest,
+    output: ListAttachmentNatConfigurationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2589,21 +3415,21 @@ const listAttachmentRoutingPolicyAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAttachmentRoutingPolicyAssociationsRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
+      params: ListAttachmentRoutingPolicyAssociationsRequest.mapFields(
+        pick(["CoreNetworkId"]),
       ),
-      query: Schemas_ListAttachmentRoutingPolicyAssociationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "AttachmentId"]),
+      query: ListAttachmentRoutingPolicyAssociationsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "AttachmentId"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           AttachmentId: "attachmentId",
         }),
       ),
     },
-    input: Schemas_ListAttachmentRoutingPolicyAssociationsRequest,
-    output: Schemas_ListAttachmentRoutingPolicyAssociationsResponseContent,
+    input: ListAttachmentRoutingPolicyAssociationsRequest,
+    output: ListAttachmentRoutingPolicyAssociationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2626,8 +3452,8 @@ const listAttachmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAttachmentsRequest.mapFields(
-        FxStruct_pick([
+      query: ListAttachmentsRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "AttachmentType",
           "NextToken",
@@ -2636,7 +3462,7 @@ const listAttachmentsOperation = () =>
           "EdgeLocation",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           CoreNetworkId: "coreNetworkId",
           AttachmentType: "attachmentType",
           NextToken: "nextToken",
@@ -2646,8 +3472,8 @@ const listAttachmentsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListAttachmentsRequest,
-    output: Schemas_ListAttachmentsResponseContent,
+    input: ListAttachmentsRequest,
+    output: ListAttachmentsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2669,15 +3495,15 @@ const listConnectPeersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListConnectPeersRequest.mapFields(
-        FxStruct_pick([
+      query: ListConnectPeersRequest.mapFields(
+        pick([
           "ConnectAttachmentId",
           "CoreNetworkId",
           "NextToken",
           "MaxResults",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ConnectAttachmentId: "connectAttachmentId",
           CoreNetworkId: "coreNetworkId",
           NextToken: "nextToken",
@@ -2685,11 +3511,204 @@ const listConnectPeersOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListConnectPeersRequest,
-    output: Schemas_ListConnectPeersResponseContent,
+    input: ListConnectPeersRequest,
+    output: ListConnectPeersResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listContextChangesOperation = () =>
+  ({
+    name: "ListContextChanges",
+    method: "GET",
+    path: "/context-stores/:ContextStoreId/context-changes",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListContextChangesRequest.mapFields(pick(["ContextStoreId"])),
+      query: ListContextChangesRequest.mapFields(
+        pick(["NextToken", "MaxResults", "FromVersionId"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+          FromVersionId: "fromVersionId",
+        }),
+      ),
+    },
+    input: ListContextChangesRequest,
+    output: ListContextChangesResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listContextStoreAssociationsOperation = () =>
+  ({
+    name: "ListContextStoreAssociations",
+    method: "GET",
+    path: "/context-stores/:ContextStoreId/associations",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListContextStoreAssociationsRequest.mapFields(
+        pick(["ContextStoreId"]),
+      ),
+      query: ListContextStoreAssociationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+    },
+    input: ListContextStoreAssociationsRequest,
+    output: ListContextStoreAssociationsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listContextStoresOperation = () =>
+  ({
+    name: "ListContextStores",
+    method: "GET",
+    path: "/context-stores",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListContextStoresRequest.mapFields(
+        pick(["GlobalNetworkId", "NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          GlobalNetworkId: "globalNetworkId",
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+    },
+    input: ListContextStoresRequest,
+    output: ListContextStoresResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listContextsOperation = () =>
+  ({
+    name: "ListContexts",
+    method: "GET",
+    path: "/context-stores/:ContextStoreId/contexts",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListContextsRequest.mapFields(pick(["ContextStoreId"])),
+      query: ListContextsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+    },
+    input: ListContextsRequest,
+    output: ListContextsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listCoreNetworkDryRunRoutesOperation = () =>
+  ({
+    name: "ListCoreNetworkDryRunRoutes",
+    method: "POST",
+    path: "/core-networks/:CoreNetworkId/core-network-dry-run-routes",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListCoreNetworkDryRunRoutesRequest.mapFields(
+        pick(["CoreNetworkId"]),
+      ),
+      query: ListCoreNetworkDryRunRoutesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+      payload: ListCoreNetworkDryRunRoutesRequest.mapFields(
+        pick([
+          "Types",
+          "SupernetOfMatches",
+          "SegmentName",
+          "LongestPrefixMatches",
+          "IsOverlappingRoute",
+          "NetworkFunctionGroupName",
+          "DestinationFilters",
+          "States",
+          "ExactCidrMatches",
+          "SubnetOfMatches",
+          "PrefixListIds",
+          "PolicyVersionId",
+          "DryRunChangeStates",
+          "EdgeLocation",
+        ]),
+      ),
+    },
+    input: ListCoreNetworkDryRunRoutesRequest,
+    output: ListCoreNetworkDryRunRoutesResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
       networkManagerErrorThrottlingException,
       networkManagerErrorValidationException,
     ],
@@ -2708,20 +3727,20 @@ const listCoreNetworkPolicyVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCoreNetworkPolicyVersionsRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
+      params: ListCoreNetworkPolicyVersionsRequest.mapFields(
+        pick(["CoreNetworkId"]),
       ),
-      query: Schemas_ListCoreNetworkPolicyVersionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListCoreNetworkPolicyVersionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListCoreNetworkPolicyVersionsRequest,
-    output: Schemas_ListCoreNetworkPolicyVersionsResponseContent,
+    input: ListCoreNetworkPolicyVersionsRequest,
+    output: ListCoreNetworkPolicyVersionsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2744,21 +3763,21 @@ const listCoreNetworkPrefixListAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCoreNetworkPrefixListAssociationsRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
+      params: ListCoreNetworkPrefixListAssociationsRequest.mapFields(
+        pick(["CoreNetworkId"]),
       ),
-      query: Schemas_ListCoreNetworkPrefixListAssociationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "PrefixListArn", "MaxResults"]),
+      query: ListCoreNetworkPrefixListAssociationsRequest.mapFields(
+        pick(["NextToken", "PrefixListArn", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           PrefixListArn: "prefixListArn",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListCoreNetworkPrefixListAssociationsRequest,
-    output: Schemas_ListCoreNetworkPrefixListAssociationsResponseContent,
+    input: ListCoreNetworkPrefixListAssociationsRequest,
+    output: ListCoreNetworkPrefixListAssociationsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2781,19 +3800,19 @@ const listCoreNetworkRoutingInformationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCoreNetworkRoutingInformationRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
+      params: ListCoreNetworkRoutingInformationRequest.mapFields(
+        pick(["CoreNetworkId"]),
       ),
-      query: Schemas_ListCoreNetworkRoutingInformationRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListCoreNetworkRoutingInformationRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      payload: Schemas_ListCoreNetworkRoutingInformationRequest.mapFields(
-        FxStruct_pick([
+      payload: ListCoreNetworkRoutingInformationRequest.mapFields(
+        pick([
           "SupernetOfMatches",
           "SegmentName",
           "MedMatches",
@@ -2808,8 +3827,8 @@ const listCoreNetworkRoutingInformationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCoreNetworkRoutingInformationRequest,
-    output: Schemas_ListCoreNetworkRoutingInformationResponseContent,
+    input: ListCoreNetworkRoutingInformationRequest,
+    output: ListCoreNetworkRoutingInformationResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2832,17 +3851,86 @@ const listCoreNetworksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCoreNetworksRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListCoreNetworksRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListCoreNetworksRequest,
-    output: Schemas_ListCoreNetworksResponseContent,
+    input: ListCoreNetworksRequest,
+    output: ListCoreNetworksResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listNetworkScopePrincipalsOperation = () =>
+  ({
+    name: "ListNetworkScopePrincipals",
+    method: "GET",
+    path: "/network-scopes/:NetworkScopeId/principals",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListNetworkScopePrincipalsRequest.mapFields(
+        pick(["NetworkScopeId"]),
+      ),
+      query: ListNetworkScopePrincipalsRequest.mapFields(
+        pick(["Principals", "NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          Principals: "principals",
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+    },
+    input: ListNetworkScopePrincipalsRequest,
+    output: ListNetworkScopePrincipalsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listNetworkScopesOperation = () =>
+  ({
+    name: "ListNetworkScopes",
+    method: "GET",
+    path: "/network-scopes",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListNetworkScopesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+    },
+    input: ListNetworkScopesRequest,
+    output: ListNetworkScopesResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2860,17 +3948,17 @@ const listOrganizationServiceAccessStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListOrganizationServiceAccessStatusRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListOrganizationServiceAccessStatusRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListOrganizationServiceAccessStatusRequest,
-    output: Schemas_ListOrganizationServiceAccessStatusResponseContent,
+    input: ListOrganizationServiceAccessStatusRequest,
+    output: ListOrganizationServiceAccessStatusResponseContent,
     errors: [],
   }) as const;
 
@@ -2887,8 +3975,8 @@ const listPeeringsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPeeringsRequest.mapFields(
-        FxStruct_pick([
+      query: ListPeeringsRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "PeeringType",
           "NextToken",
@@ -2897,7 +3985,7 @@ const listPeeringsOperation = () =>
           "EdgeLocation",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           CoreNetworkId: "coreNetworkId",
           PeeringType: "peeringType",
           NextToken: "nextToken",
@@ -2907,8 +3995,107 @@ const listPeeringsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListPeeringsRequest,
-    output: Schemas_ListPeeringsResponseContent,
+    input: ListPeeringsRequest,
+    output: ListPeeringsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listSSERegionsOperation = () =>
+  ({
+    name: "ListSSERegions",
+    method: "GET",
+    path: "/sse-regions",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListSSERegionsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "SseVendor"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+          SseVendor: "sseVendor",
+        }),
+      ),
+    },
+    input: ListSSERegionsRequest,
+    output: ListSSERegionsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listSseConnectTransitGatewayAttachmentsOperation = () =>
+  ({
+    name: "ListSseConnectTransitGatewayAttachments",
+    method: "GET",
+    path: "/sse-connect-tgw-attachments",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListSseConnectTransitGatewayAttachmentsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "SseConnectId"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+          SseConnectId: "sseConnectId",
+        }),
+      ),
+    },
+    input: ListSseConnectTransitGatewayAttachmentsRequest,
+    output: ListSseConnectTransitGatewayAttachmentsResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listSseConnectsOperation = () =>
+  ({
+    name: "ListSseConnects",
+    method: "GET",
+    path: "/sse-connects",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListSseConnectsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nextToken",
+          MaxResults: "maxResults",
+        }),
+      ),
+    },
+    input: ListSseConnectsRequest,
+    output: ListSseConnectsResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2926,12 +4113,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorInternalServerException,
@@ -2951,8 +4136,8 @@ const putAttachmentRoutingPolicyLabelOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutAttachmentRoutingPolicyLabelRequest.mapFields(
-        FxStruct_pick([
+      payload: PutAttachmentRoutingPolicyLabelRequest.mapFields(
+        pick([
           "CoreNetworkId",
           "RoutingPolicyLabel",
           "ClientToken",
@@ -2960,8 +4145,8 @@ const putAttachmentRoutingPolicyLabelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutAttachmentRoutingPolicyLabelRequest,
-    output: Schemas_PutAttachmentRoutingPolicyLabelResponseContent,
+    input: PutAttachmentRoutingPolicyLabelRequest,
+    output: PutAttachmentRoutingPolicyLabelResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -2983,11 +4168,9 @@ const putCoreNetworkPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutCoreNetworkPolicyRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
-      ),
-      payload: Schemas_PutCoreNetworkPolicyRequest.mapFields(
-        FxStruct_pick([
+      params: PutCoreNetworkPolicyRequest.mapFields(pick(["CoreNetworkId"])),
+      payload: PutCoreNetworkPolicyRequest.mapFields(
+        pick([
           "Description",
           "LatestVersionId",
           "PolicyDocument",
@@ -2995,8 +4178,8 @@ const putCoreNetworkPolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutCoreNetworkPolicyRequest,
-    output: Schemas_PutCoreNetworkPolicyResponseContent,
+    input: PutCoreNetworkPolicyRequest,
+    output: PutCoreNetworkPolicyResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3017,15 +4200,11 @@ const putResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutResourcePolicyRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_PutResourcePolicyRequest.mapFields(
-        FxStruct_pick(["PolicyDocument"]),
-      ),
+      params: PutResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
+      payload: PutResourcePolicyRequest.mapFields(pick(["PolicyDocument"])),
     },
-    input: Schemas_PutResourcePolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutResourcePolicyRequest,
+    output: Empty(200),
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3045,15 +4224,15 @@ const registerTransitGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RegisterTransitGatewayRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
+      params: RegisterTransitGatewayRequest.mapFields(
+        pick(["GlobalNetworkId"]),
       ),
-      payload: Schemas_RegisterTransitGatewayRequest.mapFields(
-        FxStruct_pick(["TransitGatewayArn"]),
+      payload: RegisterTransitGatewayRequest.mapFields(
+        pick(["TransitGatewayArn"]),
       ),
     },
-    input: Schemas_RegisterTransitGatewayRequest,
-    output: Schemas_RegisterTransitGatewayResponseContent,
+    input: RegisterTransitGatewayRequest,
+    output: RegisterTransitGatewayResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3073,12 +4252,10 @@ const rejectAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RejectAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
-      ),
+      params: RejectAttachmentRequest.mapFields(pick(["AttachmentId"])),
     },
-    input: Schemas_RejectAttachmentRequest,
-    output: Schemas_RejectAttachmentResponseContent,
+    input: RejectAttachmentRequest,
+    output: RejectAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3098,12 +4275,12 @@ const removeAttachmentRoutingPolicyLabelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RemoveAttachmentRoutingPolicyLabelRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "AttachmentId"]),
+      params: RemoveAttachmentRoutingPolicyLabelRequest.mapFields(
+        pick(["CoreNetworkId", "AttachmentId"]),
       ),
     },
-    input: Schemas_RemoveAttachmentRoutingPolicyLabelRequest,
-    output: Schemas_RemoveAttachmentRoutingPolicyLabelResponseContent,
+    input: RemoveAttachmentRoutingPolicyLabelRequest,
+    output: RemoveAttachmentRoutingPolicyLabelResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3124,12 +4301,41 @@ const restoreCoreNetworkPolicyVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RestoreCoreNetworkPolicyVersionRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId", "PolicyVersionId"]),
+      params: RestoreCoreNetworkPolicyVersionRequest.mapFields(
+        pick(["CoreNetworkId", "PolicyVersionId"]),
       ),
     },
-    input: Schemas_RestoreCoreNetworkPolicyVersionRequest,
-    output: Schemas_RestoreCoreNetworkPolicyVersionResponseContent,
+    input: RestoreCoreNetworkPolicyVersionRequest,
+    output: RestoreCoreNetworkPolicyVersionResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const startCoreNetworkPolicyDryRunOperation = () =>
+  ({
+    name: "StartCoreNetworkPolicyDryRun",
+    method: "POST",
+    path: "/core-networks/:CoreNetworkId/core-network-policy-versions/:PolicyVersionId/dry-run",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StartCoreNetworkPolicyDryRunRequest.mapFields(
+        pick(["CoreNetworkId", "PolicyVersionId"]),
+      ),
+      payload: StartCoreNetworkPolicyDryRunRequest.mapFields(
+        pick(["ClientToken"]),
+      ),
+    },
+    input: StartCoreNetworkPolicyDryRunRequest,
+    output: StartCoreNetworkPolicyDryRunResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3149,12 +4355,12 @@ const startOrganizationServiceAccessUpdateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartOrganizationServiceAccessUpdateRequest.mapFields(
-        FxStruct_pick(["Action"]),
+      payload: StartOrganizationServiceAccessUpdateRequest.mapFields(
+        pick(["Action"]),
       ),
     },
-    input: Schemas_StartOrganizationServiceAccessUpdateRequest,
-    output: Schemas_StartOrganizationServiceAccessUpdateResponseContent,
+    input: StartOrganizationServiceAccessUpdateRequest,
+    output: StartOrganizationServiceAccessUpdateResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3174,20 +4380,13 @@ const startRouteAnalysisOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartRouteAnalysisRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_StartRouteAnalysisRequest.mapFields(
-        FxStruct_pick([
-          "IncludeReturnPath",
-          "Destination",
-          "Source",
-          "UseMiddleboxes",
-        ]),
+      params: StartRouteAnalysisRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: StartRouteAnalysisRequest.mapFields(
+        pick(["IncludeReturnPath", "Destination", "Source", "UseMiddleboxes"]),
       ),
     },
-    input: Schemas_StartRouteAnalysisRequest,
-    output: Schemas_StartRouteAnalysisResponseContent,
+    input: StartRouteAnalysisRequest,
+    output: StartRouteAnalysisResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3207,13 +4406,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3234,19 +4431,15 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3267,11 +4460,11 @@ const updateAttachmentNatConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAttachmentNatConfigurationRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
+      params: UpdateAttachmentNatConfigurationRequest.mapFields(
+        pick(["AttachmentId"]),
       ),
-      payload: Schemas_UpdateAttachmentNatConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateAttachmentNatConfigurationRequest.mapFields(
+        pick([
           "NatGatewaySupport",
           "NatGatewayRules",
           "ClientToken",
@@ -3279,8 +4472,8 @@ const updateAttachmentNatConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAttachmentNatConfigurationRequest,
-    output: Schemas_UpdateAttachmentNatConfigurationResponseContent,
+    input: UpdateAttachmentNatConfigurationRequest,
+    output: UpdateAttachmentNatConfigurationResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3301,15 +4494,39 @@ const updateConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConnectionRequest.mapFields(
-        FxStruct_pick(["ConnectionId", "GlobalNetworkId"]),
+      params: UpdateConnectionRequest.mapFields(
+        pick(["ConnectionId", "GlobalNetworkId"]),
       ),
-      payload: Schemas_UpdateConnectionRequest.mapFields(
-        FxStruct_pick(["ConnectedLinkId", "Description", "LinkId"]),
+      payload: UpdateConnectionRequest.mapFields(
+        pick(["ConnectedLinkId", "Description", "LinkId"]),
       ),
     },
-    input: Schemas_UpdateConnectionRequest,
-    output: Schemas_UpdateConnectionResponseContent,
+    input: UpdateConnectionRequest,
+    output: UpdateConnectionResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const updateContextStoreOperation = () =>
+  ({
+    name: "UpdateContextStore",
+    method: "PATCH",
+    path: "/context-stores/:ContextStoreId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateContextStoreRequest.mapFields(pick(["ContextStoreId"])),
+      payload: UpdateContextStoreRequest.mapFields(pick(["Description"])),
+    },
+    input: UpdateContextStoreRequest,
+    output: UpdateContextStoreResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3329,15 +4546,11 @@ const updateCoreNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCoreNetworkRequest.mapFields(
-        FxStruct_pick(["CoreNetworkId"]),
-      ),
-      payload: Schemas_UpdateCoreNetworkRequest.mapFields(
-        FxStruct_pick(["Description"]),
-      ),
+      params: UpdateCoreNetworkRequest.mapFields(pick(["CoreNetworkId"])),
+      payload: UpdateCoreNetworkRequest.mapFields(pick(["Description"])),
     },
-    input: Schemas_UpdateCoreNetworkRequest,
-    output: Schemas_UpdateCoreNetworkResponseContent,
+    input: UpdateCoreNetworkRequest,
+    output: UpdateCoreNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3357,11 +4570,11 @@ const updateDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDeviceRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "DeviceId"]),
+      params: UpdateDeviceRequest.mapFields(
+        pick(["GlobalNetworkId", "DeviceId"]),
       ),
-      payload: Schemas_UpdateDeviceRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateDeviceRequest.mapFields(
+        pick([
           "AWSLocation",
           "Type",
           "SiteId",
@@ -3373,8 +4586,8 @@ const updateDeviceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateDeviceRequest,
-    output: Schemas_UpdateDeviceResponseContent,
+    input: UpdateDeviceRequest,
+    output: UpdateDeviceResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3394,15 +4607,15 @@ const updateDirectConnectGatewayAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDirectConnectGatewayAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
+      params: UpdateDirectConnectGatewayAttachmentRequest.mapFields(
+        pick(["AttachmentId"]),
       ),
-      payload: Schemas_UpdateDirectConnectGatewayAttachmentRequest.mapFields(
-        FxStruct_pick(["EdgeLocations"]),
+      payload: UpdateDirectConnectGatewayAttachmentRequest.mapFields(
+        pick(["EdgeLocations"]),
       ),
     },
-    input: Schemas_UpdateDirectConnectGatewayAttachmentRequest,
-    output: Schemas_UpdateDirectConnectGatewayAttachmentResponseContent,
+    input: UpdateDirectConnectGatewayAttachmentRequest,
+    output: UpdateDirectConnectGatewayAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3422,15 +4635,11 @@ const updateGlobalNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGlobalNetworkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId"]),
-      ),
-      payload: Schemas_UpdateGlobalNetworkRequest.mapFields(
-        FxStruct_pick(["Description"]),
-      ),
+      params: UpdateGlobalNetworkRequest.mapFields(pick(["GlobalNetworkId"])),
+      payload: UpdateGlobalNetworkRequest.mapFields(pick(["Description"])),
     },
-    input: Schemas_UpdateGlobalNetworkRequest,
-    output: Schemas_UpdateGlobalNetworkResponseContent,
+    input: UpdateGlobalNetworkRequest,
+    output: UpdateGlobalNetworkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3450,15 +4659,13 @@ const updateLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateLinkRequest.mapFields(
-        FxStruct_pick(["GlobalNetworkId", "LinkId"]),
-      ),
-      payload: Schemas_UpdateLinkRequest.mapFields(
-        FxStruct_pick(["Type", "Description", "Bandwidth", "Provider"]),
+      params: UpdateLinkRequest.mapFields(pick(["GlobalNetworkId", "LinkId"])),
+      payload: UpdateLinkRequest.mapFields(
+        pick(["Type", "Description", "Bandwidth", "Provider"]),
       ),
     },
-    input: Schemas_UpdateLinkRequest,
-    output: Schemas_UpdateLinkResponseContent,
+    input: UpdateLinkRequest,
+    output: UpdateLinkResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3479,15 +4686,41 @@ const updateNetworkResourceMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateNetworkResourceMetadataRequest.mapFields(
-        FxStruct_pick(["ResourceArn", "GlobalNetworkId"]),
+      params: UpdateNetworkResourceMetadataRequest.mapFields(
+        pick(["ResourceArn", "GlobalNetworkId"]),
       ),
-      payload: Schemas_UpdateNetworkResourceMetadataRequest.mapFields(
-        FxStruct_pick(["Metadata"]),
+      payload: UpdateNetworkResourceMetadataRequest.mapFields(
+        pick(["Metadata"]),
       ),
     },
-    input: Schemas_UpdateNetworkResourceMetadataRequest,
-    output: Schemas_UpdateNetworkResourceMetadataResponseContent,
+    input: UpdateNetworkResourceMetadataRequest,
+    output: UpdateNetworkResourceMetadataResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const updateNetworkScopeOperation = () =>
+  ({
+    name: "UpdateNetworkScope",
+    method: "PATCH",
+    path: "/network-scopes/:NetworkScopeId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateNetworkScopeRequest.mapFields(pick(["NetworkScopeId"])),
+      payload: UpdateNetworkScopeRequest.mapFields(
+        pick(["NetworkScopeRegions", "Name"]),
+      ),
+    },
+    input: UpdateNetworkScopeRequest,
+    output: UpdateNetworkScopeResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3507,18 +4740,41 @@ const updateSiteOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSiteRequest.mapFields(
-        FxStruct_pick(["SiteId", "GlobalNetworkId"]),
-      ),
-      payload: Schemas_UpdateSiteRequest.mapFields(
-        FxStruct_pick(["Description", "Location"]),
-      ),
+      params: UpdateSiteRequest.mapFields(pick(["SiteId", "GlobalNetworkId"])),
+      payload: UpdateSiteRequest.mapFields(pick(["Description", "Location"])),
     },
-    input: Schemas_UpdateSiteRequest,
-    output: Schemas_UpdateSiteResponseContent,
+    input: UpdateSiteRequest,
+    output: UpdateSiteResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
+      networkManagerErrorInternalServerException,
+      networkManagerErrorResourceNotFoundException,
+      networkManagerErrorThrottlingException,
+      networkManagerErrorValidationException,
+    ],
+  }) as const;
+
+const updateSseConnectOperation = () =>
+  ({
+    name: "UpdateSseConnect",
+    method: "PATCH",
+    path: "/sse-connects/:SseConnectId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateSseConnectRequest.mapFields(pick(["SseConnectId"])),
+      payload: UpdateSseConnectRequest.mapFields(
+        pick(["SseRegions", "Description", "DryRun"]),
+      ),
+    },
+    input: UpdateSseConnectRequest,
+    output: UpdateSseConnectResponseContent,
+    errors: [
+      networkManagerErrorAccessDeniedException,
+      networkManagerErrorConflictException,
+      networkManagerErrorDryRunOperation,
       networkManagerErrorInternalServerException,
       networkManagerErrorResourceNotFoundException,
       networkManagerErrorThrottlingException,
@@ -3535,15 +4791,13 @@ const updateVpcAttachmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateVpcAttachmentRequest.mapFields(
-        FxStruct_pick(["AttachmentId"]),
-      ),
-      payload: Schemas_UpdateVpcAttachmentRequest.mapFields(
-        FxStruct_pick(["RemoveSubnetArns", "Options", "AddSubnetArns"]),
+      params: UpdateVpcAttachmentRequest.mapFields(pick(["AttachmentId"])),
+      payload: UpdateVpcAttachmentRequest.mapFields(
+        pick(["RemoveSubnetArns", "Options", "AddSubnetArns"]),
       ),
     },
-    input: Schemas_UpdateVpcAttachmentRequest,
-    output: Schemas_UpdateVpcAttachmentResponseContent,
+    input: UpdateVpcAttachmentRequest,
+    output: UpdateVpcAttachmentResponseContent,
     errors: [
       networkManagerErrorAccessDeniedException,
       networkManagerErrorConflictException,
@@ -3556,19 +4810,25 @@ const updateVpcAttachmentOperation = () =>
 
 /** Accepts a core network attachment request. */
 export const makeAcceptAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(acceptAttachmentOperation()),
   );
 
 /** Associates a core network Connect peer with a device and optionally, with a link. */
 export const makeAssociateConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(associateConnectPeerOperation()),
+  );
+
+/** Associates a transit gateway with a context store. The transit gateway must be registered with the global network of the context store, and can't be associated with more than one context store. The context store must be in the AVAILABLE state. */
+export const makeAssociateContextStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(associateContextStoreOperation()),
   );
 
 /** Associates a customer gateway with a device and optionally, with a link. If you specify a link, it must be associated with the specified device. */
 export const makeAssociateCustomerGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       associateCustomerGatewayOperation(),
     ),
@@ -3576,13 +4836,21 @@ export const makeAssociateCustomerGateway = () =>
 
 /** Associates a link to a device. A device can be associated to multiple links and a link can be associated to multiple devices. The device and link must be in the same global network and the same site. */
 export const makeAssociateLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(associateLinkOperation()),
+  );
+
+/** Associates an AWS account with a network scope as a principal. The network scope must be in the AVAILABLE state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until ListNetworkScopePrincipals no longer returns it. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned. */
+export const makeAssociateNetworkScopePrincipal = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      associateNetworkScopePrincipalOperation(),
+    ),
   );
 
 /** Associates a transit gateway Connect peer with a device, and optionally, with a link. If you specify a link, it must be associated with the specified device. */
 export const makeAssociateTransitGatewayConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       associateTransitGatewayConnectPeerOperation(),
     ),
@@ -3590,7 +4858,7 @@ export const makeAssociateTransitGatewayConnectPeer = () =>
 
 /** Creates a core network Connect attachment from a specified core network attachment. */
 export const makeCreateConnectAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       createConnectAttachmentOperation(),
     ),
@@ -3598,25 +4866,31 @@ export const makeCreateConnectAttachment = () =>
 
 /** Creates a core network Connect peer for a specified core network connect attachment between a core network and an appliance. The peer address and transit gateway address must be the same IP address family (IPv4 or IPv6). */
 export const makeCreateConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createConnectPeerOperation()),
   );
 
 /** Creates a connection between two devices. The devices can be a physical or virtual appliance that connects to a third-party appliance in a VPC, or a physical appliance that connects to another physical appliance in an on-premises network. */
 export const makeCreateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createConnectionOperation()),
+  );
+
+/** Creates a context store in a global network. A context store maintains context entries, such as security groups, subnets, and attachments, for the resources connected to the transit gateways that you associate with it. */
+export const makeCreateContextStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(createContextStoreOperation()),
   );
 
 /** Creates a core network as part of your global network, and optionally, with a core network policy. */
 export const makeCreateCoreNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createCoreNetworkOperation()),
   );
 
 /** Creates an association between a core network and a prefix list for routing control. */
 export const makeCreateCoreNetworkPrefixListAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       createCoreNetworkPrefixListAssociationOperation(),
     ),
@@ -3624,13 +4898,13 @@ export const makeCreateCoreNetworkPrefixListAssociation = () =>
 
 /** Creates a new device in a global network. If you specify both a site ID and a location, the location of the site is used for visualization in the Network Manager console. */
 export const makeCreateDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createDeviceOperation()),
   );
 
 /** Creates an Amazon Web Services Direct Connect gateway attachment */
 export const makeCreateDirectConnectGatewayAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       createDirectConnectGatewayAttachmentOperation(),
     ),
@@ -3638,33 +4912,61 @@ export const makeCreateDirectConnectGatewayAttachment = () =>
 
 /** Creates a new, empty global network. */
 export const makeCreateGlobalNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createGlobalNetworkOperation()),
   );
 
 /** Creates a new link for a specified site. */
 export const makeCreateLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createLinkOperation()),
+  );
+
+/** Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes. */
+export const makeCreateNetworkScope = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(createNetworkScopeOperation()),
   );
 
 /** Creates a new site in a global network. */
 export const makeCreateSite = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createSiteOperation()),
   );
 
 /** Creates an Amazon Web Services site-to-site VPN attachment on an edge location of a core network. */
 export const makeCreateSiteToSiteVpnAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       createSiteToSiteVpnAttachmentOperation(),
     ),
   );
 
+/** Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress. */
+export const makeCreateSseConnect = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(createSseConnectOperation()),
+  );
+
+/** Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the AVAILABLE state. */
+export const makeCreateSseConnectAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      createSseConnectAttachmentOperation(),
+    ),
+  );
+
+/** Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the AVAILABLE state. */
+export const makeCreateSseConnectTransitGatewayAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      createSseConnectTransitGatewayAttachmentOperation(),
+    ),
+  );
+
 /** Creates a transit gateway peering connection. */
 export const makeCreateTransitGatewayPeering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       createTransitGatewayPeeringOperation(),
     ),
@@ -3672,7 +4974,7 @@ export const makeCreateTransitGatewayPeering = () =>
 
 /** Creates a transit gateway route table attachment. */
 export const makeCreateTransitGatewayRouteTableAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       createTransitGatewayRouteTableAttachmentOperation(),
     ),
@@ -3680,37 +4982,43 @@ export const makeCreateTransitGatewayRouteTableAttachment = () =>
 
 /** Creates a VPC attachment on an edge location of a core network. */
 export const makeCreateVpcAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(createVpcAttachmentOperation()),
   );
 
 /** Deletes an attachment. Supports all attachment types. */
 export const makeDeleteAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteAttachmentOperation()),
   );
 
 /** Deletes a Connect peer. */
 export const makeDeleteConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteConnectPeerOperation()),
   );
 
 /** Deletes the specified connection in your global network. */
 export const makeDeleteConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteConnectionOperation()),
+  );
+
+/** Deletes a context store. The context store must be in the AVAILABLE state. You must disassociate all transit gateways from the context store before you can delete it. */
+export const makeDeleteContextStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(deleteContextStoreOperation()),
   );
 
 /** Deletes a core network along with all core network policies. This can only be done if there are no attachments on a core network. */
 export const makeDeleteCoreNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteCoreNetworkOperation()),
   );
 
 /** Deletes a policy version from a core network. You can't delete the current LIVE policy. */
 export const makeDeleteCoreNetworkPolicyVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       deleteCoreNetworkPolicyVersionOperation(),
     ),
@@ -3718,7 +5026,7 @@ export const makeDeleteCoreNetworkPolicyVersion = () =>
 
 /** Deletes an association between a core network and a prefix list. */
 export const makeDeleteCoreNetworkPrefixListAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       deleteCoreNetworkPrefixListAssociationOperation(),
     ),
@@ -3726,43 +5034,63 @@ export const makeDeleteCoreNetworkPrefixListAssociation = () =>
 
 /** Deletes an existing device. You must first disassociate the device from any links and customer gateways. */
 export const makeDeleteDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteDeviceOperation()),
   );
 
 /** Deletes an existing global network. You must first delete all global network objects (devices, links, and sites), deregister all transit gateways, and delete any core networks. */
 export const makeDeleteGlobalNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteGlobalNetworkOperation()),
   );
 
 /** Deletes an existing link. You must first disassociate the link from any devices and customer gateways. */
 export const makeDeleteLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteLinkOperation()),
+  );
+
+/** Deletes a network scope. You can delete a network scope that is in the AVAILABLE, UPDATING, or FAILED state. The response returns the network scope in the DELETING state. GetNetworkScope and ListNetworkScopes return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already DELETING, or it became DELETED less than 2 hours ago, the operation returns it unchanged. After that, the operation returns ResourceNotFoundException. */
+export const makeDeleteNetworkScope = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(deleteNetworkScopeOperation()),
   );
 
 /** Deletes an existing peering connection. */
 export const makeDeletePeering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deletePeeringOperation()),
   );
 
 /** Deletes a resource policy for the specified resource. This revokes the access of the principals specified in the resource policy. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteResourcePolicyOperation()),
   );
 
 /** Deletes an existing site. The site cannot be associated with any device or link. */
 export const makeDeleteSite = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(deleteSiteOperation()),
+  );
+
+/** Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider. */
+export const makeDeleteSseConnect = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(deleteSseConnectOperation()),
+  );
+
+/** Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it. */
+export const makeDeleteSseConnectTransitGatewayAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      deleteSseConnectTransitGatewayAttachmentOperation(),
+    ),
   );
 
 /** Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations. */
 export const makeDeregisterTransitGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       deregisterTransitGatewayOperation(),
     ),
@@ -3770,21 +5098,29 @@ export const makeDeregisterTransitGateway = () =>
 
 /** Describes one or more global networks. By default, all global networks are described. To describe the objects in your global network, you must use the appropriate Get* action. For example, to list the transit gateways in your global network, use GetTransitGatewayRegistrations. This call returns one page. Use describeGlobalNetworksPages to read subsequent pages. */
 export const makeDescribeGlobalNetworks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(describeGlobalNetworksOperation()),
   );
 
 /** Disassociates a core network Connect peer from a device and a link. */
 export const makeDisassociateConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       disassociateConnectPeerOperation(),
     ),
   );
 
+/** Disassociates a transit gateway from a context store. The association must be in the ASSOCIATED or FAILED state. The association stays in the DISASSOCIATING state until the disassociation completes. */
+export const makeDisassociateContextStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      disassociateContextStoreOperation(),
+    ),
+  );
+
 /** Disassociates a customer gateway from a device and a link. */
 export const makeDisassociateCustomerGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       disassociateCustomerGatewayOperation(),
     ),
@@ -3792,13 +5128,21 @@ export const makeDisassociateCustomerGateway = () =>
 
 /** Disassociates an existing device from a link. You must first disassociate any customer gateways that are associated with the link. */
 export const makeDisassociateLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(disassociateLinkOperation()),
+  );
+
+/** Disassociates a principal from a network scope. The network scope must be in the AVAILABLE state. This operation is idempotent: if the principal is already DISASSOCIATING, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return ResourceNotFoundException. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned. */
+export const makeDisassociateNetworkScopePrincipal = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      disassociateNetworkScopePrincipalOperation(),
+    ),
   );
 
 /** Disassociates a transit gateway Connect peer from a device and link. */
 export const makeDisassociateTransitGatewayConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       disassociateTransitGatewayConnectPeerOperation(),
     ),
@@ -3806,7 +5150,7 @@ export const makeDisassociateTransitGatewayConnectPeer = () =>
 
 /** Executes a change set on your core network. Deploys changes globally based on the policy submitted.. Success means AWS accepted the request. */
 export const makeExecuteCoreNetworkChangeSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       executeCoreNetworkChangeSetOperation(),
     ),
@@ -3814,19 +5158,19 @@ export const makeExecuteCoreNetworkChangeSet = () =>
 
 /** Returns information about a core network Connect attachment. */
 export const makeGetConnectAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getConnectAttachmentOperation()),
   );
 
 /** Returns information about a core network Connect peer. */
 export const makeGetConnectPeer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getConnectPeerOperation()),
   );
 
 /** Returns information about a core network Connect peer associations. This call returns one page. Use getConnectPeerAssociationsPages to read subsequent pages. */
 export const makeGetConnectPeerAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getConnectPeerAssociationsOperation(),
     ),
@@ -3834,19 +5178,39 @@ export const makeGetConnectPeerAssociations = () =>
 
 /** Gets information about one or more of your connections in a global network. This call returns one page. Use getConnectionsPages to read subsequent pages. */
 export const makeGetConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getConnectionsOperation()),
+  );
+
+/** Returns information about a context store. */
+export const makeGetContextStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(getContextStoreOperation()),
+  );
+
+/** Returns information about the association between a context store and a transit gateway. */
+export const makeGetContextStoreAssociation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      getContextStoreAssociationOperation(),
+    ),
+  );
+
+/** Returns the current version of the context entries of a context store. The context store must be in the AVAILABLE state. */
+export const makeGetContextVersion = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(getContextVersionOperation()),
   );
 
 /** Returns information about the LIVE policy for a core network. */
 export const makeGetCoreNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getCoreNetworkOperation()),
   );
 
 /** Returns information about a core network change event. This call returns one page. Use getCoreNetworkChangeEventsPages to read subsequent pages. */
 export const makeGetCoreNetworkChangeEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getCoreNetworkChangeEventsOperation(),
     ),
@@ -3854,7 +5218,7 @@ export const makeGetCoreNetworkChangeEvents = () =>
 
 /** Returns a change set between the LIVE core network policy and a submitted policy. This call returns one page. Use getCoreNetworkChangeSetPages to read subsequent pages. */
 export const makeGetCoreNetworkChangeSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getCoreNetworkChangeSetOperation(),
     ),
@@ -3862,13 +5226,13 @@ export const makeGetCoreNetworkChangeSet = () =>
 
 /** Returns details about a core network policy. You can get details about your current live policy or any previous policy version. */
 export const makeGetCoreNetworkPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getCoreNetworkPolicyOperation()),
   );
 
 /** Gets the association information for customer gateways that are associated with devices and links in your global network. This call returns one page. Use getCustomerGatewayAssociationsPages to read subsequent pages. */
 export const makeGetCustomerGatewayAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getCustomerGatewayAssociationsOperation(),
     ),
@@ -3876,13 +5240,13 @@ export const makeGetCustomerGatewayAssociations = () =>
 
 /** Gets information about one or more of your devices in a global network. This call returns one page. Use getDevicesPages to read subsequent pages. */
 export const makeGetDevices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getDevicesOperation()),
   );
 
 /** Returns information about a specific Amazon Web Services Direct Connect gateway attachment. */
 export const makeGetDirectConnectGatewayAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getDirectConnectGatewayAttachmentOperation(),
     ),
@@ -3890,19 +5254,19 @@ export const makeGetDirectConnectGatewayAttachment = () =>
 
 /** Gets the link associations for a device or a link. Either the device ID or the link ID must be specified. This call returns one page. Use getLinkAssociationsPages to read subsequent pages. */
 export const makeGetLinkAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getLinkAssociationsOperation()),
   );
 
 /** Gets information about one or more links in a specified global network. This call returns one page. Use getLinksPages to read subsequent pages. */
 export const makeGetLinks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getLinksOperation()),
   );
 
 /** Gets the count of network resources, by resource type, for the specified global network. This call returns one page. Use getNetworkResourceCountsPages to read subsequent pages. */
 export const makeGetNetworkResourceCounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getNetworkResourceCountsOperation(),
     ),
@@ -3910,7 +5274,7 @@ export const makeGetNetworkResourceCounts = () =>
 
 /** Gets the network resource relationships for the specified global network. This call returns one page. Use getNetworkResourceRelationshipsPages to read subsequent pages. */
 export const makeGetNetworkResourceRelationships = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getNetworkResourceRelationshipsOperation(),
     ),
@@ -3918,37 +5282,43 @@ export const makeGetNetworkResourceRelationships = () =>
 
 /** Describes the network resources for the specified global network. This call returns one page. Use getNetworkResourcesPages to read subsequent pages. */
 export const makeGetNetworkResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getNetworkResourcesOperation()),
   );
 
 /** Gets the network routes of the specified global network. This call returns one page. Use getNetworkRoutesPages to read subsequent pages. */
 export const makeGetNetworkRoutes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getNetworkRoutesOperation()),
+  );
+
+/** Returns information about a network scope. */
+export const makeGetNetworkScope = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(getNetworkScopeOperation()),
   );
 
 /** Gets the network telemetry of the specified global network. This call returns one page. Use getNetworkTelemetryPages to read subsequent pages. */
 export const makeGetNetworkTelemetry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getNetworkTelemetryOperation()),
   );
 
 /** Returns information about a resource policy. */
 export const makeGetResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getResourcePolicyOperation()),
   );
 
 /** Gets information about the specified route analysis. */
 export const makeGetRouteAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getRouteAnalysisOperation()),
   );
 
 /** Returns information about a site-to-site VPN attachment. */
 export const makeGetSiteToSiteVpnAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getSiteToSiteVpnAttachmentOperation(),
     ),
@@ -3956,13 +5326,41 @@ export const makeGetSiteToSiteVpnAttachment = () =>
 
 /** Gets information about one or more of your sites in a global network. This call returns one page. Use getSitesPages to read subsequent pages. */
 export const makeGetSites = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getSitesOperation()),
+  );
+
+/** Returns information about an SSE connect, including its state, link status, Regions, and peer health. */
+export const makeGetSseConnect = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(getSseConnectOperation()),
+  );
+
+/** Returns information about an attachment between an SSE connect and a Cloud WAN core network. */
+export const makeGetSseConnectAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      getSseConnectAttachmentOperation(),
+    ),
+  );
+
+/** Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use getSseConnectRoutesPages to read subsequent pages. */
+export const makeGetSseConnectRoutes = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(getSseConnectRoutesOperation()),
+  );
+
+/** Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment. */
+export const makeGetSseConnectTransitGatewayAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      getSseConnectTransitGatewayAttachmentOperation(),
+    ),
   );
 
 /** Gets information about one or more of your transit gateway Connect peer associations in a global network. This call returns one page. Use getTransitGatewayConnectPeerAssociationsPages to read subsequent pages. */
 export const makeGetTransitGatewayConnectPeerAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getTransitGatewayConnectPeerAssociationsOperation(),
     ),
@@ -3970,7 +5368,7 @@ export const makeGetTransitGatewayConnectPeerAssociations = () =>
 
 /** Returns information about a transit gateway peer. */
 export const makeGetTransitGatewayPeering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getTransitGatewayPeeringOperation(),
     ),
@@ -3978,7 +5376,7 @@ export const makeGetTransitGatewayPeering = () =>
 
 /** Gets information about the transit gateway registrations in a specified global network. This call returns one page. Use getTransitGatewayRegistrationsPages to read subsequent pages. */
 export const makeGetTransitGatewayRegistrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getTransitGatewayRegistrationsOperation(),
     ),
@@ -3986,7 +5384,7 @@ export const makeGetTransitGatewayRegistrations = () =>
 
 /** Returns information about a transit gateway route table attachment. */
 export const makeGetTransitGatewayRouteTableAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       getTransitGatewayRouteTableAttachmentOperation(),
     ),
@@ -3994,13 +5392,13 @@ export const makeGetTransitGatewayRouteTableAttachment = () =>
 
 /** Returns information about a VPC attachment. */
 export const makeGetVpcAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(getVpcAttachmentOperation()),
   );
 
 /** Returns the NAT configurations of core network attachments. You must specify either a core network ID or an attachment ID. Only the core network owner can list NAT configurations. This call returns one page. Use listAttachmentNatConfigurationsPages to read subsequent pages. */
 export const makeListAttachmentNatConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       listAttachmentNatConfigurationsOperation(),
     ),
@@ -4008,7 +5406,7 @@ export const makeListAttachmentNatConfigurations = () =>
 
 /** Lists the routing policy associations for attachments in a core network. This call returns one page. Use listAttachmentRoutingPolicyAssociationsPages to read subsequent pages. */
 export const makeListAttachmentRoutingPolicyAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       listAttachmentRoutingPolicyAssociationsOperation(),
     ),
@@ -4016,19 +5414,53 @@ export const makeListAttachmentRoutingPolicyAssociations = () =>
 
 /** Returns a list of core network attachments. This call returns one page. Use listAttachmentsPages to read subsequent pages. */
 export const makeListAttachments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(listAttachmentsOperation()),
   );
 
 /** Returns a list of core network Connect peers. This call returns one page. Use listConnectPeersPages to read subsequent pages. */
 export const makeListConnectPeers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(listConnectPeersOperation()),
+  );
+
+/** Returns the context entries that were added to or removed from a context store after the specified version. The context store must be in the AVAILABLE state. This call returns one page. Use listContextChangesPages to read subsequent pages. */
+export const makeListContextChanges = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(listContextChangesOperation()),
+  );
+
+/** Returns the transit gateway associations of a context store. This call returns one page. Use listContextStoreAssociationsPages to read subsequent pages. */
+export const makeListContextStoreAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      listContextStoreAssociationsOperation(),
+    ),
+  );
+
+/** Returns the context stores in your account. You can optionally return only the context stores in a specific global network. This call returns one page. Use listContextStoresPages to read subsequent pages. */
+export const makeListContextStores = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(listContextStoresOperation()),
+  );
+
+/** Returns the context entries of a context store, and the version of the context entries. To get the context entries that were added or removed after this version, specify the returned VersionId in a ListContextChanges request. The context store must be in the AVAILABLE state. This call returns one page. Use listContextsPages to read subsequent pages. */
+export const makeListContexts = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(listContextsOperation()),
+  );
+
+/** Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network. This call returns one page. Use listCoreNetworkDryRunRoutesPages to read subsequent pages. */
+export const makeListCoreNetworkDryRunRoutes = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      listCoreNetworkDryRunRoutesOperation(),
+    ),
   );
 
 /** Returns a list of core network policy versions. This call returns one page. Use listCoreNetworkPolicyVersionsPages to read subsequent pages. */
 export const makeListCoreNetworkPolicyVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       listCoreNetworkPolicyVersionsOperation(),
     ),
@@ -4036,7 +5468,7 @@ export const makeListCoreNetworkPolicyVersions = () =>
 
 /** Lists the prefix list associations for a core network. This call returns one page. Use listCoreNetworkPrefixListAssociationsPages to read subsequent pages. */
 export const makeListCoreNetworkPrefixListAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       listCoreNetworkPrefixListAssociationsOperation(),
     ),
@@ -4044,7 +5476,7 @@ export const makeListCoreNetworkPrefixListAssociations = () =>
 
 /** Lists routing information for a core network, including routes and their attributes. This call returns one page. Use listCoreNetworkRoutingInformationPages to read subsequent pages. */
 export const makeListCoreNetworkRoutingInformation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       listCoreNetworkRoutingInformationOperation(),
     ),
@@ -4052,13 +5484,27 @@ export const makeListCoreNetworkRoutingInformation = () =>
 
 /** Returns a list of owned and shared core networks. This call returns one page. Use listCoreNetworksPages to read subsequent pages. */
 export const makeListCoreNetworks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(listCoreNetworksOperation()),
+  );
+
+/** Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use NextToken. This call returns one page. Use listNetworkScopePrincipalsPages to read subsequent pages. */
+export const makeListNetworkScopePrincipals = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      listNetworkScopePrincipalsOperation(),
+    ),
+  );
+
+/** Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use NextToken. This call returns one page. Use listNetworkScopesPages to read subsequent pages. */
+export const makeListNetworkScopes = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(listNetworkScopesOperation()),
   );
 
 /** Gets the status of the Service Linked Role (SLR) deployment for the accounts in a given Amazon Web Services Organization. */
 export const makeListOrganizationServiceAccessStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       listOrganizationServiceAccessStatusOperation(),
     ),
@@ -4066,19 +5512,39 @@ export const makeListOrganizationServiceAccessStatus = () =>
 
 /** Lists the peerings for a core network. This call returns one page. Use listPeeringsPages to read subsequent pages. */
 export const makeListPeerings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(listPeeringsOperation()),
+  );
+
+/** Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listSSERegionsPages to read subsequent pages. */
+export const makeListSSERegions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(listSSERegionsOperation()),
+  );
+
+/** Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listSseConnectTransitGatewayAttachmentsPages to read subsequent pages. */
+export const makeListSseConnectTransitGatewayAttachments = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      listSseConnectTransitGatewayAttachmentsOperation(),
+    ),
+  );
+
+/** Lists the SSE connects in your account. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listSseConnectsPages to read subsequent pages. */
+export const makeListSseConnects = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(listSseConnectsOperation()),
   );
 
 /** Lists the tags for a specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(listTagsForResourceOperation()),
   );
 
 /** Applies a routing policy label to an attachment for traffic routing decisions. */
 export const makePutAttachmentRoutingPolicyLabel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       putAttachmentRoutingPolicyLabelOperation(),
     ),
@@ -4086,31 +5552,31 @@ export const makePutAttachmentRoutingPolicyLabel = () =>
 
 /** Creates a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and the submitted policy. */
 export const makePutCoreNetworkPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(putCoreNetworkPolicyOperation()),
   );
 
 /** Creates or updates a resource policy. Success means AWS accepted the request. */
 export const makePutResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(putResourcePolicyOperation()),
   );
 
 /** Registers a transit gateway in your global network. Not all Regions support transit gateways for global networks. For a list of the supported Regions, see Region Availability in the Amazon Web Services Transit Gateways for Global Networks User Guide. The transit gateway can be in any of the supported Amazon Web Services Regions, but it must be owned by the same Amazon Web Services account that owns the global network. You cannot register a transit gateway in more than one global network. */
 export const makeRegisterTransitGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(registerTransitGatewayOperation()),
   );
 
 /** Rejects a core network attachment request. */
 export const makeRejectAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(rejectAttachmentOperation()),
   );
 
 /** Removes a routing policy label from an attachment. */
 export const makeRemoveAttachmentRoutingPolicyLabel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       removeAttachmentRoutingPolicyLabelOperation(),
     ),
@@ -4118,15 +5584,23 @@ export const makeRemoveAttachmentRoutingPolicyLabel = () =>
 
 /** Restores a previous policy version as a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and restored policy. */
 export const makeRestoreCoreNetworkPolicyVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       restoreCoreNetworkPolicyVersionOperation(),
     ),
   );
 
+/** Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use ListCoreNetworkDryRunRoutes to compare these routes to the current routes of your core network. */
+export const makeStartCoreNetworkPolicyDryRun = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(
+      startCoreNetworkPolicyDryRunOperation(),
+    ),
+  );
+
 /** Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization. */
 export const makeStartOrganizationServiceAccessUpdate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       startOrganizationServiceAccessUpdateOperation(),
     ),
@@ -4134,25 +5608,25 @@ export const makeStartOrganizationServiceAccessUpdate = () =>
 
 /** Starts analyzing the routing path between the specified source and destination. For more information, see Route Analyzer. */
 export const makeStartRouteAnalysis = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(startRouteAnalysisOperation()),
   );
 
 /** Tags a specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(tagResourceOperation()),
   );
 
 /** Removes tags from a specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(untagResourceOperation()),
   );
 
 /** Updates the NAT configuration of a core network attachment. You can enable or disable NAT gateway support, specify whether the core network installs system routes for the NAT CIDR blocks, and replace the NAT rules of the attachment. Specify at least one of NatGatewaySupport, NatSystemRouteSupport, or NatGatewayRules. */
 export const makeUpdateAttachmentNatConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       updateAttachmentNatConfigurationOperation(),
     ),
@@ -4160,25 +5634,31 @@ export const makeUpdateAttachmentNatConfiguration = () =>
 
 /** Updates the information for an existing connection. To remove information for any of the parameters, specify an empty string. */
 export const makeUpdateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateConnectionOperation()),
+  );
+
+/** Updates the description of a context store. The context store must be in the AVAILABLE state. */
+export const makeUpdateContextStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(updateContextStoreOperation()),
   );
 
 /** Updates the description of a core network. */
 export const makeUpdateCoreNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateCoreNetworkOperation()),
   );
 
 /** Updates the details for an existing device. To remove information for any of the parameters, specify an empty string. */
 export const makeUpdateDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateDeviceOperation()),
   );
 
 /** Updates the edge locations associated with an Amazon Web Services Direct Connect gateway attachment. */
 export const makeUpdateDirectConnectGatewayAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       updateDirectConnectGatewayAttachmentOperation(),
     ),
@@ -4186,38 +5666,50 @@ export const makeUpdateDirectConnectGatewayAttachment = () =>
 
 /** Updates an existing global network. To remove information for any of the parameters, specify an empty string. */
 export const makeUpdateGlobalNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateGlobalNetworkOperation()),
   );
 
 /** Updates the details for an existing link. To remove information for any of the parameters, specify an empty string. */
 export const makeUpdateLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateLinkOperation()),
   );
 
 /** Updates the resource metadata for the specified global network. */
 export const makeUpdateNetworkResourceMetadata = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(
       updateNetworkResourceMetadataOperation(),
     ),
   );
 
+/** Updates the name or the Regions of a network scope. You must specify at least one of Name or NetworkScopeRegions. The network scope must be in the AVAILABLE state. You can't change the access mode of a network scope. */
+export const makeUpdateNetworkScope = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(updateNetworkScopeOperation()),
+  );
+
 /** Updates the information for an existing site. To remove information for any of the parameters, specify an empty string. */
 export const makeUpdateSite = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateSiteOperation()),
+  );
+
+/** Updates the description or the Regions of an SSE connect. Specify at least one of Description or SseRegions. You can't change the SSE provider. The SSE connect must be in the AVAILABLE state. */
+export const makeUpdateSseConnect = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkManagerService)(updateSseConnectOperation()),
   );
 
 /** Updates a VPC attachment. */
 export const makeUpdateVpcAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkManagerService)(updateVpcAttachmentOperation()),
   );
 
 /** The makeNetworkManagerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
+export const makeNetworkManagerClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(networkManagerService);
@@ -4247,6 +5739,8 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
     const getNetworkTelemetryOperationDefinition =
       getNetworkTelemetryOperation();
     const getSitesOperationDefinition = getSitesOperation();
+    const getSseConnectRoutesOperationDefinition =
+      getSseConnectRoutesOperation();
     const getTransitGatewayConnectPeerAssociationsOperationDefinition =
       getTransitGatewayConnectPeerAssociationsOperation();
     const getTransitGatewayRegistrationsOperationDefinition =
@@ -4257,6 +5751,13 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       listAttachmentRoutingPolicyAssociationsOperation();
     const listAttachmentsOperationDefinition = listAttachmentsOperation();
     const listConnectPeersOperationDefinition = listConnectPeersOperation();
+    const listContextChangesOperationDefinition = listContextChangesOperation();
+    const listContextStoreAssociationsOperationDefinition =
+      listContextStoreAssociationsOperation();
+    const listContextStoresOperationDefinition = listContextStoresOperation();
+    const listContextsOperationDefinition = listContextsOperation();
+    const listCoreNetworkDryRunRoutesOperationDefinition =
+      listCoreNetworkDryRunRoutesOperation();
     const listCoreNetworkPolicyVersionsOperationDefinition =
       listCoreNetworkPolicyVersionsOperation();
     const listCoreNetworkPrefixListAssociationsOperationDefinition =
@@ -4264,18 +5765,31 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
     const listCoreNetworkRoutingInformationOperationDefinition =
       listCoreNetworkRoutingInformationOperation();
     const listCoreNetworksOperationDefinition = listCoreNetworksOperation();
+    const listNetworkScopePrincipalsOperationDefinition =
+      listNetworkScopePrincipalsOperation();
+    const listNetworkScopesOperationDefinition = listNetworkScopesOperation();
     const listPeeringsOperationDefinition = listPeeringsOperation();
+    const listSSERegionsOperationDefinition = listSSERegionsOperation();
+    const listSseConnectTransitGatewayAttachmentsOperationDefinition =
+      listSseConnectTransitGatewayAttachmentsOperation();
+    const listSseConnectsOperationDefinition = listSseConnectsOperation();
     return {
       /** Accepts a core network attachment request. */
       acceptAttachment: bindOperation(acceptAttachmentOperation()),
       /** Associates a core network Connect peer with a device and optionally, with a link. */
       associateConnectPeer: bindOperation(associateConnectPeerOperation()),
+      /** Associates a transit gateway with a context store. The transit gateway must be registered with the global network of the context store, and can't be associated with more than one context store. The context store must be in the AVAILABLE state. */
+      associateContextStore: bindOperation(associateContextStoreOperation()),
       /** Associates a customer gateway with a device and optionally, with a link. If you specify a link, it must be associated with the specified device. */
       associateCustomerGateway: bindOperation(
         associateCustomerGatewayOperation(),
       ),
       /** Associates a link to a device. A device can be associated to multiple links and a link can be associated to multiple devices. The device and link must be in the same global network and the same site. */
       associateLink: bindOperation(associateLinkOperation()),
+      /** Associates an AWS account with a network scope as a principal. The network scope must be in the AVAILABLE state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until ListNetworkScopePrincipals no longer returns it. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned. */
+      associateNetworkScopePrincipal: bindOperation(
+        associateNetworkScopePrincipalOperation(),
+      ),
       /** Associates a transit gateway Connect peer with a device, and optionally, with a link. If you specify a link, it must be associated with the specified device. */
       associateTransitGatewayConnectPeer: bindOperation(
         associateTransitGatewayConnectPeerOperation(),
@@ -4288,6 +5802,8 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       createConnectPeer: bindOperation(createConnectPeerOperation()),
       /** Creates a connection between two devices. The devices can be a physical or virtual appliance that connects to a third-party appliance in a VPC, or a physical appliance that connects to another physical appliance in an on-premises network. */
       createConnection: bindOperation(createConnectionOperation()),
+      /** Creates a context store in a global network. A context store maintains context entries, such as security groups, subnets, and attachments, for the resources connected to the transit gateways that you associate with it. */
+      createContextStore: bindOperation(createContextStoreOperation()),
       /** Creates a core network as part of your global network, and optionally, with a core network policy. */
       createCoreNetwork: bindOperation(createCoreNetworkOperation()),
       /** Creates an association between a core network and a prefix list for routing control. */
@@ -4304,11 +5820,23 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       createGlobalNetwork: bindOperation(createGlobalNetworkOperation()),
       /** Creates a new link for a specified site. */
       createLink: bindOperation(createLinkOperation()),
+      /** Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes. */
+      createNetworkScope: bindOperation(createNetworkScopeOperation()),
       /** Creates a new site in a global network. */
       createSite: bindOperation(createSiteOperation()),
       /** Creates an Amazon Web Services site-to-site VPN attachment on an edge location of a core network. */
       createSiteToSiteVpnAttachment: bindOperation(
         createSiteToSiteVpnAttachmentOperation(),
+      ),
+      /** Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress. */
+      createSseConnect: bindOperation(createSseConnectOperation()),
+      /** Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the AVAILABLE state. */
+      createSseConnectAttachment: bindOperation(
+        createSseConnectAttachmentOperation(),
+      ),
+      /** Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the AVAILABLE state. */
+      createSseConnectTransitGatewayAttachment: bindOperation(
+        createSseConnectTransitGatewayAttachmentOperation(),
       ),
       /** Creates a transit gateway peering connection. */
       createTransitGatewayPeering: bindOperation(
@@ -4326,6 +5854,8 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       deleteConnectPeer: bindOperation(deleteConnectPeerOperation()),
       /** Deletes the specified connection in your global network. */
       deleteConnection: bindOperation(deleteConnectionOperation()),
+      /** Deletes a context store. The context store must be in the AVAILABLE state. You must disassociate all transit gateways from the context store before you can delete it. */
+      deleteContextStore: bindOperation(deleteContextStoreOperation()),
       /** Deletes a core network along with all core network policies. This can only be done if there are no attachments on a core network. */
       deleteCoreNetwork: bindOperation(deleteCoreNetworkOperation()),
       /** Deletes a policy version from a core network. You can't delete the current LIVE policy. */
@@ -4342,12 +5872,20 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       deleteGlobalNetwork: bindOperation(deleteGlobalNetworkOperation()),
       /** Deletes an existing link. You must first disassociate the link from any devices and customer gateways. */
       deleteLink: bindOperation(deleteLinkOperation()),
+      /** Deletes a network scope. You can delete a network scope that is in the AVAILABLE, UPDATING, or FAILED state. The response returns the network scope in the DELETING state. GetNetworkScope and ListNetworkScopes return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already DELETING, or it became DELETED less than 2 hours ago, the operation returns it unchanged. After that, the operation returns ResourceNotFoundException. */
+      deleteNetworkScope: bindOperation(deleteNetworkScopeOperation()),
       /** Deletes an existing peering connection. */
       deletePeering: bindOperation(deletePeeringOperation()),
       /** Deletes a resource policy for the specified resource. This revokes the access of the principals specified in the resource policy. Success means AWS accepted the request. */
       deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
       /** Deletes an existing site. The site cannot be associated with any device or link. */
       deleteSite: bindOperation(deleteSiteOperation()),
+      /** Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider. */
+      deleteSseConnect: bindOperation(deleteSseConnectOperation()),
+      /** Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it. */
+      deleteSseConnectTransitGatewayAttachment: bindOperation(
+        deleteSseConnectTransitGatewayAttachmentOperation(),
+      ),
       /** Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations. */
       deregisterTransitGateway: bindOperation(
         deregisterTransitGatewayOperation(),
@@ -4360,12 +5898,20 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       disassociateConnectPeer: bindOperation(
         disassociateConnectPeerOperation(),
       ),
+      /** Disassociates a transit gateway from a context store. The association must be in the ASSOCIATED or FAILED state. The association stays in the DISASSOCIATING state until the disassociation completes. */
+      disassociateContextStore: bindOperation(
+        disassociateContextStoreOperation(),
+      ),
       /** Disassociates a customer gateway from a device and a link. */
       disassociateCustomerGateway: bindOperation(
         disassociateCustomerGatewayOperation(),
       ),
       /** Disassociates an existing device from a link. You must first disassociate any customer gateways that are associated with the link. */
       disassociateLink: bindOperation(disassociateLinkOperation()),
+      /** Disassociates a principal from a network scope. The network scope must be in the AVAILABLE state. This operation is idempotent: if the principal is already DISASSOCIATING, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return ResourceNotFoundException. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned. */
+      disassociateNetworkScopePrincipal: bindOperation(
+        disassociateNetworkScopePrincipalOperation(),
+      ),
       /** Disassociates a transit gateway Connect peer from a device and link. */
       disassociateTransitGatewayConnectPeer: bindOperation(
         disassociateTransitGatewayConnectPeerOperation(),
@@ -4384,6 +5930,14 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Gets information about one or more of your connections in a global network. This call returns one page. Use getConnectionsPages to read subsequent pages. */
       getConnections: bindOperation(getConnectionsOperationDefinition),
+      /** Returns information about a context store. */
+      getContextStore: bindOperation(getContextStoreOperation()),
+      /** Returns information about the association between a context store and a transit gateway. */
+      getContextStoreAssociation: bindOperation(
+        getContextStoreAssociationOperation(),
+      ),
+      /** Returns the current version of the context entries of a context store. The context store must be in the AVAILABLE state. */
+      getContextVersion: bindOperation(getContextVersionOperation()),
       /** Returns information about the LIVE policy for a core network. */
       getCoreNetwork: bindOperation(getCoreNetworkOperation()),
       /** Returns information about a core network change event. This call returns one page. Use getCoreNetworkChangeEventsPages to read subsequent pages. */
@@ -4426,6 +5980,8 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Gets the network routes of the specified global network. This call returns one page. Use getNetworkRoutesPages to read subsequent pages. */
       getNetworkRoutes: bindOperation(getNetworkRoutesOperationDefinition),
+      /** Returns information about a network scope. */
+      getNetworkScope: bindOperation(getNetworkScopeOperation()),
       /** Gets the network telemetry of the specified global network. This call returns one page. Use getNetworkTelemetryPages to read subsequent pages. */
       getNetworkTelemetry: bindOperation(
         getNetworkTelemetryOperationDefinition,
@@ -4440,6 +5996,20 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Gets information about one or more of your sites in a global network. This call returns one page. Use getSitesPages to read subsequent pages. */
       getSites: bindOperation(getSitesOperationDefinition),
+      /** Returns information about an SSE connect, including its state, link status, Regions, and peer health. */
+      getSseConnect: bindOperation(getSseConnectOperation()),
+      /** Returns information about an attachment between an SSE connect and a Cloud WAN core network. */
+      getSseConnectAttachment: bindOperation(
+        getSseConnectAttachmentOperation(),
+      ),
+      /** Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use getSseConnectRoutesPages to read subsequent pages. */
+      getSseConnectRoutes: bindOperation(
+        getSseConnectRoutesOperationDefinition,
+      ),
+      /** Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment. */
+      getSseConnectTransitGatewayAttachment: bindOperation(
+        getSseConnectTransitGatewayAttachmentOperation(),
+      ),
       /** Gets information about one or more of your transit gateway Connect peer associations in a global network. This call returns one page. Use getTransitGatewayConnectPeerAssociationsPages to read subsequent pages. */
       getTransitGatewayConnectPeerAssociations: bindOperation(
         getTransitGatewayConnectPeerAssociationsOperationDefinition,
@@ -4470,6 +6040,20 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       listAttachments: bindOperation(listAttachmentsOperationDefinition),
       /** Returns a list of core network Connect peers. This call returns one page. Use listConnectPeersPages to read subsequent pages. */
       listConnectPeers: bindOperation(listConnectPeersOperationDefinition),
+      /** Returns the context entries that were added to or removed from a context store after the specified version. The context store must be in the AVAILABLE state. This call returns one page. Use listContextChangesPages to read subsequent pages. */
+      listContextChanges: bindOperation(listContextChangesOperationDefinition),
+      /** Returns the transit gateway associations of a context store. This call returns one page. Use listContextStoreAssociationsPages to read subsequent pages. */
+      listContextStoreAssociations: bindOperation(
+        listContextStoreAssociationsOperationDefinition,
+      ),
+      /** Returns the context stores in your account. You can optionally return only the context stores in a specific global network. This call returns one page. Use listContextStoresPages to read subsequent pages. */
+      listContextStores: bindOperation(listContextStoresOperationDefinition),
+      /** Returns the context entries of a context store, and the version of the context entries. To get the context entries that were added or removed after this version, specify the returned VersionId in a ListContextChanges request. The context store must be in the AVAILABLE state. This call returns one page. Use listContextsPages to read subsequent pages. */
+      listContexts: bindOperation(listContextsOperationDefinition),
+      /** Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network. This call returns one page. Use listCoreNetworkDryRunRoutesPages to read subsequent pages. */
+      listCoreNetworkDryRunRoutes: bindOperation(
+        listCoreNetworkDryRunRoutesOperationDefinition,
+      ),
       /** Returns a list of core network policy versions. This call returns one page. Use listCoreNetworkPolicyVersionsPages to read subsequent pages. */
       listCoreNetworkPolicyVersions: bindOperation(
         listCoreNetworkPolicyVersionsOperationDefinition,
@@ -4484,12 +6068,26 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Returns a list of owned and shared core networks. This call returns one page. Use listCoreNetworksPages to read subsequent pages. */
       listCoreNetworks: bindOperation(listCoreNetworksOperationDefinition),
+      /** Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use NextToken. This call returns one page. Use listNetworkScopePrincipalsPages to read subsequent pages. */
+      listNetworkScopePrincipals: bindOperation(
+        listNetworkScopePrincipalsOperationDefinition,
+      ),
+      /** Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use NextToken. This call returns one page. Use listNetworkScopesPages to read subsequent pages. */
+      listNetworkScopes: bindOperation(listNetworkScopesOperationDefinition),
       /** Gets the status of the Service Linked Role (SLR) deployment for the accounts in a given Amazon Web Services Organization. */
       listOrganizationServiceAccessStatus: bindOperation(
         listOrganizationServiceAccessStatusOperation(),
       ),
       /** Lists the peerings for a core network. This call returns one page. Use listPeeringsPages to read subsequent pages. */
       listPeerings: bindOperation(listPeeringsOperationDefinition),
+      /** Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listSSERegionsPages to read subsequent pages. */
+      listSSERegions: bindOperation(listSSERegionsOperationDefinition),
+      /** Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listSseConnectTransitGatewayAttachmentsPages to read subsequent pages. */
+      listSseConnectTransitGatewayAttachments: bindOperation(
+        listSseConnectTransitGatewayAttachmentsOperationDefinition,
+      ),
+      /** Lists the SSE connects in your account. Results are paginated. Use the NextToken parameter to retrieve additional results. This call returns one page. Use listSseConnectsPages to read subsequent pages. */
+      listSseConnects: bindOperation(listSseConnectsOperationDefinition),
       /** Lists the tags for a specified resource. */
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Applies a routing policy label to an attachment for traffic routing decisions. */
@@ -4512,6 +6110,10 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       restoreCoreNetworkPolicyVersion: bindOperation(
         restoreCoreNetworkPolicyVersionOperation(),
       ),
+      /** Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use ListCoreNetworkDryRunRoutes to compare these routes to the current routes of your core network. */
+      startCoreNetworkPolicyDryRun: bindOperation(
+        startCoreNetworkPolicyDryRunOperation(),
+      ),
       /** Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization. */
       startOrganizationServiceAccessUpdate: bindOperation(
         startOrganizationServiceAccessUpdateOperation(),
@@ -4528,6 +6130,8 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Updates the information for an existing connection. To remove information for any of the parameters, specify an empty string. */
       updateConnection: bindOperation(updateConnectionOperation()),
+      /** Updates the description of a context store. The context store must be in the AVAILABLE state. */
+      updateContextStore: bindOperation(updateContextStoreOperation()),
       /** Updates the description of a core network. */
       updateCoreNetwork: bindOperation(updateCoreNetworkOperation()),
       /** Updates the details for an existing device. To remove information for any of the parameters, specify an empty string. */
@@ -4544,8 +6148,12 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       updateNetworkResourceMetadata: bindOperation(
         updateNetworkResourceMetadataOperation(),
       ),
+      /** Updates the name or the Regions of a network scope. You must specify at least one of Name or NetworkScopeRegions. The network scope must be in the AVAILABLE state. You can't change the access mode of a network scope. */
+      updateNetworkScope: bindOperation(updateNetworkScopeOperation()),
       /** Updates the information for an existing site. To remove information for any of the parameters, specify an empty string. */
       updateSite: bindOperation(updateSiteOperation()),
+      /** Updates the description or the Regions of an SSE connect. Specify at least one of Description or SseRegions. You can't change the SSE provider. The SSE connect must be in the AVAILABLE state. */
+      updateSseConnect: bindOperation(updateSseConnectOperation()),
       /** Updates a VPC attachment. */
       updateVpcAttachment: bindOperation(updateVpcAttachmentOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
@@ -4603,6 +6211,10 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       getSitesPages: bindOperationPages(getSitesOperationDefinition),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      getSseConnectRoutesPages: bindOperationPages(
+        getSseConnectRoutesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       getTransitGatewayConnectPeerAssociationsPages: bindOperationPages(
         getTransitGatewayConnectPeerAssociationsOperationDefinition,
       ),
@@ -4627,6 +6239,24 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
         listConnectPeersOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listContextChangesPages: bindOperationPages(
+        listContextChangesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listContextStoreAssociationsPages: bindOperationPages(
+        listContextStoreAssociationsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listContextStoresPages: bindOperationPages(
+        listContextStoresOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listContextsPages: bindOperationPages(listContextsOperationDefinition),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listCoreNetworkDryRunRoutesPages: bindOperationPages(
+        listCoreNetworkDryRunRoutesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listCoreNetworkPolicyVersionsPages: bindOperationPages(
         listCoreNetworkPolicyVersionsOperationDefinition,
       ),
@@ -4643,7 +6273,27 @@ export const makeNetworkManagerClient = /* @__PURE__ */ FxEffect_map(
         listCoreNetworksOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listNetworkScopePrincipalsPages: bindOperationPages(
+        listNetworkScopePrincipalsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listNetworkScopesPages: bindOperationPages(
+        listNetworkScopesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listPeeringsPages: bindOperationPages(listPeeringsOperationDefinition),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listSSERegionsPages: bindOperationPages(
+        listSSERegionsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listSseConnectTransitGatewayAttachmentsPages: bindOperationPages(
+        listSseConnectTransitGatewayAttachmentsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listSseConnectsPages: bindOperationPages(
+        listSseConnectsOperationDefinition,
+      ),
     };
   },
 );

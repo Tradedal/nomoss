@@ -3,51 +3,53 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  ConflictException as Schemas_ConflictException,
-  CreateAccessPointRequest as Schemas_CreateAccessPointRequest,
-  CreateAccessPointResponseContent as Schemas_CreateAccessPointResponseContent,
-  CreateFileSystemRequest as Schemas_CreateFileSystemRequest,
-  CreateFileSystemResponseContent as Schemas_CreateFileSystemResponseContent,
-  CreateMountTargetRequest as Schemas_CreateMountTargetRequest,
-  CreateMountTargetResponseContent as Schemas_CreateMountTargetResponseContent,
-  DeleteAccessPointRequest as Schemas_DeleteAccessPointRequest,
-  DeleteFileSystemPolicyRequest as Schemas_DeleteFileSystemPolicyRequest,
-  DeleteFileSystemRequest as Schemas_DeleteFileSystemRequest,
-  DeleteMountTargetRequest as Schemas_DeleteMountTargetRequest,
-  GetAccessPointRequest as Schemas_GetAccessPointRequest,
-  GetAccessPointResponseContent as Schemas_GetAccessPointResponseContent,
-  GetFileSystemPolicyRequest as Schemas_GetFileSystemPolicyRequest,
-  GetFileSystemPolicyResponseContent as Schemas_GetFileSystemPolicyResponseContent,
-  GetFileSystemRequest as Schemas_GetFileSystemRequest,
-  GetFileSystemResponseContent as Schemas_GetFileSystemResponseContent,
-  GetMountTargetRequest as Schemas_GetMountTargetRequest,
-  GetMountTargetResponseContent as Schemas_GetMountTargetResponseContent,
-  GetSynchronizationConfigurationRequest as Schemas_GetSynchronizationConfigurationRequest,
-  GetSynchronizationConfigurationResponseContent as Schemas_GetSynchronizationConfigurationResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAccessPointsRequest as Schemas_ListAccessPointsRequest,
-  ListAccessPointsResponseContent as Schemas_ListAccessPointsResponseContent,
-  ListFileSystemsRequest as Schemas_ListFileSystemsRequest,
-  ListFileSystemsResponseContent as Schemas_ListFileSystemsResponseContent,
-  ListMountTargetsRequest as Schemas_ListMountTargetsRequest,
-  ListMountTargetsResponseContent as Schemas_ListMountTargetsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutFileSystemPolicyRequest as Schemas_PutFileSystemPolicyRequest,
-  PutSynchronizationConfigurationRequest as Schemas_PutSynchronizationConfigurationRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateMountTargetRequest as Schemas_UpdateMountTargetRequest,
-  UpdateMountTargetResponseContent as Schemas_UpdateMountTargetResponseContent,
-  ValidationException as Schemas_ValidationException,
+  ConflictException,
+  CreateAccessPointRequest,
+  CreateAccessPointResponseContent,
+  CreateFileSystemRequest,
+  CreateFileSystemResponseContent,
+  CreateMountSessionRequest,
+  CreateMountSessionResponseContent,
+  CreateMountTargetRequest,
+  CreateMountTargetResponseContent,
+  DeleteAccessPointRequest,
+  DeleteFileSystemPolicyRequest,
+  DeleteFileSystemRequest,
+  DeleteMountTargetRequest,
+  GetAccessPointRequest,
+  GetAccessPointResponseContent,
+  GetFileSystemPolicyRequest,
+  GetFileSystemPolicyResponseContent,
+  GetFileSystemRequest,
+  GetFileSystemResponseContent,
+  GetMountTargetRequest,
+  GetMountTargetResponseContent,
+  GetSynchronizationConfigurationRequest,
+  GetSynchronizationConfigurationResponseContent,
+  InternalServerException,
+  ListAccessPointsRequest,
+  ListAccessPointsResponseContent,
+  ListFileSystemsRequest,
+  ListFileSystemsResponseContent,
+  ListMountTargetsRequest,
+  ListMountTargetsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutFileSystemPolicyRequest,
+  PutSynchronizationConfigurationRequest,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateMountTargetRequest,
+  UpdateMountTargetResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const s3FilesService: AwsServiceDefinition = {
@@ -130,37 +132,37 @@ export const s3FilesService: AwsServiceDefinition = {
 const s3FilesErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const s3FilesErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const s3FilesErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const s3FilesErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const s3FilesErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const s3FilesErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const createAccessPointOperation = () =>
@@ -173,8 +175,8 @@ const createAccessPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateAccessPointRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateAccessPointRequest.mapFields(
+        pick([
           "posixUser",
           "fileSystemId",
           "clientToken",
@@ -183,8 +185,8 @@ const createAccessPointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAccessPointRequest,
-    output: Schemas_CreateAccessPointResponseContent,
+    input: CreateAccessPointRequest,
+    output: CreateAccessPointResponseContent,
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
@@ -205,8 +207,8 @@ const createFileSystemOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateFileSystemRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateFileSystemRequest.mapFields(
+        pick([
           "bucket",
           "prefix",
           "clientToken",
@@ -217,13 +219,38 @@ const createFileSystemOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateFileSystemRequest,
-    output: Schemas_CreateFileSystemResponseContent,
+    input: CreateFileSystemRequest,
+    output: CreateFileSystemResponseContent,
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
       s3FilesErrorServiceQuotaExceededException,
+      s3FilesErrorValidationException,
+      s3FilesErrorThrottlingException,
+    ],
+  }) as const;
+
+const createMountSessionOperation = () =>
+  ({
+    name: "CreateMountSession",
+    method: "POST",
+    path: "/file-systems/:fileSystemId/mount-sessions",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CreateMountSessionRequest.mapFields(pick(["fileSystemId"])),
+      payload: CreateMountSessionRequest.mapFields(
+        pick(["preferredAvailabilityZoneId", "networkOrigin"]),
+      ),
+    },
+    input: CreateMountSessionRequest,
+    output: CreateMountSessionResponseContent,
+    errors: [
+      s3FilesErrorConflictException,
+      s3FilesErrorInternalServerException,
+      s3FilesErrorResourceNotFoundException,
       s3FilesErrorValidationException,
       s3FilesErrorThrottlingException,
     ],
@@ -238,8 +265,8 @@ const createMountTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateMountTargetRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateMountTargetRequest.mapFields(
+        pick([
           "subnetId",
           "ipv6Address",
           "fileSystemId",
@@ -249,8 +276,8 @@ const createMountTargetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMountTargetRequest,
-    output: Schemas_CreateMountTargetResponseContent,
+    input: CreateMountTargetRequest,
+    output: CreateMountTargetResponseContent,
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
@@ -270,12 +297,10 @@ const deleteAccessPointOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAccessPointRequest.mapFields(
-        FxStruct_pick(["accessPointId"]),
-      ),
+      params: DeleteAccessPointRequest.mapFields(pick(["accessPointId"])),
     },
-    input: Schemas_DeleteAccessPointRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAccessPointRequest,
+    output: Empty(204),
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
@@ -294,15 +319,11 @@ const deleteFileSystemOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteFileSystemRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
-      ),
-      query: Schemas_DeleteFileSystemRequest.mapFields(
-        FxStruct_pick(["forceDelete"]),
-      ),
+      params: DeleteFileSystemRequest.mapFields(pick(["fileSystemId"])),
+      query: DeleteFileSystemRequest.mapFields(pick(["forceDelete"])),
     },
-    input: Schemas_DeleteFileSystemRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteFileSystemRequest,
+    output: Empty(204),
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
@@ -321,12 +342,10 @@ const deleteFileSystemPolicyOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteFileSystemPolicyRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
-      ),
+      params: DeleteFileSystemPolicyRequest.mapFields(pick(["fileSystemId"])),
     },
-    input: Schemas_DeleteFileSystemPolicyRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteFileSystemPolicyRequest,
+    output: Empty(204),
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -344,12 +363,10 @@ const deleteMountTargetOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteMountTargetRequest.mapFields(
-        FxStruct_pick(["mountTargetId"]),
-      ),
+      params: DeleteMountTargetRequest.mapFields(pick(["mountTargetId"])),
     },
-    input: Schemas_DeleteMountTargetRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteMountTargetRequest,
+    output: Empty(204),
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
@@ -368,12 +385,10 @@ const getAccessPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAccessPointRequest.mapFields(
-        FxStruct_pick(["accessPointId"]),
-      ),
+      params: GetAccessPointRequest.mapFields(pick(["accessPointId"])),
     },
-    input: Schemas_GetAccessPointRequest,
-    output: Schemas_GetAccessPointResponseContent,
+    input: GetAccessPointRequest,
+    output: GetAccessPointResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -391,12 +406,10 @@ const getFileSystemOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFileSystemRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
-      ),
+      params: GetFileSystemRequest.mapFields(pick(["fileSystemId"])),
     },
-    input: Schemas_GetFileSystemRequest,
-    output: Schemas_GetFileSystemResponseContent,
+    input: GetFileSystemRequest,
+    output: GetFileSystemResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -414,12 +427,10 @@ const getFileSystemPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFileSystemPolicyRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
-      ),
+      params: GetFileSystemPolicyRequest.mapFields(pick(["fileSystemId"])),
     },
-    input: Schemas_GetFileSystemPolicyRequest,
-    output: Schemas_GetFileSystemPolicyResponseContent,
+    input: GetFileSystemPolicyRequest,
+    output: GetFileSystemPolicyResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -437,12 +448,10 @@ const getMountTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMountTargetRequest.mapFields(
-        FxStruct_pick(["mountTargetId"]),
-      ),
+      params: GetMountTargetRequest.mapFields(pick(["mountTargetId"])),
     },
-    input: Schemas_GetMountTargetRequest,
-    output: Schemas_GetMountTargetResponseContent,
+    input: GetMountTargetRequest,
+    output: GetMountTargetResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -460,12 +469,12 @@ const getSynchronizationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSynchronizationConfigurationRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
+      params: GetSynchronizationConfigurationRequest.mapFields(
+        pick(["fileSystemId"]),
       ),
     },
-    input: Schemas_GetSynchronizationConfigurationRequest,
-    output: Schemas_GetSynchronizationConfigurationResponseContent,
+    input: GetSynchronizationConfigurationRequest,
+    output: GetSynchronizationConfigurationResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -487,12 +496,12 @@ const listAccessPointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAccessPointsRequest.mapFields(
-        FxStruct_pick(["fileSystemId", "maxResults", "nextToken"]),
+      query: ListAccessPointsRequest.mapFields(
+        pick(["fileSystemId", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAccessPointsRequest,
-    output: Schemas_ListAccessPointsResponseContent,
+    input: ListAccessPointsRequest,
+    output: ListAccessPointsResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -514,12 +523,12 @@ const listFileSystemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListFileSystemsRequest.mapFields(
-        FxStruct_pick(["bucket", "maxResults", "nextToken"]),
+      query: ListFileSystemsRequest.mapFields(
+        pick(["bucket", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListFileSystemsRequest,
-    output: Schemas_ListFileSystemsResponseContent,
+    input: ListFileSystemsRequest,
+    output: ListFileSystemsResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorValidationException,
@@ -540,17 +549,12 @@ const listMountTargetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListMountTargetsRequest.mapFields(
-        FxStruct_pick([
-          "fileSystemId",
-          "maxResults",
-          "nextToken",
-          "accessPointId",
-        ]),
+      query: ListMountTargetsRequest.mapFields(
+        pick(["fileSystemId", "maxResults", "nextToken", "accessPointId"]),
       ),
     },
-    input: Schemas_ListMountTargetsRequest,
-    output: Schemas_ListMountTargetsResponseContent,
+    input: ListMountTargetsRequest,
+    output: ListMountTargetsResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -572,20 +576,18 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceId"]),
-      ),
-      query: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceId"])),
+      query: ListTagsForResourceRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           maxResults: "MaxResults",
           nextToken: "NextToken",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -603,15 +605,11 @@ const putFileSystemPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutFileSystemPolicyRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
-      ),
-      payload: Schemas_PutFileSystemPolicyRequest.mapFields(
-        FxStruct_pick(["policy"]),
-      ),
+      params: PutFileSystemPolicyRequest.mapFields(pick(["fileSystemId"])),
+      payload: PutFileSystemPolicyRequest.mapFields(pick(["policy"])),
     },
-    input: Schemas_PutFileSystemPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutFileSystemPolicyRequest,
+    output: Empty(200),
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -629,19 +627,15 @@ const putSynchronizationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutSynchronizationConfigurationRequest.mapFields(
-        FxStruct_pick(["fileSystemId"]),
+      params: PutSynchronizationConfigurationRequest.mapFields(
+        pick(["fileSystemId"]),
       ),
-      payload: Schemas_PutSynchronizationConfigurationRequest.mapFields(
-        FxStruct_pick([
-          "importDataRules",
-          "latestVersionNumber",
-          "expirationDataRules",
-        ]),
+      payload: PutSynchronizationConfigurationRequest.mapFields(
+        pick(["importDataRules", "latestVersionNumber", "expirationDataRules"]),
       ),
     },
-    input: Schemas_PutSynchronizationConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutSynchronizationConfigurationRequest,
+    output: Empty(200),
     errors: [
       s3FilesErrorConflictException,
       s3FilesErrorInternalServerException,
@@ -660,13 +654,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceId"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceId"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -684,13 +676,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceId"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceId"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -708,15 +698,11 @@ const updateMountTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMountTargetRequest.mapFields(
-        FxStruct_pick(["mountTargetId"]),
-      ),
-      payload: Schemas_UpdateMountTargetRequest.mapFields(
-        FxStruct_pick(["securityGroups"]),
-      ),
+      params: UpdateMountTargetRequest.mapFields(pick(["mountTargetId"])),
+      payload: UpdateMountTargetRequest.mapFields(pick(["securityGroups"])),
     },
-    input: Schemas_UpdateMountTargetRequest,
-    output: Schemas_UpdateMountTargetResponseContent,
+    input: UpdateMountTargetRequest,
+    output: UpdateMountTargetResponseContent,
     errors: [
       s3FilesErrorInternalServerException,
       s3FilesErrorResourceNotFoundException,
@@ -727,73 +713,79 @@ const updateMountTargetOperation = () =>
 
 /** Creates an S3 File System Access Point for application-specific access with POSIX user identity and root directory enforcement. Access points provide a way to manage access to shared datasets in multi-tenant scenarios. */
 export const makeCreateAccessPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(createAccessPointOperation()),
   );
 
 /** Creates an S3 File System resource scoped to a bucket or prefix within a bucket, enabling file system access to S3 data. To create a file system, you need an S3 bucket and an IAM role that grants the service permission to access the bucket. */
 export const makeCreateFileSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(createFileSystemOperation()),
+  );
+
+/** Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint. */
+export const makeCreateMountSession = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(s3FilesService)(createMountSessionOperation()),
   );
 
 /** Creates a mount target resource as an endpoint for mounting the S3 File System from compute resources in a specific Availability Zone and VPC. Mount targets provide network access to the file system. */
 export const makeCreateMountTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(createMountTargetOperation()),
   );
 
 /** Deletes an S3 File System Access Point. This operation is irreversible. Success means AWS accepted the request. */
 export const makeDeleteAccessPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(deleteAccessPointOperation()),
   );
 
 /** Deletes an S3 File System. You can optionally force deletion of a file system that has pending export data. Success means AWS accepted the request. */
 export const makeDeleteFileSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(deleteFileSystemOperation()),
   );
 
 /** Deletes the IAM resource policy of an S3 File System. Success means AWS accepted the request. */
 export const makeDeleteFileSystemPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(deleteFileSystemPolicyOperation()),
   );
 
 /** Deletes the specified mount target. This operation is irreversible. Success means AWS accepted the request. */
 export const makeDeleteMountTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(deleteMountTargetOperation()),
   );
 
 /** Returns resource information for an S3 File System Access Point. */
 export const makeGetAccessPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(getAccessPointOperation()),
   );
 
 /** Returns resource information for the specified S3 File System including status, configuration, and metadata. */
 export const makeGetFileSystem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(getFileSystemOperation()),
   );
 
 /** Returns the IAM resource policy of an S3 File System. */
 export const makeGetFileSystemPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(getFileSystemPolicyOperation()),
   );
 
 /** Returns detailed resource information for the specified mount target including network configuration. */
 export const makeGetMountTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(getMountTargetOperation()),
   );
 
 /** Returns the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules. */
 export const makeGetSynchronizationConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(
       getSynchronizationConfigurationOperation(),
     ),
@@ -801,37 +793,37 @@ export const makeGetSynchronizationConfiguration = () =>
 
 /** Returns resource information for all S3 File System Access Points associated with the specified S3 File System. This call returns one page. Use listAccessPointsPages to read subsequent pages. */
 export const makeListAccessPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(listAccessPointsOperation()),
   );
 
 /** Returns a list of all S3 File Systems owned by the account with optional filtering by bucket. This call returns one page. Use listFileSystemsPages to read subsequent pages. */
 export const makeListFileSystems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(listFileSystemsOperation()),
   );
 
 /** Returns resource information for all mount targets with optional filtering by file system, access point, and VPC. This call returns one page. Use listMountTargetsPages to read subsequent pages. */
 export const makeListMountTargets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(listMountTargetsOperation()),
   );
 
 /** Lists all tags for S3 Files resources. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(listTagsForResourceOperation()),
   );
 
 /** Creates or replaces the IAM resource policy for an S3 File System to control access permissions. Success means AWS accepted the request. */
 export const makePutFileSystemPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(putFileSystemPolicyOperation()),
   );
 
 /** Creates or updates the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules. Success means AWS accepted the request. */
 export const makePutSynchronizationConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(
       putSynchronizationConfigurationOperation(),
     ),
@@ -839,98 +831,94 @@ export const makePutSynchronizationConfiguration = () =>
 
 /** Creates tags for S3 Files resources using standard Amazon Web Services tagging APIs. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(tagResourceOperation()),
   );
 
 /** Removes tags from S3 Files resources. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(untagResourceOperation()),
   );
 
 /** Updates the mount target resource, specifically security group configurations. */
 export const makeUpdateMountTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(s3FilesService)(updateMountTargetOperation()),
   );
 
 /** The makeS3FilesClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeS3FilesClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(s3FilesService);
-    const bindOperationPages = aws.bindOperationPages(s3FilesService);
-    const listAccessPointsOperationDefinition = listAccessPointsOperation();
-    const listFileSystemsOperationDefinition = listFileSystemsOperation();
-    const listMountTargetsOperationDefinition = listMountTargetsOperation();
-    const listTagsForResourceOperationDefinition =
-      listTagsForResourceOperation();
-    return {
-      /** Creates an S3 File System Access Point for application-specific access with POSIX user identity and root directory enforcement. Access points provide a way to manage access to shared datasets in multi-tenant scenarios. */
-      createAccessPoint: bindOperation(createAccessPointOperation()),
-      /** Creates an S3 File System resource scoped to a bucket or prefix within a bucket, enabling file system access to S3 data. To create a file system, you need an S3 bucket and an IAM role that grants the service permission to access the bucket. */
-      createFileSystem: bindOperation(createFileSystemOperation()),
-      /** Creates a mount target resource as an endpoint for mounting the S3 File System from compute resources in a specific Availability Zone and VPC. Mount targets provide network access to the file system. */
-      createMountTarget: bindOperation(createMountTargetOperation()),
-      /** Deletes an S3 File System Access Point. This operation is irreversible. Success means AWS accepted the request. */
-      deleteAccessPoint: bindOperation(deleteAccessPointOperation()),
-      /** Deletes an S3 File System. You can optionally force deletion of a file system that has pending export data. Success means AWS accepted the request. */
-      deleteFileSystem: bindOperation(deleteFileSystemOperation()),
-      /** Deletes the IAM resource policy of an S3 File System. Success means AWS accepted the request. */
-      deleteFileSystemPolicy: bindOperation(deleteFileSystemPolicyOperation()),
-      /** Deletes the specified mount target. This operation is irreversible. Success means AWS accepted the request. */
-      deleteMountTarget: bindOperation(deleteMountTargetOperation()),
-      /** Returns resource information for an S3 File System Access Point. */
-      getAccessPoint: bindOperation(getAccessPointOperation()),
-      /** Returns resource information for the specified S3 File System including status, configuration, and metadata. */
-      getFileSystem: bindOperation(getFileSystemOperation()),
-      /** Returns the IAM resource policy of an S3 File System. */
-      getFileSystemPolicy: bindOperation(getFileSystemPolicyOperation()),
-      /** Returns detailed resource information for the specified mount target including network configuration. */
-      getMountTarget: bindOperation(getMountTargetOperation()),
-      /** Returns the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules. */
-      getSynchronizationConfiguration: bindOperation(
-        getSynchronizationConfigurationOperation(),
-      ),
-      /** Returns resource information for all S3 File System Access Points associated with the specified S3 File System. This call returns one page. Use listAccessPointsPages to read subsequent pages. */
-      listAccessPoints: bindOperation(listAccessPointsOperationDefinition),
-      /** Returns a list of all S3 File Systems owned by the account with optional filtering by bucket. This call returns one page. Use listFileSystemsPages to read subsequent pages. */
-      listFileSystems: bindOperation(listFileSystemsOperationDefinition),
-      /** Returns resource information for all mount targets with optional filtering by file system, access point, and VPC. This call returns one page. Use listMountTargetsPages to read subsequent pages. */
-      listMountTargets: bindOperation(listMountTargetsOperationDefinition),
-      /** Lists all tags for S3 Files resources. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
-      listTagsForResource: bindOperation(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Creates or replaces the IAM resource policy for an S3 File System to control access permissions. Success means AWS accepted the request. */
-      putFileSystemPolicy: bindOperation(putFileSystemPolicyOperation()),
-      /** Creates or updates the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules. Success means AWS accepted the request. */
-      putSynchronizationConfiguration: bindOperation(
-        putSynchronizationConfigurationOperation(),
-      ),
-      /** Creates tags for S3 Files resources using standard Amazon Web Services tagging APIs. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from S3 Files resources. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the mount target resource, specifically security group configurations. */
-      updateMountTarget: bindOperation(updateMountTargetOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccessPointsPages: bindOperationPages(
-        listAccessPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFileSystemsPages: bindOperationPages(
-        listFileSystemsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMountTargetsPages: bindOperationPages(
-        listMountTargetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTagsForResourcePages: bindOperationPages(
-        listTagsForResourceOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeS3FilesClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(s3FilesService);
+  const bindOperationPages = aws.bindOperationPages(s3FilesService);
+  const listAccessPointsOperationDefinition = listAccessPointsOperation();
+  const listFileSystemsOperationDefinition = listFileSystemsOperation();
+  const listMountTargetsOperationDefinition = listMountTargetsOperation();
+  const listTagsForResourceOperationDefinition = listTagsForResourceOperation();
+  return {
+    /** Creates an S3 File System Access Point for application-specific access with POSIX user identity and root directory enforcement. Access points provide a way to manage access to shared datasets in multi-tenant scenarios. */
+    createAccessPoint: bindOperation(createAccessPointOperation()),
+    /** Creates an S3 File System resource scoped to a bucket or prefix within a bucket, enabling file system access to S3 data. To create a file system, you need an S3 bucket and an IAM role that grants the service permission to access the bucket. */
+    createFileSystem: bindOperation(createFileSystemOperation()),
+    /** Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint. */
+    createMountSession: bindOperation(createMountSessionOperation()),
+    /** Creates a mount target resource as an endpoint for mounting the S3 File System from compute resources in a specific Availability Zone and VPC. Mount targets provide network access to the file system. */
+    createMountTarget: bindOperation(createMountTargetOperation()),
+    /** Deletes an S3 File System Access Point. This operation is irreversible. Success means AWS accepted the request. */
+    deleteAccessPoint: bindOperation(deleteAccessPointOperation()),
+    /** Deletes an S3 File System. You can optionally force deletion of a file system that has pending export data. Success means AWS accepted the request. */
+    deleteFileSystem: bindOperation(deleteFileSystemOperation()),
+    /** Deletes the IAM resource policy of an S3 File System. Success means AWS accepted the request. */
+    deleteFileSystemPolicy: bindOperation(deleteFileSystemPolicyOperation()),
+    /** Deletes the specified mount target. This operation is irreversible. Success means AWS accepted the request. */
+    deleteMountTarget: bindOperation(deleteMountTargetOperation()),
+    /** Returns resource information for an S3 File System Access Point. */
+    getAccessPoint: bindOperation(getAccessPointOperation()),
+    /** Returns resource information for the specified S3 File System including status, configuration, and metadata. */
+    getFileSystem: bindOperation(getFileSystemOperation()),
+    /** Returns the IAM resource policy of an S3 File System. */
+    getFileSystemPolicy: bindOperation(getFileSystemPolicyOperation()),
+    /** Returns detailed resource information for the specified mount target including network configuration. */
+    getMountTarget: bindOperation(getMountTargetOperation()),
+    /** Returns the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules. */
+    getSynchronizationConfiguration: bindOperation(
+      getSynchronizationConfigurationOperation(),
+    ),
+    /** Returns resource information for all S3 File System Access Points associated with the specified S3 File System. This call returns one page. Use listAccessPointsPages to read subsequent pages. */
+    listAccessPoints: bindOperation(listAccessPointsOperationDefinition),
+    /** Returns a list of all S3 File Systems owned by the account with optional filtering by bucket. This call returns one page. Use listFileSystemsPages to read subsequent pages. */
+    listFileSystems: bindOperation(listFileSystemsOperationDefinition),
+    /** Returns resource information for all mount targets with optional filtering by file system, access point, and VPC. This call returns one page. Use listMountTargetsPages to read subsequent pages. */
+    listMountTargets: bindOperation(listMountTargetsOperationDefinition),
+    /** Lists all tags for S3 Files resources. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
+    listTagsForResource: bindOperation(listTagsForResourceOperationDefinition),
+    /** Creates or replaces the IAM resource policy for an S3 File System to control access permissions. Success means AWS accepted the request. */
+    putFileSystemPolicy: bindOperation(putFileSystemPolicyOperation()),
+    /** Creates or updates the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules. Success means AWS accepted the request. */
+    putSynchronizationConfiguration: bindOperation(
+      putSynchronizationConfigurationOperation(),
+    ),
+    /** Creates tags for S3 Files resources using standard Amazon Web Services tagging APIs. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from S3 Files resources. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the mount target resource, specifically security group configurations. */
+    updateMountTarget: bindOperation(updateMountTargetOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccessPointsPages: bindOperationPages(
+      listAccessPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFileSystemsPages: bindOperationPages(
+      listFileSystemsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMountTargetsPages: bindOperationPages(
+      listMountTargetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTagsForResourcePages: bindOperationPages(
+      listTagsForResourceOperationDefinition,
+    ),
+  };
+});

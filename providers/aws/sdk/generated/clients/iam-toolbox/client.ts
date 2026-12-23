@@ -3,15 +3,19 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  GetRequestAuthorizationDetailsInput as Schemas_GetRequestAuthorizationDetailsInput,
-  GetRequestAuthorizationDetailsResponseContent as Schemas_GetRequestAuthorizationDetailsResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  GetRequestAuthorizationDetailsInput,
+  GetRequestAuthorizationDetailsResponseContent,
+  GetRequestAuthorizationPolicyInput,
+  GetRequestAuthorizationPolicyResponseContent,
+  InternalServerException,
+  ResourceNotFoundException,
+  TestRequestAuthorizationPoliciesInput,
+  TestRequestAuthorizationPoliciesResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const iamToolboxService: AwsServiceDefinition = {
@@ -144,25 +148,25 @@ export const iamToolboxService: AwsServiceDefinition = {
 const iamToolboxErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const iamToolboxErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const iamToolboxErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const iamToolboxErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const getRequestAuthorizationDetailsOperation = () =>
@@ -178,15 +182,63 @@ const getRequestAuthorizationDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRequestAuthorizationDetailsInput.mapFields(
-        FxStruct_pick(["authorizationId"]),
+      params: GetRequestAuthorizationDetailsInput.mapFields(
+        pick(["authorizationId"]),
       ),
-      query: Schemas_GetRequestAuthorizationDetailsInput.mapFields(
-        FxStruct_pick(["nextToken"]),
+      query: GetRequestAuthorizationDetailsInput.mapFields(pick(["nextToken"])),
+    },
+    input: GetRequestAuthorizationDetailsInput,
+    output: GetRequestAuthorizationDetailsResponseContent,
+    errors: [
+      iamToolboxErrorAccessDeniedException,
+      iamToolboxErrorInternalServerException,
+      iamToolboxErrorResourceNotFoundException,
+      iamToolboxErrorValidationException,
+    ],
+  }) as const;
+
+const getRequestAuthorizationPolicyOperation = () =>
+  ({
+    name: "GetRequestAuthorizationPolicy",
+    method: "GET",
+    path: "/authorization-details/:authorizationId/policy",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetRequestAuthorizationPolicyInput.mapFields(
+        pick(["authorizationId"]),
+      ),
+      query: GetRequestAuthorizationPolicyInput.mapFields(pick(["policyUri"])),
+    },
+    input: GetRequestAuthorizationPolicyInput,
+    output: GetRequestAuthorizationPolicyResponseContent,
+    errors: [
+      iamToolboxErrorAccessDeniedException,
+      iamToolboxErrorInternalServerException,
+      iamToolboxErrorResourceNotFoundException,
+      iamToolboxErrorValidationException,
+    ],
+  }) as const;
+
+const testRequestAuthorizationPoliciesOperation = () =>
+  ({
+    name: "TestRequestAuthorizationPolicies",
+    method: "POST",
+    path: "/authorization-details/:authorizationId/test",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: TestRequestAuthorizationPoliciesInput.mapFields(
+        pick(["authorizationId"]),
+      ),
+      payload: TestRequestAuthorizationPoliciesInput.mapFields(
+        pick(["policyOverrides"]),
       ),
     },
-    input: Schemas_GetRequestAuthorizationDetailsInput,
-    output: Schemas_GetRequestAuthorizationDetailsResponseContent,
+    input: TestRequestAuthorizationPoliciesInput,
+    output: TestRequestAuthorizationPoliciesResponseContent,
     errors: [
       iamToolboxErrorAccessDeniedException,
       iamToolboxErrorInternalServerException,
@@ -197,29 +249,50 @@ const getRequestAuthorizationDetailsOperation = () =>
 
 /** Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. This call returns one page. Use getRequestAuthorizationDetailsPages to read subsequent pages. */
 export const makeGetRequestAuthorizationDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(iamToolboxService)(
       getRequestAuthorizationDetailsOperation(),
     ),
   );
 
+/** Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy. */
+export const makeGetRequestAuthorizationPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(iamToolboxService)(
+      getRequestAuthorizationPolicyOperation(),
+    ),
+  );
+
+/** Re-evaluates a copy of a captured authorization request after replacing one or more policies that were evaluated for the request. The operation uses the replacement documents that you provide and the captured versions of policies that you don't replace. */
+export const makeTestRequestAuthorizationPolicies = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(iamToolboxService)(
+      testRequestAuthorizationPoliciesOperation(),
+    ),
+  );
+
 /** The makeIAMToolboxClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeIAMToolboxClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(iamToolboxService);
-    const bindOperationPages = aws.bindOperationPages(iamToolboxService);
-    const getRequestAuthorizationDetailsOperationDefinition =
-      getRequestAuthorizationDetailsOperation();
-    return {
-      /** Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. This call returns one page. Use getRequestAuthorizationDetailsPages to read subsequent pages. */
-      getRequestAuthorizationDetails: bindOperation(
-        getRequestAuthorizationDetailsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getRequestAuthorizationDetailsPages: bindOperationPages(
-        getRequestAuthorizationDetailsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeIAMToolboxClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(iamToolboxService);
+  const bindOperationPages = aws.bindOperationPages(iamToolboxService);
+  const getRequestAuthorizationDetailsOperationDefinition =
+    getRequestAuthorizationDetailsOperation();
+  return {
+    /** Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. This call returns one page. Use getRequestAuthorizationDetailsPages to read subsequent pages. */
+    getRequestAuthorizationDetails: bindOperation(
+      getRequestAuthorizationDetailsOperationDefinition,
+    ),
+    /** Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy. */
+    getRequestAuthorizationPolicy: bindOperation(
+      getRequestAuthorizationPolicyOperation(),
+    ),
+    /** Re-evaluates a copy of a captured authorization request after replacing one or more policies that were evaluated for the request. The operation uses the replacement documents that you provide and the captured versions of policies that you don't replace. */
+    testRequestAuthorizationPolicies: bindOperation(
+      testRequestAuthorizationPoliciesOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getRequestAuthorizationDetailsPages: bindOperationPages(
+      getRequestAuthorizationDetailsOperationDefinition,
+    ),
+  };
+});

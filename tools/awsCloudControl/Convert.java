@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import software.amazon.smithy.aws.traits.HttpChecksumTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_0Trait;
 import software.amazon.smithy.aws.traits.protocols.AwsJson1_1Trait;
 import software.amazon.smithy.protocol.traits.Rpcv2CborTrait;
@@ -137,8 +138,18 @@ public final class Convert {
     var projection = prefix.map(pattern -> transformer.removeTraitsIf(closure,
         (owner, trait) -> trait instanceof EndpointTrait || trait instanceof HostLabelTrait))
         .orElse(closure);
+    var config = openApiConfig(service);
+    // REST JSON request checksums have no OpenAPI equivalent. The AWS
+    // operation mapper retains the checksum contract for the SDK transport.
+    // See refs/smithy/docs/source-2.0/guides/model-translations/converting-to-openapi.rst (ignoreUnsupportedTraits).
+    shape.getTrait(HttpChecksumTrait.class)
+        .filter(trait -> service.hasTrait(RestJson1Trait.ID)
+            && trait.getResponseAlgorithms().isEmpty()
+            && trait.getRequestValidationModeMember().isEmpty())
+        .ifPresent(trait -> config.setIgnoreUnsupportedTraits(true));
+
     var converted = OpenApiConverter.create()
-        .config(openApiConfig(service))
+        .config(config)
         .convertToNode(projection)
         .expectObjectNode();
     var document = converted.withMember("x-aws-service",

@@ -4,147 +4,157 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  ConvertRecoveryPointToSnapshotRequest as Schemas_ConvertRecoveryPointToSnapshotRequest,
-  ConvertRecoveryPointToSnapshotResponse as Schemas_ConvertRecoveryPointToSnapshotResponse,
-  CreateCustomDomainAssociationRequest as Schemas_CreateCustomDomainAssociationRequest,
-  CreateCustomDomainAssociationResponse as Schemas_CreateCustomDomainAssociationResponse,
-  CreateEndpointAccessRequest as Schemas_CreateEndpointAccessRequest,
-  CreateEndpointAccessResponse as Schemas_CreateEndpointAccessResponse,
-  CreateNamespaceRequest as Schemas_CreateNamespaceRequest,
-  CreateNamespaceResponse as Schemas_CreateNamespaceResponse,
-  CreateReservationRequest as Schemas_CreateReservationRequest,
-  CreateReservationResponse as Schemas_CreateReservationResponse,
-  CreateScheduledActionRequest as Schemas_CreateScheduledActionRequest,
-  CreateScheduledActionResponse as Schemas_CreateScheduledActionResponse,
-  CreateSnapshotCopyConfigurationRequest as Schemas_CreateSnapshotCopyConfigurationRequest,
-  CreateSnapshotCopyConfigurationResponse as Schemas_CreateSnapshotCopyConfigurationResponse,
-  CreateSnapshotRequest as Schemas_CreateSnapshotRequest,
-  CreateSnapshotResponse as Schemas_CreateSnapshotResponse,
-  CreateUsageLimitRequest as Schemas_CreateUsageLimitRequest,
-  CreateUsageLimitResponse as Schemas_CreateUsageLimitResponse,
-  CreateWorkgroupRequest as Schemas_CreateWorkgroupRequest,
-  CreateWorkgroupResponse as Schemas_CreateWorkgroupResponse,
-  DeleteCustomDomainAssociationRequest as Schemas_DeleteCustomDomainAssociationRequest,
-  DeleteEndpointAccessRequest as Schemas_DeleteEndpointAccessRequest,
-  DeleteEndpointAccessResponse as Schemas_DeleteEndpointAccessResponse,
-  DeleteNamespaceRequest as Schemas_DeleteNamespaceRequest,
-  DeleteNamespaceResponse as Schemas_DeleteNamespaceResponse,
-  DeleteResourcePolicyRequest as Schemas_DeleteResourcePolicyRequest,
-  DeleteScheduledActionRequest as Schemas_DeleteScheduledActionRequest,
-  DeleteScheduledActionResponse as Schemas_DeleteScheduledActionResponse,
-  DeleteSnapshotCopyConfigurationRequest as Schemas_DeleteSnapshotCopyConfigurationRequest,
-  DeleteSnapshotCopyConfigurationResponse as Schemas_DeleteSnapshotCopyConfigurationResponse,
-  DeleteSnapshotRequest as Schemas_DeleteSnapshotRequest,
-  DeleteSnapshotResponse as Schemas_DeleteSnapshotResponse,
-  DeleteUsageLimitRequest as Schemas_DeleteUsageLimitRequest,
-  DeleteUsageLimitResponse as Schemas_DeleteUsageLimitResponse,
-  DeleteWorkgroupRequest as Schemas_DeleteWorkgroupRequest,
-  DeleteWorkgroupResponse as Schemas_DeleteWorkgroupResponse,
-  DryRunException as Schemas_DryRunException,
-  GetCredentialsRequest as Schemas_GetCredentialsRequest,
-  GetCredentialsResponse as Schemas_GetCredentialsResponse,
-  GetCustomDomainAssociationRequest as Schemas_GetCustomDomainAssociationRequest,
-  GetCustomDomainAssociationResponse as Schemas_GetCustomDomainAssociationResponse,
-  GetEndpointAccessRequest as Schemas_GetEndpointAccessRequest,
-  GetEndpointAccessResponse as Schemas_GetEndpointAccessResponse,
-  GetIdentityCenterAuthTokenRequest as Schemas_GetIdentityCenterAuthTokenRequest,
-  GetIdentityCenterAuthTokenResponse as Schemas_GetIdentityCenterAuthTokenResponse,
-  GetNamespaceRequest as Schemas_GetNamespaceRequest,
-  GetNamespaceResponse as Schemas_GetNamespaceResponse,
-  GetRecoveryPointRequest as Schemas_GetRecoveryPointRequest,
-  GetRecoveryPointResponse as Schemas_GetRecoveryPointResponse,
-  GetReservationOfferingRequest as Schemas_GetReservationOfferingRequest,
-  GetReservationOfferingResponse as Schemas_GetReservationOfferingResponse,
-  GetReservationRequest as Schemas_GetReservationRequest,
-  GetReservationResponse as Schemas_GetReservationResponse,
-  GetResourcePolicyRequest as Schemas_GetResourcePolicyRequest,
-  GetResourcePolicyResponse as Schemas_GetResourcePolicyResponse,
-  GetScheduledActionRequest as Schemas_GetScheduledActionRequest,
-  GetScheduledActionResponse as Schemas_GetScheduledActionResponse,
-  GetSnapshotRequest as Schemas_GetSnapshotRequest,
-  GetSnapshotResponse as Schemas_GetSnapshotResponse,
-  GetTableRestoreStatusRequest as Schemas_GetTableRestoreStatusRequest,
-  GetTableRestoreStatusResponse as Schemas_GetTableRestoreStatusResponse,
-  GetTrackRequest as Schemas_GetTrackRequest,
-  GetTrackResponse as Schemas_GetTrackResponse,
-  GetUsageLimitRequest as Schemas_GetUsageLimitRequest,
-  GetUsageLimitResponse as Schemas_GetUsageLimitResponse,
-  GetWorkgroupRequest as Schemas_GetWorkgroupRequest,
-  GetWorkgroupResponse as Schemas_GetWorkgroupResponse,
-  InsufficientCapacityException as Schemas_InsufficientCapacityException,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidPaginationException as Schemas_InvalidPaginationException,
-  Ipv6CidrBlockNotFoundException as Schemas_Ipv6CidrBlockNotFoundException,
-  ListCustomDomainAssociationsRequest as Schemas_ListCustomDomainAssociationsRequest,
-  ListCustomDomainAssociationsResponse as Schemas_ListCustomDomainAssociationsResponse,
-  ListEndpointAccessRequest as Schemas_ListEndpointAccessRequest,
-  ListEndpointAccessResponse as Schemas_ListEndpointAccessResponse,
-  ListManagedWorkgroupsRequest as Schemas_ListManagedWorkgroupsRequest,
-  ListManagedWorkgroupsResponse as Schemas_ListManagedWorkgroupsResponse,
-  ListNamespacesRequest as Schemas_ListNamespacesRequest,
-  ListNamespacesResponse as Schemas_ListNamespacesResponse,
-  ListRecoveryPointsRequest as Schemas_ListRecoveryPointsRequest,
-  ListRecoveryPointsResponse as Schemas_ListRecoveryPointsResponse,
-  ListReservationOfferingsRequest as Schemas_ListReservationOfferingsRequest,
-  ListReservationOfferingsResponse as Schemas_ListReservationOfferingsResponse,
-  ListReservationsRequest as Schemas_ListReservationsRequest,
-  ListReservationsResponse as Schemas_ListReservationsResponse,
-  ListScheduledActionsRequest as Schemas_ListScheduledActionsRequest,
-  ListScheduledActionsResponse as Schemas_ListScheduledActionsResponse,
-  ListSnapshotCopyConfigurationsRequest as Schemas_ListSnapshotCopyConfigurationsRequest,
-  ListSnapshotCopyConfigurationsResponse as Schemas_ListSnapshotCopyConfigurationsResponse,
-  ListSnapshotsRequest as Schemas_ListSnapshotsRequest,
-  ListSnapshotsResponse as Schemas_ListSnapshotsResponse,
-  ListTableRestoreStatusRequest as Schemas_ListTableRestoreStatusRequest,
-  ListTableRestoreStatusResponse as Schemas_ListTableRestoreStatusResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ListTracksRequest as Schemas_ListTracksRequest,
-  ListTracksResponse as Schemas_ListTracksResponse,
-  ListUsageLimitsRequest as Schemas_ListUsageLimitsRequest,
-  ListUsageLimitsResponse as Schemas_ListUsageLimitsResponse,
-  ListWorkgroupsRequest as Schemas_ListWorkgroupsRequest,
-  ListWorkgroupsResponse as Schemas_ListWorkgroupsResponse,
-  PutResourcePolicyRequest as Schemas_PutResourcePolicyRequest,
-  PutResourcePolicyResponse as Schemas_PutResourcePolicyResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestoreFromRecoveryPointRequest as Schemas_RestoreFromRecoveryPointRequest,
-  RestoreFromRecoveryPointResponse as Schemas_RestoreFromRecoveryPointResponse,
-  RestoreFromSnapshotRequest as Schemas_RestoreFromSnapshotRequest,
-  RestoreFromSnapshotResponse as Schemas_RestoreFromSnapshotResponse,
-  RestoreTableFromRecoveryPointRequest as Schemas_RestoreTableFromRecoveryPointRequest,
-  RestoreTableFromRecoveryPointResponse as Schemas_RestoreTableFromRecoveryPointResponse,
-  RestoreTableFromSnapshotRequest as Schemas_RestoreTableFromSnapshotRequest,
-  RestoreTableFromSnapshotResponse as Schemas_RestoreTableFromSnapshotResponse,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateCustomDomainAssociationRequest as Schemas_UpdateCustomDomainAssociationRequest,
-  UpdateCustomDomainAssociationResponse as Schemas_UpdateCustomDomainAssociationResponse,
-  UpdateEndpointAccessRequest as Schemas_UpdateEndpointAccessRequest,
-  UpdateEndpointAccessResponse as Schemas_UpdateEndpointAccessResponse,
-  UpdateLakehouseConfigurationRequest as Schemas_UpdateLakehouseConfigurationRequest,
-  UpdateLakehouseConfigurationResponse as Schemas_UpdateLakehouseConfigurationResponse,
-  UpdateNamespaceRequest as Schemas_UpdateNamespaceRequest,
-  UpdateNamespaceResponse as Schemas_UpdateNamespaceResponse,
-  UpdateScheduledActionRequest as Schemas_UpdateScheduledActionRequest,
-  UpdateScheduledActionResponse as Schemas_UpdateScheduledActionResponse,
-  UpdateSnapshotCopyConfigurationRequest as Schemas_UpdateSnapshotCopyConfigurationRequest,
-  UpdateSnapshotCopyConfigurationResponse as Schemas_UpdateSnapshotCopyConfigurationResponse,
-  UpdateSnapshotRequest as Schemas_UpdateSnapshotRequest,
-  UpdateSnapshotResponse as Schemas_UpdateSnapshotResponse,
-  UpdateUsageLimitRequest as Schemas_UpdateUsageLimitRequest,
-  UpdateUsageLimitResponse as Schemas_UpdateUsageLimitResponse,
-  UpdateWorkgroupRequest as Schemas_UpdateWorkgroupRequest,
-  UpdateWorkgroupResponse as Schemas_UpdateWorkgroupResponse,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  ConvertRecoveryPointToSnapshotRequest,
+  ConvertRecoveryPointToSnapshotResponse,
+  CreateCustomDomainAssociationRequest,
+  CreateCustomDomainAssociationResponse,
+  CreateEndpointAccessRequest,
+  CreateEndpointAccessResponse,
+  CreateNamespaceRequest,
+  CreateNamespaceResponse,
+  CreateReservationRequest,
+  CreateReservationResponse,
+  CreateRoleAssociationRequest,
+  CreateRoleAssociationResponse,
+  CreateScheduledActionRequest,
+  CreateScheduledActionResponse,
+  CreateSnapshotCopyConfigurationRequest,
+  CreateSnapshotCopyConfigurationResponse,
+  CreateSnapshotRequest,
+  CreateSnapshotResponse,
+  CreateUsageLimitRequest,
+  CreateUsageLimitResponse,
+  CreateWorkgroupRequest,
+  CreateWorkgroupResponse,
+  DeleteCustomDomainAssociationRequest,
+  DeleteEndpointAccessRequest,
+  DeleteEndpointAccessResponse,
+  DeleteNamespaceRequest,
+  DeleteNamespaceResponse,
+  DeleteResourcePolicyRequest,
+  DeleteRoleAssociationRequest,
+  DeleteRoleAssociationResponse,
+  DeleteScheduledActionRequest,
+  DeleteScheduledActionResponse,
+  DeleteSnapshotCopyConfigurationRequest,
+  DeleteSnapshotCopyConfigurationResponse,
+  DeleteSnapshotRequest,
+  DeleteSnapshotResponse,
+  DeleteUsageLimitRequest,
+  DeleteUsageLimitResponse,
+  DeleteWorkgroupRequest,
+  DeleteWorkgroupResponse,
+  DryRunException,
+  GetCredentialsRequest,
+  GetCredentialsResponse,
+  GetCustomDomainAssociationRequest,
+  GetCustomDomainAssociationResponse,
+  GetEndpointAccessRequest,
+  GetEndpointAccessResponse,
+  GetExpressConfigurationRequest,
+  GetExpressConfigurationResponse,
+  GetIdentityCenterAuthTokenRequest,
+  GetIdentityCenterAuthTokenResponse,
+  GetNamespaceRequest,
+  GetNamespaceResponse,
+  GetRecoveryPointRequest,
+  GetRecoveryPointResponse,
+  GetReservationOfferingRequest,
+  GetReservationOfferingResponse,
+  GetReservationRequest,
+  GetReservationResponse,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponse,
+  GetScheduledActionRequest,
+  GetScheduledActionResponse,
+  GetSnapshotRequest,
+  GetSnapshotResponse,
+  GetTableRestoreStatusRequest,
+  GetTableRestoreStatusResponse,
+  GetTrackRequest,
+  GetTrackResponse,
+  GetUsageLimitRequest,
+  GetUsageLimitResponse,
+  GetWorkgroupRequest,
+  GetWorkgroupResponse,
+  InsufficientCapacityException,
+  InternalServerException,
+  InvalidPaginationException,
+  Ipv6CidrBlockNotFoundException,
+  ListCustomDomainAssociationsRequest,
+  ListCustomDomainAssociationsResponse,
+  ListEndpointAccessRequest,
+  ListEndpointAccessResponse,
+  ListManagedWorkgroupsRequest,
+  ListManagedWorkgroupsResponse,
+  ListNamespacesRequest,
+  ListNamespacesResponse,
+  ListRecoveryPointsRequest,
+  ListRecoveryPointsResponse,
+  ListReservationOfferingsRequest,
+  ListReservationOfferingsResponse,
+  ListReservationsRequest,
+  ListReservationsResponse,
+  ListRoleAssociationsRequest,
+  ListRoleAssociationsResponse,
+  ListScheduledActionsRequest,
+  ListScheduledActionsResponse,
+  ListSnapshotCopyConfigurationsRequest,
+  ListSnapshotCopyConfigurationsResponse,
+  ListSnapshotsRequest,
+  ListSnapshotsResponse,
+  ListTableRestoreStatusRequest,
+  ListTableRestoreStatusResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTracksRequest,
+  ListTracksResponse,
+  ListUsageLimitsRequest,
+  ListUsageLimitsResponse,
+  ListWorkgroupsRequest,
+  ListWorkgroupsResponse,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponse,
+  ResourceNotFoundException,
+  RestoreFromRecoveryPointRequest,
+  RestoreFromRecoveryPointResponse,
+  RestoreFromSnapshotRequest,
+  RestoreFromSnapshotResponse,
+  RestoreTableFromRecoveryPointRequest,
+  RestoreTableFromRecoveryPointResponse,
+  RestoreTableFromSnapshotRequest,
+  RestoreTableFromSnapshotResponse,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  TooManyTagsException,
+  UntagResourceRequest,
+  UpdateCustomDomainAssociationRequest,
+  UpdateCustomDomainAssociationResponse,
+  UpdateEndpointAccessRequest,
+  UpdateEndpointAccessResponse,
+  UpdateExpressConfigurationRequest,
+  UpdateExpressConfigurationResponse,
+  UpdateLakehouseConfigurationRequest,
+  UpdateLakehouseConfigurationResponse,
+  UpdateNamespaceRequest,
+  UpdateNamespaceResponse,
+  UpdateScheduledActionRequest,
+  UpdateScheduledActionResponse,
+  UpdateSnapshotCopyConfigurationRequest,
+  UpdateSnapshotCopyConfigurationResponse,
+  UpdateSnapshotRequest,
+  UpdateSnapshotResponse,
+  UpdateUsageLimitRequest,
+  UpdateUsageLimitResponse,
+  UpdateWorkgroupRequest,
+  UpdateWorkgroupResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const redshiftServerlessService: AwsServiceDefinition = {
@@ -277,73 +287,73 @@ export const redshiftServerlessService: AwsServiceDefinition = {
 const redshiftServerlessErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const redshiftServerlessErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const redshiftServerlessErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const redshiftServerlessErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const redshiftServerlessErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const redshiftServerlessErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const redshiftServerlessErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const redshiftServerlessErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const redshiftServerlessErrorInsufficientCapacityException = {
   name: "InsufficientCapacityException",
   retryable: {},
-  schema: Schemas_InsufficientCapacityException,
+  schema: InsufficientCapacityException,
 };
 
 const redshiftServerlessErrorIpv6CidrBlockNotFoundException = {
   name: "Ipv6CidrBlockNotFoundException",
   retryable: null,
-  schema: Schemas_Ipv6CidrBlockNotFoundException,
+  schema: Ipv6CidrBlockNotFoundException,
 };
 
 const redshiftServerlessErrorDryRunException = {
   name: "DryRunException",
   retryable: null,
-  schema: Schemas_DryRunException,
+  schema: DryRunException,
 };
 
 const redshiftServerlessErrorInvalidPaginationException = {
   name: "InvalidPaginationException",
   retryable: null,
-  schema: Schemas_InvalidPaginationException,
+  schema: InvalidPaginationException,
 };
 
 const convertRecoveryPointToSnapshotOperation = () =>
@@ -356,14 +366,14 @@ const convertRecoveryPointToSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ConvertRecoveryPointToSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ConvertRecoveryPointToSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ConvertRecoveryPointToSnapshotRequest,
-    output: Schemas_ConvertRecoveryPointToSnapshotResponse,
+    input: ConvertRecoveryPointToSnapshotRequest,
+    output: ConvertRecoveryPointToSnapshotResponse,
     errors: [
       redshiftServerlessErrorTooManyTagsException,
       redshiftServerlessErrorValidationException,
@@ -384,14 +394,14 @@ const createCustomDomainAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateCustomDomainAssociationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCustomDomainAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCustomDomainAssociationRequest,
-    output: Schemas_CreateCustomDomainAssociationResponse,
+    input: CreateCustomDomainAssociationRequest,
+    output: CreateCustomDomainAssociationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorAccessDeniedException,
@@ -412,14 +422,14 @@ const createEndpointAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateEndpointAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEndpointAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateEndpointAccessRequest,
-    output: Schemas_CreateEndpointAccessResponse,
+    input: CreateEndpointAccessRequest,
+    output: CreateEndpointAccessResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorServiceQuotaExceededException,
@@ -440,14 +450,14 @@ const createNamespaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateNamespaceRequest,
-    output: Schemas_CreateNamespaceResponse,
+    input: CreateNamespaceRequest,
+    output: CreateNamespaceResponse,
     errors: [
       redshiftServerlessErrorTooManyTagsException,
       redshiftServerlessErrorValidationException,
@@ -467,18 +477,46 @@ const createReservationOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateReservationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateReservationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateReservationRequest,
-    output: Schemas_CreateReservationResponse,
+    input: CreateReservationRequest,
+    output: CreateReservationResponse,
     errors: [
       redshiftServerlessErrorTooManyTagsException,
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorServiceQuotaExceededException,
+      redshiftServerlessErrorResourceNotFoundException,
+      redshiftServerlessErrorConflictException,
+      redshiftServerlessErrorThrottlingException,
+      redshiftServerlessErrorInternalServerException,
+    ],
+  }) as const;
+
+const createRoleAssociationOperation = () =>
+  ({
+    name: "CreateRoleAssociation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "RedshiftServerless.CreateRoleAssociation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CreateRoleAssociationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateRoleAssociationRequest,
+    output: CreateRoleAssociationResponse,
+    errors: [
+      redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorAccessDeniedException,
       redshiftServerlessErrorResourceNotFoundException,
       redshiftServerlessErrorConflictException,
       redshiftServerlessErrorThrottlingException,
@@ -496,14 +534,14 @@ const createScheduledActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateScheduledActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateScheduledActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateScheduledActionRequest,
-    output: Schemas_CreateScheduledActionResponse,
+    input: CreateScheduledActionRequest,
+    output: CreateScheduledActionResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -522,14 +560,14 @@ const createSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSnapshotRequest,
-    output: Schemas_CreateSnapshotResponse,
+    input: CreateSnapshotRequest,
+    output: CreateSnapshotResponse,
     errors: [
       redshiftServerlessErrorTooManyTagsException,
       redshiftServerlessErrorValidationException,
@@ -550,14 +588,14 @@ const createSnapshotCopyConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSnapshotCopyConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSnapshotCopyConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSnapshotCopyConfigurationRequest,
-    output: Schemas_CreateSnapshotCopyConfigurationResponse,
+    input: CreateSnapshotCopyConfigurationRequest,
+    output: CreateSnapshotCopyConfigurationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorServiceQuotaExceededException,
@@ -578,14 +616,14 @@ const createUsageLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateUsageLimitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateUsageLimitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateUsageLimitRequest,
-    output: Schemas_CreateUsageLimitResponse,
+    input: CreateUsageLimitRequest,
+    output: CreateUsageLimitResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorServiceQuotaExceededException,
@@ -605,14 +643,14 @@ const createWorkgroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateWorkgroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateWorkgroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateWorkgroupRequest,
-    output: Schemas_CreateWorkgroupResponse,
+    input: CreateWorkgroupRequest,
+    output: CreateWorkgroupResponse,
     errors: [
       redshiftServerlessErrorInsufficientCapacityException,
       redshiftServerlessErrorIpv6CidrBlockNotFoundException,
@@ -634,13 +672,13 @@ const deleteCustomDomainAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCustomDomainAssociationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCustomDomainAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCustomDomainAssociationRequest,
+    input: DeleteCustomDomainAssociationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       redshiftServerlessErrorValidationException,
@@ -662,14 +700,14 @@ const deleteEndpointAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteEndpointAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEndpointAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteEndpointAccessRequest,
-    output: Schemas_DeleteEndpointAccessResponse,
+    input: DeleteEndpointAccessRequest,
+    output: DeleteEndpointAccessResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -688,14 +726,14 @@ const deleteNamespaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteNamespaceRequest,
-    output: Schemas_DeleteNamespaceResponse,
+    input: DeleteNamespaceRequest,
+    output: DeleteNamespaceResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -714,17 +752,44 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteResourcePolicyRequest,
+    input: DeleteResourcePolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
+      redshiftServerlessErrorInternalServerException,
+    ],
+  }) as const;
+
+const deleteRoleAssociationOperation = () =>
+  ({
+    name: "DeleteRoleAssociation",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "RedshiftServerless.DeleteRoleAssociation",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteRoleAssociationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteRoleAssociationRequest,
+    output: DeleteRoleAssociationResponse,
+    errors: [
+      redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorAccessDeniedException,
+      redshiftServerlessErrorResourceNotFoundException,
+      redshiftServerlessErrorThrottlingException,
       redshiftServerlessErrorInternalServerException,
     ],
   }) as const;
@@ -739,14 +804,14 @@ const deleteScheduledActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteScheduledActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteScheduledActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteScheduledActionRequest,
-    output: Schemas_DeleteScheduledActionResponse,
+    input: DeleteScheduledActionRequest,
+    output: DeleteScheduledActionResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -764,14 +829,14 @@ const deleteSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSnapshotRequest,
-    output: Schemas_DeleteSnapshotResponse,
+    input: DeleteSnapshotRequest,
+    output: DeleteSnapshotResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -790,14 +855,14 @@ const deleteSnapshotCopyConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSnapshotCopyConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSnapshotCopyConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSnapshotCopyConfigurationRequest,
-    output: Schemas_DeleteSnapshotCopyConfigurationResponse,
+    input: DeleteSnapshotCopyConfigurationRequest,
+    output: DeleteSnapshotCopyConfigurationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorAccessDeniedException,
@@ -817,14 +882,14 @@ const deleteUsageLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteUsageLimitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteUsageLimitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteUsageLimitRequest,
-    output: Schemas_DeleteUsageLimitResponse,
+    input: DeleteUsageLimitRequest,
+    output: DeleteUsageLimitResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -843,14 +908,14 @@ const deleteWorkgroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteWorkgroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteWorkgroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteWorkgroupRequest,
-    output: Schemas_DeleteWorkgroupResponse,
+    input: DeleteWorkgroupRequest,
+    output: DeleteWorkgroupResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -869,14 +934,14 @@ const getCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCredentialsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCredentialsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCredentialsRequest,
-    output: Schemas_GetCredentialsResponse,
+    input: GetCredentialsRequest,
+    output: GetCredentialsResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -894,14 +959,14 @@ const getCustomDomainAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetCustomDomainAssociationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCustomDomainAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetCustomDomainAssociationRequest,
-    output: Schemas_GetCustomDomainAssociationResponse,
+    input: GetCustomDomainAssociationRequest,
+    output: GetCustomDomainAssociationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorAccessDeniedException,
@@ -922,16 +987,43 @@ const getEndpointAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetEndpointAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEndpointAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetEndpointAccessRequest,
-    output: Schemas_GetEndpointAccessResponse,
+    input: GetEndpointAccessRequest,
+    output: GetEndpointAccessResponse,
     errors: [
       redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorResourceNotFoundException,
+      redshiftServerlessErrorConflictException,
+      redshiftServerlessErrorInternalServerException,
+    ],
+  }) as const;
+
+const getExpressConfigurationOperation = () =>
+  ({
+    name: "GetExpressConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "RedshiftServerless.GetExpressConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetExpressConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetExpressConfigurationRequest,
+    output: GetExpressConfigurationResponse,
+    errors: [
+      redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorAccessDeniedException,
       redshiftServerlessErrorResourceNotFoundException,
       redshiftServerlessErrorConflictException,
       redshiftServerlessErrorInternalServerException,
@@ -948,14 +1040,14 @@ const getIdentityCenterAuthTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetIdentityCenterAuthTokenRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetIdentityCenterAuthTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetIdentityCenterAuthTokenRequest,
-    output: Schemas_GetIdentityCenterAuthTokenResponse,
+    input: GetIdentityCenterAuthTokenRequest,
+    output: GetIdentityCenterAuthTokenResponse,
     errors: [
       redshiftServerlessErrorDryRunException,
       redshiftServerlessErrorValidationException,
@@ -977,14 +1069,14 @@ const getNamespaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetNamespaceRequest,
-    output: Schemas_GetNamespaceResponse,
+    input: GetNamespaceRequest,
+    output: GetNamespaceResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1002,14 +1094,14 @@ const getRecoveryPointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetRecoveryPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRecoveryPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetRecoveryPointRequest,
-    output: Schemas_GetRecoveryPointResponse,
+    input: GetRecoveryPointRequest,
+    output: GetRecoveryPointResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1028,14 +1120,14 @@ const getReservationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetReservationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetReservationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetReservationRequest,
-    output: Schemas_GetReservationResponse,
+    input: GetReservationRequest,
+    output: GetReservationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1054,14 +1146,14 @@ const getReservationOfferingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetReservationOfferingRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetReservationOfferingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetReservationOfferingRequest,
-    output: Schemas_GetReservationOfferingResponse,
+    input: GetReservationOfferingRequest,
+    output: GetReservationOfferingResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1080,14 +1172,14 @@ const getResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetResourcePolicyRequest,
-    output: Schemas_GetResourcePolicyResponse,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1105,14 +1197,14 @@ const getScheduledActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetScheduledActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetScheduledActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetScheduledActionRequest,
-    output: Schemas_GetScheduledActionResponse,
+    input: GetScheduledActionRequest,
+    output: GetScheduledActionResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1130,14 +1222,14 @@ const getSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSnapshotRequest,
-    output: Schemas_GetSnapshotResponse,
+    input: GetSnapshotRequest,
+    output: GetSnapshotResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1155,14 +1247,14 @@ const getTableRestoreStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetTableRestoreStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetTableRestoreStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetTableRestoreStatusRequest,
-    output: Schemas_GetTableRestoreStatusResponse,
+    input: GetTableRestoreStatusRequest,
+    output: GetTableRestoreStatusResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1179,14 +1271,14 @@ const getTrackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetTrackRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetTrackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetTrackRequest,
-    output: Schemas_GetTrackResponse,
+    input: GetTrackRequest,
+    output: GetTrackResponse,
     errors: [
       redshiftServerlessErrorDryRunException,
       redshiftServerlessErrorValidationException,
@@ -1208,14 +1300,14 @@ const getUsageLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetUsageLimitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetUsageLimitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetUsageLimitRequest,
-    output: Schemas_GetUsageLimitResponse,
+    input: GetUsageLimitRequest,
+    output: GetUsageLimitResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1234,14 +1326,14 @@ const getWorkgroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetWorkgroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetWorkgroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetWorkgroupRequest,
-    output: Schemas_GetWorkgroupResponse,
+    input: GetWorkgroupRequest,
+    output: GetWorkgroupResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1263,14 +1355,14 @@ const listCustomDomainAssociationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListCustomDomainAssociationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCustomDomainAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCustomDomainAssociationsRequest,
-    output: Schemas_ListCustomDomainAssociationsResponse,
+    input: ListCustomDomainAssociationsRequest,
+    output: ListCustomDomainAssociationsResponse,
     errors: [
       redshiftServerlessErrorInvalidPaginationException,
       redshiftServerlessErrorValidationException,
@@ -1294,14 +1386,14 @@ const listEndpointAccessOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEndpointAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEndpointAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEndpointAccessRequest,
-    output: Schemas_ListEndpointAccessResponse,
+    input: ListEndpointAccessRequest,
+    output: ListEndpointAccessResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1324,14 +1416,14 @@ const listManagedWorkgroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListManagedWorkgroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListManagedWorkgroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListManagedWorkgroupsRequest,
-    output: Schemas_ListManagedWorkgroupsResponse,
+    input: ListManagedWorkgroupsRequest,
+    output: ListManagedWorkgroupsResponse,
     errors: [
       redshiftServerlessErrorAccessDeniedException,
       redshiftServerlessErrorInternalServerException,
@@ -1352,14 +1444,14 @@ const listNamespacesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListNamespacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListNamespacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListNamespacesRequest,
-    output: Schemas_ListNamespacesResponse,
+    input: ListNamespacesRequest,
+    output: ListNamespacesResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorInternalServerException,
@@ -1380,14 +1472,14 @@ const listRecoveryPointsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListRecoveryPointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRecoveryPointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListRecoveryPointsRequest,
-    output: Schemas_ListRecoveryPointsResponse,
+    input: ListRecoveryPointsRequest,
+    output: ListRecoveryPointsResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorInternalServerException,
@@ -1408,14 +1500,14 @@ const listReservationOfferingsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListReservationOfferingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReservationOfferingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReservationOfferingsRequest,
-    output: Schemas_ListReservationOfferingsResponse,
+    input: ListReservationOfferingsRequest,
+    output: ListReservationOfferingsResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorThrottlingException,
@@ -1437,16 +1529,43 @@ const listReservationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListReservationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReservationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReservationsRequest,
-    output: Schemas_ListReservationsResponse,
+    input: ListReservationsRequest,
+    output: ListReservationsResponse,
     errors: [
       redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorThrottlingException,
+      redshiftServerlessErrorInternalServerException,
+    ],
+  }) as const;
+
+const listRoleAssociationsOperation = () =>
+  ({
+    name: "ListRoleAssociations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "RedshiftServerless.ListRoleAssociations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListRoleAssociationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListRoleAssociationsRequest,
+    output: ListRoleAssociationsResponse,
+    errors: [
+      redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorAccessDeniedException,
+      redshiftServerlessErrorResourceNotFoundException,
       redshiftServerlessErrorThrottlingException,
       redshiftServerlessErrorInternalServerException,
     ],
@@ -1466,14 +1585,14 @@ const listScheduledActionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListScheduledActionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListScheduledActionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListScheduledActionsRequest,
-    output: Schemas_ListScheduledActionsResponse,
+    input: ListScheduledActionsRequest,
+    output: ListScheduledActionsResponse,
     errors: [
       redshiftServerlessErrorInvalidPaginationException,
       redshiftServerlessErrorValidationException,
@@ -1496,14 +1615,14 @@ const listSnapshotCopyConfigurationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListSnapshotCopyConfigurationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSnapshotCopyConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSnapshotCopyConfigurationsRequest,
-    output: Schemas_ListSnapshotCopyConfigurationsResponse,
+    input: ListSnapshotCopyConfigurationsRequest,
+    output: ListSnapshotCopyConfigurationsResponse,
     errors: [
       redshiftServerlessErrorInvalidPaginationException,
       redshiftServerlessErrorValidationException,
@@ -1527,14 +1646,14 @@ const listSnapshotsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSnapshotsRequest,
-    output: Schemas_ListSnapshotsResponse,
+    input: ListSnapshotsRequest,
+    output: ListSnapshotsResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1556,14 +1675,14 @@ const listTableRestoreStatusOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListTableRestoreStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTableRestoreStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTableRestoreStatusRequest,
-    output: Schemas_ListTableRestoreStatusResponse,
+    input: ListTableRestoreStatusRequest,
+    output: ListTableRestoreStatusResponse,
     errors: [
       redshiftServerlessErrorInvalidPaginationException,
       redshiftServerlessErrorValidationException,
@@ -1581,14 +1700,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1611,14 +1730,14 @@ const listTracksOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListTracksRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTracksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTracksRequest,
-    output: Schemas_ListTracksResponse,
+    input: ListTracksRequest,
+    output: ListTracksResponse,
     errors: [
       redshiftServerlessErrorInvalidPaginationException,
       redshiftServerlessErrorValidationException,
@@ -1642,14 +1761,14 @@ const listUsageLimitsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListUsageLimitsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListUsageLimitsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListUsageLimitsRequest,
-    output: Schemas_ListUsageLimitsResponse,
+    input: ListUsageLimitsRequest,
+    output: ListUsageLimitsResponse,
     errors: [
       redshiftServerlessErrorInvalidPaginationException,
       redshiftServerlessErrorValidationException,
@@ -1673,14 +1792,14 @@ const listWorkgroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListWorkgroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListWorkgroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListWorkgroupsRequest,
-    output: Schemas_ListWorkgroupsResponse,
+    input: ListWorkgroupsRequest,
+    output: ListWorkgroupsResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorInternalServerException,
@@ -1697,14 +1816,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutResourcePolicyRequest,
-    output: Schemas_PutResourcePolicyResponse,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorServiceQuotaExceededException,
@@ -1724,14 +1843,14 @@ const restoreFromRecoveryPointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreFromRecoveryPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreFromRecoveryPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreFromRecoveryPointRequest,
-    output: Schemas_RestoreFromRecoveryPointResponse,
+    input: RestoreFromRecoveryPointRequest,
+    output: RestoreFromRecoveryPointResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1750,14 +1869,14 @@ const restoreFromSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreFromSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreFromSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreFromSnapshotRequest,
-    output: Schemas_RestoreFromSnapshotResponse,
+    input: RestoreFromSnapshotRequest,
+    output: RestoreFromSnapshotResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorServiceQuotaExceededException,
@@ -1777,14 +1896,14 @@ const restoreTableFromRecoveryPointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreTableFromRecoveryPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreTableFromRecoveryPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreTableFromRecoveryPointRequest,
-    output: Schemas_RestoreTableFromRecoveryPointResponse,
+    input: RestoreTableFromRecoveryPointRequest,
+    output: RestoreTableFromRecoveryPointResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1803,14 +1922,14 @@ const restoreTableFromSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreTableFromSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreTableFromSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreTableFromSnapshotRequest,
-    output: Schemas_RestoreTableFromSnapshotResponse,
+    input: RestoreTableFromSnapshotRequest,
+    output: RestoreTableFromSnapshotResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1829,13 +1948,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       redshiftServerlessErrorTooManyTagsException,
@@ -1856,13 +1975,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       redshiftServerlessErrorValidationException,
@@ -1882,14 +2001,14 @@ const updateCustomDomainAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCustomDomainAssociationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCustomDomainAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCustomDomainAssociationRequest,
-    output: Schemas_UpdateCustomDomainAssociationResponse,
+    input: UpdateCustomDomainAssociationRequest,
+    output: UpdateCustomDomainAssociationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorAccessDeniedException,
@@ -1910,14 +2029,41 @@ const updateEndpointAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateEndpointAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateEndpointAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateEndpointAccessRequest,
-    output: Schemas_UpdateEndpointAccessResponse,
+    input: UpdateEndpointAccessRequest,
+    output: UpdateEndpointAccessResponse,
+    errors: [
+      redshiftServerlessErrorValidationException,
+      redshiftServerlessErrorAccessDeniedException,
+      redshiftServerlessErrorResourceNotFoundException,
+      redshiftServerlessErrorConflictException,
+      redshiftServerlessErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateExpressConfigurationOperation = () =>
+  ({
+    name: "UpdateExpressConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "RedshiftServerless.UpdateExpressConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateExpressConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateExpressConfigurationRequest,
+    output: UpdateExpressConfigurationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorAccessDeniedException,
@@ -1937,14 +2083,14 @@ const updateLakehouseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLakehouseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLakehouseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLakehouseConfigurationRequest,
-    output: Schemas_UpdateLakehouseConfigurationResponse,
+    input: UpdateLakehouseConfigurationRequest,
+    output: UpdateLakehouseConfigurationResponse,
     errors: [
       redshiftServerlessErrorDryRunException,
       redshiftServerlessErrorValidationException,
@@ -1964,14 +2110,14 @@ const updateNamespaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateNamespaceRequest,
-    output: Schemas_UpdateNamespaceResponse,
+    input: UpdateNamespaceRequest,
+    output: UpdateNamespaceResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -1990,14 +2136,14 @@ const updateScheduledActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateScheduledActionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateScheduledActionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateScheduledActionRequest,
-    output: Schemas_UpdateScheduledActionResponse,
+    input: UpdateScheduledActionRequest,
+    output: UpdateScheduledActionResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -2016,14 +2162,14 @@ const updateSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateSnapshotRequest,
-    output: Schemas_UpdateSnapshotResponse,
+    input: UpdateSnapshotRequest,
+    output: UpdateSnapshotResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -2042,14 +2188,14 @@ const updateSnapshotCopyConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateSnapshotCopyConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSnapshotCopyConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateSnapshotCopyConfigurationRequest,
-    output: Schemas_UpdateSnapshotCopyConfigurationResponse,
+    input: UpdateSnapshotCopyConfigurationRequest,
+    output: UpdateSnapshotCopyConfigurationResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorAccessDeniedException,
@@ -2069,14 +2215,14 @@ const updateUsageLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateUsageLimitRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateUsageLimitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateUsageLimitRequest,
-    output: Schemas_UpdateUsageLimitResponse,
+    input: UpdateUsageLimitRequest,
+    output: UpdateUsageLimitResponse,
     errors: [
       redshiftServerlessErrorValidationException,
       redshiftServerlessErrorResourceNotFoundException,
@@ -2095,14 +2241,14 @@ const updateWorkgroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateWorkgroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateWorkgroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateWorkgroupRequest,
-    output: Schemas_UpdateWorkgroupResponse,
+    input: UpdateWorkgroupRequest,
+    output: UpdateWorkgroupResponse,
     errors: [
       redshiftServerlessErrorInsufficientCapacityException,
       redshiftServerlessErrorIpv6CidrBlockNotFoundException,
@@ -2115,7 +2261,7 @@ const updateWorkgroupOperation = () =>
 
 /** Converts a recovery point to a snapshot. For more information about recovery points and snapshots, see Working with snapshots and recovery points. */
 export const makeConvertRecoveryPointToSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       convertRecoveryPointToSnapshotOperation(),
     ),
@@ -2123,7 +2269,7 @@ export const makeConvertRecoveryPointToSnapshot = () =>
 
 /** Creates a custom domain association for Amazon Redshift Serverless. */
 export const makeCreateCustomDomainAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       createCustomDomainAssociationOperation(),
     ),
@@ -2131,7 +2277,7 @@ export const makeCreateCustomDomainAssociation = () =>
 
 /** Creates an Amazon Redshift Serverless managed VPC endpoint. */
 export const makeCreateEndpointAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       createEndpointAccessOperation(),
     ),
@@ -2139,19 +2285,27 @@ export const makeCreateEndpointAccess = () =>
 
 /** Creates a namespace in Amazon Redshift Serverless. */
 export const makeCreateNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(createNamespaceOperation()),
   );
 
 /** Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates. */
 export const makeCreateReservation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(createReservationOperation()),
+  );
+
+/** Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type. */
+export const makeCreateRoleAssociation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(redshiftServerlessService)(
+      createRoleAssociationOperation(),
+    ),
   );
 
 /** Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the CreateSnapshot API operation. */
 export const makeCreateScheduledAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       createScheduledActionOperation(),
     ),
@@ -2159,13 +2313,13 @@ export const makeCreateScheduledAction = () =>
 
 /** Creates a snapshot of all databases in a namespace. For more information about snapshots, see Working with snapshots and recovery points. */
 export const makeCreateSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(createSnapshotOperation()),
   );
 
 /** Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region. */
 export const makeCreateSnapshotCopyConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       createSnapshotCopyConfigurationOperation(),
     ),
@@ -2173,19 +2327,19 @@ export const makeCreateSnapshotCopyConfiguration = () =>
 
 /** Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is identified by the returned usage limit identifier. */
 export const makeCreateUsageLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(createUsageLimitOperation()),
   );
 
 /** Creates an workgroup in Amazon Redshift Serverless. */
 export const makeCreateWorkgroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(createWorkgroupOperation()),
   );
 
 /** Deletes a custom domain association for Amazon Redshift Serverless. Success means AWS accepted the request. */
 export const makeDeleteCustomDomainAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       deleteCustomDomainAssociationOperation(),
     ),
@@ -2193,7 +2347,7 @@ export const makeDeleteCustomDomainAssociation = () =>
 
 /** Deletes an Amazon Redshift Serverless managed VPC endpoint. */
 export const makeDeleteEndpointAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       deleteEndpointAccessOperation(),
     ),
@@ -2201,21 +2355,29 @@ export const makeDeleteEndpointAccess = () =>
 
 /** Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can create a final snapshot that has all of the data within the namespace. */
 export const makeDeleteNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(deleteNamespaceOperation()),
   );
 
 /** Deletes the specified resource policy. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       deleteResourcePolicyOperation(),
     ),
   );
 
+/** Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds. */
+export const makeDeleteRoleAssociation = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(redshiftServerlessService)(
+      deleteRoleAssociationOperation(),
+    ),
+  );
+
 /** Deletes a scheduled action. */
 export const makeDeleteScheduledAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       deleteScheduledActionOperation(),
     ),
@@ -2223,13 +2385,13 @@ export const makeDeleteScheduledAction = () =>
 
 /** Deletes a snapshot from Amazon Redshift Serverless. */
 export const makeDeleteSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(deleteSnapshotOperation()),
   );
 
 /** Deletes a snapshot copy configuration */
 export const makeDeleteSnapshotCopyConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       deleteSnapshotCopyConfigurationOperation(),
     ),
@@ -2237,25 +2399,25 @@ export const makeDeleteSnapshotCopyConfiguration = () =>
 
 /** Deletes a usage limit from Amazon Redshift Serverless. */
 export const makeDeleteUsageLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(deleteUsageLimitOperation()),
   );
 
 /** Deletes a workgroup. */
 export const makeDeleteWorkgroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(deleteWorkgroupOperation()),
   );
 
 /** Returns a database user name and temporary password with temporary authorization to log in to Amazon Redshift Serverless. */
 export const makeGetCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getCredentialsOperation()),
   );
 
 /** Gets information about a specific custom domain association. */
 export const makeGetCustomDomainAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       getCustomDomainAssociationOperation(),
     ),
@@ -2263,13 +2425,21 @@ export const makeGetCustomDomainAssociation = () =>
 
 /** Returns information, such as the name, about a VPC endpoint. */
 export const makeGetEndpointAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getEndpointAccessOperation()),
+  );
+
+/** Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the redshift-serverless:GetExpressConfiguration permission, and the iam:CreateServiceLinkedRole permission if the account doesn't already have the Amazon Redshift service-linked role. */
+export const makeGetExpressConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(redshiftServerlessService)(
+      getExpressConfigurationOperation(),
+    ),
   );
 
 /** Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups. */
 export const makeGetIdentityCenterAuthToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       getIdentityCenterAuthTokenOperation(),
     ),
@@ -2277,25 +2447,25 @@ export const makeGetIdentityCenterAuthToken = () =>
 
 /** Returns information about a namespace in Amazon Redshift Serverless. */
 export const makeGetNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getNamespaceOperation()),
   );
 
 /** Returns information about a recovery point. */
 export const makeGetRecoveryPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getRecoveryPointOperation()),
   );
 
 /** Gets an Amazon Redshift Serverless reservation. A reservation gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates. */
 export const makeGetReservation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getReservationOperation()),
   );
 
 /** Returns the reservation offering. The offering determines the payment schedule for the reservation. */
 export const makeGetReservationOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       getReservationOfferingOperation(),
     ),
@@ -2303,25 +2473,25 @@ export const makeGetReservationOffering = () =>
 
 /** Returns a resource policy. */
 export const makeGetResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getResourcePolicyOperation()),
   );
 
 /** Returns information about a scheduled action. */
 export const makeGetScheduledAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getScheduledActionOperation()),
   );
 
 /** Returns information about a specific snapshot. */
 export const makeGetSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getSnapshotOperation()),
   );
 
 /** Returns information about a TableRestoreStatus object. */
 export const makeGetTableRestoreStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       getTableRestoreStatusOperation(),
     ),
@@ -2329,25 +2499,25 @@ export const makeGetTableRestoreStatus = () =>
 
 /** Get the Redshift Serverless version for a specified track. */
 export const makeGetTrack = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getTrackOperation()),
   );
 
 /** Returns information about a usage limit. */
 export const makeGetUsageLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getUsageLimitOperation()),
   );
 
 /** Returns information about a specific workgroup. */
 export const makeGetWorkgroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(getWorkgroupOperation()),
   );
 
 /** Lists custom domain associations for Amazon Redshift Serverless. This call returns one page. Use listCustomDomainAssociationsPages to read subsequent pages. */
 export const makeListCustomDomainAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listCustomDomainAssociationsOperation(),
     ),
@@ -2355,13 +2525,13 @@ export const makeListCustomDomainAssociations = () =>
 
 /** Returns an array of EndpointAccess objects and relevant information. This call returns one page. Use listEndpointAccessPages to read subsequent pages. */
 export const makeListEndpointAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listEndpointAccessOperation()),
   );
 
 /** Returns information about a list of specified managed workgroups in your account. This call returns one page. Use listManagedWorkgroupsPages to read subsequent pages. */
 export const makeListManagedWorkgroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listManagedWorkgroupsOperation(),
     ),
@@ -2369,19 +2539,19 @@ export const makeListManagedWorkgroups = () =>
 
 /** Returns information about a list of specified namespaces. This call returns one page. Use listNamespacesPages to read subsequent pages. */
 export const makeListNamespaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listNamespacesOperation()),
   );
 
 /** Returns an array of recovery points. This call returns one page. Use listRecoveryPointsPages to read subsequent pages. */
 export const makeListRecoveryPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listRecoveryPointsOperation()),
   );
 
 /** Returns the current reservation offerings in your account. This call returns one page. Use listReservationOfferingsPages to read subsequent pages. */
 export const makeListReservationOfferings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listReservationOfferingsOperation(),
     ),
@@ -2389,13 +2559,21 @@ export const makeListReservationOfferings = () =>
 
 /** Returns a list of Reservation objects. This call returns one page. Use listReservationsPages to read subsequent pages. */
 export const makeListReservations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listReservationsOperation()),
+  );
+
+/** Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each. */
+export const makeListRoleAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(redshiftServerlessService)(
+      listRoleAssociationsOperation(),
+    ),
   );
 
 /** Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions. This call returns one page. Use listScheduledActionsPages to read subsequent pages. */
 export const makeListScheduledActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listScheduledActionsOperation(),
     ),
@@ -2403,7 +2581,7 @@ export const makeListScheduledActions = () =>
 
 /** Returns a list of snapshot copy configurations. This call returns one page. Use listSnapshotCopyConfigurationsPages to read subsequent pages. */
 export const makeListSnapshotCopyConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listSnapshotCopyConfigurationsOperation(),
     ),
@@ -2411,13 +2589,13 @@ export const makeListSnapshotCopyConfigurations = () =>
 
 /** Returns a list of snapshots. This call returns one page. Use listSnapshotsPages to read subsequent pages. */
 export const makeListSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listSnapshotsOperation()),
   );
 
 /** Returns information about an array of TableRestoreStatus objects. This call returns one page. Use listTableRestoreStatusPages to read subsequent pages. */
 export const makeListTableRestoreStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listTableRestoreStatusOperation(),
     ),
@@ -2425,7 +2603,7 @@ export const makeListTableRestoreStatus = () =>
 
 /** Lists the tags assigned to a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       listTagsForResourceOperation(),
     ),
@@ -2433,31 +2611,31 @@ export const makeListTagsForResource = () =>
 
 /** List the Amazon Redshift Serverless versions. This call returns one page. Use listTracksPages to read subsequent pages. */
 export const makeListTracks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listTracksOperation()),
   );
 
 /** Lists all usage limits within Amazon Redshift Serverless. This call returns one page. Use listUsageLimitsPages to read subsequent pages. */
 export const makeListUsageLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listUsageLimitsOperation()),
   );
 
 /** Returns information about a list of specified workgroups. This call returns one page. Use listWorkgroupsPages to read subsequent pages. */
 export const makeListWorkgroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(listWorkgroupsOperation()),
   );
 
 /** Creates or updates a resource policy. Currently, you can use policies to share snapshots across Amazon Web Services accounts. */
 export const makePutResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(putResourcePolicyOperation()),
   );
 
 /** Restore the data from a recovery point. */
 export const makeRestoreFromRecoveryPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       restoreFromRecoveryPointOperation(),
     ),
@@ -2465,7 +2643,7 @@ export const makeRestoreFromRecoveryPoint = () =>
 
 /** Restores a namespace from a snapshot. */
 export const makeRestoreFromSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       restoreFromSnapshotOperation(),
     ),
@@ -2473,7 +2651,7 @@ export const makeRestoreFromSnapshot = () =>
 
 /** Restores a table from a recovery point to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys. */
 export const makeRestoreTableFromRecoveryPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       restoreTableFromRecoveryPointOperation(),
     ),
@@ -2481,7 +2659,7 @@ export const makeRestoreTableFromRecoveryPoint = () =>
 
 /** Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys. */
 export const makeRestoreTableFromSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       restoreTableFromSnapshotOperation(),
     ),
@@ -2489,19 +2667,19 @@ export const makeRestoreTableFromSnapshot = () =>
 
 /** Assigns one or more tags to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(tagResourceOperation()),
   );
 
 /** Removes a tag or set of tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(untagResourceOperation()),
   );
 
 /** Updates an Amazon Redshift Serverless certificate associated with a custom domain. */
 export const makeUpdateCustomDomainAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       updateCustomDomainAssociationOperation(),
     ),
@@ -2509,15 +2687,23 @@ export const makeUpdateCustomDomainAssociation = () =>
 
 /** Updates an Amazon Redshift Serverless managed endpoint. */
 export const makeUpdateEndpointAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       updateEndpointAccessOperation(),
     ),
   );
 
+/** Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of configParameters, maxCapacity, or loggingConfiguration. */
+export const makeUpdateExpressConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(redshiftServerlessService)(
+      updateExpressConfigurationOperation(),
+    ),
+  );
+
 /** Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation. */
 export const makeUpdateLakehouseConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       updateLakehouseConfigurationOperation(),
     ),
@@ -2525,13 +2711,13 @@ export const makeUpdateLakehouseConfiguration = () =>
 
 /** Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both adminUsername and adminUserPassword to update either field, but you can't update both kmsKeyId and logExports in a single request. */
 export const makeUpdateNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(updateNamespaceOperation()),
   );
 
 /** Updates a scheduled action. */
 export const makeUpdateScheduledAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       updateScheduledActionOperation(),
     ),
@@ -2539,13 +2725,13 @@ export const makeUpdateScheduledAction = () =>
 
 /** Updates a snapshot. */
 export const makeUpdateSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(updateSnapshotOperation()),
   );
 
 /** Updates a snapshot copy configuration. */
 export const makeUpdateSnapshotCopyConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(
       updateSnapshotCopyConfigurationOperation(),
     ),
@@ -2553,18 +2739,18 @@ export const makeUpdateSnapshotCopyConfiguration = () =>
 
 /** Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period of a usage limit. */
 export const makeUpdateUsageLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(updateUsageLimitOperation()),
   );
 
 /** Updates a workgroup with the specified configuration settings. You can't update multiple parameters in one request. For example, you can update baseCapacity or port in a single request, but you can't update both in the same request. */
 export const makeUpdateWorkgroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(redshiftServerlessService)(updateWorkgroupOperation()),
   );
 
 /** The makeRedshiftServerlessClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRedshiftServerlessClient = /* @__PURE__ */ FxEffect_map(
+export const makeRedshiftServerlessClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(redshiftServerlessService);
@@ -2606,6 +2792,8 @@ export const makeRedshiftServerlessClient = /* @__PURE__ */ FxEffect_map(
       createNamespace: bindOperation(createNamespaceOperation()),
       /** Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates. */
       createReservation: bindOperation(createReservationOperation()),
+      /** Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type. */
+      createRoleAssociation: bindOperation(createRoleAssociationOperation()),
       /** Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the CreateSnapshot API operation. */
       createScheduledAction: bindOperation(createScheduledActionOperation()),
       /** Creates a snapshot of all databases in a namespace. For more information about snapshots, see Working with snapshots and recovery points. */
@@ -2628,6 +2816,8 @@ export const makeRedshiftServerlessClient = /* @__PURE__ */ FxEffect_map(
       deleteNamespace: bindOperation(deleteNamespaceOperation()),
       /** Deletes the specified resource policy. Success means AWS accepted the request. */
       deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+      /** Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds. */
+      deleteRoleAssociation: bindOperation(deleteRoleAssociationOperation()),
       /** Deletes a scheduled action. */
       deleteScheduledAction: bindOperation(deleteScheduledActionOperation()),
       /** Deletes a snapshot from Amazon Redshift Serverless. */
@@ -2648,6 +2838,10 @@ export const makeRedshiftServerlessClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Returns information, such as the name, about a VPC endpoint. */
       getEndpointAccess: bindOperation(getEndpointAccessOperation()),
+      /** Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the redshift-serverless:GetExpressConfiguration permission, and the iam:CreateServiceLinkedRole permission if the account doesn't already have the Amazon Redshift service-linked role. */
+      getExpressConfiguration: bindOperation(
+        getExpressConfigurationOperation(),
+      ),
       /** Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups. */
       getIdentityCenterAuthToken: bindOperation(
         getIdentityCenterAuthTokenOperation(),
@@ -2694,6 +2888,8 @@ export const makeRedshiftServerlessClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Returns a list of Reservation objects. This call returns one page. Use listReservationsPages to read subsequent pages. */
       listReservations: bindOperation(listReservationsOperationDefinition),
+      /** Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each. */
+      listRoleAssociations: bindOperation(listRoleAssociationsOperation()),
       /** Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions. This call returns one page. Use listScheduledActionsPages to read subsequent pages. */
       listScheduledActions: bindOperation(
         listScheduledActionsOperationDefinition,
@@ -2742,6 +2938,10 @@ export const makeRedshiftServerlessClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Updates an Amazon Redshift Serverless managed endpoint. */
       updateEndpointAccess: bindOperation(updateEndpointAccessOperation()),
+      /** Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of configParameters, maxCapacity, or loggingConfiguration. */
+      updateExpressConfiguration: bindOperation(
+        updateExpressConfigurationOperation(),
+      ),
       /** Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation. */
       updateLakehouseConfiguration: bindOperation(
         updateLakehouseConfigurationOperation(),

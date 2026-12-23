@@ -3,174 +3,174 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateMemberRequest as Schemas_AssociateMemberRequest,
-  AssociateMemberResponseContent as Schemas_AssociateMemberResponseContent,
-  BadRequestException as Schemas_BadRequestException,
-  BatchAssociateCodeSecurityScanConfigurationRequest as Schemas_BatchAssociateCodeSecurityScanConfigurationRequest,
-  BatchAssociateCodeSecurityScanConfigurationResponseContent as Schemas_BatchAssociateCodeSecurityScanConfigurationResponseContent,
-  BatchDisassociateCodeSecurityScanConfigurationRequest as Schemas_BatchDisassociateCodeSecurityScanConfigurationRequest,
-  BatchDisassociateCodeSecurityScanConfigurationResponseContent as Schemas_BatchDisassociateCodeSecurityScanConfigurationResponseContent,
-  BatchGetAccountStatusRequest as Schemas_BatchGetAccountStatusRequest,
-  BatchGetAccountStatusResponseContent as Schemas_BatchGetAccountStatusResponseContent,
-  BatchGetCodeSnippetRequest as Schemas_BatchGetCodeSnippetRequest,
-  BatchGetCodeSnippetResponseContent as Schemas_BatchGetCodeSnippetResponseContent,
-  BatchGetFindingDetailsRequest as Schemas_BatchGetFindingDetailsRequest,
-  BatchGetFindingDetailsResponseContent as Schemas_BatchGetFindingDetailsResponseContent,
-  BatchGetFreeTrialInfoRequest as Schemas_BatchGetFreeTrialInfoRequest,
-  BatchGetFreeTrialInfoResponseContent as Schemas_BatchGetFreeTrialInfoResponseContent,
-  BatchGetMemberEc2DeepInspectionStatusRequest as Schemas_BatchGetMemberEc2DeepInspectionStatusRequest,
-  BatchGetMemberEc2DeepInspectionStatusResponseContent as Schemas_BatchGetMemberEc2DeepInspectionStatusResponseContent,
-  BatchUpdateMemberEc2DeepInspectionStatusRequest as Schemas_BatchUpdateMemberEc2DeepInspectionStatusRequest,
-  BatchUpdateMemberEc2DeepInspectionStatusResponseContent as Schemas_BatchUpdateMemberEc2DeepInspectionStatusResponseContent,
-  CancelFindingsReportRequest as Schemas_CancelFindingsReportRequest,
-  CancelFindingsReportResponseContent as Schemas_CancelFindingsReportResponseContent,
-  CancelSbomExportRequest as Schemas_CancelSbomExportRequest,
-  CancelSbomExportResponseContent as Schemas_CancelSbomExportResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateCisScanConfigurationRequest as Schemas_CreateCisScanConfigurationRequest,
-  CreateCisScanConfigurationResponseContent as Schemas_CreateCisScanConfigurationResponseContent,
-  CreateCodeSecurityIntegrationRequest as Schemas_CreateCodeSecurityIntegrationRequest,
-  CreateCodeSecurityIntegrationResponseContent as Schemas_CreateCodeSecurityIntegrationResponseContent,
-  CreateCodeSecurityScanConfigurationRequest as Schemas_CreateCodeSecurityScanConfigurationRequest,
-  CreateCodeSecurityScanConfigurationResponseContent as Schemas_CreateCodeSecurityScanConfigurationResponseContent,
-  CreateConnectorRequest as Schemas_CreateConnectorRequest,
-  CreateConnectorResponseContent as Schemas_CreateConnectorResponseContent,
-  CreateFilterRequest as Schemas_CreateFilterRequest,
-  CreateFilterResponseContent as Schemas_CreateFilterResponseContent,
-  CreateFindingsReportRequest as Schemas_CreateFindingsReportRequest,
-  CreateFindingsReportResponseContent as Schemas_CreateFindingsReportResponseContent,
-  CreateSbomExportRequest as Schemas_CreateSbomExportRequest,
-  CreateSbomExportResponseContent as Schemas_CreateSbomExportResponseContent,
-  DeleteCisScanConfigurationRequest as Schemas_DeleteCisScanConfigurationRequest,
-  DeleteCisScanConfigurationResponseContent as Schemas_DeleteCisScanConfigurationResponseContent,
-  DeleteCodeSecurityIntegrationRequest as Schemas_DeleteCodeSecurityIntegrationRequest,
-  DeleteCodeSecurityIntegrationResponseContent as Schemas_DeleteCodeSecurityIntegrationResponseContent,
-  DeleteCodeSecurityScanConfigurationRequest as Schemas_DeleteCodeSecurityScanConfigurationRequest,
-  DeleteCodeSecurityScanConfigurationResponseContent as Schemas_DeleteCodeSecurityScanConfigurationResponseContent,
-  DeleteConnectorRequest as Schemas_DeleteConnectorRequest,
-  DeleteFilterRequest as Schemas_DeleteFilterRequest,
-  DeleteFilterResponseContent as Schemas_DeleteFilterResponseContent,
-  DescribeOrganizationConfigurationRequest as Schemas_DescribeOrganizationConfigurationRequest,
-  DescribeOrganizationConfigurationResponseContent as Schemas_DescribeOrganizationConfigurationResponseContent,
-  DisableDelegatedAdminAccountRequest as Schemas_DisableDelegatedAdminAccountRequest,
-  DisableDelegatedAdminAccountResponseContent as Schemas_DisableDelegatedAdminAccountResponseContent,
-  DisableRequest as Schemas_DisableRequest,
-  DisableResponseContent as Schemas_DisableResponseContent,
-  DisassociateMemberRequest as Schemas_DisassociateMemberRequest,
-  DisassociateMemberResponseContent as Schemas_DisassociateMemberResponseContent,
-  EnableDelegatedAdminAccountRequest as Schemas_EnableDelegatedAdminAccountRequest,
-  EnableDelegatedAdminAccountResponseContent as Schemas_EnableDelegatedAdminAccountResponseContent,
-  EnableRequest as Schemas_EnableRequest,
-  EnableResponseContent as Schemas_EnableResponseContent,
-  GetCisScanReportRequest as Schemas_GetCisScanReportRequest,
-  GetCisScanReportResponseContent as Schemas_GetCisScanReportResponseContent,
-  GetCisScanResultDetailsRequest as Schemas_GetCisScanResultDetailsRequest,
-  GetCisScanResultDetailsResponseContent as Schemas_GetCisScanResultDetailsResponseContent,
-  GetClustersForImageRequest as Schemas_GetClustersForImageRequest,
-  GetClustersForImageResponseContent as Schemas_GetClustersForImageResponseContent,
-  GetCodeSecurityIntegrationRequest as Schemas_GetCodeSecurityIntegrationRequest,
-  GetCodeSecurityIntegrationResponseContent as Schemas_GetCodeSecurityIntegrationResponseContent,
-  GetCodeSecurityScanConfigurationRequest as Schemas_GetCodeSecurityScanConfigurationRequest,
-  GetCodeSecurityScanConfigurationResponseContent as Schemas_GetCodeSecurityScanConfigurationResponseContent,
-  GetCodeSecurityScanRequest as Schemas_GetCodeSecurityScanRequest,
-  GetCodeSecurityScanResponseContent as Schemas_GetCodeSecurityScanResponseContent,
-  GetConfigurationRequest as Schemas_GetConfigurationRequest,
-  GetConfigurationResponseContent as Schemas_GetConfigurationResponseContent,
-  GetDelegatedAdminAccountRequest as Schemas_GetDelegatedAdminAccountRequest,
-  GetDelegatedAdminAccountResponseContent as Schemas_GetDelegatedAdminAccountResponseContent,
-  GetEc2DeepInspectionConfigurationRequest as Schemas_GetEc2DeepInspectionConfigurationRequest,
-  GetEc2DeepInspectionConfigurationResponseContent as Schemas_GetEc2DeepInspectionConfigurationResponseContent,
-  GetEncryptionKeyRequest as Schemas_GetEncryptionKeyRequest,
-  GetEncryptionKeyResponseContent as Schemas_GetEncryptionKeyResponseContent,
-  GetFindingsReportStatusRequest as Schemas_GetFindingsReportStatusRequest,
-  GetFindingsReportStatusResponseContent as Schemas_GetFindingsReportStatusResponseContent,
-  GetMemberRequest as Schemas_GetMemberRequest,
-  GetMemberResponseContent as Schemas_GetMemberResponseContent,
-  GetOnDemandScanStatusRequest as Schemas_GetOnDemandScanStatusRequest,
-  GetOnDemandScanStatusResponseContent as Schemas_GetOnDemandScanStatusResponseContent,
-  GetSbomExportRequest as Schemas_GetSbomExportRequest,
-  GetSbomExportResponseContent as Schemas_GetSbomExportResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAccountPermissionsRequest as Schemas_ListAccountPermissionsRequest,
-  ListAccountPermissionsResponseContent as Schemas_ListAccountPermissionsResponseContent,
-  ListCisScanConfigurationsRequest as Schemas_ListCisScanConfigurationsRequest,
-  ListCisScanConfigurationsResponseContent as Schemas_ListCisScanConfigurationsResponseContent,
-  ListCisScanResultsAggregatedByChecksRequest as Schemas_ListCisScanResultsAggregatedByChecksRequest,
-  ListCisScanResultsAggregatedByChecksResponseContent as Schemas_ListCisScanResultsAggregatedByChecksResponseContent,
-  ListCisScanResultsAggregatedByTargetResourceRequest as Schemas_ListCisScanResultsAggregatedByTargetResourceRequest,
-  ListCisScanResultsAggregatedByTargetResourceResponseContent as Schemas_ListCisScanResultsAggregatedByTargetResourceResponseContent,
-  ListCisScansRequest as Schemas_ListCisScansRequest,
-  ListCisScansResponseContent as Schemas_ListCisScansResponseContent,
-  ListCodeSecurityIntegrationsRequest as Schemas_ListCodeSecurityIntegrationsRequest,
-  ListCodeSecurityIntegrationsResponseContent as Schemas_ListCodeSecurityIntegrationsResponseContent,
-  ListCodeSecurityScanConfigurationAssociationsRequest as Schemas_ListCodeSecurityScanConfigurationAssociationsRequest,
-  ListCodeSecurityScanConfigurationAssociationsResponseContent as Schemas_ListCodeSecurityScanConfigurationAssociationsResponseContent,
-  ListCodeSecurityScanConfigurationsRequest as Schemas_ListCodeSecurityScanConfigurationsRequest,
-  ListCodeSecurityScanConfigurationsResponseContent as Schemas_ListCodeSecurityScanConfigurationsResponseContent,
-  ListConnectorScanConfigurationsRequest as Schemas_ListConnectorScanConfigurationsRequest,
-  ListConnectorScanConfigurationsResponseContent as Schemas_ListConnectorScanConfigurationsResponseContent,
-  ListConnectorsRequest as Schemas_ListConnectorsRequest,
-  ListConnectorsResponseContent as Schemas_ListConnectorsResponseContent,
-  ListCoverageRequest as Schemas_ListCoverageRequest,
-  ListCoverageResponseContent as Schemas_ListCoverageResponseContent,
-  ListCoverageStatisticsRequest as Schemas_ListCoverageStatisticsRequest,
-  ListCoverageStatisticsResponseContent as Schemas_ListCoverageStatisticsResponseContent,
-  ListDelegatedAdminAccountsRequest as Schemas_ListDelegatedAdminAccountsRequest,
-  ListDelegatedAdminAccountsResponseContent as Schemas_ListDelegatedAdminAccountsResponseContent,
-  ListFiltersRequest as Schemas_ListFiltersRequest,
-  ListFiltersResponseContent as Schemas_ListFiltersResponseContent,
-  ListFindingAggregationsRequest as Schemas_ListFindingAggregationsRequest,
-  ListFindingAggregationsResponseContent as Schemas_ListFindingAggregationsResponseContent,
-  ListFindingsRequest as Schemas_ListFindingsRequest,
-  ListFindingsResponseContent as Schemas_ListFindingsResponseContent,
-  ListMembersRequest as Schemas_ListMembersRequest,
-  ListMembersResponseContent as Schemas_ListMembersResponseContent,
-  ListOnDemandScansRequest as Schemas_ListOnDemandScansRequest,
-  ListOnDemandScansResponseContent as Schemas_ListOnDemandScansResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListUsageTotalsRequest as Schemas_ListUsageTotalsRequest,
-  ListUsageTotalsResponseContent as Schemas_ListUsageTotalsResponseContent,
-  ResetEncryptionKeyRequest as Schemas_ResetEncryptionKeyRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SearchVulnerabilitiesRequest as Schemas_SearchVulnerabilitiesRequest,
-  SearchVulnerabilitiesResponseContent as Schemas_SearchVulnerabilitiesResponseContent,
-  SendCisSessionHealthRequest as Schemas_SendCisSessionHealthRequest,
-  SendCisSessionTelemetryRequest as Schemas_SendCisSessionTelemetryRequest,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartCisSessionRequest as Schemas_StartCisSessionRequest,
-  StartCodeSecurityScanRequest as Schemas_StartCodeSecurityScanRequest,
-  StartCodeSecurityScanResponseContent as Schemas_StartCodeSecurityScanResponseContent,
-  StartOnDemandScanRequest as Schemas_StartOnDemandScanRequest,
-  StartOnDemandScanResponseContent as Schemas_StartOnDemandScanResponseContent,
-  StopCisSessionRequest as Schemas_StopCisSessionRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateCisScanConfigurationRequest as Schemas_UpdateCisScanConfigurationRequest,
-  UpdateCisScanConfigurationResponseContent as Schemas_UpdateCisScanConfigurationResponseContent,
-  UpdateCodeSecurityIntegrationRequest as Schemas_UpdateCodeSecurityIntegrationRequest,
-  UpdateCodeSecurityIntegrationResponseContent as Schemas_UpdateCodeSecurityIntegrationResponseContent,
-  UpdateCodeSecurityScanConfigurationRequest as Schemas_UpdateCodeSecurityScanConfigurationRequest,
-  UpdateCodeSecurityScanConfigurationResponseContent as Schemas_UpdateCodeSecurityScanConfigurationResponseContent,
-  UpdateConfigurationRequest as Schemas_UpdateConfigurationRequest,
-  UpdateConnectorRequest as Schemas_UpdateConnectorRequest,
-  UpdateConnectorResponseContent as Schemas_UpdateConnectorResponseContent,
-  UpdateConnectorScanConfigurationRequest as Schemas_UpdateConnectorScanConfigurationRequest,
-  UpdateEc2DeepInspectionConfigurationRequest as Schemas_UpdateEc2DeepInspectionConfigurationRequest,
-  UpdateEc2DeepInspectionConfigurationResponseContent as Schemas_UpdateEc2DeepInspectionConfigurationResponseContent,
-  UpdateEncryptionKeyRequest as Schemas_UpdateEncryptionKeyRequest,
-  UpdateFilterRequest as Schemas_UpdateFilterRequest,
-  UpdateFilterResponseContent as Schemas_UpdateFilterResponseContent,
-  UpdateOrganizationConfigurationRequest as Schemas_UpdateOrganizationConfigurationRequest,
-  UpdateOrganizationConfigurationResponseContent as Schemas_UpdateOrganizationConfigurationResponseContent,
-  UpdateOrgEc2DeepInspectionConfigurationRequest as Schemas_UpdateOrgEc2DeepInspectionConfigurationRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AssociateMemberRequest,
+  AssociateMemberResponseContent,
+  BadRequestException,
+  BatchAssociateCodeSecurityScanConfigurationRequest,
+  BatchAssociateCodeSecurityScanConfigurationResponseContent,
+  BatchDisassociateCodeSecurityScanConfigurationRequest,
+  BatchDisassociateCodeSecurityScanConfigurationResponseContent,
+  BatchGetAccountStatusRequest,
+  BatchGetAccountStatusResponseContent,
+  BatchGetCodeSnippetRequest,
+  BatchGetCodeSnippetResponseContent,
+  BatchGetFindingDetailsRequest,
+  BatchGetFindingDetailsResponseContent,
+  BatchGetFreeTrialInfoRequest,
+  BatchGetFreeTrialInfoResponseContent,
+  BatchGetMemberEc2DeepInspectionStatusRequest,
+  BatchGetMemberEc2DeepInspectionStatusResponseContent,
+  BatchUpdateMemberEc2DeepInspectionStatusRequest,
+  BatchUpdateMemberEc2DeepInspectionStatusResponseContent,
+  CancelFindingsReportRequest,
+  CancelFindingsReportResponseContent,
+  CancelSbomExportRequest,
+  CancelSbomExportResponseContent,
+  ConflictException,
+  CreateCisScanConfigurationRequest,
+  CreateCisScanConfigurationResponseContent,
+  CreateCodeSecurityIntegrationRequest,
+  CreateCodeSecurityIntegrationResponseContent,
+  CreateCodeSecurityScanConfigurationRequest,
+  CreateCodeSecurityScanConfigurationResponseContent,
+  CreateConnectorRequest,
+  CreateConnectorResponseContent,
+  CreateFilterRequest,
+  CreateFilterResponseContent,
+  CreateFindingsReportRequest,
+  CreateFindingsReportResponseContent,
+  CreateSbomExportRequest,
+  CreateSbomExportResponseContent,
+  DeleteCisScanConfigurationRequest,
+  DeleteCisScanConfigurationResponseContent,
+  DeleteCodeSecurityIntegrationRequest,
+  DeleteCodeSecurityIntegrationResponseContent,
+  DeleteCodeSecurityScanConfigurationRequest,
+  DeleteCodeSecurityScanConfigurationResponseContent,
+  DeleteConnectorRequest,
+  DeleteFilterRequest,
+  DeleteFilterResponseContent,
+  DescribeOrganizationConfigurationRequest,
+  DescribeOrganizationConfigurationResponseContent,
+  DisableDelegatedAdminAccountRequest,
+  DisableDelegatedAdminAccountResponseContent,
+  DisableRequest,
+  DisableResponseContent,
+  DisassociateMemberRequest,
+  DisassociateMemberResponseContent,
+  EnableDelegatedAdminAccountRequest,
+  EnableDelegatedAdminAccountResponseContent,
+  EnableRequest,
+  EnableResponseContent,
+  GetCisScanReportRequest,
+  GetCisScanReportResponseContent,
+  GetCisScanResultDetailsRequest,
+  GetCisScanResultDetailsResponseContent,
+  GetClustersForImageRequest,
+  GetClustersForImageResponseContent,
+  GetCodeSecurityIntegrationRequest,
+  GetCodeSecurityIntegrationResponseContent,
+  GetCodeSecurityScanConfigurationRequest,
+  GetCodeSecurityScanConfigurationResponseContent,
+  GetCodeSecurityScanRequest,
+  GetCodeSecurityScanResponseContent,
+  GetConfigurationRequest,
+  GetConfigurationResponseContent,
+  GetDelegatedAdminAccountRequest,
+  GetDelegatedAdminAccountResponseContent,
+  GetEc2DeepInspectionConfigurationRequest,
+  GetEc2DeepInspectionConfigurationResponseContent,
+  GetEncryptionKeyRequest,
+  GetEncryptionKeyResponseContent,
+  GetFindingsReportStatusRequest,
+  GetFindingsReportStatusResponseContent,
+  GetMemberRequest,
+  GetMemberResponseContent,
+  GetOnDemandScanStatusRequest,
+  GetOnDemandScanStatusResponseContent,
+  GetSbomExportRequest,
+  GetSbomExportResponseContent,
+  InternalServerException,
+  ListAccountPermissionsRequest,
+  ListAccountPermissionsResponseContent,
+  ListCisScanConfigurationsRequest,
+  ListCisScanConfigurationsResponseContent,
+  ListCisScanResultsAggregatedByChecksRequest,
+  ListCisScanResultsAggregatedByChecksResponseContent,
+  ListCisScanResultsAggregatedByTargetResourceRequest,
+  ListCisScanResultsAggregatedByTargetResourceResponseContent,
+  ListCisScansRequest,
+  ListCisScansResponseContent,
+  ListCodeSecurityIntegrationsRequest,
+  ListCodeSecurityIntegrationsResponseContent,
+  ListCodeSecurityScanConfigurationAssociationsRequest,
+  ListCodeSecurityScanConfigurationAssociationsResponseContent,
+  ListCodeSecurityScanConfigurationsRequest,
+  ListCodeSecurityScanConfigurationsResponseContent,
+  ListConnectorScanConfigurationsRequest,
+  ListConnectorScanConfigurationsResponseContent,
+  ListConnectorsRequest,
+  ListConnectorsResponseContent,
+  ListCoverageRequest,
+  ListCoverageResponseContent,
+  ListCoverageStatisticsRequest,
+  ListCoverageStatisticsResponseContent,
+  ListDelegatedAdminAccountsRequest,
+  ListDelegatedAdminAccountsResponseContent,
+  ListFiltersRequest,
+  ListFiltersResponseContent,
+  ListFindingAggregationsRequest,
+  ListFindingAggregationsResponseContent,
+  ListFindingsRequest,
+  ListFindingsResponseContent,
+  ListMembersRequest,
+  ListMembersResponseContent,
+  ListOnDemandScansRequest,
+  ListOnDemandScansResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListUsageTotalsRequest,
+  ListUsageTotalsResponseContent,
+  ResetEncryptionKeyRequest,
+  ResourceNotFoundException,
+  SearchVulnerabilitiesRequest,
+  SearchVulnerabilitiesResponseContent,
+  SendCisSessionHealthRequest,
+  SendCisSessionTelemetryRequest,
+  ServiceQuotaExceededException,
+  StartCisSessionRequest,
+  StartCodeSecurityScanRequest,
+  StartCodeSecurityScanResponseContent,
+  StartOnDemandScanRequest,
+  StartOnDemandScanResponseContent,
+  StopCisSessionRequest,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateCisScanConfigurationRequest,
+  UpdateCisScanConfigurationResponseContent,
+  UpdateCodeSecurityIntegrationRequest,
+  UpdateCodeSecurityIntegrationResponseContent,
+  UpdateCodeSecurityScanConfigurationRequest,
+  UpdateCodeSecurityScanConfigurationResponseContent,
+  UpdateConfigurationRequest,
+  UpdateConnectorRequest,
+  UpdateConnectorResponseContent,
+  UpdateConnectorScanConfigurationRequest,
+  UpdateEc2DeepInspectionConfigurationRequest,
+  UpdateEc2DeepInspectionConfigurationResponseContent,
+  UpdateEncryptionKeyRequest,
+  UpdateFilterRequest,
+  UpdateFilterResponseContent,
+  UpdateOrganizationConfigurationRequest,
+  UpdateOrganizationConfigurationResponseContent,
+  UpdateOrgEc2DeepInspectionConfigurationRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const inspector2Service: AwsServiceDefinition = {
@@ -303,19 +303,19 @@ export const inspector2Service: AwsServiceDefinition = {
 const inspector2ErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const inspector2ErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const inspector2ErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const inspector2ErrorThrottlingException = {
@@ -323,31 +323,31 @@ const inspector2ErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const inspector2ErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const inspector2ErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const inspector2ErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const inspector2ErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas_BadRequestException,
+  schema: BadRequestException,
 };
 
 const associateMemberOperation = () =>
@@ -359,12 +359,10 @@ const associateMemberOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AssociateMemberRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      payload: AssociateMemberRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_AssociateMemberRequest,
-    output: Schemas_AssociateMemberResponseContent,
+    input: AssociateMemberRequest,
+    output: AssociateMemberResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -383,13 +381,12 @@ const batchAssociateCodeSecurityScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_BatchAssociateCodeSecurityScanConfigurationRequest.mapFields(
-          FxStruct_pick(["associateConfigurationRequests"]),
-        ),
+      payload: BatchAssociateCodeSecurityScanConfigurationRequest.mapFields(
+        pick(["associateConfigurationRequests"]),
+      ),
     },
-    input: Schemas_BatchAssociateCodeSecurityScanConfigurationRequest,
-    output: Schemas_BatchAssociateCodeSecurityScanConfigurationResponseContent,
+    input: BatchAssociateCodeSecurityScanConfigurationRequest,
+    output: BatchAssociateCodeSecurityScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -409,14 +406,12 @@ const batchDisassociateCodeSecurityScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_BatchDisassociateCodeSecurityScanConfigurationRequest.mapFields(
-          FxStruct_pick(["disassociateConfigurationRequests"]),
-        ),
+      payload: BatchDisassociateCodeSecurityScanConfigurationRequest.mapFields(
+        pick(["disassociateConfigurationRequests"]),
+      ),
     },
-    input: Schemas_BatchDisassociateCodeSecurityScanConfigurationRequest,
-    output:
-      Schemas_BatchDisassociateCodeSecurityScanConfigurationResponseContent,
+    input: BatchDisassociateCodeSecurityScanConfigurationRequest,
+    output: BatchDisassociateCodeSecurityScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -436,12 +431,10 @@ const batchGetAccountStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetAccountStatusRequest.mapFields(
-        FxStruct_pick(["accountIds"]),
-      ),
+      payload: BatchGetAccountStatusRequest.mapFields(pick(["accountIds"])),
     },
-    input: Schemas_BatchGetAccountStatusRequest,
-    output: Schemas_BatchGetAccountStatusResponseContent,
+    input: BatchGetAccountStatusRequest,
+    output: BatchGetAccountStatusResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -460,12 +453,10 @@ const batchGetCodeSnippetOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetCodeSnippetRequest.mapFields(
-        FxStruct_pick(["findingArns"]),
-      ),
+      payload: BatchGetCodeSnippetRequest.mapFields(pick(["findingArns"])),
     },
-    input: Schemas_BatchGetCodeSnippetRequest,
-    output: Schemas_BatchGetCodeSnippetResponseContent,
+    input: BatchGetCodeSnippetRequest,
+    output: BatchGetCodeSnippetResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -483,12 +474,10 @@ const batchGetFindingDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetFindingDetailsRequest.mapFields(
-        FxStruct_pick(["findingArns"]),
-      ),
+      payload: BatchGetFindingDetailsRequest.mapFields(pick(["findingArns"])),
     },
-    input: Schemas_BatchGetFindingDetailsRequest,
-    output: Schemas_BatchGetFindingDetailsResponseContent,
+    input: BatchGetFindingDetailsRequest,
+    output: BatchGetFindingDetailsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -506,12 +495,10 @@ const batchGetFreeTrialInfoOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetFreeTrialInfoRequest.mapFields(
-        FxStruct_pick(["accountIds"]),
-      ),
+      payload: BatchGetFreeTrialInfoRequest.mapFields(pick(["accountIds"])),
     },
-    input: Schemas_BatchGetFreeTrialInfoRequest,
-    output: Schemas_BatchGetFreeTrialInfoResponseContent,
+    input: BatchGetFreeTrialInfoRequest,
+    output: BatchGetFreeTrialInfoResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -529,12 +516,12 @@ const batchGetMemberEc2DeepInspectionStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetMemberEc2DeepInspectionStatusRequest.mapFields(
-        FxStruct_pick(["accountIds"]),
+      payload: BatchGetMemberEc2DeepInspectionStatusRequest.mapFields(
+        pick(["accountIds"]),
       ),
     },
-    input: Schemas_BatchGetMemberEc2DeepInspectionStatusRequest,
-    output: Schemas_BatchGetMemberEc2DeepInspectionStatusResponseContent,
+    input: BatchGetMemberEc2DeepInspectionStatusRequest,
+    output: BatchGetMemberEc2DeepInspectionStatusResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -552,13 +539,12 @@ const batchUpdateMemberEc2DeepInspectionStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_BatchUpdateMemberEc2DeepInspectionStatusRequest.mapFields(
-          FxStruct_pick(["accountIds"]),
-        ),
+      payload: BatchUpdateMemberEc2DeepInspectionStatusRequest.mapFields(
+        pick(["accountIds"]),
+      ),
     },
-    input: Schemas_BatchUpdateMemberEc2DeepInspectionStatusRequest,
-    output: Schemas_BatchUpdateMemberEc2DeepInspectionStatusResponseContent,
+    input: BatchUpdateMemberEc2DeepInspectionStatusRequest,
+    output: BatchUpdateMemberEc2DeepInspectionStatusResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -576,12 +562,10 @@ const cancelFindingsReportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CancelFindingsReportRequest.mapFields(
-        FxStruct_pick(["reportId"]),
-      ),
+      payload: CancelFindingsReportRequest.mapFields(pick(["reportId"])),
     },
-    input: Schemas_CancelFindingsReportRequest,
-    output: Schemas_CancelFindingsReportResponseContent,
+    input: CancelFindingsReportRequest,
+    output: CancelFindingsReportResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -600,12 +584,10 @@ const cancelSbomExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CancelSbomExportRequest.mapFields(
-        FxStruct_pick(["reportId"]),
-      ),
+      payload: CancelSbomExportRequest.mapFields(pick(["reportId"])),
     },
-    input: Schemas_CancelSbomExportRequest,
-    output: Schemas_CancelSbomExportResponseContent,
+    input: CancelSbomExportRequest,
+    output: CancelSbomExportResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -624,18 +606,12 @@ const createCisScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCisScanConfigurationRequest.mapFields(
-        FxStruct_pick([
-          "securityLevel",
-          "scanName",
-          "schedule",
-          "targets",
-          "tags",
-        ]),
+      payload: CreateCisScanConfigurationRequest.mapFields(
+        pick(["securityLevel", "scanName", "schedule", "targets", "tags"]),
       ),
     },
-    input: Schemas_CreateCisScanConfigurationRequest,
-    output: Schemas_CreateCisScanConfigurationResponseContent,
+    input: CreateCisScanConfigurationRequest,
+    output: CreateCisScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -653,12 +629,12 @@ const createCodeSecurityIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCodeSecurityIntegrationRequest.mapFields(
-        FxStruct_pick(["name", "details", "type", "tags"]),
+      payload: CreateCodeSecurityIntegrationRequest.mapFields(
+        pick(["name", "details", "type", "tags"]),
       ),
     },
-    input: Schemas_CreateCodeSecurityIntegrationRequest,
-    output: Schemas_CreateCodeSecurityIntegrationResponseContent,
+    input: CreateCodeSecurityIntegrationRequest,
+    output: CreateCodeSecurityIntegrationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -678,18 +654,12 @@ const createCodeSecurityScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCodeSecurityScanConfigurationRequest.mapFields(
-        FxStruct_pick([
-          "scopeSettings",
-          "level",
-          "configuration",
-          "name",
-          "tags",
-        ]),
+      payload: CreateCodeSecurityScanConfigurationRequest.mapFields(
+        pick(["scopeSettings", "level", "configuration", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateCodeSecurityScanConfigurationRequest,
-    output: Schemas_CreateCodeSecurityScanConfigurationResponseContent,
+    input: CreateCodeSecurityScanConfigurationRequest,
+    output: CreateCodeSecurityScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -710,8 +680,8 @@ const createConnectorOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConnectorRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConnectorRequest.mapFields(
+        pick([
           "provider",
           "clientToken",
           "name",
@@ -721,8 +691,8 @@ const createConnectorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConnectorRequest,
-    output: Schemas_CreateConnectorResponseContent,
+    input: CreateConnectorRequest,
+    output: CreateConnectorResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -742,8 +712,8 @@ const createFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateFilterRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateFilterRequest.mapFields(
+        pick([
           "filterCriteria",
           "reason",
           "name",
@@ -753,8 +723,8 @@ const createFilterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateFilterRequest,
-    output: Schemas_CreateFilterResponseContent,
+    input: CreateFilterRequest,
+    output: CreateFilterResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorBadRequestException,
@@ -774,12 +744,12 @@ const createFindingsReportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateFindingsReportRequest.mapFields(
-        FxStruct_pick(["filterCriteria", "s3Destination", "reportFormat"]),
+      payload: CreateFindingsReportRequest.mapFields(
+        pick(["filterCriteria", "s3Destination", "reportFormat"]),
       ),
     },
-    input: Schemas_CreateFindingsReportRequest,
-    output: Schemas_CreateFindingsReportResponseContent,
+    input: CreateFindingsReportRequest,
+    output: CreateFindingsReportResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -798,16 +768,12 @@ const createSbomExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateSbomExportRequest.mapFields(
-        FxStruct_pick([
-          "s3Destination",
-          "resourceFilterCriteria",
-          "reportFormat",
-        ]),
+      payload: CreateSbomExportRequest.mapFields(
+        pick(["s3Destination", "resourceFilterCriteria", "reportFormat"]),
       ),
     },
-    input: Schemas_CreateSbomExportRequest,
-    output: Schemas_CreateSbomExportResponseContent,
+    input: CreateSbomExportRequest,
+    output: CreateSbomExportResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -826,12 +792,12 @@ const deleteCisScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteCisScanConfigurationRequest.mapFields(
-        FxStruct_pick(["scanConfigurationArn"]),
+      payload: DeleteCisScanConfigurationRequest.mapFields(
+        pick(["scanConfigurationArn"]),
       ),
     },
-    input: Schemas_DeleteCisScanConfigurationRequest,
-    output: Schemas_DeleteCisScanConfigurationResponseContent,
+    input: DeleteCisScanConfigurationRequest,
+    output: DeleteCisScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -850,12 +816,12 @@ const deleteCodeSecurityIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteCodeSecurityIntegrationRequest.mapFields(
-        FxStruct_pick(["integrationArn"]),
+      payload: DeleteCodeSecurityIntegrationRequest.mapFields(
+        pick(["integrationArn"]),
       ),
     },
-    input: Schemas_DeleteCodeSecurityIntegrationRequest,
-    output: Schemas_DeleteCodeSecurityIntegrationResponseContent,
+    input: DeleteCodeSecurityIntegrationRequest,
+    output: DeleteCodeSecurityIntegrationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -874,12 +840,12 @@ const deleteCodeSecurityScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteCodeSecurityScanConfigurationRequest.mapFields(
-        FxStruct_pick(["scanConfigurationArn"]),
+      payload: DeleteCodeSecurityScanConfigurationRequest.mapFields(
+        pick(["scanConfigurationArn"]),
       ),
     },
-    input: Schemas_DeleteCodeSecurityScanConfigurationRequest,
-    output: Schemas_DeleteCodeSecurityScanConfigurationResponseContent,
+    input: DeleteCodeSecurityScanConfigurationRequest,
+    output: DeleteCodeSecurityScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -898,12 +864,10 @@ const deleteConnectorOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteConnectorRequest.mapFields(
-        FxStruct_pick(["connectorArn"]),
-      ),
+      payload: DeleteConnectorRequest.mapFields(pick(["connectorArn"])),
     },
-    input: Schemas_DeleteConnectorRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteConnectorRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -923,10 +887,10 @@ const deleteFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteFilterRequest.mapFields(FxStruct_pick(["arn"])),
+      payload: DeleteFilterRequest.mapFields(pick(["arn"])),
     },
-    input: Schemas_DeleteFilterRequest,
-    output: Schemas_DeleteFilterResponseContent,
+    input: DeleteFilterRequest,
+    output: DeleteFilterResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -945,8 +909,8 @@ const describeOrganizationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_DescribeOrganizationConfigurationRequest,
-    output: Schemas_DescribeOrganizationConfigurationResponseContent,
+    input: DescribeOrganizationConfigurationRequest,
+    output: DescribeOrganizationConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -964,12 +928,10 @@ const disableOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisableRequest.mapFields(
-        FxStruct_pick(["resourceTypes", "accountIds"]),
-      ),
+      payload: DisableRequest.mapFields(pick(["resourceTypes", "accountIds"])),
     },
-    input: Schemas_DisableRequest,
-    output: Schemas_DisableResponseContent,
+    input: DisableRequest,
+    output: DisableResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -988,12 +950,12 @@ const disableDelegatedAdminAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisableDelegatedAdminAccountRequest.mapFields(
-        FxStruct_pick(["delegatedAdminAccountId"]),
+      payload: DisableDelegatedAdminAccountRequest.mapFields(
+        pick(["delegatedAdminAccountId"]),
       ),
     },
-    input: Schemas_DisableDelegatedAdminAccountRequest,
-    output: Schemas_DisableDelegatedAdminAccountResponseContent,
+    input: DisableDelegatedAdminAccountRequest,
+    output: DisableDelegatedAdminAccountResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -1013,12 +975,10 @@ const disassociateMemberOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisassociateMemberRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      payload: DisassociateMemberRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_DisassociateMemberRequest,
-    output: Schemas_DisassociateMemberResponseContent,
+    input: DisassociateMemberRequest,
+    output: DisassociateMemberResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1037,12 +997,12 @@ const enableOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_EnableRequest.mapFields(
-        FxStruct_pick(["resourceTypes", "accountIds", "clientToken"]),
+      payload: EnableRequest.mapFields(
+        pick(["resourceTypes", "accountIds", "clientToken"]),
       ),
     },
-    input: Schemas_EnableRequest,
-    output: Schemas_EnableResponseContent,
+    input: EnableRequest,
+    output: EnableResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1062,12 +1022,12 @@ const enableDelegatedAdminAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_EnableDelegatedAdminAccountRequest.mapFields(
-        FxStruct_pick(["delegatedAdminAccountId", "clientToken"]),
+      payload: EnableDelegatedAdminAccountRequest.mapFields(
+        pick(["delegatedAdminAccountId", "clientToken"]),
       ),
     },
-    input: Schemas_EnableDelegatedAdminAccountRequest,
-    output: Schemas_EnableDelegatedAdminAccountResponseContent,
+    input: EnableDelegatedAdminAccountRequest,
+    output: EnableDelegatedAdminAccountResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -1087,12 +1047,12 @@ const getCisScanReportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCisScanReportRequest.mapFields(
-        FxStruct_pick(["scanArn", "reportFormat", "targetAccounts"]),
+      payload: GetCisScanReportRequest.mapFields(
+        pick(["scanArn", "reportFormat", "targetAccounts"]),
       ),
     },
-    input: Schemas_GetCisScanReportRequest,
-    output: Schemas_GetCisScanReportResponseContent,
+    input: GetCisScanReportRequest,
+    output: GetCisScanReportResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1115,8 +1075,8 @@ const getCisScanResultDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCisScanResultDetailsRequest.mapFields(
-        FxStruct_pick([
+      payload: GetCisScanResultDetailsRequest.mapFields(
+        pick([
           "targetResourceId",
           "accountId",
           "filterCriteria",
@@ -1128,8 +1088,8 @@ const getCisScanResultDetailsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetCisScanResultDetailsRequest,
-    output: Schemas_GetCisScanResultDetailsResponseContent,
+    input: GetCisScanResultDetailsRequest,
+    output: GetCisScanResultDetailsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1151,12 +1111,12 @@ const getClustersForImageOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetClustersForImageRequest.mapFields(
-        FxStruct_pick(["filter", "maxResults", "nextToken"]),
+      payload: GetClustersForImageRequest.mapFields(
+        pick(["filter", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_GetClustersForImageRequest,
-    output: Schemas_GetClustersForImageResponseContent,
+    input: GetClustersForImageRequest,
+    output: GetClustersForImageResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1174,12 +1134,12 @@ const getCodeSecurityIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCodeSecurityIntegrationRequest.mapFields(
-        FxStruct_pick(["integrationArn", "tags"]),
+      payload: GetCodeSecurityIntegrationRequest.mapFields(
+        pick(["integrationArn", "tags"]),
       ),
     },
-    input: Schemas_GetCodeSecurityIntegrationRequest,
-    output: Schemas_GetCodeSecurityIntegrationResponseContent,
+    input: GetCodeSecurityIntegrationRequest,
+    output: GetCodeSecurityIntegrationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1198,12 +1158,12 @@ const getCodeSecurityScanOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCodeSecurityScanRequest.mapFields(
-        FxStruct_pick(["resource", "scanId"]),
+      payload: GetCodeSecurityScanRequest.mapFields(
+        pick(["resource", "scanId"]),
       ),
     },
-    input: Schemas_GetCodeSecurityScanRequest,
-    output: Schemas_GetCodeSecurityScanResponseContent,
+    input: GetCodeSecurityScanRequest,
+    output: GetCodeSecurityScanResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -1223,12 +1183,12 @@ const getCodeSecurityScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCodeSecurityScanConfigurationRequest.mapFields(
-        FxStruct_pick(["scanConfigurationArn"]),
+      payload: GetCodeSecurityScanConfigurationRequest.mapFields(
+        pick(["scanConfigurationArn"]),
       ),
     },
-    input: Schemas_GetCodeSecurityScanConfigurationRequest,
-    output: Schemas_GetCodeSecurityScanConfigurationResponseContent,
+    input: GetCodeSecurityScanConfigurationRequest,
+    output: GetCodeSecurityScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1247,12 +1207,10 @@ const getConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetConfigurationRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      payload: GetConfigurationRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_GetConfigurationRequest,
-    output: Schemas_GetConfigurationResponseContent,
+    input: GetConfigurationRequest,
+    output: GetConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1271,8 +1229,8 @@ const getDelegatedAdminAccountOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetDelegatedAdminAccountRequest,
-    output: Schemas_GetDelegatedAdminAccountResponseContent,
+    input: GetDelegatedAdminAccountRequest,
+    output: GetDelegatedAdminAccountResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1291,8 +1249,8 @@ const getEc2DeepInspectionConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetEc2DeepInspectionConfigurationRequest,
-    output: Schemas_GetEc2DeepInspectionConfigurationResponseContent,
+    input: GetEc2DeepInspectionConfigurationRequest,
+    output: GetEc2DeepInspectionConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1310,12 +1268,12 @@ const getEncryptionKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetEncryptionKeyRequest.mapFields(
-        FxStruct_pick(["scanType", "resourceType"]),
+      query: GetEncryptionKeyRequest.mapFields(
+        pick(["scanType", "resourceType"]),
       ),
     },
-    input: Schemas_GetEncryptionKeyRequest,
-    output: Schemas_GetEncryptionKeyResponseContent,
+    input: GetEncryptionKeyRequest,
+    output: GetEncryptionKeyResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1334,12 +1292,10 @@ const getFindingsReportStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetFindingsReportStatusRequest.mapFields(
-        FxStruct_pick(["reportId"]),
-      ),
+      payload: GetFindingsReportStatusRequest.mapFields(pick(["reportId"])),
     },
-    input: Schemas_GetFindingsReportStatusRequest,
-    output: Schemas_GetFindingsReportStatusResponseContent,
+    input: GetFindingsReportStatusRequest,
+    output: GetFindingsReportStatusResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1358,10 +1314,10 @@ const getMemberOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetMemberRequest.mapFields(FxStruct_pick(["accountId"])),
+      payload: GetMemberRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_GetMemberRequest,
-    output: Schemas_GetMemberResponseContent,
+    input: GetMemberRequest,
+    output: GetMemberResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1380,12 +1336,12 @@ const getOnDemandScanStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetOnDemandScanStatusRequest.mapFields(
-        FxStruct_pick(["resourceId", "scanId", "resourceType"]),
+      payload: GetOnDemandScanStatusRequest.mapFields(
+        pick(["resourceId", "scanId", "resourceType"]),
       ),
     },
-    input: Schemas_GetOnDemandScanStatusRequest,
-    output: Schemas_GetOnDemandScanStatusResponseContent,
+    input: GetOnDemandScanStatusRequest,
+    output: GetOnDemandScanStatusResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1404,12 +1360,10 @@ const getSbomExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetSbomExportRequest.mapFields(
-        FxStruct_pick(["reportId"]),
-      ),
+      payload: GetSbomExportRequest.mapFields(pick(["reportId"])),
     },
-    input: Schemas_GetSbomExportRequest,
-    output: Schemas_GetSbomExportResponseContent,
+    input: GetSbomExportRequest,
+    output: GetSbomExportResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1432,12 +1386,12 @@ const listAccountPermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListAccountPermissionsRequest.mapFields(
-        FxStruct_pick(["service", "maxResults", "nextToken"]),
+      payload: ListAccountPermissionsRequest.mapFields(
+        pick(["service", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAccountPermissionsRequest,
-    output: Schemas_ListAccountPermissionsResponseContent,
+    input: ListAccountPermissionsRequest,
+    output: ListAccountPermissionsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1459,8 +1413,8 @@ const listCisScanConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCisScanConfigurationsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListCisScanConfigurationsRequest.mapFields(
+        pick([
           "filterCriteria",
           "nextToken",
           "maxResults",
@@ -1469,8 +1423,8 @@ const listCisScanConfigurationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCisScanConfigurationsRequest,
-    output: Schemas_ListCisScanConfigurationsResponseContent,
+    input: ListCisScanConfigurationsRequest,
+    output: ListCisScanConfigurationsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1492,8 +1446,8 @@ const listCisScanResultsAggregatedByChecksOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCisScanResultsAggregatedByChecksRequest.mapFields(
-        FxStruct_pick([
+      payload: ListCisScanResultsAggregatedByChecksRequest.mapFields(
+        pick([
           "filterCriteria",
           "scanArn",
           "nextToken",
@@ -1503,8 +1457,8 @@ const listCisScanResultsAggregatedByChecksOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCisScanResultsAggregatedByChecksRequest,
-    output: Schemas_ListCisScanResultsAggregatedByChecksResponseContent,
+    input: ListCisScanResultsAggregatedByChecksRequest,
+    output: ListCisScanResultsAggregatedByChecksResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1526,20 +1480,19 @@ const listCisScanResultsAggregatedByTargetResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_ListCisScanResultsAggregatedByTargetResourceRequest.mapFields(
-          FxStruct_pick([
-            "filterCriteria",
-            "scanArn",
-            "nextToken",
-            "maxResults",
-            "sortOrder",
-            "sortBy",
-          ]),
-        ),
+      payload: ListCisScanResultsAggregatedByTargetResourceRequest.mapFields(
+        pick([
+          "filterCriteria",
+          "scanArn",
+          "nextToken",
+          "maxResults",
+          "sortOrder",
+          "sortBy",
+        ]),
+      ),
     },
-    input: Schemas_ListCisScanResultsAggregatedByTargetResourceRequest,
-    output: Schemas_ListCisScanResultsAggregatedByTargetResourceResponseContent,
+    input: ListCisScanResultsAggregatedByTargetResourceRequest,
+    output: ListCisScanResultsAggregatedByTargetResourceResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1561,8 +1514,8 @@ const listCisScansOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCisScansRequest.mapFields(
-        FxStruct_pick([
+      payload: ListCisScansRequest.mapFields(
+        pick([
           "filterCriteria",
           "nextToken",
           "maxResults",
@@ -1572,8 +1525,8 @@ const listCisScansOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCisScansRequest,
-    output: Schemas_ListCisScansResponseContent,
+    input: ListCisScansRequest,
+    output: ListCisScansResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1591,12 +1544,12 @@ const listCodeSecurityIntegrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCodeSecurityIntegrationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListCodeSecurityIntegrationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListCodeSecurityIntegrationsRequest,
-    output: Schemas_ListCodeSecurityIntegrationsResponseContent,
+    input: ListCodeSecurityIntegrationsRequest,
+    output: ListCodeSecurityIntegrationsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1614,18 +1567,15 @@ const listCodeSecurityScanConfigurationAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query:
-        Schemas_ListCodeSecurityScanConfigurationAssociationsRequest.mapFields(
-          FxStruct_pick(["nextToken", "maxResults"]),
-        ),
-      payload:
-        Schemas_ListCodeSecurityScanConfigurationAssociationsRequest.mapFields(
-          FxStruct_pick(["scanConfigurationArn"]),
-        ),
+      query: ListCodeSecurityScanConfigurationAssociationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
+      ),
+      payload: ListCodeSecurityScanConfigurationAssociationsRequest.mapFields(
+        pick(["scanConfigurationArn"]),
+      ),
     },
-    input: Schemas_ListCodeSecurityScanConfigurationAssociationsRequest,
-    output:
-      Schemas_ListCodeSecurityScanConfigurationAssociationsResponseContent,
+    input: ListCodeSecurityScanConfigurationAssociationsRequest,
+    output: ListCodeSecurityScanConfigurationAssociationsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1644,12 +1594,12 @@ const listCodeSecurityScanConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCodeSecurityScanConfigurationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListCodeSecurityScanConfigurationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListCodeSecurityScanConfigurationsRequest,
-    output: Schemas_ListCodeSecurityScanConfigurationsResponseContent,
+    input: ListCodeSecurityScanConfigurationsRequest,
+    output: ListCodeSecurityScanConfigurationsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1672,12 +1622,12 @@ const listConnectorScanConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConnectorScanConfigurationsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "awsConfigConnectorArns"]),
+      payload: ListConnectorScanConfigurationsRequest.mapFields(
+        pick(["maxResults", "nextToken", "awsConfigConnectorArns"]),
       ),
     },
-    input: Schemas_ListConnectorScanConfigurationsRequest,
-    output: Schemas_ListConnectorScanConfigurationsResponseContent,
+    input: ListConnectorScanConfigurationsRequest,
+    output: ListConnectorScanConfigurationsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1699,12 +1649,12 @@ const listConnectorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConnectorsRequest.mapFields(
-        FxStruct_pick(["filterCriteria", "maxResults", "nextToken"]),
+      payload: ListConnectorsRequest.mapFields(
+        pick(["filterCriteria", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListConnectorsRequest,
-    output: Schemas_ListConnectorsResponseContent,
+    input: ListConnectorsRequest,
+    output: ListConnectorsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1726,12 +1676,12 @@ const listCoverageOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCoverageRequest.mapFields(
-        FxStruct_pick(["filterCriteria", "maxResults", "nextToken"]),
+      payload: ListCoverageRequest.mapFields(
+        pick(["filterCriteria", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListCoverageRequest,
-    output: Schemas_ListCoverageResponseContent,
+    input: ListCoverageRequest,
+    output: ListCoverageResponseContent,
     errors: [
       inspector2ErrorInternalServerException,
       inspector2ErrorThrottlingException,
@@ -1752,12 +1702,12 @@ const listCoverageStatisticsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCoverageStatisticsRequest.mapFields(
-        FxStruct_pick(["filterCriteria", "nextToken", "groupBy"]),
+      payload: ListCoverageStatisticsRequest.mapFields(
+        pick(["filterCriteria", "nextToken", "groupBy"]),
       ),
     },
-    input: Schemas_ListCoverageStatisticsRequest,
-    output: Schemas_ListCoverageStatisticsResponseContent,
+    input: ListCoverageStatisticsRequest,
+    output: ListCoverageStatisticsResponseContent,
     errors: [
       inspector2ErrorInternalServerException,
       inspector2ErrorThrottlingException,
@@ -1778,12 +1728,12 @@ const listDelegatedAdminAccountsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListDelegatedAdminAccountsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListDelegatedAdminAccountsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListDelegatedAdminAccountsRequest,
-    output: Schemas_ListDelegatedAdminAccountsResponseContent,
+    input: ListDelegatedAdminAccountsRequest,
+    output: ListDelegatedAdminAccountsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1805,12 +1755,12 @@ const listFiltersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListFiltersRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "action", "arns"]),
+      payload: ListFiltersRequest.mapFields(
+        pick(["nextToken", "maxResults", "action", "arns"]),
       ),
     },
-    input: Schemas_ListFiltersRequest,
-    output: Schemas_ListFiltersResponseContent,
+    input: ListFiltersRequest,
+    output: ListFiltersResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1832,8 +1782,8 @@ const listFindingAggregationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListFindingAggregationsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListFindingAggregationsRequest.mapFields(
+        pick([
           "aggregationType",
           "nextToken",
           "maxResults",
@@ -1842,8 +1792,8 @@ const listFindingAggregationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListFindingAggregationsRequest,
-    output: Schemas_ListFindingAggregationsResponseContent,
+    input: ListFindingAggregationsRequest,
+    output: ListFindingAggregationsResponseContent,
     errors: [
       inspector2ErrorInternalServerException,
       inspector2ErrorThrottlingException,
@@ -1864,17 +1814,12 @@ const listFindingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListFindingsRequest.mapFields(
-        FxStruct_pick([
-          "filterCriteria",
-          "maxResults",
-          "nextToken",
-          "sortCriteria",
-        ]),
+      payload: ListFindingsRequest.mapFields(
+        pick(["filterCriteria", "maxResults", "nextToken", "sortCriteria"]),
       ),
     },
-    input: Schemas_ListFindingsRequest,
-    output: Schemas_ListFindingsResponseContent,
+    input: ListFindingsRequest,
+    output: ListFindingsResponseContent,
     errors: [
       inspector2ErrorInternalServerException,
       inspector2ErrorThrottlingException,
@@ -1895,12 +1840,12 @@ const listMembersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListMembersRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "onlyAssociated"]),
+      payload: ListMembersRequest.mapFields(
+        pick(["maxResults", "nextToken", "onlyAssociated"]),
       ),
     },
-    input: Schemas_ListMembersRequest,
-    output: Schemas_ListMembersResponseContent,
+    input: ListMembersRequest,
+    output: ListMembersResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1922,17 +1867,12 @@ const listOnDemandScansOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListOnDemandScansRequest.mapFields(
-        FxStruct_pick([
-          "resourceId",
-          "maxResults",
-          "nextToken",
-          "resourceType",
-        ]),
+      payload: ListOnDemandScansRequest.mapFields(
+        pick(["resourceId", "maxResults", "nextToken", "resourceType"]),
       ),
     },
-    input: Schemas_ListOnDemandScansRequest,
-    output: Schemas_ListOnDemandScansResponseContent,
+    input: ListOnDemandScansRequest,
+    output: ListOnDemandScansResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -1950,12 +1890,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       inspector2ErrorInternalServerException,
       inspector2ErrorResourceNotFoundException,
@@ -1977,12 +1915,12 @@ const listUsageTotalsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListUsageTotalsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "accountIds"]),
+      payload: ListUsageTotalsRequest.mapFields(
+        pick(["maxResults", "nextToken", "accountIds"]),
       ),
     },
-    input: Schemas_ListUsageTotalsRequest,
-    output: Schemas_ListUsageTotalsResponseContent,
+    input: ListUsageTotalsRequest,
+    output: ListUsageTotalsResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2000,12 +1938,12 @@ const resetEncryptionKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ResetEncryptionKeyRequest.mapFields(
-        FxStruct_pick(["scanType", "resourceType"]),
+      payload: ResetEncryptionKeyRequest.mapFields(
+        pick(["scanType", "resourceType"]),
       ),
     },
-    input: Schemas_ResetEncryptionKeyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: ResetEncryptionKeyRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2028,12 +1966,12 @@ const searchVulnerabilitiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchVulnerabilitiesRequest.mapFields(
-        FxStruct_pick(["filterCriteria", "nextToken"]),
+      payload: SearchVulnerabilitiesRequest.mapFields(
+        pick(["filterCriteria", "nextToken"]),
       ),
     },
-    input: Schemas_SearchVulnerabilitiesRequest,
-    output: Schemas_SearchVulnerabilitiesResponseContent,
+    input: SearchVulnerabilitiesRequest,
+    output: SearchVulnerabilitiesResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2051,12 +1989,12 @@ const sendCisSessionHealthOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendCisSessionHealthRequest.mapFields(
-        FxStruct_pick(["scanJobId", "sessionToken"]),
+      payload: SendCisSessionHealthRequest.mapFields(
+        pick(["scanJobId", "sessionToken"]),
       ),
     },
-    input: Schemas_SendCisSessionHealthRequest,
-    output: HttpApiSchema_Empty(200),
+    input: SendCisSessionHealthRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2075,12 +2013,12 @@ const sendCisSessionTelemetryOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendCisSessionTelemetryRequest.mapFields(
-        FxStruct_pick(["scanJobId", "sessionToken", "messages"]),
+      payload: SendCisSessionTelemetryRequest.mapFields(
+        pick(["scanJobId", "sessionToken", "messages"]),
       ),
     },
-    input: Schemas_SendCisSessionTelemetryRequest,
-    output: HttpApiSchema_Empty(200),
+    input: SendCisSessionTelemetryRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2099,12 +2037,10 @@ const startCisSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartCisSessionRequest.mapFields(
-        FxStruct_pick(["scanJobId", "message"]),
-      ),
+      payload: StartCisSessionRequest.mapFields(pick(["scanJobId", "message"])),
     },
-    input: Schemas_StartCisSessionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StartCisSessionRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2124,12 +2060,12 @@ const startCodeSecurityScanOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartCodeSecurityScanRequest.mapFields(
-        FxStruct_pick(["resource", "clientToken"]),
+      payload: StartCodeSecurityScanRequest.mapFields(
+        pick(["resource", "clientToken"]),
       ),
     },
-    input: Schemas_StartCodeSecurityScanRequest,
-    output: Schemas_StartCodeSecurityScanResponseContent,
+    input: StartCodeSecurityScanRequest,
+    output: StartCodeSecurityScanResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2150,12 +2086,12 @@ const startOnDemandScanOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_StartOnDemandScanRequest.mapFields(
-        FxStruct_pick(["resourceId", "clientToken", "resourceType"]),
+      payload: StartOnDemandScanRequest.mapFields(
+        pick(["resourceId", "clientToken", "resourceType"]),
       ),
     },
-    input: Schemas_StartOnDemandScanRequest,
-    output: Schemas_StartOnDemandScanResponseContent,
+    input: StartOnDemandScanRequest,
+    output: StartOnDemandScanResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2174,12 +2110,12 @@ const stopCisSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StopCisSessionRequest.mapFields(
-        FxStruct_pick(["scanJobId", "sessionToken", "message"]),
+      payload: StopCisSessionRequest.mapFields(
+        pick(["scanJobId", "sessionToken", "message"]),
       ),
     },
-    input: Schemas_StopCisSessionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StopCisSessionRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2198,13 +2134,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorBadRequestException,
       inspector2ErrorInternalServerException,
@@ -2223,13 +2157,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorInternalServerException,
       inspector2ErrorResourceNotFoundException,
@@ -2247,8 +2179,8 @@ const updateCisScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateCisScanConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateCisScanConfigurationRequest.mapFields(
+        pick([
           "securityLevel",
           "scanName",
           "schedule",
@@ -2257,8 +2189,8 @@ const updateCisScanConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateCisScanConfigurationRequest,
-    output: Schemas_UpdateCisScanConfigurationResponseContent,
+    input: UpdateCisScanConfigurationRequest,
+    output: UpdateCisScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2277,12 +2209,12 @@ const updateCodeSecurityIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateCodeSecurityIntegrationRequest.mapFields(
-        FxStruct_pick(["details", "integrationArn"]),
+      payload: UpdateCodeSecurityIntegrationRequest.mapFields(
+        pick(["details", "integrationArn"]),
       ),
     },
-    input: Schemas_UpdateCodeSecurityIntegrationRequest,
-    output: Schemas_UpdateCodeSecurityIntegrationResponseContent,
+    input: UpdateCodeSecurityIntegrationRequest,
+    output: UpdateCodeSecurityIntegrationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2302,12 +2234,12 @@ const updateCodeSecurityScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateCodeSecurityScanConfigurationRequest.mapFields(
-        FxStruct_pick(["configuration", "scanConfigurationArn"]),
+      payload: UpdateCodeSecurityScanConfigurationRequest.mapFields(
+        pick(["configuration", "scanConfigurationArn"]),
       ),
     },
-    input: Schemas_UpdateCodeSecurityScanConfigurationRequest,
-    output: Schemas_UpdateCodeSecurityScanConfigurationResponseContent,
+    input: UpdateCodeSecurityScanConfigurationRequest,
+    output: UpdateCodeSecurityScanConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2327,8 +2259,8 @@ const updateConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateConfigurationRequest.mapFields(
+        pick([
           "accountId",
           "amiConfiguration",
           "ec2Configuration",
@@ -2337,8 +2269,8 @@ const updateConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateConfigurationRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2357,12 +2289,12 @@ const updateConnectorOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateConnectorRequest.mapFields(
-        FxStruct_pick(["connectorArn", "description", "providerDetail"]),
+      payload: UpdateConnectorRequest.mapFields(
+        pick(["connectorArn", "description", "providerDetail"]),
       ),
     },
-    input: Schemas_UpdateConnectorRequest,
-    output: Schemas_UpdateConnectorResponseContent,
+    input: UpdateConnectorRequest,
+    output: UpdateConnectorResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2382,12 +2314,12 @@ const updateConnectorScanConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateConnectorScanConfigurationRequest.mapFields(
-        FxStruct_pick(["scanConfiguration", "awsConfigConnectorArn"]),
+      payload: UpdateConnectorScanConfigurationRequest.mapFields(
+        pick(["scanConfiguration", "awsConfigConnectorArn"]),
       ),
     },
-    input: Schemas_UpdateConnectorScanConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateConnectorScanConfigurationRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorConflictException,
@@ -2407,12 +2339,12 @@ const updateEc2DeepInspectionConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateEc2DeepInspectionConfigurationRequest.mapFields(
-        FxStruct_pick(["activateDeepInspection", "packagePaths"]),
+      payload: UpdateEc2DeepInspectionConfigurationRequest.mapFields(
+        pick(["activateDeepInspection", "packagePaths"]),
       ),
     },
-    input: Schemas_UpdateEc2DeepInspectionConfigurationRequest,
-    output: Schemas_UpdateEc2DeepInspectionConfigurationResponseContent,
+    input: UpdateEc2DeepInspectionConfigurationRequest,
+    output: UpdateEc2DeepInspectionConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2430,12 +2362,12 @@ const updateEncryptionKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateEncryptionKeyRequest.mapFields(
-        FxStruct_pick(["kmsKeyId", "scanType", "resourceType"]),
+      payload: UpdateEncryptionKeyRequest.mapFields(
+        pick(["kmsKeyId", "scanType", "resourceType"]),
       ),
     },
-    input: Schemas_UpdateEncryptionKeyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateEncryptionKeyRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2454,8 +2386,8 @@ const updateFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateFilterRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateFilterRequest.mapFields(
+        pick([
           "filterCriteria",
           "reason",
           "filterArn",
@@ -2465,8 +2397,8 @@ const updateFilterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateFilterRequest,
-    output: Schemas_UpdateFilterResponseContent,
+    input: UpdateFilterRequest,
+    output: UpdateFilterResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2485,12 +2417,12 @@ const updateOrgEc2DeepInspectionConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateOrgEc2DeepInspectionConfigurationRequest.mapFields(
-        FxStruct_pick(["orgPackagePaths"]),
+      payload: UpdateOrgEc2DeepInspectionConfigurationRequest.mapFields(
+        pick(["orgPackagePaths"]),
       ),
     },
-    input: Schemas_UpdateOrgEc2DeepInspectionConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateOrgEc2DeepInspectionConfigurationRequest,
+    output: Empty(200),
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2508,12 +2440,12 @@ const updateOrganizationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateOrganizationConfigurationRequest.mapFields(
-        FxStruct_pick(["autoEnable"]),
+      payload: UpdateOrganizationConfigurationRequest.mapFields(
+        pick(["autoEnable"]),
       ),
     },
-    input: Schemas_UpdateOrganizationConfigurationRequest,
-    output: Schemas_UpdateOrganizationConfigurationResponseContent,
+    input: UpdateOrganizationConfigurationRequest,
+    output: UpdateOrganizationConfigurationResponseContent,
     errors: [
       inspector2ErrorAccessDeniedException,
       inspector2ErrorInternalServerException,
@@ -2524,13 +2456,13 @@ const updateOrganizationConfigurationOperation = () =>
 
 /** Associates an Amazon Web Services account with an Amazon Inspector delegated administrator. An HTTP 200 response indicates the association was successfully started, but doesn’t indicate whether it was completed. You can check if the association completed by using ListMembers for multiple accounts or GetMembers for a single account. */
 export const makeAssociateMember = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(associateMemberOperation()),
   );
 
 /** Associates multiple code repositories with an Amazon Inspector code security scan configuration. */
 export const makeBatchAssociateCodeSecurityScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       batchAssociateCodeSecurityScanConfigurationOperation(),
     ),
@@ -2538,7 +2470,7 @@ export const makeBatchAssociateCodeSecurityScanConfiguration = () =>
 
 /** Disassociates multiple code repositories from an Amazon Inspector code security scan configuration. */
 export const makeBatchDisassociateCodeSecurityScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       batchDisassociateCodeSecurityScanConfigurationOperation(),
     ),
@@ -2546,31 +2478,31 @@ export const makeBatchDisassociateCodeSecurityScanConfiguration = () =>
 
 /** Retrieves the Amazon Inspector status of multiple Amazon Web Services accounts within your environment. */
 export const makeBatchGetAccountStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(batchGetAccountStatusOperation()),
   );
 
 /** Retrieves code snippets from findings that Amazon Inspector detected code vulnerabilities in. */
 export const makeBatchGetCodeSnippet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(batchGetCodeSnippetOperation()),
   );
 
 /** Gets vulnerability details for findings. */
 export const makeBatchGetFindingDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(batchGetFindingDetailsOperation()),
   );
 
 /** Gets free trial status for multiple Amazon Web Services accounts. */
 export const makeBatchGetFreeTrialInfo = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(batchGetFreeTrialInfoOperation()),
   );
 
 /** Retrieves Amazon Inspector deep inspection activation status of multiple member accounts within your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API. */
 export const makeBatchGetMemberEc2DeepInspectionStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       batchGetMemberEc2DeepInspectionStatusOperation(),
     ),
@@ -2578,7 +2510,7 @@ export const makeBatchGetMemberEc2DeepInspectionStatus = () =>
 
 /** Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API. */
 export const makeBatchUpdateMemberEc2DeepInspectionStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       batchUpdateMemberEc2DeepInspectionStatusOperation(),
     ),
@@ -2586,25 +2518,25 @@ export const makeBatchUpdateMemberEc2DeepInspectionStatus = () =>
 
 /** Cancels the given findings report. */
 export const makeCancelFindingsReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(cancelFindingsReportOperation()),
   );
 
 /** Cancels a software bill of materials (SBOM) report. */
 export const makeCancelSbomExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(cancelSbomExportOperation()),
   );
 
 /** Creates a CIS scan configuration. */
 export const makeCreateCisScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(createCisScanConfigurationOperation()),
   );
 
 /** Creates a code security integration with a source code repository provider. */
 export const makeCreateCodeSecurityIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       createCodeSecurityIntegrationOperation(),
     ),
@@ -2612,7 +2544,7 @@ export const makeCreateCodeSecurityIntegration = () =>
 
 /** Creates a scan configuration for code security scanning. */
 export const makeCreateCodeSecurityScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       createCodeSecurityScanConfigurationOperation(),
     ),
@@ -2620,37 +2552,37 @@ export const makeCreateCodeSecurityScanConfiguration = () =>
 
 /** Creates a connector that links an external cloud provider to Amazon Inspector for vulnerability scanning. */
 export const makeCreateConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(createConnectorOperation()),
   );
 
 /** Creates a filter resource using specified filter criteria. When the filter action is set to SUPPRESS this action creates a suppression rule. */
 export const makeCreateFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(createFilterOperation()),
   );
 
 /** Creates a finding report. By default only ACTIVE findings are returned in the report. To see SUPRESSED or CLOSED findings you must specify a value for the findingStatus filter criteria. */
 export const makeCreateFindingsReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(createFindingsReportOperation()),
   );
 
 /** Creates a software bill of materials (SBOM) report. */
 export const makeCreateSbomExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(createSbomExportOperation()),
   );
 
 /** Deletes a CIS scan configuration. */
 export const makeDeleteCisScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(deleteCisScanConfigurationOperation()),
   );
 
 /** Deletes a code security integration. */
 export const makeDeleteCodeSecurityIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       deleteCodeSecurityIntegrationOperation(),
     ),
@@ -2658,7 +2590,7 @@ export const makeDeleteCodeSecurityIntegration = () =>
 
 /** Deletes a code security scan configuration. */
 export const makeDeleteCodeSecurityScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       deleteCodeSecurityScanConfigurationOperation(),
     ),
@@ -2666,19 +2598,19 @@ export const makeDeleteCodeSecurityScanConfiguration = () =>
 
 /** Deletes a connector from your account. Success means AWS accepted the request. */
 export const makeDeleteConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(deleteConnectorOperation()),
   );
 
 /** Deletes a filter resource. */
 export const makeDeleteFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(deleteFilterOperation()),
   );
 
 /** Describe Amazon Inspector configuration settings for an Amazon Web Services organization. */
 export const makeDescribeOrganizationConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       describeOrganizationConfigurationOperation(),
     ),
@@ -2686,13 +2618,13 @@ export const makeDescribeOrganizationConfiguration = () =>
 
 /** Disables Amazon Inspector scans for one or more Amazon Web Services accounts. Disabling all scan types in an account disables the Amazon Inspector service. */
 export const makeDisable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(disableOperation()),
   );
 
 /** Disables the Amazon Inspector delegated administrator for your organization. */
 export const makeDisableDelegatedAdminAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       disableDelegatedAdminAccountOperation(),
     ),
@@ -2700,19 +2632,19 @@ export const makeDisableDelegatedAdminAccount = () =>
 
 /** Disassociates a member account from an Amazon Inspector delegated administrator. */
 export const makeDisassociateMember = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(disassociateMemberOperation()),
   );
 
 /** Enables Amazon Inspector scans for one or more Amazon Web Services accounts. */
 export const makeEnable = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(enableOperation()),
   );
 
 /** Enables the Amazon Inspector delegated administrator for your Organizations organization. */
 export const makeEnableDelegatedAdminAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       enableDelegatedAdminAccountOperation(),
     ),
@@ -2720,37 +2652,37 @@ export const makeEnableDelegatedAdminAccount = () =>
 
 /** Retrieves a CIS scan report. */
 export const makeGetCisScanReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getCisScanReportOperation()),
   );
 
 /** Retrieves CIS scan result details. This call returns one page. Use getCisScanResultDetailsPages to read subsequent pages. */
 export const makeGetCisScanResultDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getCisScanResultDetailsOperation()),
   );
 
 /** Returns a list of clusters and metadata associated with an image. This call returns one page. Use getClustersForImagePages to read subsequent pages. */
 export const makeGetClustersForImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getClustersForImageOperation()),
   );
 
 /** Retrieves information about a code security integration. */
 export const makeGetCodeSecurityIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getCodeSecurityIntegrationOperation()),
   );
 
 /** Retrieves information about a specific code security scan. */
 export const makeGetCodeSecurityScan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getCodeSecurityScanOperation()),
   );
 
 /** Retrieves information about a code security scan configuration. */
 export const makeGetCodeSecurityScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       getCodeSecurityScanConfigurationOperation(),
     ),
@@ -2758,19 +2690,19 @@ export const makeGetCodeSecurityScanConfiguration = () =>
 
 /** Retrieves setting configurations for Amazon Inspector scans. If you specify an accountId, this operation returns the scan configuration for that member account. You must be the delegated administrator for the specified member account. If you do not specify an accountId, this operation returns your own scan configuration. */
 export const makeGetConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getConfigurationOperation()),
   );
 
 /** Retrieves information about the Amazon Inspector delegated administrator for your organization. */
 export const makeGetDelegatedAdminAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getDelegatedAdminAccountOperation()),
   );
 
 /** Retrieves the activation status of Amazon Inspector deep inspection and custom paths associated with your account. */
 export const makeGetEc2DeepInspectionConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       getEc2DeepInspectionConfigurationOperation(),
     ),
@@ -2778,49 +2710,49 @@ export const makeGetEc2DeepInspectionConfiguration = () =>
 
 /** Gets an encryption key. */
 export const makeGetEncryptionKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getEncryptionKeyOperation()),
   );
 
 /** Gets the status of a findings report. */
 export const makeGetFindingsReportStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getFindingsReportStatusOperation()),
   );
 
 /** Gets member information for your organization. */
 export const makeGetMember = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getMemberOperation()),
   );
 
 /** Retrieves the status of a specific on-demand scan for a resource. */
 export const makeGetOnDemandScanStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getOnDemandScanStatusOperation()),
   );
 
 /** Gets details of a software bill of materials (SBOM) report. */
 export const makeGetSbomExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(getSbomExportOperation()),
   );
 
 /** Lists the permissions an account has to configure Amazon Inspector. If the account is a member account or standalone account with resources managed by an Organizations policy, the operation returns fewer permissions. This call returns one page. Use listAccountPermissionsPages to read subsequent pages. */
 export const makeListAccountPermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listAccountPermissionsOperation()),
   );
 
 /** Lists CIS scan configurations. This call returns one page. Use listCisScanConfigurationsPages to read subsequent pages. */
 export const makeListCisScanConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listCisScanConfigurationsOperation()),
   );
 
 /** Lists scan results aggregated by checks. This call returns one page. Use listCisScanResultsAggregatedByChecksPages to read subsequent pages. */
 export const makeListCisScanResultsAggregatedByChecks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       listCisScanResultsAggregatedByChecksOperation(),
     ),
@@ -2828,7 +2760,7 @@ export const makeListCisScanResultsAggregatedByChecks = () =>
 
 /** Lists scan results aggregated by a target resource. This call returns one page. Use listCisScanResultsAggregatedByTargetResourcePages to read subsequent pages. */
 export const makeListCisScanResultsAggregatedByTargetResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       listCisScanResultsAggregatedByTargetResourceOperation(),
     ),
@@ -2836,13 +2768,13 @@ export const makeListCisScanResultsAggregatedByTargetResource = () =>
 
 /** Returns a CIS scan list. This call returns one page. Use listCisScansPages to read subsequent pages. */
 export const makeListCisScans = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listCisScansOperation()),
   );
 
 /** Lists all code security integrations in your account. */
 export const makeListCodeSecurityIntegrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       listCodeSecurityIntegrationsOperation(),
     ),
@@ -2850,7 +2782,7 @@ export const makeListCodeSecurityIntegrations = () =>
 
 /** Lists the associations between code repositories and Amazon Inspector code security scan configurations. */
 export const makeListCodeSecurityScanConfigurationAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       listCodeSecurityScanConfigurationAssociationsOperation(),
     ),
@@ -2858,7 +2790,7 @@ export const makeListCodeSecurityScanConfigurationAssociations = () =>
 
 /** Lists all code security scan configurations in your account. */
 export const makeListCodeSecurityScanConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       listCodeSecurityScanConfigurationsOperation(),
     ),
@@ -2866,7 +2798,7 @@ export const makeListCodeSecurityScanConfigurations = () =>
 
 /** Lists scan configurations for Amazon Web Services Config connectors. Results are paginated. Use the nextToken parameter to retrieve the next page of results. This call returns one page. Use listConnectorScanConfigurationsPages to read subsequent pages. */
 export const makeListConnectorScanConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       listConnectorScanConfigurationsOperation(),
     ),
@@ -2874,139 +2806,139 @@ export const makeListConnectorScanConfigurations = () =>
 
 /** Lists connectors in your account. Results are paginated. Use the nextToken parameter to retrieve the next page of results. This call returns one page. Use listConnectorsPages to read subsequent pages. */
 export const makeListConnectors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listConnectorsOperation()),
   );
 
 /** Lists coverage details for your environment. This call returns one page. Use listCoveragePages to read subsequent pages. */
 export const makeListCoverage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listCoverageOperation()),
   );
 
 /** Lists Amazon Inspector coverage statistics for your environment. This call returns one page. Use listCoverageStatisticsPages to read subsequent pages. */
 export const makeListCoverageStatistics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listCoverageStatisticsOperation()),
   );
 
 /** Lists information about the Amazon Inspector delegated administrator of your organization. This call returns one page. Use listDelegatedAdminAccountsPages to read subsequent pages. */
 export const makeListDelegatedAdminAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listDelegatedAdminAccountsOperation()),
   );
 
 /** Lists the filters associated with your account. This call returns one page. Use listFiltersPages to read subsequent pages. */
 export const makeListFilters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listFiltersOperation()),
   );
 
 /** Lists aggregated finding data for your environment based on specific criteria. This call returns one page. Use listFindingAggregationsPages to read subsequent pages. */
 export const makeListFindingAggregations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listFindingAggregationsOperation()),
   );
 
 /** Lists findings for your environment. This call returns one page. Use listFindingsPages to read subsequent pages. */
 export const makeListFindings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listFindingsOperation()),
   );
 
 /** List members associated with the Amazon Inspector delegated administrator for your organization. This call returns one page. Use listMembersPages to read subsequent pages. */
 export const makeListMembers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listMembersOperation()),
   );
 
 /** Lists the on-demand scans for a resource. This call returns one page. Use listOnDemandScansPages to read subsequent pages. */
 export const makeListOnDemandScans = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listOnDemandScansOperation()),
   );
 
 /** Lists all tags attached to a given resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listTagsForResourceOperation()),
   );
 
 /** Lists the Amazon Inspector usage totals over the last 30 days. This call returns one page. Use listUsageTotalsPages to read subsequent pages. */
 export const makeListUsageTotals = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(listUsageTotalsOperation()),
   );
 
 /** Resets an encryption key. After the key is reset your resources will be encrypted by an Amazon Web Services owned key. Success means AWS accepted the request. */
 export const makeResetEncryptionKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(resetEncryptionKeyOperation()),
   );
 
 /** Lists Amazon Inspector coverage details for a specific vulnerability. This call returns one page. Use searchVulnerabilitiesPages to read subsequent pages. */
 export const makeSearchVulnerabilities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(searchVulnerabilitiesOperation()),
   );
 
 /** Sends a CIS session health. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
 export const makeSendCisSessionHealth = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(sendCisSessionHealthOperation()),
   );
 
 /** Sends a CIS session telemetry. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
 export const makeSendCisSessionTelemetry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(sendCisSessionTelemetryOperation()),
   );
 
 /** Starts a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
 export const makeStartCisSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(startCisSessionOperation()),
   );
 
 /** Initiates a code security scan on a specified repository. */
 export const makeStartCodeSecurityScan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(startCodeSecurityScanOperation()),
   );
 
 /** Starts an on-demand scan of the specified resource, such as an Amazon Machine Image (AMI). */
 export const makeStartOnDemandScan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(startOnDemandScanOperation()),
   );
 
 /** Stops a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to stop a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
 export const makeStopCisSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(stopCisSessionOperation()),
   );
 
 /** Adds tags to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(tagResourceOperation()),
   );
 
 /** Removes tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(untagResourceOperation()),
   );
 
 /** Updates a CIS scan configuration. */
 export const makeUpdateCisScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(updateCisScanConfigurationOperation()),
   );
 
 /** Updates an existing code security integration. */
 export const makeUpdateCodeSecurityIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       updateCodeSecurityIntegrationOperation(),
     ),
@@ -3014,7 +2946,7 @@ export const makeUpdateCodeSecurityIntegration = () =>
 
 /** Updates an existing code security scan configuration. */
 export const makeUpdateCodeSecurityScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       updateCodeSecurityScanConfigurationOperation(),
     ),
@@ -3022,19 +2954,19 @@ export const makeUpdateCodeSecurityScanConfiguration = () =>
 
 /** Updates the scan configuration for your Amazon Inspector account. If you don't specify an accountId, this operation updates the delegated administrator's configuration and propagates it to member accounts that have not been individually configured. If you specify an accountId, this operation updates that member account's configuration. Only the delegated administrator can specify an accountId; member accounts cannot call this operation. Success means AWS accepted the request. */
 export const makeUpdateConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(updateConfigurationOperation()),
   );
 
 /** Updates the description or provider-specific configuration details of an existing connector. */
 export const makeUpdateConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(updateConnectorOperation()),
   );
 
 /** Updates scan configuration settings for resources associated with an Amazon Web Services Config connector. Success means AWS accepted the request. */
 export const makeUpdateConnectorScanConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       updateConnectorScanConfigurationOperation(),
     ),
@@ -3042,7 +2974,7 @@ export const makeUpdateConnectorScanConfiguration = () =>
 
 /** Activates, deactivates Amazon Inspector deep inspection, or updates custom paths for your account. */
 export const makeUpdateEc2DeepInspectionConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       updateEc2DeepInspectionConfigurationOperation(),
     ),
@@ -3050,19 +2982,19 @@ export const makeUpdateEc2DeepInspectionConfiguration = () =>
 
 /** Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption. Success means AWS accepted the request. */
 export const makeUpdateEncryptionKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(updateEncryptionKeyOperation()),
   );
 
 /** Specifies the action that is to be applied to the findings that match the filter. */
 export const makeUpdateFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(updateFilterOperation()),
   );
 
 /** Updates the Amazon Inspector deep inspection custom paths for your organization. You must be an Amazon Inspector delegated administrator to use this API. Success means AWS accepted the request. */
 export const makeUpdateOrgEc2DeepInspectionConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       updateOrgEc2DeepInspectionConfigurationOperation(),
     ),
@@ -3070,363 +3002,351 @@ export const makeUpdateOrgEc2DeepInspectionConfiguration = () =>
 
 /** Updates the configurations for your Amazon Inspector organization. */
 export const makeUpdateOrganizationConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(inspector2Service)(
       updateOrganizationConfigurationOperation(),
     ),
   );
 
 /** The makeInspector2Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeInspector2Client = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(inspector2Service);
-    const bindOperationPages = aws.bindOperationPages(inspector2Service);
-    const getCisScanResultDetailsOperationDefinition =
-      getCisScanResultDetailsOperation();
-    const getClustersForImageOperationDefinition =
-      getClustersForImageOperation();
-    const listAccountPermissionsOperationDefinition =
-      listAccountPermissionsOperation();
-    const listCisScanConfigurationsOperationDefinition =
-      listCisScanConfigurationsOperation();
-    const listCisScanResultsAggregatedByChecksOperationDefinition =
-      listCisScanResultsAggregatedByChecksOperation();
-    const listCisScanResultsAggregatedByTargetResourceOperationDefinition =
-      listCisScanResultsAggregatedByTargetResourceOperation();
-    const listCisScansOperationDefinition = listCisScansOperation();
-    const listConnectorScanConfigurationsOperationDefinition =
-      listConnectorScanConfigurationsOperation();
-    const listConnectorsOperationDefinition = listConnectorsOperation();
-    const listCoverageOperationDefinition = listCoverageOperation();
-    const listCoverageStatisticsOperationDefinition =
-      listCoverageStatisticsOperation();
-    const listDelegatedAdminAccountsOperationDefinition =
-      listDelegatedAdminAccountsOperation();
-    const listFiltersOperationDefinition = listFiltersOperation();
-    const listFindingAggregationsOperationDefinition =
-      listFindingAggregationsOperation();
-    const listFindingsOperationDefinition = listFindingsOperation();
-    const listMembersOperationDefinition = listMembersOperation();
-    const listOnDemandScansOperationDefinition = listOnDemandScansOperation();
-    const listUsageTotalsOperationDefinition = listUsageTotalsOperation();
-    const searchVulnerabilitiesOperationDefinition =
-      searchVulnerabilitiesOperation();
-    return {
-      /** Associates an Amazon Web Services account with an Amazon Inspector delegated administrator. An HTTP 200 response indicates the association was successfully started, but doesn’t indicate whether it was completed. You can check if the association completed by using ListMembers for multiple accounts or GetMembers for a single account. */
-      associateMember: bindOperation(associateMemberOperation()),
-      /** Associates multiple code repositories with an Amazon Inspector code security scan configuration. */
-      batchAssociateCodeSecurityScanConfiguration: bindOperation(
-        batchAssociateCodeSecurityScanConfigurationOperation(),
-      ),
-      /** Disassociates multiple code repositories from an Amazon Inspector code security scan configuration. */
-      batchDisassociateCodeSecurityScanConfiguration: bindOperation(
-        batchDisassociateCodeSecurityScanConfigurationOperation(),
-      ),
-      /** Retrieves the Amazon Inspector status of multiple Amazon Web Services accounts within your environment. */
-      batchGetAccountStatus: bindOperation(batchGetAccountStatusOperation()),
-      /** Retrieves code snippets from findings that Amazon Inspector detected code vulnerabilities in. */
-      batchGetCodeSnippet: bindOperation(batchGetCodeSnippetOperation()),
-      /** Gets vulnerability details for findings. */
-      batchGetFindingDetails: bindOperation(batchGetFindingDetailsOperation()),
-      /** Gets free trial status for multiple Amazon Web Services accounts. */
-      batchGetFreeTrialInfo: bindOperation(batchGetFreeTrialInfoOperation()),
-      /** Retrieves Amazon Inspector deep inspection activation status of multiple member accounts within your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API. */
-      batchGetMemberEc2DeepInspectionStatus: bindOperation(
-        batchGetMemberEc2DeepInspectionStatusOperation(),
-      ),
-      /** Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API. */
-      batchUpdateMemberEc2DeepInspectionStatus: bindOperation(
-        batchUpdateMemberEc2DeepInspectionStatusOperation(),
-      ),
-      /** Cancels the given findings report. */
-      cancelFindingsReport: bindOperation(cancelFindingsReportOperation()),
-      /** Cancels a software bill of materials (SBOM) report. */
-      cancelSbomExport: bindOperation(cancelSbomExportOperation()),
-      /** Creates a CIS scan configuration. */
-      createCisScanConfiguration: bindOperation(
-        createCisScanConfigurationOperation(),
-      ),
-      /** Creates a code security integration with a source code repository provider. */
-      createCodeSecurityIntegration: bindOperation(
-        createCodeSecurityIntegrationOperation(),
-      ),
-      /** Creates a scan configuration for code security scanning. */
-      createCodeSecurityScanConfiguration: bindOperation(
-        createCodeSecurityScanConfigurationOperation(),
-      ),
-      /** Creates a connector that links an external cloud provider to Amazon Inspector for vulnerability scanning. */
-      createConnector: bindOperation(createConnectorOperation()),
-      /** Creates a filter resource using specified filter criteria. When the filter action is set to SUPPRESS this action creates a suppression rule. */
-      createFilter: bindOperation(createFilterOperation()),
-      /** Creates a finding report. By default only ACTIVE findings are returned in the report. To see SUPRESSED or CLOSED findings you must specify a value for the findingStatus filter criteria. */
-      createFindingsReport: bindOperation(createFindingsReportOperation()),
-      /** Creates a software bill of materials (SBOM) report. */
-      createSbomExport: bindOperation(createSbomExportOperation()),
-      /** Deletes a CIS scan configuration. */
-      deleteCisScanConfiguration: bindOperation(
-        deleteCisScanConfigurationOperation(),
-      ),
-      /** Deletes a code security integration. */
-      deleteCodeSecurityIntegration: bindOperation(
-        deleteCodeSecurityIntegrationOperation(),
-      ),
-      /** Deletes a code security scan configuration. */
-      deleteCodeSecurityScanConfiguration: bindOperation(
-        deleteCodeSecurityScanConfigurationOperation(),
-      ),
-      /** Deletes a connector from your account. Success means AWS accepted the request. */
-      deleteConnector: bindOperation(deleteConnectorOperation()),
-      /** Deletes a filter resource. */
-      deleteFilter: bindOperation(deleteFilterOperation()),
-      /** Describe Amazon Inspector configuration settings for an Amazon Web Services organization. */
-      describeOrganizationConfiguration: bindOperation(
-        describeOrganizationConfigurationOperation(),
-      ),
-      /** Disables Amazon Inspector scans for one or more Amazon Web Services accounts. Disabling all scan types in an account disables the Amazon Inspector service. */
-      disable: bindOperation(disableOperation()),
-      /** Disables the Amazon Inspector delegated administrator for your organization. */
-      disableDelegatedAdminAccount: bindOperation(
-        disableDelegatedAdminAccountOperation(),
-      ),
-      /** Disassociates a member account from an Amazon Inspector delegated administrator. */
-      disassociateMember: bindOperation(disassociateMemberOperation()),
-      /** Enables Amazon Inspector scans for one or more Amazon Web Services accounts. */
-      enable: bindOperation(enableOperation()),
-      /** Enables the Amazon Inspector delegated administrator for your Organizations organization. */
-      enableDelegatedAdminAccount: bindOperation(
-        enableDelegatedAdminAccountOperation(),
-      ),
-      /** Retrieves a CIS scan report. */
-      getCisScanReport: bindOperation(getCisScanReportOperation()),
-      /** Retrieves CIS scan result details. This call returns one page. Use getCisScanResultDetailsPages to read subsequent pages. */
-      getCisScanResultDetails: bindOperation(
-        getCisScanResultDetailsOperationDefinition,
-      ),
-      /** Returns a list of clusters and metadata associated with an image. This call returns one page. Use getClustersForImagePages to read subsequent pages. */
-      getClustersForImage: bindOperation(
-        getClustersForImageOperationDefinition,
-      ),
-      /** Retrieves information about a code security integration. */
-      getCodeSecurityIntegration: bindOperation(
-        getCodeSecurityIntegrationOperation(),
-      ),
-      /** Retrieves information about a specific code security scan. */
-      getCodeSecurityScan: bindOperation(getCodeSecurityScanOperation()),
-      /** Retrieves information about a code security scan configuration. */
-      getCodeSecurityScanConfiguration: bindOperation(
-        getCodeSecurityScanConfigurationOperation(),
-      ),
-      /** Retrieves setting configurations for Amazon Inspector scans. If you specify an accountId, this operation returns the scan configuration for that member account. You must be the delegated administrator for the specified member account. If you do not specify an accountId, this operation returns your own scan configuration. */
-      getConfiguration: bindOperation(getConfigurationOperation()),
-      /** Retrieves information about the Amazon Inspector delegated administrator for your organization. */
-      getDelegatedAdminAccount: bindOperation(
-        getDelegatedAdminAccountOperation(),
-      ),
-      /** Retrieves the activation status of Amazon Inspector deep inspection and custom paths associated with your account. */
-      getEc2DeepInspectionConfiguration: bindOperation(
-        getEc2DeepInspectionConfigurationOperation(),
-      ),
-      /** Gets an encryption key. */
-      getEncryptionKey: bindOperation(getEncryptionKeyOperation()),
-      /** Gets the status of a findings report. */
-      getFindingsReportStatus: bindOperation(
-        getFindingsReportStatusOperation(),
-      ),
-      /** Gets member information for your organization. */
-      getMember: bindOperation(getMemberOperation()),
-      /** Retrieves the status of a specific on-demand scan for a resource. */
-      getOnDemandScanStatus: bindOperation(getOnDemandScanStatusOperation()),
-      /** Gets details of a software bill of materials (SBOM) report. */
-      getSbomExport: bindOperation(getSbomExportOperation()),
-      /** Lists the permissions an account has to configure Amazon Inspector. If the account is a member account or standalone account with resources managed by an Organizations policy, the operation returns fewer permissions. This call returns one page. Use listAccountPermissionsPages to read subsequent pages. */
-      listAccountPermissions: bindOperation(
-        listAccountPermissionsOperationDefinition,
-      ),
-      /** Lists CIS scan configurations. This call returns one page. Use listCisScanConfigurationsPages to read subsequent pages. */
-      listCisScanConfigurations: bindOperation(
-        listCisScanConfigurationsOperationDefinition,
-      ),
-      /** Lists scan results aggregated by checks. This call returns one page. Use listCisScanResultsAggregatedByChecksPages to read subsequent pages. */
-      listCisScanResultsAggregatedByChecks: bindOperation(
-        listCisScanResultsAggregatedByChecksOperationDefinition,
-      ),
-      /** Lists scan results aggregated by a target resource. This call returns one page. Use listCisScanResultsAggregatedByTargetResourcePages to read subsequent pages. */
-      listCisScanResultsAggregatedByTargetResource: bindOperation(
-        listCisScanResultsAggregatedByTargetResourceOperationDefinition,
-      ),
-      /** Returns a CIS scan list. This call returns one page. Use listCisScansPages to read subsequent pages. */
-      listCisScans: bindOperation(listCisScansOperationDefinition),
-      /** Lists all code security integrations in your account. */
-      listCodeSecurityIntegrations: bindOperation(
-        listCodeSecurityIntegrationsOperation(),
-      ),
-      /** Lists the associations between code repositories and Amazon Inspector code security scan configurations. */
-      listCodeSecurityScanConfigurationAssociations: bindOperation(
-        listCodeSecurityScanConfigurationAssociationsOperation(),
-      ),
-      /** Lists all code security scan configurations in your account. */
-      listCodeSecurityScanConfigurations: bindOperation(
-        listCodeSecurityScanConfigurationsOperation(),
-      ),
-      /** Lists scan configurations for Amazon Web Services Config connectors. Results are paginated. Use the nextToken parameter to retrieve the next page of results. This call returns one page. Use listConnectorScanConfigurationsPages to read subsequent pages. */
-      listConnectorScanConfigurations: bindOperation(
-        listConnectorScanConfigurationsOperationDefinition,
-      ),
-      /** Lists connectors in your account. Results are paginated. Use the nextToken parameter to retrieve the next page of results. This call returns one page. Use listConnectorsPages to read subsequent pages. */
-      listConnectors: bindOperation(listConnectorsOperationDefinition),
-      /** Lists coverage details for your environment. This call returns one page. Use listCoveragePages to read subsequent pages. */
-      listCoverage: bindOperation(listCoverageOperationDefinition),
-      /** Lists Amazon Inspector coverage statistics for your environment. This call returns one page. Use listCoverageStatisticsPages to read subsequent pages. */
-      listCoverageStatistics: bindOperation(
-        listCoverageStatisticsOperationDefinition,
-      ),
-      /** Lists information about the Amazon Inspector delegated administrator of your organization. This call returns one page. Use listDelegatedAdminAccountsPages to read subsequent pages. */
-      listDelegatedAdminAccounts: bindOperation(
-        listDelegatedAdminAccountsOperationDefinition,
-      ),
-      /** Lists the filters associated with your account. This call returns one page. Use listFiltersPages to read subsequent pages. */
-      listFilters: bindOperation(listFiltersOperationDefinition),
-      /** Lists aggregated finding data for your environment based on specific criteria. This call returns one page. Use listFindingAggregationsPages to read subsequent pages. */
-      listFindingAggregations: bindOperation(
-        listFindingAggregationsOperationDefinition,
-      ),
-      /** Lists findings for your environment. This call returns one page. Use listFindingsPages to read subsequent pages. */
-      listFindings: bindOperation(listFindingsOperationDefinition),
-      /** List members associated with the Amazon Inspector delegated administrator for your organization. This call returns one page. Use listMembersPages to read subsequent pages. */
-      listMembers: bindOperation(listMembersOperationDefinition),
-      /** Lists the on-demand scans for a resource. This call returns one page. Use listOnDemandScansPages to read subsequent pages. */
-      listOnDemandScans: bindOperation(listOnDemandScansOperationDefinition),
-      /** Lists all tags attached to a given resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists the Amazon Inspector usage totals over the last 30 days. This call returns one page. Use listUsageTotalsPages to read subsequent pages. */
-      listUsageTotals: bindOperation(listUsageTotalsOperationDefinition),
-      /** Resets an encryption key. After the key is reset your resources will be encrypted by an Amazon Web Services owned key. Success means AWS accepted the request. */
-      resetEncryptionKey: bindOperation(resetEncryptionKeyOperation()),
-      /** Lists Amazon Inspector coverage details for a specific vulnerability. This call returns one page. Use searchVulnerabilitiesPages to read subsequent pages. */
-      searchVulnerabilities: bindOperation(
-        searchVulnerabilitiesOperationDefinition,
-      ),
-      /** Sends a CIS session health. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
-      sendCisSessionHealth: bindOperation(sendCisSessionHealthOperation()),
-      /** Sends a CIS session telemetry. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
-      sendCisSessionTelemetry: bindOperation(
-        sendCisSessionTelemetryOperation(),
-      ),
-      /** Starts a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
-      startCisSession: bindOperation(startCisSessionOperation()),
-      /** Initiates a code security scan on a specified repository. */
-      startCodeSecurityScan: bindOperation(startCodeSecurityScanOperation()),
-      /** Starts an on-demand scan of the specified resource, such as an Amazon Machine Image (AMI). */
-      startOnDemandScan: bindOperation(startOnDemandScanOperation()),
-      /** Stops a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to stop a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
-      stopCisSession: bindOperation(stopCisSessionOperation()),
-      /** Adds tags to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates a CIS scan configuration. */
-      updateCisScanConfiguration: bindOperation(
-        updateCisScanConfigurationOperation(),
-      ),
-      /** Updates an existing code security integration. */
-      updateCodeSecurityIntegration: bindOperation(
-        updateCodeSecurityIntegrationOperation(),
-      ),
-      /** Updates an existing code security scan configuration. */
-      updateCodeSecurityScanConfiguration: bindOperation(
-        updateCodeSecurityScanConfigurationOperation(),
-      ),
-      /** Updates the scan configuration for your Amazon Inspector account. If you don't specify an accountId, this operation updates the delegated administrator's configuration and propagates it to member accounts that have not been individually configured. If you specify an accountId, this operation updates that member account's configuration. Only the delegated administrator can specify an accountId; member accounts cannot call this operation. Success means AWS accepted the request. */
-      updateConfiguration: bindOperation(updateConfigurationOperation()),
-      /** Updates the description or provider-specific configuration details of an existing connector. */
-      updateConnector: bindOperation(updateConnectorOperation()),
-      /** Updates scan configuration settings for resources associated with an Amazon Web Services Config connector. Success means AWS accepted the request. */
-      updateConnectorScanConfiguration: bindOperation(
-        updateConnectorScanConfigurationOperation(),
-      ),
-      /** Activates, deactivates Amazon Inspector deep inspection, or updates custom paths for your account. */
-      updateEc2DeepInspectionConfiguration: bindOperation(
-        updateEc2DeepInspectionConfigurationOperation(),
-      ),
-      /** Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption. Success means AWS accepted the request. */
-      updateEncryptionKey: bindOperation(updateEncryptionKeyOperation()),
-      /** Specifies the action that is to be applied to the findings that match the filter. */
-      updateFilter: bindOperation(updateFilterOperation()),
-      /** Updates the Amazon Inspector deep inspection custom paths for your organization. You must be an Amazon Inspector delegated administrator to use this API. Success means AWS accepted the request. */
-      updateOrgEc2DeepInspectionConfiguration: bindOperation(
-        updateOrgEc2DeepInspectionConfigurationOperation(),
-      ),
-      /** Updates the configurations for your Amazon Inspector organization. */
-      updateOrganizationConfiguration: bindOperation(
-        updateOrganizationConfigurationOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getCisScanResultDetailsPages: bindOperationPages(
-        getCisScanResultDetailsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getClustersForImagePages: bindOperationPages(
-        getClustersForImageOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountPermissionsPages: bindOperationPages(
-        listAccountPermissionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCisScanConfigurationsPages: bindOperationPages(
-        listCisScanConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCisScanResultsAggregatedByChecksPages: bindOperationPages(
-        listCisScanResultsAggregatedByChecksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCisScanResultsAggregatedByTargetResourcePages: bindOperationPages(
-        listCisScanResultsAggregatedByTargetResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCisScansPages: bindOperationPages(listCisScansOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectorScanConfigurationsPages: bindOperationPages(
-        listConnectorScanConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectorsPages: bindOperationPages(
-        listConnectorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCoveragePages: bindOperationPages(listCoverageOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCoverageStatisticsPages: bindOperationPages(
-        listCoverageStatisticsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDelegatedAdminAccountsPages: bindOperationPages(
-        listDelegatedAdminAccountsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFiltersPages: bindOperationPages(listFiltersOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFindingAggregationsPages: bindOperationPages(
-        listFindingAggregationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFindingsPages: bindOperationPages(listFindingsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMembersPages: bindOperationPages(listMembersOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOnDemandScansPages: bindOperationPages(
-        listOnDemandScansOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listUsageTotalsPages: bindOperationPages(
-        listUsageTotalsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchVulnerabilitiesPages: bindOperationPages(
-        searchVulnerabilitiesOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeInspector2Client = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(inspector2Service);
+  const bindOperationPages = aws.bindOperationPages(inspector2Service);
+  const getCisScanResultDetailsOperationDefinition =
+    getCisScanResultDetailsOperation();
+  const getClustersForImageOperationDefinition = getClustersForImageOperation();
+  const listAccountPermissionsOperationDefinition =
+    listAccountPermissionsOperation();
+  const listCisScanConfigurationsOperationDefinition =
+    listCisScanConfigurationsOperation();
+  const listCisScanResultsAggregatedByChecksOperationDefinition =
+    listCisScanResultsAggregatedByChecksOperation();
+  const listCisScanResultsAggregatedByTargetResourceOperationDefinition =
+    listCisScanResultsAggregatedByTargetResourceOperation();
+  const listCisScansOperationDefinition = listCisScansOperation();
+  const listConnectorScanConfigurationsOperationDefinition =
+    listConnectorScanConfigurationsOperation();
+  const listConnectorsOperationDefinition = listConnectorsOperation();
+  const listCoverageOperationDefinition = listCoverageOperation();
+  const listCoverageStatisticsOperationDefinition =
+    listCoverageStatisticsOperation();
+  const listDelegatedAdminAccountsOperationDefinition =
+    listDelegatedAdminAccountsOperation();
+  const listFiltersOperationDefinition = listFiltersOperation();
+  const listFindingAggregationsOperationDefinition =
+    listFindingAggregationsOperation();
+  const listFindingsOperationDefinition = listFindingsOperation();
+  const listMembersOperationDefinition = listMembersOperation();
+  const listOnDemandScansOperationDefinition = listOnDemandScansOperation();
+  const listUsageTotalsOperationDefinition = listUsageTotalsOperation();
+  const searchVulnerabilitiesOperationDefinition =
+    searchVulnerabilitiesOperation();
+  return {
+    /** Associates an Amazon Web Services account with an Amazon Inspector delegated administrator. An HTTP 200 response indicates the association was successfully started, but doesn’t indicate whether it was completed. You can check if the association completed by using ListMembers for multiple accounts or GetMembers for a single account. */
+    associateMember: bindOperation(associateMemberOperation()),
+    /** Associates multiple code repositories with an Amazon Inspector code security scan configuration. */
+    batchAssociateCodeSecurityScanConfiguration: bindOperation(
+      batchAssociateCodeSecurityScanConfigurationOperation(),
+    ),
+    /** Disassociates multiple code repositories from an Amazon Inspector code security scan configuration. */
+    batchDisassociateCodeSecurityScanConfiguration: bindOperation(
+      batchDisassociateCodeSecurityScanConfigurationOperation(),
+    ),
+    /** Retrieves the Amazon Inspector status of multiple Amazon Web Services accounts within your environment. */
+    batchGetAccountStatus: bindOperation(batchGetAccountStatusOperation()),
+    /** Retrieves code snippets from findings that Amazon Inspector detected code vulnerabilities in. */
+    batchGetCodeSnippet: bindOperation(batchGetCodeSnippetOperation()),
+    /** Gets vulnerability details for findings. */
+    batchGetFindingDetails: bindOperation(batchGetFindingDetailsOperation()),
+    /** Gets free trial status for multiple Amazon Web Services accounts. */
+    batchGetFreeTrialInfo: bindOperation(batchGetFreeTrialInfoOperation()),
+    /** Retrieves Amazon Inspector deep inspection activation status of multiple member accounts within your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API. */
+    batchGetMemberEc2DeepInspectionStatus: bindOperation(
+      batchGetMemberEc2DeepInspectionStatusOperation(),
+    ),
+    /** Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API. */
+    batchUpdateMemberEc2DeepInspectionStatus: bindOperation(
+      batchUpdateMemberEc2DeepInspectionStatusOperation(),
+    ),
+    /** Cancels the given findings report. */
+    cancelFindingsReport: bindOperation(cancelFindingsReportOperation()),
+    /** Cancels a software bill of materials (SBOM) report. */
+    cancelSbomExport: bindOperation(cancelSbomExportOperation()),
+    /** Creates a CIS scan configuration. */
+    createCisScanConfiguration: bindOperation(
+      createCisScanConfigurationOperation(),
+    ),
+    /** Creates a code security integration with a source code repository provider. */
+    createCodeSecurityIntegration: bindOperation(
+      createCodeSecurityIntegrationOperation(),
+    ),
+    /** Creates a scan configuration for code security scanning. */
+    createCodeSecurityScanConfiguration: bindOperation(
+      createCodeSecurityScanConfigurationOperation(),
+    ),
+    /** Creates a connector that links an external cloud provider to Amazon Inspector for vulnerability scanning. */
+    createConnector: bindOperation(createConnectorOperation()),
+    /** Creates a filter resource using specified filter criteria. When the filter action is set to SUPPRESS this action creates a suppression rule. */
+    createFilter: bindOperation(createFilterOperation()),
+    /** Creates a finding report. By default only ACTIVE findings are returned in the report. To see SUPRESSED or CLOSED findings you must specify a value for the findingStatus filter criteria. */
+    createFindingsReport: bindOperation(createFindingsReportOperation()),
+    /** Creates a software bill of materials (SBOM) report. */
+    createSbomExport: bindOperation(createSbomExportOperation()),
+    /** Deletes a CIS scan configuration. */
+    deleteCisScanConfiguration: bindOperation(
+      deleteCisScanConfigurationOperation(),
+    ),
+    /** Deletes a code security integration. */
+    deleteCodeSecurityIntegration: bindOperation(
+      deleteCodeSecurityIntegrationOperation(),
+    ),
+    /** Deletes a code security scan configuration. */
+    deleteCodeSecurityScanConfiguration: bindOperation(
+      deleteCodeSecurityScanConfigurationOperation(),
+    ),
+    /** Deletes a connector from your account. Success means AWS accepted the request. */
+    deleteConnector: bindOperation(deleteConnectorOperation()),
+    /** Deletes a filter resource. */
+    deleteFilter: bindOperation(deleteFilterOperation()),
+    /** Describe Amazon Inspector configuration settings for an Amazon Web Services organization. */
+    describeOrganizationConfiguration: bindOperation(
+      describeOrganizationConfigurationOperation(),
+    ),
+    /** Disables Amazon Inspector scans for one or more Amazon Web Services accounts. Disabling all scan types in an account disables the Amazon Inspector service. */
+    disable: bindOperation(disableOperation()),
+    /** Disables the Amazon Inspector delegated administrator for your organization. */
+    disableDelegatedAdminAccount: bindOperation(
+      disableDelegatedAdminAccountOperation(),
+    ),
+    /** Disassociates a member account from an Amazon Inspector delegated administrator. */
+    disassociateMember: bindOperation(disassociateMemberOperation()),
+    /** Enables Amazon Inspector scans for one or more Amazon Web Services accounts. */
+    enable: bindOperation(enableOperation()),
+    /** Enables the Amazon Inspector delegated administrator for your Organizations organization. */
+    enableDelegatedAdminAccount: bindOperation(
+      enableDelegatedAdminAccountOperation(),
+    ),
+    /** Retrieves a CIS scan report. */
+    getCisScanReport: bindOperation(getCisScanReportOperation()),
+    /** Retrieves CIS scan result details. This call returns one page. Use getCisScanResultDetailsPages to read subsequent pages. */
+    getCisScanResultDetails: bindOperation(
+      getCisScanResultDetailsOperationDefinition,
+    ),
+    /** Returns a list of clusters and metadata associated with an image. This call returns one page. Use getClustersForImagePages to read subsequent pages. */
+    getClustersForImage: bindOperation(getClustersForImageOperationDefinition),
+    /** Retrieves information about a code security integration. */
+    getCodeSecurityIntegration: bindOperation(
+      getCodeSecurityIntegrationOperation(),
+    ),
+    /** Retrieves information about a specific code security scan. */
+    getCodeSecurityScan: bindOperation(getCodeSecurityScanOperation()),
+    /** Retrieves information about a code security scan configuration. */
+    getCodeSecurityScanConfiguration: bindOperation(
+      getCodeSecurityScanConfigurationOperation(),
+    ),
+    /** Retrieves setting configurations for Amazon Inspector scans. If you specify an accountId, this operation returns the scan configuration for that member account. You must be the delegated administrator for the specified member account. If you do not specify an accountId, this operation returns your own scan configuration. */
+    getConfiguration: bindOperation(getConfigurationOperation()),
+    /** Retrieves information about the Amazon Inspector delegated administrator for your organization. */
+    getDelegatedAdminAccount: bindOperation(
+      getDelegatedAdminAccountOperation(),
+    ),
+    /** Retrieves the activation status of Amazon Inspector deep inspection and custom paths associated with your account. */
+    getEc2DeepInspectionConfiguration: bindOperation(
+      getEc2DeepInspectionConfigurationOperation(),
+    ),
+    /** Gets an encryption key. */
+    getEncryptionKey: bindOperation(getEncryptionKeyOperation()),
+    /** Gets the status of a findings report. */
+    getFindingsReportStatus: bindOperation(getFindingsReportStatusOperation()),
+    /** Gets member information for your organization. */
+    getMember: bindOperation(getMemberOperation()),
+    /** Retrieves the status of a specific on-demand scan for a resource. */
+    getOnDemandScanStatus: bindOperation(getOnDemandScanStatusOperation()),
+    /** Gets details of a software bill of materials (SBOM) report. */
+    getSbomExport: bindOperation(getSbomExportOperation()),
+    /** Lists the permissions an account has to configure Amazon Inspector. If the account is a member account or standalone account with resources managed by an Organizations policy, the operation returns fewer permissions. This call returns one page. Use listAccountPermissionsPages to read subsequent pages. */
+    listAccountPermissions: bindOperation(
+      listAccountPermissionsOperationDefinition,
+    ),
+    /** Lists CIS scan configurations. This call returns one page. Use listCisScanConfigurationsPages to read subsequent pages. */
+    listCisScanConfigurations: bindOperation(
+      listCisScanConfigurationsOperationDefinition,
+    ),
+    /** Lists scan results aggregated by checks. This call returns one page. Use listCisScanResultsAggregatedByChecksPages to read subsequent pages. */
+    listCisScanResultsAggregatedByChecks: bindOperation(
+      listCisScanResultsAggregatedByChecksOperationDefinition,
+    ),
+    /** Lists scan results aggregated by a target resource. This call returns one page. Use listCisScanResultsAggregatedByTargetResourcePages to read subsequent pages. */
+    listCisScanResultsAggregatedByTargetResource: bindOperation(
+      listCisScanResultsAggregatedByTargetResourceOperationDefinition,
+    ),
+    /** Returns a CIS scan list. This call returns one page. Use listCisScansPages to read subsequent pages. */
+    listCisScans: bindOperation(listCisScansOperationDefinition),
+    /** Lists all code security integrations in your account. */
+    listCodeSecurityIntegrations: bindOperation(
+      listCodeSecurityIntegrationsOperation(),
+    ),
+    /** Lists the associations between code repositories and Amazon Inspector code security scan configurations. */
+    listCodeSecurityScanConfigurationAssociations: bindOperation(
+      listCodeSecurityScanConfigurationAssociationsOperation(),
+    ),
+    /** Lists all code security scan configurations in your account. */
+    listCodeSecurityScanConfigurations: bindOperation(
+      listCodeSecurityScanConfigurationsOperation(),
+    ),
+    /** Lists scan configurations for Amazon Web Services Config connectors. Results are paginated. Use the nextToken parameter to retrieve the next page of results. This call returns one page. Use listConnectorScanConfigurationsPages to read subsequent pages. */
+    listConnectorScanConfigurations: bindOperation(
+      listConnectorScanConfigurationsOperationDefinition,
+    ),
+    /** Lists connectors in your account. Results are paginated. Use the nextToken parameter to retrieve the next page of results. This call returns one page. Use listConnectorsPages to read subsequent pages. */
+    listConnectors: bindOperation(listConnectorsOperationDefinition),
+    /** Lists coverage details for your environment. This call returns one page. Use listCoveragePages to read subsequent pages. */
+    listCoverage: bindOperation(listCoverageOperationDefinition),
+    /** Lists Amazon Inspector coverage statistics for your environment. This call returns one page. Use listCoverageStatisticsPages to read subsequent pages. */
+    listCoverageStatistics: bindOperation(
+      listCoverageStatisticsOperationDefinition,
+    ),
+    /** Lists information about the Amazon Inspector delegated administrator of your organization. This call returns one page. Use listDelegatedAdminAccountsPages to read subsequent pages. */
+    listDelegatedAdminAccounts: bindOperation(
+      listDelegatedAdminAccountsOperationDefinition,
+    ),
+    /** Lists the filters associated with your account. This call returns one page. Use listFiltersPages to read subsequent pages. */
+    listFilters: bindOperation(listFiltersOperationDefinition),
+    /** Lists aggregated finding data for your environment based on specific criteria. This call returns one page. Use listFindingAggregationsPages to read subsequent pages. */
+    listFindingAggregations: bindOperation(
+      listFindingAggregationsOperationDefinition,
+    ),
+    /** Lists findings for your environment. This call returns one page. Use listFindingsPages to read subsequent pages. */
+    listFindings: bindOperation(listFindingsOperationDefinition),
+    /** List members associated with the Amazon Inspector delegated administrator for your organization. This call returns one page. Use listMembersPages to read subsequent pages. */
+    listMembers: bindOperation(listMembersOperationDefinition),
+    /** Lists the on-demand scans for a resource. This call returns one page. Use listOnDemandScansPages to read subsequent pages. */
+    listOnDemandScans: bindOperation(listOnDemandScansOperationDefinition),
+    /** Lists all tags attached to a given resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists the Amazon Inspector usage totals over the last 30 days. This call returns one page. Use listUsageTotalsPages to read subsequent pages. */
+    listUsageTotals: bindOperation(listUsageTotalsOperationDefinition),
+    /** Resets an encryption key. After the key is reset your resources will be encrypted by an Amazon Web Services owned key. Success means AWS accepted the request. */
+    resetEncryptionKey: bindOperation(resetEncryptionKeyOperation()),
+    /** Lists Amazon Inspector coverage details for a specific vulnerability. This call returns one page. Use searchVulnerabilitiesPages to read subsequent pages. */
+    searchVulnerabilities: bindOperation(
+      searchVulnerabilitiesOperationDefinition,
+    ),
+    /** Sends a CIS session health. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
+    sendCisSessionHealth: bindOperation(sendCisSessionHealthOperation()),
+    /** Sends a CIS session telemetry. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
+    sendCisSessionTelemetry: bindOperation(sendCisSessionTelemetryOperation()),
+    /** Starts a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
+    startCisSession: bindOperation(startCisSessionOperation()),
+    /** Initiates a code security scan on a specified repository. */
+    startCodeSecurityScan: bindOperation(startCodeSecurityScanOperation()),
+    /** Starts an on-demand scan of the specified resource, such as an Amazon Machine Image (AMI). */
+    startOnDemandScan: bindOperation(startOnDemandScanOperation()),
+    /** Stops a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to stop a CIS scan session for the scan ID supplied by the service. Success means AWS accepted the request. */
+    stopCisSession: bindOperation(stopCisSessionOperation()),
+    /** Adds tags to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates a CIS scan configuration. */
+    updateCisScanConfiguration: bindOperation(
+      updateCisScanConfigurationOperation(),
+    ),
+    /** Updates an existing code security integration. */
+    updateCodeSecurityIntegration: bindOperation(
+      updateCodeSecurityIntegrationOperation(),
+    ),
+    /** Updates an existing code security scan configuration. */
+    updateCodeSecurityScanConfiguration: bindOperation(
+      updateCodeSecurityScanConfigurationOperation(),
+    ),
+    /** Updates the scan configuration for your Amazon Inspector account. If you don't specify an accountId, this operation updates the delegated administrator's configuration and propagates it to member accounts that have not been individually configured. If you specify an accountId, this operation updates that member account's configuration. Only the delegated administrator can specify an accountId; member accounts cannot call this operation. Success means AWS accepted the request. */
+    updateConfiguration: bindOperation(updateConfigurationOperation()),
+    /** Updates the description or provider-specific configuration details of an existing connector. */
+    updateConnector: bindOperation(updateConnectorOperation()),
+    /** Updates scan configuration settings for resources associated with an Amazon Web Services Config connector. Success means AWS accepted the request. */
+    updateConnectorScanConfiguration: bindOperation(
+      updateConnectorScanConfigurationOperation(),
+    ),
+    /** Activates, deactivates Amazon Inspector deep inspection, or updates custom paths for your account. */
+    updateEc2DeepInspectionConfiguration: bindOperation(
+      updateEc2DeepInspectionConfigurationOperation(),
+    ),
+    /** Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption. Success means AWS accepted the request. */
+    updateEncryptionKey: bindOperation(updateEncryptionKeyOperation()),
+    /** Specifies the action that is to be applied to the findings that match the filter. */
+    updateFilter: bindOperation(updateFilterOperation()),
+    /** Updates the Amazon Inspector deep inspection custom paths for your organization. You must be an Amazon Inspector delegated administrator to use this API. Success means AWS accepted the request. */
+    updateOrgEc2DeepInspectionConfiguration: bindOperation(
+      updateOrgEc2DeepInspectionConfigurationOperation(),
+    ),
+    /** Updates the configurations for your Amazon Inspector organization. */
+    updateOrganizationConfiguration: bindOperation(
+      updateOrganizationConfigurationOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCisScanResultDetailsPages: bindOperationPages(
+      getCisScanResultDetailsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getClustersForImagePages: bindOperationPages(
+      getClustersForImageOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountPermissionsPages: bindOperationPages(
+      listAccountPermissionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCisScanConfigurationsPages: bindOperationPages(
+      listCisScanConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCisScanResultsAggregatedByChecksPages: bindOperationPages(
+      listCisScanResultsAggregatedByChecksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCisScanResultsAggregatedByTargetResourcePages: bindOperationPages(
+      listCisScanResultsAggregatedByTargetResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCisScansPages: bindOperationPages(listCisScansOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectorScanConfigurationsPages: bindOperationPages(
+      listConnectorScanConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectorsPages: bindOperationPages(listConnectorsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCoveragePages: bindOperationPages(listCoverageOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCoverageStatisticsPages: bindOperationPages(
+      listCoverageStatisticsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDelegatedAdminAccountsPages: bindOperationPages(
+      listDelegatedAdminAccountsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFiltersPages: bindOperationPages(listFiltersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFindingAggregationsPages: bindOperationPages(
+      listFindingAggregationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFindingsPages: bindOperationPages(listFindingsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMembersPages: bindOperationPages(listMembersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOnDemandScansPages: bindOperationPages(
+      listOnDemandScansOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listUsageTotalsPages: bindOperationPages(
+      listUsageTotalsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchVulnerabilitiesPages: bindOperationPages(
+      searchVulnerabilitiesOperationDefinition,
+    ),
+  };
+});

@@ -2,8 +2,8 @@
   "serviceName": "EMRServerless",
   "smithy": {
     "specification": "refs/aws-api-models/models/emr-serverless/service/2021-07-13/emr-serverless-2021-07-13.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "97c851eabae2bcf1a02f29ce43fb3c5f41349f87a2b3157ec10848de6d7bafd6",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "1bfae136de0d873c76aa0365a85fafefb12bea7f64a6cad37eb2c8216c80a3a5",
     "serviceId": "com.amazonaws.emrserverless#AwsToledoWebService"
   }
 }

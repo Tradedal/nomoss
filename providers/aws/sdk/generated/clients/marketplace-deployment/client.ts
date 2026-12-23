@@ -1,22 +1,33 @@
-import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
-import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  InternalServerException as Schemas_InternalServerException,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutDeploymentParameterRequest as Schemas_PutDeploymentParameterRequest,
-  PutDeploymentParameterResponseContent as Schemas_PutDeploymentParameterResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  ValidationException as Schemas_ValidationException,
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
+import {
+  AccessDeniedException,
+  ConflictException,
+  GetDeploymentConfigurationJobRequest,
+  GetDeploymentConfigurationJobResponseContent,
+  GetDeploymentConfigurationRequest,
+  GetDeploymentConfigurationResponseContent,
+  InternalServerException,
+  ListDeploymentConfigurationJobsRequest,
+  ListDeploymentConfigurationJobsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutDeploymentParameterRequest,
+  PutDeploymentParameterResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartDeploymentConfigurationJobRequest,
+  StartDeploymentConfigurationJobResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const marketplaceDeploymentService: AwsServiceDefinition = {
@@ -150,19 +161,19 @@ export const marketplaceDeploymentService: AwsServiceDefinition = {
 const marketplaceDeploymentErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const marketplaceDeploymentErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const marketplaceDeploymentErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const marketplaceDeploymentErrorThrottlingException = {
@@ -170,26 +181,104 @@ const marketplaceDeploymentErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const marketplaceDeploymentErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const marketplaceDeploymentErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const marketplaceDeploymentErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
+
+const getDeploymentConfigurationOperation = () =>
+  ({
+    name: "GetDeploymentConfiguration",
+    method: "GET",
+    path: "/catalogs/:catalog/products/:productId/delivery-options/:deliveryOptionType/deployment-configuration",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetDeploymentConfigurationRequest.mapFields(
+        pick(["productId", "catalog", "deliveryOptionType"]),
+      ),
+    },
+    input: GetDeploymentConfigurationRequest,
+    output: GetDeploymentConfigurationResponseContent,
+    errors: [
+      marketplaceDeploymentErrorAccessDeniedException,
+      marketplaceDeploymentErrorInternalServerException,
+      marketplaceDeploymentErrorResourceNotFoundException,
+      marketplaceDeploymentErrorThrottlingException,
+      marketplaceDeploymentErrorValidationException,
+    ],
+  }) as const;
+
+const getDeploymentConfigurationJobOperation = () =>
+  ({
+    name: "GetDeploymentConfigurationJob",
+    method: "GET",
+    path: "/catalogs/:catalog/products/:productId/delivery-options/:deliveryOptionType/deployment-configuration/jobs/:jobId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetDeploymentConfigurationJobRequest.mapFields(
+        pick(["jobId", "productId", "catalog", "deliveryOptionType"]),
+      ),
+    },
+    input: GetDeploymentConfigurationJobRequest,
+    output: GetDeploymentConfigurationJobResponseContent,
+    errors: [
+      marketplaceDeploymentErrorAccessDeniedException,
+      marketplaceDeploymentErrorInternalServerException,
+      marketplaceDeploymentErrorResourceNotFoundException,
+      marketplaceDeploymentErrorThrottlingException,
+      marketplaceDeploymentErrorValidationException,
+    ],
+  }) as const;
+
+const listDeploymentConfigurationJobsOperation = () =>
+  ({
+    name: "ListDeploymentConfigurationJobs",
+    method: "GET",
+    path: "/catalogs/:catalog/products/:productId/delivery-options/:deliveryOptionType/deployment-configuration/jobs",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListDeploymentConfigurationJobsRequest.mapFields(
+        pick(["productId", "catalog", "deliveryOptionType"]),
+      ),
+      query: ListDeploymentConfigurationJobsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
+      ),
+    },
+    input: ListDeploymentConfigurationJobsRequest,
+    output: ListDeploymentConfigurationJobsResponseContent,
+    errors: [
+      marketplaceDeploymentErrorAccessDeniedException,
+      marketplaceDeploymentErrorInternalServerException,
+      marketplaceDeploymentErrorThrottlingException,
+      marketplaceDeploymentErrorValidationException,
+    ],
+  }) as const;
 
 const listTagsForResourceOperation = () =>
   ({
@@ -200,12 +289,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       marketplaceDeploymentErrorAccessDeniedException,
       marketplaceDeploymentErrorInternalServerException,
@@ -225,11 +312,11 @@ const putDeploymentParameterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutDeploymentParameterRequest.mapFields(
-        FxStruct_pick(["productId", "catalog"]),
+      params: PutDeploymentParameterRequest.mapFields(
+        pick(["productId", "catalog"]),
       ),
-      payload: Schemas_PutDeploymentParameterRequest.mapFields(
-        FxStruct_pick([
+      payload: PutDeploymentParameterRequest.mapFields(
+        pick([
           "clientToken",
           "agreementId",
           "deploymentParameter",
@@ -238,14 +325,43 @@ const putDeploymentParameterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutDeploymentParameterRequest,
-    output: Schemas_PutDeploymentParameterResponseContent,
+    input: PutDeploymentParameterRequest,
+    output: PutDeploymentParameterResponseContent,
     errors: [
       marketplaceDeploymentErrorAccessDeniedException,
       marketplaceDeploymentErrorConflictException,
       marketplaceDeploymentErrorInternalServerException,
       marketplaceDeploymentErrorResourceNotFoundException,
       marketplaceDeploymentErrorServiceQuotaExceededException,
+      marketplaceDeploymentErrorThrottlingException,
+      marketplaceDeploymentErrorValidationException,
+    ],
+  }) as const;
+
+const startDeploymentConfigurationJobOperation = () =>
+  ({
+    name: "StartDeploymentConfigurationJob",
+    method: "POST",
+    path: "/catalogs/:catalog/products/:productId/delivery-options/:deliveryOptionType/deployment-configuration/jobs",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StartDeploymentConfigurationJobRequest.mapFields(
+        pick(["productId", "catalog", "deliveryOptionType"]),
+      ),
+      payload: StartDeploymentConfigurationJobRequest.mapFields(
+        pick(["configuration", "clientToken", "tags"]),
+      ),
+    },
+    input: StartDeploymentConfigurationJobRequest,
+    output: StartDeploymentConfigurationJobResponseContent,
+    errors: [
+      marketplaceDeploymentErrorAccessDeniedException,
+      marketplaceDeploymentErrorConflictException,
+      marketplaceDeploymentErrorInternalServerException,
+      marketplaceDeploymentErrorResourceNotFoundException,
       marketplaceDeploymentErrorThrottlingException,
       marketplaceDeploymentErrorValidationException,
     ],
@@ -260,13 +376,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       marketplaceDeploymentErrorAccessDeniedException,
       marketplaceDeploymentErrorConflictException,
@@ -286,13 +400,11 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       marketplaceDeploymentErrorAccessDeniedException,
       marketplaceDeploymentErrorConflictException,
@@ -303,9 +415,33 @@ const untagResourceOperation = () =>
     ],
   }) as const;
 
-/** Lists all tags that have been added to a deployment parameter resource. */
+/** Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation. */
+export const makeGetDeploymentConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDeploymentService)(
+      getDeploymentConfigurationOperation(),
+    ),
+  );
+
+/** Returns the details of a deployment configuration job. Only the seller that started the job can call this operation. */
+export const makeGetDeploymentConfigurationJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDeploymentService)(
+      getDeploymentConfigurationJobOperation(),
+    ),
+  );
+
+/** Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listDeploymentConfigurationJobsPages to read subsequent pages. */
+export const makeListDeploymentConfigurationJobs = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDeploymentService)(
+      listDeploymentConfigurationJobsOperation(),
+    ),
+  );
+
+/** Lists all tags that have been added to a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDeploymentService)(
       listTagsForResourceOperation(),
     ),
@@ -313,38 +449,71 @@ export const makeListTagsForResource = () =>
 
 /** Creates or updates a deployment parameter and is targeted by catalog and agreementId. */
 export const makePutDeploymentParameter = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDeploymentService)(
       putDeploymentParameterOperation(),
     ),
   );
 
+/** Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use GetDeploymentConfigurationJob to track its status. When the job reaches the SUCCEEDED status, its configuration becomes the active deployment configuration for the product and delivery option. */
+export const makeStartDeploymentConfigurationJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDeploymentService)(
+      startDeploymentConfigurationJobOperation(),
+    ),
+  );
+
 /** Tags a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDeploymentService)(tagResourceOperation()),
   );
 
 /** Removes a tag or list of tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDeploymentService)(untagResourceOperation()),
   );
 
 /** The makeMarketplaceDeploymentClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMarketplaceDeploymentClient = /* @__PURE__ */ FxEffect_map(
+export const makeMarketplaceDeploymentClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(marketplaceDeploymentService);
+    const bindOperationPages = aws.bindOperationPages(
+      marketplaceDeploymentService,
+    );
+    const listDeploymentConfigurationJobsOperationDefinition =
+      listDeploymentConfigurationJobsOperation();
     return {
-      /** Lists all tags that have been added to a deployment parameter resource. */
+      /** Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation. */
+      getDeploymentConfiguration: bindOperation(
+        getDeploymentConfigurationOperation(),
+      ),
+      /** Returns the details of a deployment configuration job. Only the seller that started the job can call this operation. */
+      getDeploymentConfigurationJob: bindOperation(
+        getDeploymentConfigurationJobOperation(),
+      ),
+      /** Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listDeploymentConfigurationJobsPages to read subsequent pages. */
+      listDeploymentConfigurationJobs: bindOperation(
+        listDeploymentConfigurationJobsOperationDefinition,
+      ),
+      /** Lists all tags that have been added to a resource. */
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Creates or updates a deployment parameter and is targeted by catalog and agreementId. */
       putDeploymentParameter: bindOperation(putDeploymentParameterOperation()),
+      /** Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use GetDeploymentConfigurationJob to track its status. When the job reaches the SUCCEEDED status, its configuration becomes the active deployment configuration for the product and delivery option. */
+      startDeploymentConfigurationJob: bindOperation(
+        startDeploymentConfigurationJobOperation(),
+      ),
       /** Tags a resource. Success means AWS accepted the request. */
       tagResource: bindOperation(tagResourceOperation()),
       /** Removes a tag or list of tags from a resource. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listDeploymentConfigurationJobsPages: bindOperationPages(
+        listDeploymentConfigurationJobsOperationDefinition,
+      ),
     };
   },
 );

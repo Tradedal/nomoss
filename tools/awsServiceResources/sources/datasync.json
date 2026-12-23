@@ -2,8 +2,8 @@
   "serviceName": "DataSync",
   "smithy": {
     "specification": "refs/aws-api-models/models/datasync/service/2018-11-09/datasync-2018-11-09.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "bda666cee7dff370ef815fdcfe266d616e2f4bbe5ffb3e58019fd204f88b32dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "6f461392d9af44a10cc9c71669fe081ad2d8fc608636a9a80eeb72f6ccb6f8ba",
     "serviceId": "com.amazonaws.datasync#FmrsService",
     "corrections": [
       {

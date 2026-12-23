@@ -2,7 +2,7 @@
   "serviceName": "CodeArtifact",
   "smithy": {
     "specification": "refs/aws-api-models/models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "b64da7480f3e3e9c91892517efdc5a9a14c6f9931d73dcc6a91ec0ede2da3a3a",
     "serviceId": "com.amazonaws.codeartifact#CodeArtifactControlPlaneService",
     "corrections": [

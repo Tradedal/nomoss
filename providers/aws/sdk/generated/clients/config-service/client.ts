@@ -1,9 +1,249 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AssociateResourceTypesRequest,
+  AssociateResourceTypesResponse,
+  BatchGetAggregateResourceConfigRequest,
+  BatchGetAggregateResourceConfigResponse,
+  BatchGetResourceConfigRequest,
+  BatchGetResourceConfigResponse,
+  ConflictException,
+  ConformancePackTemplateValidationException,
+  DeleteAggregationAuthorizationRequest,
+  DeleteConfigRuleRequest,
+  DeleteConfigurationAggregatorRequest,
+  DeleteConfigurationRecorderRequest,
+  DeleteConformancePackRequest,
+  DeleteConnectorRequest,
+  DeleteDeliveryChannelRequest,
+  DeleteEvaluationResultsRequest,
+  DeleteOrganizationConfigRuleRequest,
+  DeleteOrganizationConformancePackRequest,
+  DeletePendingAggregationRequestRequest,
+  DeleteRemediationConfigurationRequest,
+  DeleteRemediationExceptionsRequest,
+  DeleteRemediationExceptionsResponse,
+  DeleteResourceConfigRequest,
+  DeleteRetentionConfigurationRequest,
+  DeleteServiceLinkedConfigurationRecorderRequest,
+  DeleteServiceLinkedConfigurationRecorderResponse,
+  DeleteStoredQueryRequest,
+  DeliverConfigSnapshotRequest,
+  DeliverConfigSnapshotResponse,
+  DescribeAggregateComplianceByConfigRulesRequest,
+  DescribeAggregateComplianceByConfigRulesResponse,
+  DescribeAggregateComplianceByConformancePacksRequest,
+  DescribeAggregateComplianceByConformancePacksResponse,
+  DescribeAggregationAuthorizationsRequest,
+  DescribeAggregationAuthorizationsResponse,
+  DescribeComplianceByConfigRuleRequest,
+  DescribeComplianceByConfigRuleResponse,
+  DescribeComplianceByResourceRequest,
+  DescribeComplianceByResourceResponse,
+  DescribeConfigRuleEvaluationStatusRequest,
+  DescribeConfigRuleEvaluationStatusResponse,
+  DescribeConfigRulesRequest,
+  DescribeConfigRulesResponse,
+  DescribeConfigurationAggregatorSourcesStatusRequest,
+  DescribeConfigurationAggregatorSourcesStatusResponse,
+  DescribeConfigurationAggregatorsRequest,
+  DescribeConfigurationAggregatorsResponse,
+  DescribeConfigurationRecorderStatusRequest,
+  DescribeConfigurationRecorderStatusResponse,
+  DescribeConfigurationRecordersRequest,
+  DescribeConfigurationRecordersResponse,
+  DescribeConformancePackComplianceRequest,
+  DescribeConformancePackComplianceResponse,
+  DescribeConformancePackStatusRequest,
+  DescribeConformancePackStatusResponse,
+  DescribeConformancePacksRequest,
+  DescribeConformancePacksResponse,
+  DescribeDeliveryChannelStatusRequest,
+  DescribeDeliveryChannelStatusResponse,
+  DescribeDeliveryChannelsRequest,
+  DescribeDeliveryChannelsResponse,
+  DescribeOrganizationConfigRuleStatusesRequest,
+  DescribeOrganizationConfigRuleStatusesResponse,
+  DescribeOrganizationConfigRulesRequest,
+  DescribeOrganizationConfigRulesResponse,
+  DescribeOrganizationConformancePackStatusesRequest,
+  DescribeOrganizationConformancePackStatusesResponse,
+  DescribeOrganizationConformancePacksRequest,
+  DescribeOrganizationConformancePacksResponse,
+  DescribePendingAggregationRequestsRequest,
+  DescribePendingAggregationRequestsResponse,
+  DescribeRemediationConfigurationsRequest,
+  DescribeRemediationConfigurationsResponse,
+  DescribeRemediationExceptionsRequest,
+  DescribeRemediationExceptionsResponse,
+  DescribeRemediationExecutionStatusRequest,
+  DescribeRemediationExecutionStatusResponse,
+  DescribeRetentionConfigurationsRequest,
+  DescribeRetentionConfigurationsResponse,
+  DisassociateResourceTypesRequest,
+  DisassociateResourceTypesResponse,
+  GetAggregateComplianceDetailsByConfigRuleRequest,
+  GetAggregateComplianceDetailsByConfigRuleResponse,
+  GetAggregateConfigRuleComplianceSummaryRequest,
+  GetAggregateConfigRuleComplianceSummaryResponse,
+  GetAggregateConformancePackComplianceSummaryRequest,
+  GetAggregateConformancePackComplianceSummaryResponse,
+  GetAggregateDiscoveredResourceCountsRequest,
+  GetAggregateDiscoveredResourceCountsResponse,
+  GetAggregateResourceConfigRequest,
+  GetAggregateResourceConfigResponse,
+  GetComplianceDetailsByConfigRuleRequest,
+  GetComplianceDetailsByConfigRuleResponse,
+  GetComplianceDetailsByResourceRequest,
+  GetComplianceDetailsByResourceResponse,
+  GetComplianceSummaryByConfigRuleResponse,
+  GetComplianceSummaryByResourceTypeRequest,
+  GetComplianceSummaryByResourceTypeResponse,
+  GetConformancePackComplianceDetailsRequest,
+  GetConformancePackComplianceDetailsResponse,
+  GetConformancePackComplianceSummaryRequest,
+  GetConformancePackComplianceSummaryResponse,
+  GetConnectorRequest,
+  GetConnectorResponse,
+  GetCustomRulePolicyRequest,
+  GetCustomRulePolicyResponse,
+  GetDiscoveredResourceCountsRequest,
+  GetDiscoveredResourceCountsResponse,
+  GetOrganizationConfigRuleDetailedStatusRequest,
+  GetOrganizationConfigRuleDetailedStatusResponse,
+  GetOrganizationConformancePackDetailedStatusRequest,
+  GetOrganizationConformancePackDetailedStatusResponse,
+  GetOrganizationCustomRulePolicyRequest,
+  GetOrganizationCustomRulePolicyResponse,
+  GetResourceConfigHistoryRequest,
+  GetResourceConfigHistoryResponse,
+  GetResourceEvaluationSummaryRequest,
+  GetResourceEvaluationSummaryResponse,
+  GetStoredQueryRequest,
+  GetStoredQueryResponse,
+  IdempotentParameterMismatch,
+  InsufficientDeliveryPolicyException,
+  InsufficientPermissionsException,
+  InvalidConfigurationRecorderNameException,
+  InvalidDeliveryChannelNameException,
+  InvalidExpressionException,
+  InvalidLimitException,
+  InvalidNextTokenException,
+  InvalidParameterValueException,
+  InvalidRecordingGroupException,
+  InvalidResultTokenException,
+  InvalidRoleException,
+  InvalidS3KeyPrefixException,
+  InvalidS3KmsKeyArnException,
+  InvalidSNSTopicARNException,
+  InvalidTimeRangeException,
+  LastDeliveryChannelDeleteFailedException,
+  LimitExceededException,
+  ListAggregateDiscoveredResourcesRequest,
+  ListAggregateDiscoveredResourcesResponse,
+  ListConfigurationRecordersRequest,
+  ListConfigurationRecordersResponse,
+  ListConformancePackComplianceScoresRequest,
+  ListConformancePackComplianceScoresResponse,
+  ListConnectorsRequest,
+  ListConnectorsResponse,
+  ListDiscoveredResourcesRequest,
+  ListDiscoveredResourcesResponse,
+  ListResourceEvaluationsRequest,
+  ListResourceEvaluationsResponse,
+  ListStoredQueriesRequest,
+  ListStoredQueriesResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  MaxActiveResourcesExceededException,
+  MaxNumberOfConfigRulesExceededException,
+  MaxNumberOfConfigurationRecordersExceededException,
+  MaxNumberOfConformancePacksExceededException,
+  MaxNumberOfConnectorsExceededException,
+  MaxNumberOfDeliveryChannelsExceededException,
+  MaxNumberOfOrganizationConfigRulesExceededException,
+  MaxNumberOfOrganizationConformancePacksExceededException,
+  MaxNumberOfRetentionConfigurationsExceededException,
+  NoAvailableConfigurationRecorderException,
+  NoAvailableDeliveryChannelException,
+  NoAvailableOrganizationException,
+  NoRunningConfigurationRecorderException,
+  NoSuchBucketException,
+  NoSuchConfigRuleException,
+  NoSuchConfigRuleInConformancePackException,
+  NoSuchConfigurationAggregatorException,
+  NoSuchConfigurationRecorderException,
+  NoSuchConformancePackException,
+  NoSuchDeliveryChannelException,
+  NoSuchOrganizationConfigRuleException,
+  NoSuchOrganizationConformancePackException,
+  NoSuchRemediationConfigurationException,
+  NoSuchRemediationExceptionException,
+  NoSuchRetentionConfigurationException,
+  OrganizationAccessDeniedException,
+  OrganizationAllFeaturesNotEnabledException,
+  OrganizationConformancePackTemplateValidationException,
+  OversizedConfigurationItemException,
+  PutAggregationAuthorizationRequest,
+  PutAggregationAuthorizationResponse,
+  PutConfigRuleRequest,
+  PutConfigurationAggregatorRequest,
+  PutConfigurationAggregatorResponse,
+  PutConfigurationRecorderRequest,
+  PutConformancePackRequest,
+  PutConformancePackResponse,
+  PutConnectorRequest,
+  PutConnectorResponse,
+  PutDeliveryChannelRequest,
+  PutEvaluationsRequest,
+  PutEvaluationsResponse,
+  PutExternalEvaluationRequest,
+  PutOrganizationConfigRuleRequest,
+  PutOrganizationConfigRuleResponse,
+  PutOrganizationConformancePackRequest,
+  PutOrganizationConformancePackResponse,
+  PutRemediationConfigurationsRequest,
+  PutRemediationConfigurationsResponse,
+  PutRemediationExceptionsRequest,
+  PutRemediationExceptionsResponse,
+  PutResourceConfigRequest,
+  PutRetentionConfigurationRequest,
+  PutRetentionConfigurationResponse,
+  PutServiceLinkedConfigurationRecorderRequest,
+  PutServiceLinkedConfigurationRecorderResponse,
+  PutStoredQueryRequest,
+  PutStoredQueryResponse,
+  PutThirdPartyServiceLinkedConfigurationRecorderRequest,
+  PutThirdPartyServiceLinkedConfigurationRecorderResponse,
+  RemediationInProgressException,
+  ResourceConcurrentModificationException,
+  ResourceInUseException,
+  ResourceNotDiscoveredException,
+  ResourceNotFoundException,
+  SelectAggregateResourceConfigRequest,
+  SelectAggregateResourceConfigResponse,
+  SelectResourceConfigRequest,
+  SelectResourceConfigResponse,
+  StartConfigRulesEvaluationRequest,
+  StartConfigurationRecorderRequest,
+  StartRemediationExecutionRequest,
+  StartRemediationExecutionResponse,
+  StartResourceEvaluationRequest,
+  StartResourceEvaluationResponse,
+  StopConfigurationRecorderRequest,
+  TagResourceRequest,
+  TooManyTagsException,
+  Unit,
+  UnmodifiableEntityException,
+  UntagResourceRequest,
+  ValidationException,
+} from "./schemas.js";
 
 export const configServiceService: AwsServiceDefinition = {
   service: "com.amazonaws.configservice#StarlingDoveService",
@@ -139,345 +379,345 @@ export const configServiceService: AwsServiceDefinition = {
 const configServiceErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const configServiceErrorNoSuchConfigurationRecorderException = {
   name: "NoSuchConfigurationRecorderException",
   retryable: null,
-  schema: Schemas.NoSuchConfigurationRecorderException,
+  schema: NoSuchConfigurationRecorderException,
 };
 
 const configServiceErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const configServiceErrorNoSuchConfigurationAggregatorException = {
   name: "NoSuchConfigurationAggregatorException",
   retryable: null,
-  schema: Schemas.NoSuchConfigurationAggregatorException,
+  schema: NoSuchConfigurationAggregatorException,
 };
 
 const configServiceErrorNoAvailableConfigurationRecorderException = {
   name: "NoAvailableConfigurationRecorderException",
   retryable: null,
-  schema: Schemas.NoAvailableConfigurationRecorderException,
+  schema: NoAvailableConfigurationRecorderException,
 };
 
 const configServiceErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   retryable: null,
-  schema: Schemas.InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const configServiceErrorNoSuchConfigRuleException = {
   name: "NoSuchConfigRuleException",
   retryable: null,
-  schema: Schemas.NoSuchConfigRuleException,
+  schema: NoSuchConfigRuleException,
 };
 
 const configServiceErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas.ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const configServiceErrorUnmodifiableEntityException = {
   name: "UnmodifiableEntityException",
   retryable: null,
-  schema: Schemas.UnmodifiableEntityException,
+  schema: UnmodifiableEntityException,
 };
 
 const configServiceErrorNoSuchConformancePackException = {
   name: "NoSuchConformancePackException",
   retryable: null,
-  schema: Schemas.NoSuchConformancePackException,
+  schema: NoSuchConformancePackException,
 };
 
 const configServiceErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const configServiceErrorLastDeliveryChannelDeleteFailedException = {
   name: "LastDeliveryChannelDeleteFailedException",
   retryable: null,
-  schema: Schemas.LastDeliveryChannelDeleteFailedException,
+  schema: LastDeliveryChannelDeleteFailedException,
 };
 
 const configServiceErrorNoSuchDeliveryChannelException = {
   name: "NoSuchDeliveryChannelException",
   retryable: null,
-  schema: Schemas.NoSuchDeliveryChannelException,
+  schema: NoSuchDeliveryChannelException,
 };
 
 const configServiceErrorNoSuchOrganizationConfigRuleException = {
   name: "NoSuchOrganizationConfigRuleException",
   retryable: null,
-  schema: Schemas.NoSuchOrganizationConfigRuleException,
+  schema: NoSuchOrganizationConfigRuleException,
 };
 
 const configServiceErrorOrganizationAccessDeniedException = {
   name: "OrganizationAccessDeniedException",
   retryable: null,
-  schema: Schemas.OrganizationAccessDeniedException,
+  schema: OrganizationAccessDeniedException,
 };
 
 const configServiceErrorNoSuchOrganizationConformancePackException = {
   name: "NoSuchOrganizationConformancePackException",
   retryable: null,
-  schema: Schemas.NoSuchOrganizationConformancePackException,
+  schema: NoSuchOrganizationConformancePackException,
 };
 
 const configServiceErrorInsufficientPermissionsException = {
   name: "InsufficientPermissionsException",
   retryable: null,
-  schema: Schemas.InsufficientPermissionsException,
+  schema: InsufficientPermissionsException,
 };
 
 const configServiceErrorNoSuchRemediationConfigurationException = {
   name: "NoSuchRemediationConfigurationException",
   retryable: null,
-  schema: Schemas.NoSuchRemediationConfigurationException,
+  schema: NoSuchRemediationConfigurationException,
 };
 
 const configServiceErrorRemediationInProgressException = {
   name: "RemediationInProgressException",
   retryable: null,
-  schema: Schemas.RemediationInProgressException,
+  schema: RemediationInProgressException,
 };
 
 const configServiceErrorNoSuchRemediationExceptionException = {
   name: "NoSuchRemediationExceptionException",
   retryable: null,
-  schema: Schemas.NoSuchRemediationExceptionException,
+  schema: NoSuchRemediationExceptionException,
 };
 
 const configServiceErrorNoRunningConfigurationRecorderException = {
   name: "NoRunningConfigurationRecorderException",
   retryable: null,
-  schema: Schemas.NoRunningConfigurationRecorderException,
+  schema: NoRunningConfigurationRecorderException,
 };
 
 const configServiceErrorNoSuchRetentionConfigurationException = {
   name: "NoSuchRetentionConfigurationException",
   retryable: null,
-  schema: Schemas.NoSuchRetentionConfigurationException,
+  schema: NoSuchRetentionConfigurationException,
 };
 
 const configServiceErrorInvalidLimitException = {
   name: "InvalidLimitException",
   retryable: null,
-  schema: Schemas.InvalidLimitException,
+  schema: InvalidLimitException,
 };
 
 const configServiceErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas.InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const configServiceErrorNoSuchConfigRuleInConformancePackException = {
   name: "NoSuchConfigRuleInConformancePackException",
   retryable: null,
-  schema: Schemas.NoSuchConfigRuleInConformancePackException,
+  schema: NoSuchConfigRuleInConformancePackException,
 };
 
 const configServiceErrorOversizedConfigurationItemException = {
   name: "OversizedConfigurationItemException",
   retryable: null,
-  schema: Schemas.OversizedConfigurationItemException,
+  schema: OversizedConfigurationItemException,
 };
 
 const configServiceErrorResourceNotDiscoveredException = {
   name: "ResourceNotDiscoveredException",
   retryable: null,
-  schema: Schemas.ResourceNotDiscoveredException,
+  schema: ResourceNotDiscoveredException,
 };
 
 const configServiceErrorInvalidTimeRangeException = {
   name: "InvalidTimeRangeException",
   retryable: null,
-  schema: Schemas.InvalidTimeRangeException,
+  schema: InvalidTimeRangeException,
 };
 
 const configServiceErrorMaxNumberOfConfigRulesExceededException = {
   name: "MaxNumberOfConfigRulesExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfConfigRulesExceededException,
+  schema: MaxNumberOfConfigRulesExceededException,
 };
 
 const configServiceErrorInvalidRoleException = {
   name: "InvalidRoleException",
   retryable: null,
-  schema: Schemas.InvalidRoleException,
+  schema: InvalidRoleException,
 };
 
 const configServiceErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const configServiceErrorNoAvailableOrganizationException = {
   name: "NoAvailableOrganizationException",
   retryable: null,
-  schema: Schemas.NoAvailableOrganizationException,
+  schema: NoAvailableOrganizationException,
 };
 
 const configServiceErrorOrganizationAllFeaturesNotEnabledException = {
   name: "OrganizationAllFeaturesNotEnabledException",
   retryable: null,
-  schema: Schemas.OrganizationAllFeaturesNotEnabledException,
+  schema: OrganizationAllFeaturesNotEnabledException,
 };
 
 const configServiceErrorInvalidConfigurationRecorderNameException = {
   name: "InvalidConfigurationRecorderNameException",
   retryable: null,
-  schema: Schemas.InvalidConfigurationRecorderNameException,
+  schema: InvalidConfigurationRecorderNameException,
 };
 
 const configServiceErrorInvalidRecordingGroupException = {
   name: "InvalidRecordingGroupException",
   retryable: null,
-  schema: Schemas.InvalidRecordingGroupException,
+  schema: InvalidRecordingGroupException,
 };
 
 const configServiceErrorMaxNumberOfConfigurationRecordersExceededException = {
   name: "MaxNumberOfConfigurationRecordersExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfConfigurationRecordersExceededException,
+  schema: MaxNumberOfConfigurationRecordersExceededException,
 };
 
 const configServiceErrorConformancePackTemplateValidationException = {
   name: "ConformancePackTemplateValidationException",
   retryable: null,
-  schema: Schemas.ConformancePackTemplateValidationException,
+  schema: ConformancePackTemplateValidationException,
 };
 
 const configServiceErrorMaxNumberOfConformancePacksExceededException = {
   name: "MaxNumberOfConformancePacksExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfConformancePacksExceededException,
+  schema: MaxNumberOfConformancePacksExceededException,
 };
 
 const configServiceErrorMaxNumberOfConnectorsExceededException = {
   name: "MaxNumberOfConnectorsExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfConnectorsExceededException,
+  schema: MaxNumberOfConnectorsExceededException,
 };
 
 const configServiceErrorInsufficientDeliveryPolicyException = {
   name: "InsufficientDeliveryPolicyException",
   retryable: null,
-  schema: Schemas.InsufficientDeliveryPolicyException,
+  schema: InsufficientDeliveryPolicyException,
 };
 
 const configServiceErrorInvalidDeliveryChannelNameException = {
   name: "InvalidDeliveryChannelNameException",
   retryable: null,
-  schema: Schemas.InvalidDeliveryChannelNameException,
+  schema: InvalidDeliveryChannelNameException,
 };
 
 const configServiceErrorInvalidS3KeyPrefixException = {
   name: "InvalidS3KeyPrefixException",
   retryable: null,
-  schema: Schemas.InvalidS3KeyPrefixException,
+  schema: InvalidS3KeyPrefixException,
 };
 
 const configServiceErrorInvalidS3KmsKeyArnException = {
   name: "InvalidS3KmsKeyArnException",
   retryable: null,
-  schema: Schemas.InvalidS3KmsKeyArnException,
+  schema: InvalidS3KmsKeyArnException,
 };
 
 const configServiceErrorInvalidSNSTopicARNException = {
   name: "InvalidSNSTopicARNException",
   retryable: null,
-  schema: Schemas.InvalidSNSTopicARNException,
+  schema: InvalidSNSTopicARNException,
 };
 
 const configServiceErrorMaxNumberOfDeliveryChannelsExceededException = {
   name: "MaxNumberOfDeliveryChannelsExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfDeliveryChannelsExceededException,
+  schema: MaxNumberOfDeliveryChannelsExceededException,
 };
 
 const configServiceErrorNoSuchBucketException = {
   name: "NoSuchBucketException",
   retryable: null,
-  schema: Schemas.NoSuchBucketException,
+  schema: NoSuchBucketException,
 };
 
 const configServiceErrorInvalidResultTokenException = {
   name: "InvalidResultTokenException",
   retryable: null,
-  schema: Schemas.InvalidResultTokenException,
+  schema: InvalidResultTokenException,
 };
 
 const configServiceErrorMaxNumberOfOrganizationConfigRulesExceededException = {
   name: "MaxNumberOfOrganizationConfigRulesExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfOrganizationConfigRulesExceededException,
+  schema: MaxNumberOfOrganizationConfigRulesExceededException,
 };
 
 const configServiceErrorMaxNumberOfOrganizationConformancePacksExceededException =
   {
     name: "MaxNumberOfOrganizationConformancePacksExceededException",
     retryable: null,
-    schema: Schemas.MaxNumberOfOrganizationConformancePacksExceededException,
+    schema: MaxNumberOfOrganizationConformancePacksExceededException,
   };
 
 const configServiceErrorOrganizationConformancePackTemplateValidationException =
   {
     name: "OrganizationConformancePackTemplateValidationException",
     retryable: null,
-    schema: Schemas.OrganizationConformancePackTemplateValidationException,
+    schema: OrganizationConformancePackTemplateValidationException,
   };
 
 const configServiceErrorMaxActiveResourcesExceededException = {
   name: "MaxActiveResourcesExceededException",
   retryable: null,
-  schema: Schemas.MaxActiveResourcesExceededException,
+  schema: MaxActiveResourcesExceededException,
 };
 
 const configServiceErrorMaxNumberOfRetentionConfigurationsExceededException = {
   name: "MaxNumberOfRetentionConfigurationsExceededException",
   retryable: null,
-  schema: Schemas.MaxNumberOfRetentionConfigurationsExceededException,
+  schema: MaxNumberOfRetentionConfigurationsExceededException,
 };
 
 const configServiceErrorResourceConcurrentModificationException = {
   name: "ResourceConcurrentModificationException",
   retryable: null,
-  schema: Schemas.ResourceConcurrentModificationException,
+  schema: ResourceConcurrentModificationException,
 };
 
 const configServiceErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas.TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const configServiceErrorInvalidExpressionException = {
   name: "InvalidExpressionException",
   retryable: null,
-  schema: Schemas.InvalidExpressionException,
+  schema: InvalidExpressionException,
 };
 
 const configServiceErrorNoAvailableDeliveryChannelException = {
   name: "NoAvailableDeliveryChannelException",
   retryable: null,
-  schema: Schemas.NoAvailableDeliveryChannelException,
+  schema: NoAvailableDeliveryChannelException,
 };
 
 const configServiceErrorIdempotentParameterMismatch = {
   name: "IdempotentParameterMismatch",
   retryable: null,
-  schema: Schemas.IdempotentParameterMismatch,
+  schema: IdempotentParameterMismatch,
 };
 
 const associateResourceTypesOperation = () =>
@@ -490,14 +730,14 @@ const associateResourceTypesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateResourceTypesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateResourceTypesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateResourceTypesRequest,
-    output: Schemas.AssociateResourceTypesResponse,
+    input: AssociateResourceTypesRequest,
+    output: AssociateResourceTypesResponse,
     errors: [
       configServiceErrorConflictException,
       configServiceErrorNoSuchConfigurationRecorderException,
@@ -515,14 +755,14 @@ const batchGetAggregateResourceConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetAggregateResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetAggregateResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetAggregateResourceConfigRequest,
-    output: Schemas.BatchGetAggregateResourceConfigResponse,
+    input: BatchGetAggregateResourceConfigRequest,
+    output: BatchGetAggregateResourceConfigResponse,
     errors: [
       configServiceErrorNoSuchConfigurationAggregatorException,
       configServiceErrorValidationException,
@@ -539,14 +779,14 @@ const batchGetResourceConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetResourceConfigRequest,
-    output: Schemas.BatchGetResourceConfigResponse,
+    input: BatchGetResourceConfigRequest,
+    output: BatchGetResourceConfigResponse,
     errors: [
       configServiceErrorNoAvailableConfigurationRecorderException,
       configServiceErrorValidationException,
@@ -563,13 +803,13 @@ const deleteAggregationAuthorizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAggregationAuthorizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAggregationAuthorizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAggregationAuthorizationRequest,
+    input: DeleteAggregationAuthorizationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [configServiceErrorInvalidParameterValueException],
   }) as const;
@@ -584,13 +824,13 @@ const deleteConfigRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteConfigRuleRequest,
+    input: DeleteConfigRuleRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchConfigRuleException,
@@ -608,13 +848,13 @@ const deleteConfigurationAggregatorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteConfigurationAggregatorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteConfigurationAggregatorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteConfigurationAggregatorRequest,
+    input: DeleteConfigurationAggregatorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [configServiceErrorNoSuchConfigurationAggregatorException],
   }) as const;
@@ -629,13 +869,13 @@ const deleteConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteConfigurationRecorderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteConfigurationRecorderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteConfigurationRecorderRequest,
+    input: DeleteConfigurationRecorderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchConfigurationRecorderException,
@@ -653,13 +893,13 @@ const deleteConformancePackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteConformancePackRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteConformancePackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteConformancePackRequest,
+    input: DeleteConformancePackRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchConformancePackException,
@@ -677,13 +917,13 @@ const deleteConnectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteConnectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteConnectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteConnectorRequest,
+    input: DeleteConnectorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorResourceNotFoundException,
@@ -701,13 +941,13 @@ const deleteDeliveryChannelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeliveryChannelRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeliveryChannelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeliveryChannelRequest,
+    input: DeleteDeliveryChannelRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorLastDeliveryChannelDeleteFailedException,
@@ -725,13 +965,13 @@ const deleteEvaluationResultsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteEvaluationResultsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteEvaluationResultsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteEvaluationResultsRequest,
+    input: DeleteEvaluationResultsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchConfigRuleException,
@@ -749,13 +989,13 @@ const deleteOrganizationConfigRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteOrganizationConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteOrganizationConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteOrganizationConfigRuleRequest,
+    input: DeleteOrganizationConfigRuleRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchOrganizationConfigRuleException,
@@ -774,13 +1014,13 @@ const deleteOrganizationConformancePackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteOrganizationConformancePackRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteOrganizationConformancePackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteOrganizationConformancePackRequest,
+    input: DeleteOrganizationConformancePackRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchOrganizationConformancePackException,
@@ -799,13 +1039,13 @@ const deletePendingAggregationRequestOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeletePendingAggregationRequestRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeletePendingAggregationRequestRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeletePendingAggregationRequestRequest,
+    input: DeletePendingAggregationRequestRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [configServiceErrorInvalidParameterValueException],
   }) as const;
@@ -820,13 +1060,13 @@ const deleteRemediationConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRemediationConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRemediationConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRemediationConfigurationRequest,
+    input: DeleteRemediationConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInsufficientPermissionsException,
@@ -846,14 +1086,14 @@ const deleteRemediationExceptionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRemediationExceptionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRemediationExceptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRemediationExceptionsRequest,
-    output: Schemas.DeleteRemediationExceptionsResponse,
+    input: DeleteRemediationExceptionsRequest,
+    output: DeleteRemediationExceptionsResponse,
     errors: [configServiceErrorNoSuchRemediationExceptionException],
   }) as const;
 
@@ -867,13 +1107,13 @@ const deleteResourceConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResourceConfigRequest,
+    input: DeleteResourceConfigRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoRunningConfigurationRecorderException,
@@ -891,13 +1131,13 @@ const deleteRetentionConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRetentionConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRetentionConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRetentionConfigurationRequest,
+    input: DeleteRetentionConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInvalidParameterValueException,
@@ -916,14 +1156,14 @@ const deleteServiceLinkedConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteServiceLinkedConfigurationRecorderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteServiceLinkedConfigurationRecorderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteServiceLinkedConfigurationRecorderRequest,
-    output: Schemas.DeleteServiceLinkedConfigurationRecorderResponse,
+    input: DeleteServiceLinkedConfigurationRecorderRequest,
+    output: DeleteServiceLinkedConfigurationRecorderResponse,
     errors: [
       configServiceErrorConflictException,
       configServiceErrorNoSuchConfigurationRecorderException,
@@ -941,13 +1181,13 @@ const deleteStoredQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteStoredQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteStoredQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteStoredQueryRequest,
+    input: DeleteStoredQueryRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorResourceNotFoundException,
@@ -965,14 +1205,14 @@ const deliverConfigSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeliverConfigSnapshotRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeliverConfigSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeliverConfigSnapshotRequest,
-    output: Schemas.DeliverConfigSnapshotResponse,
+    input: DeliverConfigSnapshotRequest,
+    output: DeliverConfigSnapshotResponse,
     errors: [
       configServiceErrorNoAvailableConfigurationRecorderException,
       configServiceErrorNoRunningConfigurationRecorderException,
@@ -995,14 +1235,14 @@ const describeAggregateComplianceByConfigRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeAggregateComplianceByConfigRulesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAggregateComplianceByConfigRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeAggregateComplianceByConfigRulesRequest,
-    output: Schemas.DescribeAggregateComplianceByConfigRulesResponse,
+    input: DescribeAggregateComplianceByConfigRulesRequest,
+    output: DescribeAggregateComplianceByConfigRulesResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1026,15 +1266,14 @@ const describeAggregateComplianceByConformancePacksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload:
-        Schemas.DescribeAggregateComplianceByConformancePacksRequest.pipe(
-          HttpApiSchema.asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: DescribeAggregateComplianceByConformancePacksRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas.DescribeAggregateComplianceByConformancePacksRequest,
-    output: Schemas.DescribeAggregateComplianceByConformancePacksResponse,
+    input: DescribeAggregateComplianceByConformancePacksRequest,
+    output: DescribeAggregateComplianceByConformancePacksResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1057,14 +1296,14 @@ const describeAggregationAuthorizationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeAggregationAuthorizationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAggregationAuthorizationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeAggregationAuthorizationsRequest,
-    output: Schemas.DescribeAggregationAuthorizationsResponse,
+    input: DescribeAggregationAuthorizationsRequest,
+    output: DescribeAggregationAuthorizationsResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1086,14 +1325,14 @@ const describeComplianceByConfigRuleOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeComplianceByConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeComplianceByConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeComplianceByConfigRuleRequest,
-    output: Schemas.DescribeComplianceByConfigRuleResponse,
+    input: DescribeComplianceByConfigRuleRequest,
+    output: DescribeComplianceByConfigRuleResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1115,14 +1354,14 @@ const describeComplianceByResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeComplianceByResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeComplianceByResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeComplianceByResourceRequest,
-    output: Schemas.DescribeComplianceByResourceResponse,
+    input: DescribeComplianceByResourceRequest,
+    output: DescribeComplianceByResourceResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1143,14 +1382,14 @@ const describeConfigRuleEvaluationStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigRuleEvaluationStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigRuleEvaluationStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigRuleEvaluationStatusRequest,
-    output: Schemas.DescribeConfigRuleEvaluationStatusResponse,
+    input: DescribeConfigRuleEvaluationStatusRequest,
+    output: DescribeConfigRuleEvaluationStatusResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1172,14 +1411,14 @@ const describeConfigRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigRulesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigRulesRequest,
-    output: Schemas.DescribeConfigRulesResponse,
+    input: DescribeConfigRulesRequest,
+    output: DescribeConfigRulesResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1202,14 +1441,14 @@ const describeConfigurationAggregatorSourcesStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigurationAggregatorSourcesStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigurationAggregatorSourcesStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigurationAggregatorSourcesStatusRequest,
-    output: Schemas.DescribeConfigurationAggregatorSourcesStatusResponse,
+    input: DescribeConfigurationAggregatorSourcesStatusRequest,
+    output: DescribeConfigurationAggregatorSourcesStatusResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1232,14 +1471,14 @@ const describeConfigurationAggregatorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigurationAggregatorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigurationAggregatorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigurationAggregatorsRequest,
-    output: Schemas.DescribeConfigurationAggregatorsResponse,
+    input: DescribeConfigurationAggregatorsRequest,
+    output: DescribeConfigurationAggregatorsResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1258,14 +1497,14 @@ const describeConfigurationRecorderStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigurationRecorderStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigurationRecorderStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigurationRecorderStatusRequest,
-    output: Schemas.DescribeConfigurationRecorderStatusResponse,
+    input: DescribeConfigurationRecorderStatusRequest,
+    output: DescribeConfigurationRecorderStatusResponse,
     errors: [
       configServiceErrorNoSuchConfigurationRecorderException,
       configServiceErrorValidationException,
@@ -1282,14 +1521,14 @@ const describeConfigurationRecordersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigurationRecordersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigurationRecordersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigurationRecordersRequest,
-    output: Schemas.DescribeConfigurationRecordersResponse,
+    input: DescribeConfigurationRecordersRequest,
+    output: DescribeConfigurationRecordersResponse,
     errors: [
       configServiceErrorNoSuchConfigurationRecorderException,
       configServiceErrorValidationException,
@@ -1310,14 +1549,14 @@ const describeConformancePackComplianceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConformancePackComplianceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConformancePackComplianceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConformancePackComplianceRequest,
-    output: Schemas.DescribeConformancePackComplianceResponse,
+    input: DescribeConformancePackComplianceRequest,
+    output: DescribeConformancePackComplianceResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1341,14 +1580,14 @@ const describeConformancePackStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConformancePackStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConformancePackStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConformancePackStatusRequest,
-    output: Schemas.DescribeConformancePackStatusResponse,
+    input: DescribeConformancePackStatusRequest,
+    output: DescribeConformancePackStatusResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1370,14 +1609,14 @@ const describeConformancePacksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConformancePacksRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConformancePacksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConformancePacksRequest,
-    output: Schemas.DescribeConformancePacksResponse,
+    input: DescribeConformancePacksRequest,
+    output: DescribeConformancePacksResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1396,14 +1635,14 @@ const describeDeliveryChannelStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeDeliveryChannelStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDeliveryChannelStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDeliveryChannelStatusRequest,
-    output: Schemas.DescribeDeliveryChannelStatusResponse,
+    input: DescribeDeliveryChannelStatusRequest,
+    output: DescribeDeliveryChannelStatusResponse,
     errors: [configServiceErrorNoSuchDeliveryChannelException],
   }) as const;
 
@@ -1417,14 +1656,14 @@ const describeDeliveryChannelsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeDeliveryChannelsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDeliveryChannelsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDeliveryChannelsRequest,
-    output: Schemas.DescribeDeliveryChannelsResponse,
+    input: DescribeDeliveryChannelsRequest,
+    output: DescribeDeliveryChannelsResponse,
     errors: [configServiceErrorNoSuchDeliveryChannelException],
   }) as const;
 
@@ -1443,14 +1682,14 @@ const describeOrganizationConfigRuleStatusesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeOrganizationConfigRuleStatusesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeOrganizationConfigRuleStatusesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeOrganizationConfigRuleStatusesRequest,
-    output: Schemas.DescribeOrganizationConfigRuleStatusesResponse,
+    input: DescribeOrganizationConfigRuleStatusesRequest,
+    output: DescribeOrganizationConfigRuleStatusesResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1473,14 +1712,14 @@ const describeOrganizationConfigRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeOrganizationConfigRulesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeOrganizationConfigRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeOrganizationConfigRulesRequest,
-    output: Schemas.DescribeOrganizationConfigRulesResponse,
+    input: DescribeOrganizationConfigRulesRequest,
+    output: DescribeOrganizationConfigRulesResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1504,14 +1743,14 @@ const describeOrganizationConformancePackStatusesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeOrganizationConformancePackStatusesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeOrganizationConformancePackStatusesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeOrganizationConformancePackStatusesRequest,
-    output: Schemas.DescribeOrganizationConformancePackStatusesResponse,
+    input: DescribeOrganizationConformancePackStatusesRequest,
+    output: DescribeOrganizationConformancePackStatusesResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1535,14 +1774,14 @@ const describeOrganizationConformancePacksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeOrganizationConformancePacksRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeOrganizationConformancePacksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeOrganizationConformancePacksRequest,
-    output: Schemas.DescribeOrganizationConformancePacksResponse,
+    input: DescribeOrganizationConformancePacksRequest,
+    output: DescribeOrganizationConformancePacksResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1565,14 +1804,14 @@ const describePendingAggregationRequestsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribePendingAggregationRequestsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribePendingAggregationRequestsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribePendingAggregationRequestsRequest,
-    output: Schemas.DescribePendingAggregationRequestsResponse,
+    input: DescribePendingAggregationRequestsRequest,
+    output: DescribePendingAggregationRequestsResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1590,14 +1829,14 @@ const describeRemediationConfigurationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeRemediationConfigurationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRemediationConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRemediationConfigurationsRequest,
-    output: Schemas.DescribeRemediationConfigurationsResponse,
+    input: DescribeRemediationConfigurationsRequest,
+    output: DescribeRemediationConfigurationsResponse,
     errors: [],
   }) as const;
 
@@ -1615,14 +1854,14 @@ const describeRemediationExceptionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeRemediationExceptionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRemediationExceptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRemediationExceptionsRequest,
-    output: Schemas.DescribeRemediationExceptionsResponse,
+    input: DescribeRemediationExceptionsRequest,
+    output: DescribeRemediationExceptionsResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1643,14 +1882,14 @@ const describeRemediationExecutionStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeRemediationExecutionStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRemediationExecutionStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRemediationExecutionStatusRequest,
-    output: Schemas.DescribeRemediationExecutionStatusResponse,
+    input: DescribeRemediationExecutionStatusRequest,
+    output: DescribeRemediationExecutionStatusResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1672,14 +1911,14 @@ const describeRetentionConfigurationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeRetentionConfigurationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRetentionConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRetentionConfigurationsRequest,
-    output: Schemas.DescribeRetentionConfigurationsResponse,
+    input: DescribeRetentionConfigurationsRequest,
+    output: DescribeRetentionConfigurationsResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1697,14 +1936,14 @@ const disassociateResourceTypesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateResourceTypesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateResourceTypesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateResourceTypesRequest,
-    output: Schemas.DisassociateResourceTypesResponse,
+    input: DisassociateResourceTypesRequest,
+    output: DisassociateResourceTypesResponse,
     errors: [
       configServiceErrorConflictException,
       configServiceErrorNoSuchConfigurationRecorderException,
@@ -1727,14 +1966,14 @@ const getAggregateComplianceDetailsByConfigRuleOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetAggregateComplianceDetailsByConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAggregateComplianceDetailsByConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAggregateComplianceDetailsByConfigRuleRequest,
-    output: Schemas.GetAggregateComplianceDetailsByConfigRuleResponse,
+    input: GetAggregateComplianceDetailsByConfigRuleRequest,
+    output: GetAggregateComplianceDetailsByConfigRuleResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1758,14 +1997,14 @@ const getAggregateConfigRuleComplianceSummaryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetAggregateConfigRuleComplianceSummaryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAggregateConfigRuleComplianceSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAggregateConfigRuleComplianceSummaryRequest,
-    output: Schemas.GetAggregateConfigRuleComplianceSummaryResponse,
+    input: GetAggregateConfigRuleComplianceSummaryRequest,
+    output: GetAggregateConfigRuleComplianceSummaryResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1789,14 +2028,14 @@ const getAggregateConformancePackComplianceSummaryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetAggregateConformancePackComplianceSummaryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAggregateConformancePackComplianceSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAggregateConformancePackComplianceSummaryRequest,
-    output: Schemas.GetAggregateConformancePackComplianceSummaryResponse,
+    input: GetAggregateConformancePackComplianceSummaryRequest,
+    output: GetAggregateConformancePackComplianceSummaryResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1820,14 +2059,14 @@ const getAggregateDiscoveredResourceCountsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetAggregateDiscoveredResourceCountsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAggregateDiscoveredResourceCountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAggregateDiscoveredResourceCountsRequest,
-    output: Schemas.GetAggregateDiscoveredResourceCountsResponse,
+    input: GetAggregateDiscoveredResourceCountsRequest,
+    output: GetAggregateDiscoveredResourceCountsResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -1846,14 +2085,14 @@ const getAggregateResourceConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetAggregateResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAggregateResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetAggregateResourceConfigRequest,
-    output: Schemas.GetAggregateResourceConfigResponse,
+    input: GetAggregateResourceConfigRequest,
+    output: GetAggregateResourceConfigResponse,
     errors: [
       configServiceErrorNoSuchConfigurationAggregatorException,
       configServiceErrorOversizedConfigurationItemException,
@@ -1876,14 +2115,14 @@ const getComplianceDetailsByConfigRuleOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetComplianceDetailsByConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetComplianceDetailsByConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetComplianceDetailsByConfigRuleRequest,
-    output: Schemas.GetComplianceDetailsByConfigRuleResponse,
+    input: GetComplianceDetailsByConfigRuleRequest,
+    output: GetComplianceDetailsByConfigRuleResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -1905,14 +2144,14 @@ const getComplianceDetailsByResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetComplianceDetailsByResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetComplianceDetailsByResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetComplianceDetailsByResourceRequest,
-    output: Schemas.GetComplianceDetailsByResourceResponse,
+    input: GetComplianceDetailsByResourceRequest,
+    output: GetComplianceDetailsByResourceResponse,
     errors: [configServiceErrorInvalidParameterValueException],
   }) as const;
 
@@ -1926,14 +2165,14 @@ const getComplianceSummaryByConfigRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.Unit.pipe(
-        HttpApiSchema.asJson({
+      payload: Unit.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.Unit,
-    output: Schemas.GetComplianceSummaryByConfigRuleResponse,
+    input: Unit,
+    output: GetComplianceSummaryByConfigRuleResponse,
     errors: [],
   }) as const;
 
@@ -1947,14 +2186,14 @@ const getComplianceSummaryByResourceTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetComplianceSummaryByResourceTypeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetComplianceSummaryByResourceTypeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetComplianceSummaryByResourceTypeRequest,
-    output: Schemas.GetComplianceSummaryByResourceTypeResponse,
+    input: GetComplianceSummaryByResourceTypeRequest,
+    output: GetComplianceSummaryByResourceTypeResponse,
     errors: [configServiceErrorInvalidParameterValueException],
   }) as const;
 
@@ -1972,14 +2211,14 @@ const getConformancePackComplianceDetailsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetConformancePackComplianceDetailsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetConformancePackComplianceDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetConformancePackComplianceDetailsRequest,
-    output: Schemas.GetConformancePackComplianceDetailsResponse,
+    input: GetConformancePackComplianceDetailsRequest,
+    output: GetConformancePackComplianceDetailsResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2003,14 +2242,14 @@ const getConformancePackComplianceSummaryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetConformancePackComplianceSummaryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetConformancePackComplianceSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetConformancePackComplianceSummaryRequest,
-    output: Schemas.GetConformancePackComplianceSummaryResponse,
+    input: GetConformancePackComplianceSummaryRequest,
+    output: GetConformancePackComplianceSummaryResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2028,14 +2267,14 @@ const getConnectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetConnectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetConnectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetConnectorRequest,
-    output: Schemas.GetConnectorResponse,
+    input: GetConnectorRequest,
+    output: GetConnectorResponse,
     errors: [
       configServiceErrorResourceNotFoundException,
       configServiceErrorValidationException,
@@ -2052,14 +2291,14 @@ const getCustomRulePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetCustomRulePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetCustomRulePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetCustomRulePolicyRequest,
-    output: Schemas.GetCustomRulePolicyResponse,
+    input: GetCustomRulePolicyRequest,
+    output: GetCustomRulePolicyResponse,
     errors: [configServiceErrorNoSuchConfigRuleException],
   }) as const;
 
@@ -2077,14 +2316,14 @@ const getDiscoveredResourceCountsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.GetDiscoveredResourceCountsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDiscoveredResourceCountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDiscoveredResourceCountsRequest,
-    output: Schemas.GetDiscoveredResourceCountsResponse,
+    input: GetDiscoveredResourceCountsRequest,
+    output: GetDiscoveredResourceCountsResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2107,14 +2346,14 @@ const getOrganizationConfigRuleDetailedStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetOrganizationConfigRuleDetailedStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOrganizationConfigRuleDetailedStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetOrganizationConfigRuleDetailedStatusRequest,
-    output: Schemas.GetOrganizationConfigRuleDetailedStatusResponse,
+    input: GetOrganizationConfigRuleDetailedStatusRequest,
+    output: GetOrganizationConfigRuleDetailedStatusResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2138,14 +2377,14 @@ const getOrganizationConformancePackDetailedStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetOrganizationConformancePackDetailedStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOrganizationConformancePackDetailedStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetOrganizationConformancePackDetailedStatusRequest,
-    output: Schemas.GetOrganizationConformancePackDetailedStatusResponse,
+    input: GetOrganizationConformancePackDetailedStatusRequest,
+    output: GetOrganizationConformancePackDetailedStatusResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2164,14 +2403,14 @@ const getOrganizationCustomRulePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetOrganizationCustomRulePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOrganizationCustomRulePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetOrganizationCustomRulePolicyRequest,
-    output: Schemas.GetOrganizationCustomRulePolicyResponse,
+    input: GetOrganizationCustomRulePolicyRequest,
+    output: GetOrganizationCustomRulePolicyResponse,
     errors: [
       configServiceErrorNoSuchOrganizationConfigRuleException,
       configServiceErrorOrganizationAccessDeniedException,
@@ -2192,14 +2431,14 @@ const getResourceConfigHistoryOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.GetResourceConfigHistoryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResourceConfigHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResourceConfigHistoryRequest,
-    output: Schemas.GetResourceConfigHistoryResponse,
+    input: GetResourceConfigHistoryRequest,
+    output: GetResourceConfigHistoryResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2220,14 +2459,14 @@ const getResourceEvaluationSummaryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResourceEvaluationSummaryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResourceEvaluationSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResourceEvaluationSummaryRequest,
-    output: Schemas.GetResourceEvaluationSummaryResponse,
+    input: GetResourceEvaluationSummaryRequest,
+    output: GetResourceEvaluationSummaryResponse,
     errors: [configServiceErrorResourceNotFoundException],
   }) as const;
 
@@ -2241,14 +2480,14 @@ const getStoredQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetStoredQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetStoredQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetStoredQueryRequest,
-    output: Schemas.GetStoredQueryResponse,
+    input: GetStoredQueryRequest,
+    output: GetStoredQueryResponse,
     errors: [
       configServiceErrorResourceNotFoundException,
       configServiceErrorValidationException,
@@ -2269,14 +2508,14 @@ const listAggregateDiscoveredResourcesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListAggregateDiscoveredResourcesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAggregateDiscoveredResourcesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAggregateDiscoveredResourcesRequest,
-    output: Schemas.ListAggregateDiscoveredResourcesResponse,
+    input: ListAggregateDiscoveredResourcesRequest,
+    output: ListAggregateDiscoveredResourcesResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2299,14 +2538,14 @@ const listConfigurationRecordersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListConfigurationRecordersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListConfigurationRecordersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListConfigurationRecordersRequest,
-    output: Schemas.ListConfigurationRecordersResponse,
+    input: ListConfigurationRecordersRequest,
+    output: ListConfigurationRecordersResponse,
     errors: [configServiceErrorValidationException],
   }) as const;
 
@@ -2324,14 +2563,14 @@ const listConformancePackComplianceScoresOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListConformancePackComplianceScoresRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListConformancePackComplianceScoresRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListConformancePackComplianceScoresRequest,
-    output: Schemas.ListConformancePackComplianceScoresResponse,
+    input: ListConformancePackComplianceScoresRequest,
+    output: ListConformancePackComplianceScoresResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2353,14 +2592,14 @@ const listConnectorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListConnectorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListConnectorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListConnectorsRequest,
-    output: Schemas.ListConnectorsResponse,
+    input: ListConnectorsRequest,
+    output: ListConnectorsResponse,
     errors: [configServiceErrorValidationException],
   }) as const;
 
@@ -2378,14 +2617,14 @@ const listDiscoveredResourcesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListDiscoveredResourcesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDiscoveredResourcesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDiscoveredResourcesRequest,
-    output: Schemas.ListDiscoveredResourcesResponse,
+    input: ListDiscoveredResourcesRequest,
+    output: ListDiscoveredResourcesResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2408,14 +2647,14 @@ const listResourceEvaluationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResourceEvaluationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResourceEvaluationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResourceEvaluationsRequest,
-    output: Schemas.ListResourceEvaluationsResponse,
+    input: ListResourceEvaluationsRequest,
+    output: ListResourceEvaluationsResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorInvalidParameterValueException,
@@ -2437,14 +2676,14 @@ const listStoredQueriesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListStoredQueriesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListStoredQueriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListStoredQueriesRequest,
-    output: Schemas.ListStoredQueriesResponse,
+    input: ListStoredQueriesRequest,
+    output: ListStoredQueriesResponse,
     errors: [
       configServiceErrorInvalidNextTokenException,
       configServiceErrorValidationException,
@@ -2465,14 +2704,14 @@ const listTagsForResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       configServiceErrorInvalidLimitException,
       configServiceErrorInvalidNextTokenException,
@@ -2491,14 +2730,14 @@ const putAggregationAuthorizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutAggregationAuthorizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAggregationAuthorizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutAggregationAuthorizationRequest,
-    output: Schemas.PutAggregationAuthorizationResponse,
+    input: PutAggregationAuthorizationRequest,
+    output: PutAggregationAuthorizationResponse,
     errors: [configServiceErrorInvalidParameterValueException],
   }) as const;
 
@@ -2512,13 +2751,13 @@ const putConfigRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutConfigRuleRequest,
+    input: PutConfigRuleRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInsufficientPermissionsException,
@@ -2539,14 +2778,14 @@ const putConfigurationAggregatorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutConfigurationAggregatorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutConfigurationAggregatorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutConfigurationAggregatorRequest,
-    output: Schemas.PutConfigurationAggregatorResponse,
+    input: PutConfigurationAggregatorRequest,
+    output: PutConfigurationAggregatorResponse,
     errors: [
       configServiceErrorInvalidParameterValueException,
       configServiceErrorInvalidRoleException,
@@ -2567,13 +2806,13 @@ const putConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutConfigurationRecorderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutConfigurationRecorderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutConfigurationRecorderRequest,
+    input: PutConfigurationRecorderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInvalidConfigurationRecorderNameException,
@@ -2595,14 +2834,14 @@ const putConformancePackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutConformancePackRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutConformancePackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutConformancePackRequest,
-    output: Schemas.PutConformancePackResponse,
+    input: PutConformancePackRequest,
+    output: PutConformancePackResponse,
     errors: [
       configServiceErrorConformancePackTemplateValidationException,
       configServiceErrorInsufficientPermissionsException,
@@ -2622,14 +2861,14 @@ const putConnectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutConnectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutConnectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutConnectorRequest,
-    output: Schemas.PutConnectorResponse,
+    input: PutConnectorRequest,
+    output: PutConnectorResponse,
     errors: [
       configServiceErrorConflictException,
       configServiceErrorInsufficientPermissionsException,
@@ -2648,13 +2887,13 @@ const putDeliveryChannelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDeliveryChannelRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDeliveryChannelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDeliveryChannelRequest,
+    input: PutDeliveryChannelRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInsufficientDeliveryPolicyException,
@@ -2678,14 +2917,14 @@ const putEvaluationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutEvaluationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutEvaluationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutEvaluationsRequest,
-    output: Schemas.PutEvaluationsResponse,
+    input: PutEvaluationsRequest,
+    output: PutEvaluationsResponse,
     errors: [
       configServiceErrorInvalidParameterValueException,
       configServiceErrorInvalidResultTokenException,
@@ -2703,13 +2942,13 @@ const putExternalEvaluationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutExternalEvaluationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutExternalEvaluationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutExternalEvaluationRequest,
+    input: PutExternalEvaluationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInvalidParameterValueException,
@@ -2727,14 +2966,14 @@ const putOrganizationConfigRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutOrganizationConfigRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutOrganizationConfigRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutOrganizationConfigRuleRequest,
-    output: Schemas.PutOrganizationConfigRuleResponse,
+    input: PutOrganizationConfigRuleRequest,
+    output: PutOrganizationConfigRuleResponse,
     errors: [
       configServiceErrorInsufficientPermissionsException,
       configServiceErrorInvalidParameterValueException,
@@ -2757,14 +2996,14 @@ const putOrganizationConformancePackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutOrganizationConformancePackRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutOrganizationConformancePackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutOrganizationConformancePackRequest,
-    output: Schemas.PutOrganizationConformancePackResponse,
+    input: PutOrganizationConformancePackRequest,
+    output: PutOrganizationConformancePackResponse,
     errors: [
       configServiceErrorInsufficientPermissionsException,
       configServiceErrorMaxNumberOfOrganizationConformancePacksExceededException,
@@ -2787,14 +3026,14 @@ const putRemediationConfigurationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutRemediationConfigurationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutRemediationConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutRemediationConfigurationsRequest,
-    output: Schemas.PutRemediationConfigurationsResponse,
+    input: PutRemediationConfigurationsRequest,
+    output: PutRemediationConfigurationsResponse,
     errors: [
       configServiceErrorInsufficientPermissionsException,
       configServiceErrorInvalidParameterValueException,
@@ -2811,14 +3050,14 @@ const putRemediationExceptionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutRemediationExceptionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutRemediationExceptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutRemediationExceptionsRequest,
-    output: Schemas.PutRemediationExceptionsResponse,
+    input: PutRemediationExceptionsRequest,
+    output: PutRemediationExceptionsResponse,
     errors: [
       configServiceErrorInsufficientPermissionsException,
       configServiceErrorInvalidParameterValueException,
@@ -2835,13 +3074,13 @@ const putResourceConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResourceConfigRequest,
+    input: PutResourceConfigRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInsufficientPermissionsException,
@@ -2861,14 +3100,14 @@ const putRetentionConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutRetentionConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutRetentionConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutRetentionConfigurationRequest,
-    output: Schemas.PutRetentionConfigurationResponse,
+    input: PutRetentionConfigurationRequest,
+    output: PutRetentionConfigurationResponse,
     errors: [
       configServiceErrorInvalidParameterValueException,
       configServiceErrorMaxNumberOfRetentionConfigurationsExceededException,
@@ -2886,14 +3125,14 @@ const putServiceLinkedConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutServiceLinkedConfigurationRecorderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutServiceLinkedConfigurationRecorderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutServiceLinkedConfigurationRecorderRequest,
-    output: Schemas.PutServiceLinkedConfigurationRecorderResponse,
+    input: PutServiceLinkedConfigurationRecorderRequest,
+    output: PutServiceLinkedConfigurationRecorderResponse,
     errors: [
       configServiceErrorConflictException,
       configServiceErrorInsufficientPermissionsException,
@@ -2912,14 +3151,14 @@ const putStoredQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutStoredQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutStoredQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutStoredQueryRequest,
-    output: Schemas.PutStoredQueryResponse,
+    input: PutStoredQueryRequest,
+    output: PutStoredQueryResponse,
     errors: [
       configServiceErrorResourceConcurrentModificationException,
       configServiceErrorTooManyTagsException,
@@ -2938,15 +3177,14 @@ const putThirdPartyServiceLinkedConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload:
-        Schemas.PutThirdPartyServiceLinkedConfigurationRecorderRequest.pipe(
-          HttpApiSchema.asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: PutThirdPartyServiceLinkedConfigurationRecorderRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas.PutThirdPartyServiceLinkedConfigurationRecorderRequest,
-    output: Schemas.PutThirdPartyServiceLinkedConfigurationRecorderResponse,
+    input: PutThirdPartyServiceLinkedConfigurationRecorderRequest,
+    output: PutThirdPartyServiceLinkedConfigurationRecorderResponse,
     errors: [
       configServiceErrorConflictException,
       configServiceErrorInsufficientPermissionsException,
@@ -2968,14 +3206,14 @@ const selectAggregateResourceConfigOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.SelectAggregateResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SelectAggregateResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SelectAggregateResourceConfigRequest,
-    output: Schemas.SelectAggregateResourceConfigResponse,
+    input: SelectAggregateResourceConfigRequest,
+    output: SelectAggregateResourceConfigResponse,
     errors: [
       configServiceErrorInvalidExpressionException,
       configServiceErrorInvalidLimitException,
@@ -2998,14 +3236,14 @@ const selectResourceConfigOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.SelectResourceConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SelectResourceConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SelectResourceConfigRequest,
-    output: Schemas.SelectResourceConfigResponse,
+    input: SelectResourceConfigRequest,
+    output: SelectResourceConfigResponse,
     errors: [
       configServiceErrorInvalidExpressionException,
       configServiceErrorInvalidLimitException,
@@ -3023,13 +3261,13 @@ const startConfigRulesEvaluationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartConfigRulesEvaluationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartConfigRulesEvaluationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartConfigRulesEvaluationRequest,
+    input: StartConfigRulesEvaluationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorInvalidParameterValueException,
@@ -3049,13 +3287,13 @@ const startConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartConfigurationRecorderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartConfigurationRecorderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartConfigurationRecorderRequest,
+    input: StartConfigurationRecorderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoAvailableDeliveryChannelException,
@@ -3074,14 +3312,14 @@ const startRemediationExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartRemediationExecutionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartRemediationExecutionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartRemediationExecutionRequest,
-    output: Schemas.StartRemediationExecutionResponse,
+    input: StartRemediationExecutionRequest,
+    output: StartRemediationExecutionResponse,
     errors: [
       configServiceErrorInsufficientPermissionsException,
       configServiceErrorInvalidParameterValueException,
@@ -3099,14 +3337,14 @@ const startResourceEvaluationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartResourceEvaluationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartResourceEvaluationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartResourceEvaluationRequest,
-    output: Schemas.StartResourceEvaluationResponse,
+    input: StartResourceEvaluationRequest,
+    output: StartResourceEvaluationResponse,
     errors: [
       configServiceErrorIdempotentParameterMismatch,
       configServiceErrorInvalidParameterValueException,
@@ -3123,13 +3361,13 @@ const stopConfigurationRecorderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopConfigurationRecorderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopConfigurationRecorderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopConfigurationRecorderRequest,
+    input: StopConfigurationRecorderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorNoSuchConfigurationRecorderException,
@@ -3147,13 +3385,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorResourceNotFoundException,
@@ -3172,13 +3410,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       configServiceErrorResourceNotFoundException,
@@ -3188,13 +3426,13 @@ const untagResourceOperation = () =>
 
 /** Adds all resource types specified in the ResourceTypes list to the RecordingGroup of specified configuration recorder and includes those resource types when recording. */
 export const makeAssociateResourceTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(associateResourceTypesOperation()),
   );
 
 /** Returns the current configuration items for resources that are present in your Config aggregator. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceIdentifiers list. */
 export const makeBatchGetAggregateResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       batchGetAggregateResourceConfigOperation(),
     ),
@@ -3202,13 +3440,13 @@ export const makeBatchGetAggregateResourceConfig = () =>
 
 /** Returns the BaseConfigurationItem for one or more requested resources. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceKeys list. */
 export const makeBatchGetResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(batchGetResourceConfigOperation()),
   );
 
 /** Deletes the authorization granted to the specified configuration aggregator account in a specified region. Success means AWS accepted the request. */
 export const makeDeleteAggregationAuthorization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteAggregationAuthorizationOperation(),
     ),
@@ -3216,13 +3454,13 @@ export const makeDeleteAggregationAuthorization = () =>
 
 /** Deletes the specified Config rule and all of its evaluation results. Success means AWS accepted the request. */
 export const makeDeleteConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteConfigRuleOperation()),
   );
 
 /** Deletes the specified configuration aggregator and the aggregated data associated with the aggregator. Success means AWS accepted the request. */
 export const makeDeleteConfigurationAggregator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteConfigurationAggregatorOperation(),
     ),
@@ -3230,7 +3468,7 @@ export const makeDeleteConfigurationAggregator = () =>
 
 /** Deletes the customer managed configuration recorder. Success means AWS accepted the request. */
 export const makeDeleteConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteConfigurationRecorderOperation(),
     ),
@@ -3238,31 +3476,31 @@ export const makeDeleteConfigurationRecorder = () =>
 
 /** Deletes the specified conformance pack and all the Config rules, remediation actions, and all evaluation results within that conformance pack. Success means AWS accepted the request. */
 export const makeDeleteConformancePack = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteConformancePackOperation()),
   );
 
 /** Deletes the specified connector. Success means AWS accepted the request. */
 export const makeDeleteConnector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteConnectorOperation()),
   );
 
 /** Deletes the delivery channel. Success means AWS accepted the request. */
 export const makeDeleteDeliveryChannel = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteDeliveryChannelOperation()),
   );
 
 /** Deletes the evaluation results for the specified Config rule. You can specify one Config rule per request. After you delete the evaluation results, you can call the StartConfigRulesEvaluation API to start evaluating your Amazon Web Services resources against the rule. Success means AWS accepted the request. */
 export const makeDeleteEvaluationResults = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteEvaluationResultsOperation()),
   );
 
 /** Deletes the specified organization Config rule and all of its evaluation results from all member accounts in that organization. Success means AWS accepted the request. */
 export const makeDeleteOrganizationConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteOrganizationConfigRuleOperation(),
     ),
@@ -3270,7 +3508,7 @@ export const makeDeleteOrganizationConfigRule = () =>
 
 /** Deletes the specified organization conformance pack and all of the Config rules and remediation actions from all member accounts in that organization. Success means AWS accepted the request. */
 export const makeDeleteOrganizationConformancePack = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteOrganizationConformancePackOperation(),
     ),
@@ -3278,7 +3516,7 @@ export const makeDeleteOrganizationConformancePack = () =>
 
 /** Deletes pending authorization requests for a specified aggregator account in a specified region. Success means AWS accepted the request. */
 export const makeDeletePendingAggregationRequest = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deletePendingAggregationRequestOperation(),
     ),
@@ -3286,7 +3524,7 @@ export const makeDeletePendingAggregationRequest = () =>
 
 /** Deletes the remediation configuration. Success means AWS accepted the request. */
 export const makeDeleteRemediationConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteRemediationConfigurationOperation(),
     ),
@@ -3294,7 +3532,7 @@ export const makeDeleteRemediationConfiguration = () =>
 
 /** Deletes one or more remediation exceptions mentioned in the resource keys. */
 export const makeDeleteRemediationExceptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteRemediationExceptionsOperation(),
     ),
@@ -3302,13 +3540,13 @@ export const makeDeleteRemediationExceptions = () =>
 
 /** Records the configuration state for a custom resource that has been deleted. This API records a new ConfigurationItem with a ResourceDeleted status. You can retrieve the ConfigurationItems recorded for this resource in your Config History. Success means AWS accepted the request. */
 export const makeDeleteResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteResourceConfigOperation()),
   );
 
 /** Deletes the retention configuration. Success means AWS accepted the request. */
 export const makeDeleteRetentionConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteRetentionConfigurationOperation(),
     ),
@@ -3316,7 +3554,7 @@ export const makeDeleteRetentionConfiguration = () =>
 
 /** Deletes an existing service-linked configuration recorder. */
 export const makeDeleteServiceLinkedConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       deleteServiceLinkedConfigurationRecorderOperation(),
     ),
@@ -3324,19 +3562,19 @@ export const makeDeleteServiceLinkedConfigurationRecorder = () =>
 
 /** Deletes the stored query for a single Amazon Web Services account and a single Amazon Web Services Region. Success means AWS accepted the request. */
 export const makeDeleteStoredQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deleteStoredQueryOperation()),
   );
 
 /** Schedules delivery of a configuration snapshot to the Amazon S3 bucket in the specified delivery channel. After the delivery has started, Config sends the following notifications using an Amazon SNS topic that you have specified. */
 export const makeDeliverConfigSnapshot = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(deliverConfigSnapshotOperation()),
   );
 
 /** Returns a list of compliant and noncompliant rules with the number of resources for compliant and noncompliant rules. Does not display rules that do not have compliance results. This call returns one page. Use describeAggregateComplianceByConfigRulesPages to read subsequent pages. */
 export const makeDescribeAggregateComplianceByConfigRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeAggregateComplianceByConfigRulesOperation(),
     ),
@@ -3344,7 +3582,7 @@ export const makeDescribeAggregateComplianceByConfigRules = () =>
 
 /** Returns a list of the existing and deleted conformance packs and their associated compliance status with the count of compliant and noncompliant Config rules within each conformance pack. Also returns the total rule count which includes compliant rules, noncompliant rules, and rules that cannot be evaluated due to insufficient data. This call returns one page. Use describeAggregateComplianceByConformancePacksPages to read subsequent pages. */
 export const makeDescribeAggregateComplianceByConformancePacks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeAggregateComplianceByConformancePacksOperation(),
     ),
@@ -3352,7 +3590,7 @@ export const makeDescribeAggregateComplianceByConformancePacks = () =>
 
 /** Returns a list of authorizations granted to various aggregator accounts and regions. This call returns one page. Use describeAggregationAuthorizationsPages to read subsequent pages. */
 export const makeDescribeAggregationAuthorizations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeAggregationAuthorizationsOperation(),
     ),
@@ -3360,7 +3598,7 @@ export const makeDescribeAggregationAuthorizations = () =>
 
 /** Indicates whether the specified Config rules are compliant. If a rule is noncompliant, this operation returns the number of Amazon Web Services resources that do not comply with the rule. This call returns one page. Use describeComplianceByConfigRulePages to read subsequent pages. */
 export const makeDescribeComplianceByConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeComplianceByConfigRuleOperation(),
     ),
@@ -3368,7 +3606,7 @@ export const makeDescribeComplianceByConfigRule = () =>
 
 /** Indicates whether the specified Amazon Web Services resources are compliant. If a resource is noncompliant, this operation returns the number of Config rules that the resource does not comply with. This call returns one page. Use describeComplianceByResourcePages to read subsequent pages. */
 export const makeDescribeComplianceByResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeComplianceByResourceOperation(),
     ),
@@ -3376,7 +3614,7 @@ export const makeDescribeComplianceByResource = () =>
 
 /** Returns status information for each of your Config managed rules. The status includes information such as the last time Config invoked the rule, the last time Config failed to invoke the rule, and the related error for the last failure. This call returns one page. Use describeConfigRuleEvaluationStatusPages to read subsequent pages. */
 export const makeDescribeConfigRuleEvaluationStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConfigRuleEvaluationStatusOperation(),
     ),
@@ -3384,13 +3622,13 @@ export const makeDescribeConfigRuleEvaluationStatus = () =>
 
 /** Returns details about your Config rules. This call returns one page. Use describeConfigRulesPages to read subsequent pages. */
 export const makeDescribeConfigRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(describeConfigRulesOperation()),
   );
 
 /** Returns status information for sources within an aggregator. The status includes information about the last time Config verified authorization between the source account and an aggregator account. In case of a failure, the status contains the related error code or message. This call returns one page. Use describeConfigurationAggregatorSourcesStatusPages to read subsequent pages. */
 export const makeDescribeConfigurationAggregatorSourcesStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConfigurationAggregatorSourcesStatusOperation(),
     ),
@@ -3398,7 +3636,7 @@ export const makeDescribeConfigurationAggregatorSourcesStatus = () =>
 
 /** Returns the details of one or more configuration aggregators. If the configuration aggregator is not specified, this operation returns the details for all the configuration aggregators associated with the account. This call returns one page. Use describeConfigurationAggregatorsPages to read subsequent pages. */
 export const makeDescribeConfigurationAggregators = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConfigurationAggregatorsOperation(),
     ),
@@ -3406,7 +3644,7 @@ export const makeDescribeConfigurationAggregators = () =>
 
 /** Returns the current status of the configuration recorder you specify as well as the status of the last recording event for the configuration recorders. */
 export const makeDescribeConfigurationRecorderStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConfigurationRecorderStatusOperation(),
     ),
@@ -3414,7 +3652,7 @@ export const makeDescribeConfigurationRecorderStatus = () =>
 
 /** Returns details for the configuration recorder you specify. */
 export const makeDescribeConfigurationRecorders = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConfigurationRecordersOperation(),
     ),
@@ -3422,7 +3660,7 @@ export const makeDescribeConfigurationRecorders = () =>
 
 /** Returns compliance details for each rule in that conformance pack. This call returns one page. Use describeConformancePackCompliancePages to read subsequent pages. */
 export const makeDescribeConformancePackCompliance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConformancePackComplianceOperation(),
     ),
@@ -3430,7 +3668,7 @@ export const makeDescribeConformancePackCompliance = () =>
 
 /** Provides one or more conformance packs deployment status. This call returns one page. Use describeConformancePackStatusPages to read subsequent pages. */
 export const makeDescribeConformancePackStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConformancePackStatusOperation(),
     ),
@@ -3438,7 +3676,7 @@ export const makeDescribeConformancePackStatus = () =>
 
 /** Returns a list of one or more conformance packs. This call returns one page. Use describeConformancePacksPages to read subsequent pages. */
 export const makeDescribeConformancePacks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeConformancePacksOperation(),
     ),
@@ -3446,7 +3684,7 @@ export const makeDescribeConformancePacks = () =>
 
 /** Returns the current status of the specified delivery channel. If a delivery channel is not specified, this operation returns the current status of all delivery channels associated with the account. */
 export const makeDescribeDeliveryChannelStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeDeliveryChannelStatusOperation(),
     ),
@@ -3454,7 +3692,7 @@ export const makeDescribeDeliveryChannelStatus = () =>
 
 /** Returns details about the specified delivery channel. If a delivery channel is not specified, this operation returns the details of all delivery channels associated with the account. */
 export const makeDescribeDeliveryChannels = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeDeliveryChannelsOperation(),
     ),
@@ -3462,7 +3700,7 @@ export const makeDescribeDeliveryChannels = () =>
 
 /** Provides organization Config rule deployment status for an organization. This call returns one page. Use describeOrganizationConfigRuleStatusesPages to read subsequent pages. */
 export const makeDescribeOrganizationConfigRuleStatuses = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeOrganizationConfigRuleStatusesOperation(),
     ),
@@ -3470,7 +3708,7 @@ export const makeDescribeOrganizationConfigRuleStatuses = () =>
 
 /** Returns a list of organization Config rules. This call returns one page. Use describeOrganizationConfigRulesPages to read subsequent pages. */
 export const makeDescribeOrganizationConfigRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeOrganizationConfigRulesOperation(),
     ),
@@ -3478,7 +3716,7 @@ export const makeDescribeOrganizationConfigRules = () =>
 
 /** Provides organization conformance pack deployment status for an organization. This call returns one page. Use describeOrganizationConformancePackStatusesPages to read subsequent pages. */
 export const makeDescribeOrganizationConformancePackStatuses = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeOrganizationConformancePackStatusesOperation(),
     ),
@@ -3486,7 +3724,7 @@ export const makeDescribeOrganizationConformancePackStatuses = () =>
 
 /** Returns a list of organization conformance packs. This call returns one page. Use describeOrganizationConformancePacksPages to read subsequent pages. */
 export const makeDescribeOrganizationConformancePacks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeOrganizationConformancePacksOperation(),
     ),
@@ -3494,7 +3732,7 @@ export const makeDescribeOrganizationConformancePacks = () =>
 
 /** Returns a list of all pending aggregation requests. This call returns one page. Use describePendingAggregationRequestsPages to read subsequent pages. */
 export const makeDescribePendingAggregationRequests = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describePendingAggregationRequestsOperation(),
     ),
@@ -3502,7 +3740,7 @@ export const makeDescribePendingAggregationRequests = () =>
 
 /** Returns the details of one or more remediation configurations. */
 export const makeDescribeRemediationConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeRemediationConfigurationsOperation(),
     ),
@@ -3510,7 +3748,7 @@ export const makeDescribeRemediationConfigurations = () =>
 
 /** Returns the details of one or more remediation exceptions. A detailed view of a remediation exception for a set of resources that includes an explanation of an exception and the time when the exception will be deleted. When you specify the limit and the next token, you receive a paginated response. This call returns one page. Use describeRemediationExceptionsPages to read subsequent pages. */
 export const makeDescribeRemediationExceptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeRemediationExceptionsOperation(),
     ),
@@ -3518,7 +3756,7 @@ export const makeDescribeRemediationExceptions = () =>
 
 /** Provides a detailed view of a Remediation Execution for a set of resources including state, timestamps for when steps for the remediation execution occur, and any error messages for steps that have failed. When you specify the limit and the next token, you receive a paginated response. This call returns one page. Use describeRemediationExecutionStatusPages to read subsequent pages. */
 export const makeDescribeRemediationExecutionStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeRemediationExecutionStatusOperation(),
     ),
@@ -3526,7 +3764,7 @@ export const makeDescribeRemediationExecutionStatus = () =>
 
 /** Returns the details of one or more retention configurations. If the retention configuration name is not specified, this operation returns the details for all the retention configurations for that account. This call returns one page. Use describeRetentionConfigurationsPages to read subsequent pages. */
 export const makeDescribeRetentionConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       describeRetentionConfigurationsOperation(),
     ),
@@ -3534,7 +3772,7 @@ export const makeDescribeRetentionConfigurations = () =>
 
 /** Removes all resource types specified in the ResourceTypes list from the RecordingGroup of configuration recorder and excludes these resource types when recording. */
 export const makeDisassociateResourceTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       disassociateResourceTypesOperation(),
     ),
@@ -3542,7 +3780,7 @@ export const makeDisassociateResourceTypes = () =>
 
 /** Returns the evaluation results for the specified Config rule for a specific resource in a rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. This call returns one page. Use getAggregateComplianceDetailsByConfigRulePages to read subsequent pages. */
 export const makeGetAggregateComplianceDetailsByConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getAggregateComplianceDetailsByConfigRuleOperation(),
     ),
@@ -3550,7 +3788,7 @@ export const makeGetAggregateComplianceDetailsByConfigRule = () =>
 
 /** Returns the number of compliant and noncompliant rules for one or more accounts and regions in an aggregator. This call returns one page. Use getAggregateConfigRuleComplianceSummaryPages to read subsequent pages. */
 export const makeGetAggregateConfigRuleComplianceSummary = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getAggregateConfigRuleComplianceSummaryOperation(),
     ),
@@ -3558,7 +3796,7 @@ export const makeGetAggregateConfigRuleComplianceSummary = () =>
 
 /** Returns the count of compliant and noncompliant conformance packs across all Amazon Web Services accounts and Amazon Web Services Regions in an aggregator. You can filter based on Amazon Web Services account ID or Amazon Web Services Region. This call returns one page. Use getAggregateConformancePackComplianceSummaryPages to read subsequent pages. */
 export const makeGetAggregateConformancePackComplianceSummary = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getAggregateConformancePackComplianceSummaryOperation(),
     ),
@@ -3566,7 +3804,7 @@ export const makeGetAggregateConformancePackComplianceSummary = () =>
 
 /** Returns the resource counts across accounts and regions that are present in your Config aggregator. You can request the resource counts by providing filters and GroupByKey. This call returns one page. Use getAggregateDiscoveredResourceCountsPages to read subsequent pages. */
 export const makeGetAggregateDiscoveredResourceCounts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getAggregateDiscoveredResourceCountsOperation(),
     ),
@@ -3574,7 +3812,7 @@ export const makeGetAggregateDiscoveredResourceCounts = () =>
 
 /** Returns configuration item that is aggregated for your specific resource in a specific source account and region. */
 export const makeGetAggregateResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getAggregateResourceConfigOperation(),
     ),
@@ -3582,7 +3820,7 @@ export const makeGetAggregateResourceConfig = () =>
 
 /** Returns the evaluation results for the specified Config rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. This call returns one page. Use getComplianceDetailsByConfigRulePages to read subsequent pages. */
 export const makeGetComplianceDetailsByConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getComplianceDetailsByConfigRuleOperation(),
     ),
@@ -3590,7 +3828,7 @@ export const makeGetComplianceDetailsByConfigRule = () =>
 
 /** Returns the evaluation results for the specified Amazon Web Services resource. The results indicate which Config rules were used to evaluate the resource, when each rule was last invoked, and whether the resource complies with each rule. This call returns one page. Use getComplianceDetailsByResourcePages to read subsequent pages. */
 export const makeGetComplianceDetailsByResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getComplianceDetailsByResourceOperation(),
     ),
@@ -3598,7 +3836,7 @@ export const makeGetComplianceDetailsByResource = () =>
 
 /** Returns the number of Config rules that are compliant and noncompliant, up to a maximum of 25 for each. */
 export const makeGetComplianceSummaryByConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getComplianceSummaryByConfigRuleOperation(),
     ),
@@ -3606,7 +3844,7 @@ export const makeGetComplianceSummaryByConfigRule = () =>
 
 /** Returns the number of resources that are compliant and the number that are noncompliant. You can specify one or more resource types to get these numbers for each resource type. The maximum number returned is 100. */
 export const makeGetComplianceSummaryByResourceType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getComplianceSummaryByResourceTypeOperation(),
     ),
@@ -3614,7 +3852,7 @@ export const makeGetComplianceSummaryByResourceType = () =>
 
 /** Returns compliance details of a conformance pack for all Amazon Web Services resources that are monitered by conformance pack. This call returns one page. Use getConformancePackComplianceDetailsPages to read subsequent pages. */
 export const makeGetConformancePackComplianceDetails = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getConformancePackComplianceDetailsOperation(),
     ),
@@ -3622,7 +3860,7 @@ export const makeGetConformancePackComplianceDetails = () =>
 
 /** Returns compliance details for the conformance pack based on the cumulative compliance results of all the rules in that conformance pack. This call returns one page. Use getConformancePackComplianceSummaryPages to read subsequent pages. */
 export const makeGetConformancePackComplianceSummary = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getConformancePackComplianceSummaryOperation(),
     ),
@@ -3630,19 +3868,19 @@ export const makeGetConformancePackComplianceSummary = () =>
 
 /** Returns the details of the specified connector. */
 export const makeGetConnector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(getConnectorOperation()),
   );
 
 /** Returns the policy definition containing the logic for your Config Custom Policy rule. */
 export const makeGetCustomRulePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(getCustomRulePolicyOperation()),
   );
 
 /** Returns the resource types, the number of each resource type, and the total number of resources that Config is recording in this region for your Amazon Web Services account. This call returns one page. Use getDiscoveredResourceCountsPages to read subsequent pages. */
 export const makeGetDiscoveredResourceCounts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getDiscoveredResourceCountsOperation(),
     ),
@@ -3650,7 +3888,7 @@ export const makeGetDiscoveredResourceCounts = () =>
 
 /** Returns detailed status for each member account within an organization for a given organization Config rule. This call returns one page. Use getOrganizationConfigRuleDetailedStatusPages to read subsequent pages. */
 export const makeGetOrganizationConfigRuleDetailedStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getOrganizationConfigRuleDetailedStatusOperation(),
     ),
@@ -3658,7 +3896,7 @@ export const makeGetOrganizationConfigRuleDetailedStatus = () =>
 
 /** Returns detailed status for each member account within an organization for a given organization conformance pack. This call returns one page. Use getOrganizationConformancePackDetailedStatusPages to read subsequent pages. */
 export const makeGetOrganizationConformancePackDetailedStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getOrganizationConformancePackDetailedStatusOperation(),
     ),
@@ -3666,7 +3904,7 @@ export const makeGetOrganizationConformancePackDetailedStatus = () =>
 
 /** Returns the policy definition containing the logic for your organization Config Custom Policy rule. */
 export const makeGetOrganizationCustomRulePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getOrganizationCustomRulePolicyOperation(),
     ),
@@ -3674,7 +3912,7 @@ export const makeGetOrganizationCustomRulePolicy = () =>
 
 /** For accurate reporting on the compliance status, you must record the AWS::Config::ResourceCompliance resource type. This call returns one page. Use getResourceConfigHistoryPages to read subsequent pages. */
 export const makeGetResourceConfigHistory = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getResourceConfigHistoryOperation(),
     ),
@@ -3682,7 +3920,7 @@ export const makeGetResourceConfigHistory = () =>
 
 /** Returns a summary of resource evaluation for the specified resource evaluation ID from the proactive rules that were run. The results indicate which evaluation context was used to evaluate the rules, which resource details were evaluated, the evaluation mode that was run, and whether the resource details comply with the configuration of the proactive rules. */
 export const makeGetResourceEvaluationSummary = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       getResourceEvaluationSummaryOperation(),
     ),
@@ -3690,13 +3928,13 @@ export const makeGetResourceEvaluationSummary = () =>
 
 /** Returns the details of a specific stored query. */
 export const makeGetStoredQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(getStoredQueryOperation()),
   );
 
 /** Accepts a resource type and returns a list of resource identifiers that are aggregated for a specific resource type across accounts and regions. A resource identifier includes the resource type, ID, (if available) the custom resource name, source account, and source region. You can narrow the results to include only resources that have specific resource IDs, or a resource name, or source account ID, or source region. This call returns one page. Use listAggregateDiscoveredResourcesPages to read subsequent pages. */
 export const makeListAggregateDiscoveredResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       listAggregateDiscoveredResourcesOperation(),
     ),
@@ -3704,7 +3942,7 @@ export const makeListAggregateDiscoveredResources = () =>
 
 /** Returns a list of configuration recorders depending on the filters you specify. This call returns one page. Use listConfigurationRecordersPages to read subsequent pages. */
 export const makeListConfigurationRecorders = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       listConfigurationRecordersOperation(),
     ),
@@ -3712,7 +3950,7 @@ export const makeListConfigurationRecorders = () =>
 
 /** Returns a list of conformance pack compliance scores. A compliance score is the percentage of the number of compliant rule-resource combinations in a conformance pack compared to the number of total possible rule-resource combinations in the conformance pack. This metric provides you with a high-level view of the compliance state of your conformance packs. You can use it to identify, investigate, and understand the level of compliance in your conformance packs. This call returns one page. Use listConformancePackComplianceScoresPages to read subsequent pages. */
 export const makeListConformancePackComplianceScores = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       listConformancePackComplianceScoresOperation(),
     ),
@@ -3720,37 +3958,37 @@ export const makeListConformancePackComplianceScores = () =>
 
 /** Returns a list of connectors depending on the filters you specify. This call returns one page. Use listConnectorsPages to read subsequent pages. */
 export const makeListConnectors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(listConnectorsOperation()),
   );
 
 /** Returns a list of resource resource identifiers for the specified resource types for the resources of that type. A resource identifier includes the resource type, ID, and (if available) the custom resource name. This call returns one page. Use listDiscoveredResourcesPages to read subsequent pages. */
 export const makeListDiscoveredResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(listDiscoveredResourcesOperation()),
   );
 
 /** Returns a list of proactive resource evaluations. This call returns one page. Use listResourceEvaluationsPages to read subsequent pages. */
 export const makeListResourceEvaluations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(listResourceEvaluationsOperation()),
   );
 
 /** Lists the stored queries for a single Amazon Web Services account and a single Amazon Web Services Region. The default is 100. This call returns one page. Use listStoredQueriesPages to read subsequent pages. */
 export const makeListStoredQueries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(listStoredQueriesOperation()),
   );
 
 /** List the tags for Config resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(listTagsForResourceOperation()),
   );
 
 /** Authorizes the aggregator account and region to collect data from the source account and region. */
 export const makePutAggregationAuthorization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putAggregationAuthorizationOperation(),
     ),
@@ -3758,13 +3996,13 @@ export const makePutAggregationAuthorization = () =>
 
 /** Adds or updates an Config rule to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many Config rules you can have per account, see Service Limits in the Config Developer Guide. Success means AWS accepted the request. */
 export const makePutConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putConfigRuleOperation()),
   );
 
 /** Creates and updates the configuration aggregator with the selected source accounts and regions. The source account can be individual account(s) or an organization. */
 export const makePutConfigurationAggregator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putConfigurationAggregatorOperation(),
     ),
@@ -3772,7 +4010,7 @@ export const makePutConfigurationAggregator = () =>
 
 /** Creates or updates the customer managed configuration recorder. Success means AWS accepted the request. */
 export const makePutConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putConfigurationRecorderOperation(),
     ),
@@ -3780,37 +4018,37 @@ export const makePutConfigurationRecorder = () =>
 
 /** Creates or updates a conformance pack. A conformance pack is a collection of Config rules that can be easily deployed in an account and a region and across an organization. For information on how many conformance packs you can have per account, see Service Limits in the Config Developer Guide. */
 export const makePutConformancePack = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putConformancePackOperation()),
   );
 
 /** Creates a connector that specifies the connection between a third-party cloud service provider and Config. */
 export const makePutConnector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putConnectorOperation()),
   );
 
 /** Creates or updates a delivery channel to deliver configuration information and other compliance information. Success means AWS accepted the request. */
 export const makePutDeliveryChannel = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putDeliveryChannelOperation()),
   );
 
 /** Used by an Lambda function to deliver evaluation results to Config. This operation is required in every Lambda function that is invoked by an Config rule. */
 export const makePutEvaluations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putEvaluationsOperation()),
   );
 
 /** Add or updates the evaluations for process checks. This API checks if the rule is a process check when the name of the Config rule is provided. Success means AWS accepted the request. */
 export const makePutExternalEvaluation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putExternalEvaluationOperation()),
   );
 
 /** Adds or updates an Config rule for your entire organization to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many organization Config rules you can have per account, see Service Limits in the Config Developer Guide. */
 export const makePutOrganizationConfigRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putOrganizationConfigRuleOperation(),
     ),
@@ -3818,7 +4056,7 @@ export const makePutOrganizationConfigRule = () =>
 
 /** Deploys conformance packs across member accounts in an Amazon Web Services Organization. For information on how many organization conformance packs and how many Config rules you can have per account, see Service Limits in the Config Developer Guide. */
 export const makePutOrganizationConformancePack = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putOrganizationConformancePackOperation(),
     ),
@@ -3826,7 +4064,7 @@ export const makePutOrganizationConformancePack = () =>
 
 /** Adds or updates the remediation configuration with a specific Config rule with the selected target or action. The API creates the RemediationConfiguration object for the Config rule. The Config rule must already exist for you to add a remediation configuration. The target (SSM document) must exist and have permissions to use the target. */
 export const makePutRemediationConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putRemediationConfigurationsOperation(),
     ),
@@ -3834,7 +4072,7 @@ export const makePutRemediationConfigurations = () =>
 
 /** A remediation exception is when a specified resource is no longer considered for auto-remediation. This API adds a new exception or updates an existing exception for a specified resource with a specified Config rule. */
 export const makePutRemediationExceptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putRemediationExceptionsOperation(),
     ),
@@ -3842,13 +4080,13 @@ export const makePutRemediationExceptions = () =>
 
 /** Records the configuration state for the resource provided in the request. The configuration state of a resource is represented in Config as Configuration Items. Once this API records the configuration item, you can retrieve the list of configuration items for the custom resource type using existing Config APIs. Success means AWS accepted the request. */
 export const makePutResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putResourceConfigOperation()),
   );
 
 /** Creates and updates the retention configuration with details about retention period (number of days) that Config stores your historical information. The API creates the RetentionConfiguration object and names the object as default. When you have a RetentionConfiguration object named default, calling the API modifies the default object. */
 export const makePutRetentionConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putRetentionConfigurationOperation(),
     ),
@@ -3856,7 +4094,7 @@ export const makePutRetentionConfiguration = () =>
 
 /** Creates a service-linked configuration recorder that is linked to a specific Amazon Web Services service based on the ServicePrincipal you specify. */
 export const makePutServiceLinkedConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putServiceLinkedConfigurationRecorderOperation(),
     ),
@@ -3864,13 +4102,13 @@ export const makePutServiceLinkedConfigurationRecorder = () =>
 
 /** Saves a new query or updates an existing saved query. The QueryName must be unique for a single Amazon Web Services account and a single Amazon Web Services Region. You can create upto 300 queries in a single Amazon Web Services account and a single Amazon Web Services Region. */
 export const makePutStoredQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(putStoredQueryOperation()),
   );
 
 /** Creates or updates a service-linked configuration recorder that is linked to a third-party cloud service provider based on the ConnectorArn you specify. */
 export const makePutThirdPartyServiceLinkedConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       putThirdPartyServiceLinkedConfigurationRecorderOperation(),
     ),
@@ -3878,7 +4116,7 @@ export const makePutThirdPartyServiceLinkedConfigurationRecorder = () =>
 
 /** Accepts a structured query language (SQL) SELECT command and an aggregator to query configuration state of Amazon Web Services resources across multiple accounts and regions, performs the corresponding search, and returns resource configurations matching the properties. This call returns one page. Use selectAggregateResourceConfigPages to read subsequent pages. */
 export const makeSelectAggregateResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       selectAggregateResourceConfigOperation(),
     ),
@@ -3886,13 +4124,13 @@ export const makeSelectAggregateResourceConfig = () =>
 
 /** Accepts a structured query language (SQL) SELECT command, performs the corresponding search, and returns resource configurations matching the properties. This call returns one page. Use selectResourceConfigPages to read subsequent pages. */
 export const makeSelectResourceConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(selectResourceConfigOperation()),
   );
 
 /** Runs an on-demand evaluation for the specified Config rules against the last known configuration state of the resources. Use StartConfigRulesEvaluation when you want to test that a rule you updated is working as expected. StartConfigRulesEvaluation does not re-record the latest configuration state for your resources. It re-runs an evaluation against the last known state of your resources. Success means AWS accepted the request. */
 export const makeStartConfigRulesEvaluation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       startConfigRulesEvaluationOperation(),
     ),
@@ -3900,7 +4138,7 @@ export const makeStartConfigRulesEvaluation = () =>
 
 /** Starts the customer managed configuration recorder. The customer managed configuration recorder will begin recording configuration changes for the resource types you specify. Success means AWS accepted the request. */
 export const makeStartConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       startConfigurationRecorderOperation(),
     ),
@@ -3908,7 +4146,7 @@ export const makeStartConfigurationRecorder = () =>
 
 /** Runs an on-demand remediation for the specified Config rules against the last known remediation configuration. It runs an execution against the current state of your resources. Remediation execution is asynchronous. */
 export const makeStartRemediationExecution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       startRemediationExecutionOperation(),
     ),
@@ -3916,13 +4154,13 @@ export const makeStartRemediationExecution = () =>
 
 /** Runs an on-demand evaluation for the specified resource to determine whether the resource details will comply with configured Config rules. You can also use it for evaluation purposes. Config recommends using an evaluation context. It runs an execution against the resource details with all of the Config rules in your account that match with the specified proactive mode and resource type. */
 export const makeStartResourceEvaluation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(startResourceEvaluationOperation()),
   );
 
 /** Stops the customer managed configuration recorder. The customer managed configuration recorder will stop recording configuration changes for the resource types you have specified. Success means AWS accepted the request. */
 export const makeStopConfigurationRecorder = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(
       stopConfigurationRecorderOperation(),
     ),
@@ -3930,633 +4168,618 @@ export const makeStopConfigurationRecorder = () =>
 
 /** Associates the specified tags to a resource with the specified ResourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. If existing tags are specified, however, then their values will be updated. When a resource is deleted, the tags associated with that resource are deleted as well. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(configServiceService)(untagResourceOperation()),
   );
 
 /** The makeConfigServiceClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeConfigServiceClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(configServiceService);
-    const bindOperationPages = aws.bindOperationPages(configServiceService);
-    const describeAggregateComplianceByConfigRulesOperationDefinition =
-      describeAggregateComplianceByConfigRulesOperation();
-    const describeAggregateComplianceByConformancePacksOperationDefinition =
-      describeAggregateComplianceByConformancePacksOperation();
-    const describeAggregationAuthorizationsOperationDefinition =
-      describeAggregationAuthorizationsOperation();
-    const describeComplianceByConfigRuleOperationDefinition =
-      describeComplianceByConfigRuleOperation();
-    const describeComplianceByResourceOperationDefinition =
-      describeComplianceByResourceOperation();
-    const describeConfigRuleEvaluationStatusOperationDefinition =
-      describeConfigRuleEvaluationStatusOperation();
-    const describeConfigRulesOperationDefinition =
-      describeConfigRulesOperation();
-    const describeConfigurationAggregatorSourcesStatusOperationDefinition =
-      describeConfigurationAggregatorSourcesStatusOperation();
-    const describeConfigurationAggregatorsOperationDefinition =
-      describeConfigurationAggregatorsOperation();
-    const describeConformancePackComplianceOperationDefinition =
-      describeConformancePackComplianceOperation();
-    const describeConformancePackStatusOperationDefinition =
-      describeConformancePackStatusOperation();
-    const describeConformancePacksOperationDefinition =
-      describeConformancePacksOperation();
-    const describeOrganizationConfigRuleStatusesOperationDefinition =
-      describeOrganizationConfigRuleStatusesOperation();
-    const describeOrganizationConfigRulesOperationDefinition =
-      describeOrganizationConfigRulesOperation();
-    const describeOrganizationConformancePackStatusesOperationDefinition =
-      describeOrganizationConformancePackStatusesOperation();
-    const describeOrganizationConformancePacksOperationDefinition =
-      describeOrganizationConformancePacksOperation();
-    const describePendingAggregationRequestsOperationDefinition =
-      describePendingAggregationRequestsOperation();
-    const describeRemediationExceptionsOperationDefinition =
-      describeRemediationExceptionsOperation();
-    const describeRemediationExecutionStatusOperationDefinition =
-      describeRemediationExecutionStatusOperation();
-    const describeRetentionConfigurationsOperationDefinition =
-      describeRetentionConfigurationsOperation();
-    const getAggregateComplianceDetailsByConfigRuleOperationDefinition =
-      getAggregateComplianceDetailsByConfigRuleOperation();
-    const getAggregateConfigRuleComplianceSummaryOperationDefinition =
-      getAggregateConfigRuleComplianceSummaryOperation();
-    const getAggregateConformancePackComplianceSummaryOperationDefinition =
-      getAggregateConformancePackComplianceSummaryOperation();
-    const getAggregateDiscoveredResourceCountsOperationDefinition =
-      getAggregateDiscoveredResourceCountsOperation();
-    const getComplianceDetailsByConfigRuleOperationDefinition =
-      getComplianceDetailsByConfigRuleOperation();
-    const getComplianceDetailsByResourceOperationDefinition =
-      getComplianceDetailsByResourceOperation();
-    const getConformancePackComplianceDetailsOperationDefinition =
-      getConformancePackComplianceDetailsOperation();
-    const getConformancePackComplianceSummaryOperationDefinition =
-      getConformancePackComplianceSummaryOperation();
-    const getDiscoveredResourceCountsOperationDefinition =
-      getDiscoveredResourceCountsOperation();
-    const getOrganizationConfigRuleDetailedStatusOperationDefinition =
-      getOrganizationConfigRuleDetailedStatusOperation();
-    const getOrganizationConformancePackDetailedStatusOperationDefinition =
-      getOrganizationConformancePackDetailedStatusOperation();
-    const getResourceConfigHistoryOperationDefinition =
-      getResourceConfigHistoryOperation();
-    const listAggregateDiscoveredResourcesOperationDefinition =
-      listAggregateDiscoveredResourcesOperation();
-    const listConfigurationRecordersOperationDefinition =
-      listConfigurationRecordersOperation();
-    const listConformancePackComplianceScoresOperationDefinition =
-      listConformancePackComplianceScoresOperation();
-    const listConnectorsOperationDefinition = listConnectorsOperation();
-    const listDiscoveredResourcesOperationDefinition =
-      listDiscoveredResourcesOperation();
-    const listResourceEvaluationsOperationDefinition =
-      listResourceEvaluationsOperation();
-    const listStoredQueriesOperationDefinition = listStoredQueriesOperation();
-    const listTagsForResourceOperationDefinition =
-      listTagsForResourceOperation();
-    const selectAggregateResourceConfigOperationDefinition =
-      selectAggregateResourceConfigOperation();
-    const selectResourceConfigOperationDefinition =
-      selectResourceConfigOperation();
-    return {
-      /** Adds all resource types specified in the ResourceTypes list to the RecordingGroup of specified configuration recorder and includes those resource types when recording. */
-      associateResourceTypes: bindOperation(associateResourceTypesOperation()),
-      /** Returns the current configuration items for resources that are present in your Config aggregator. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceIdentifiers list. */
-      batchGetAggregateResourceConfig: bindOperation(
-        batchGetAggregateResourceConfigOperation(),
-      ),
-      /** Returns the BaseConfigurationItem for one or more requested resources. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceKeys list. */
-      batchGetResourceConfig: bindOperation(batchGetResourceConfigOperation()),
-      /** Deletes the authorization granted to the specified configuration aggregator account in a specified region. Success means AWS accepted the request. */
-      deleteAggregationAuthorization: bindOperation(
-        deleteAggregationAuthorizationOperation(),
-      ),
-      /** Deletes the specified Config rule and all of its evaluation results. Success means AWS accepted the request. */
-      deleteConfigRule: bindOperation(deleteConfigRuleOperation()),
-      /** Deletes the specified configuration aggregator and the aggregated data associated with the aggregator. Success means AWS accepted the request. */
-      deleteConfigurationAggregator: bindOperation(
-        deleteConfigurationAggregatorOperation(),
-      ),
-      /** Deletes the customer managed configuration recorder. Success means AWS accepted the request. */
-      deleteConfigurationRecorder: bindOperation(
-        deleteConfigurationRecorderOperation(),
-      ),
-      /** Deletes the specified conformance pack and all the Config rules, remediation actions, and all evaluation results within that conformance pack. Success means AWS accepted the request. */
-      deleteConformancePack: bindOperation(deleteConformancePackOperation()),
-      /** Deletes the specified connector. Success means AWS accepted the request. */
-      deleteConnector: bindOperation(deleteConnectorOperation()),
-      /** Deletes the delivery channel. Success means AWS accepted the request. */
-      deleteDeliveryChannel: bindOperation(deleteDeliveryChannelOperation()),
-      /** Deletes the evaluation results for the specified Config rule. You can specify one Config rule per request. After you delete the evaluation results, you can call the StartConfigRulesEvaluation API to start evaluating your Amazon Web Services resources against the rule. Success means AWS accepted the request. */
-      deleteEvaluationResults: bindOperation(
-        deleteEvaluationResultsOperation(),
-      ),
-      /** Deletes the specified organization Config rule and all of its evaluation results from all member accounts in that organization. Success means AWS accepted the request. */
-      deleteOrganizationConfigRule: bindOperation(
-        deleteOrganizationConfigRuleOperation(),
-      ),
-      /** Deletes the specified organization conformance pack and all of the Config rules and remediation actions from all member accounts in that organization. Success means AWS accepted the request. */
-      deleteOrganizationConformancePack: bindOperation(
-        deleteOrganizationConformancePackOperation(),
-      ),
-      /** Deletes pending authorization requests for a specified aggregator account in a specified region. Success means AWS accepted the request. */
-      deletePendingAggregationRequest: bindOperation(
-        deletePendingAggregationRequestOperation(),
-      ),
-      /** Deletes the remediation configuration. Success means AWS accepted the request. */
-      deleteRemediationConfiguration: bindOperation(
-        deleteRemediationConfigurationOperation(),
-      ),
-      /** Deletes one or more remediation exceptions mentioned in the resource keys. */
-      deleteRemediationExceptions: bindOperation(
-        deleteRemediationExceptionsOperation(),
-      ),
-      /** Records the configuration state for a custom resource that has been deleted. This API records a new ConfigurationItem with a ResourceDeleted status. You can retrieve the ConfigurationItems recorded for this resource in your Config History. Success means AWS accepted the request. */
-      deleteResourceConfig: bindOperation(deleteResourceConfigOperation()),
-      /** Deletes the retention configuration. Success means AWS accepted the request. */
-      deleteRetentionConfiguration: bindOperation(
-        deleteRetentionConfigurationOperation(),
-      ),
-      /** Deletes an existing service-linked configuration recorder. */
-      deleteServiceLinkedConfigurationRecorder: bindOperation(
-        deleteServiceLinkedConfigurationRecorderOperation(),
-      ),
-      /** Deletes the stored query for a single Amazon Web Services account and a single Amazon Web Services Region. Success means AWS accepted the request. */
-      deleteStoredQuery: bindOperation(deleteStoredQueryOperation()),
-      /** Schedules delivery of a configuration snapshot to the Amazon S3 bucket in the specified delivery channel. After the delivery has started, Config sends the following notifications using an Amazon SNS topic that you have specified. */
-      deliverConfigSnapshot: bindOperation(deliverConfigSnapshotOperation()),
-      /** Returns a list of compliant and noncompliant rules with the number of resources for compliant and noncompliant rules. Does not display rules that do not have compliance results. This call returns one page. Use describeAggregateComplianceByConfigRulesPages to read subsequent pages. */
-      describeAggregateComplianceByConfigRules: bindOperation(
-        describeAggregateComplianceByConfigRulesOperationDefinition,
-      ),
-      /** Returns a list of the existing and deleted conformance packs and their associated compliance status with the count of compliant and noncompliant Config rules within each conformance pack. Also returns the total rule count which includes compliant rules, noncompliant rules, and rules that cannot be evaluated due to insufficient data. This call returns one page. Use describeAggregateComplianceByConformancePacksPages to read subsequent pages. */
-      describeAggregateComplianceByConformancePacks: bindOperation(
-        describeAggregateComplianceByConformancePacksOperationDefinition,
-      ),
-      /** Returns a list of authorizations granted to various aggregator accounts and regions. This call returns one page. Use describeAggregationAuthorizationsPages to read subsequent pages. */
-      describeAggregationAuthorizations: bindOperation(
-        describeAggregationAuthorizationsOperationDefinition,
-      ),
-      /** Indicates whether the specified Config rules are compliant. If a rule is noncompliant, this operation returns the number of Amazon Web Services resources that do not comply with the rule. This call returns one page. Use describeComplianceByConfigRulePages to read subsequent pages. */
-      describeComplianceByConfigRule: bindOperation(
-        describeComplianceByConfigRuleOperationDefinition,
-      ),
-      /** Indicates whether the specified Amazon Web Services resources are compliant. If a resource is noncompliant, this operation returns the number of Config rules that the resource does not comply with. This call returns one page. Use describeComplianceByResourcePages to read subsequent pages. */
-      describeComplianceByResource: bindOperation(
-        describeComplianceByResourceOperationDefinition,
-      ),
-      /** Returns status information for each of your Config managed rules. The status includes information such as the last time Config invoked the rule, the last time Config failed to invoke the rule, and the related error for the last failure. This call returns one page. Use describeConfigRuleEvaluationStatusPages to read subsequent pages. */
-      describeConfigRuleEvaluationStatus: bindOperation(
-        describeConfigRuleEvaluationStatusOperationDefinition,
-      ),
-      /** Returns details about your Config rules. This call returns one page. Use describeConfigRulesPages to read subsequent pages. */
-      describeConfigRules: bindOperation(
-        describeConfigRulesOperationDefinition,
-      ),
-      /** Returns status information for sources within an aggregator. The status includes information about the last time Config verified authorization between the source account and an aggregator account. In case of a failure, the status contains the related error code or message. This call returns one page. Use describeConfigurationAggregatorSourcesStatusPages to read subsequent pages. */
-      describeConfigurationAggregatorSourcesStatus: bindOperation(
-        describeConfigurationAggregatorSourcesStatusOperationDefinition,
-      ),
-      /** Returns the details of one or more configuration aggregators. If the configuration aggregator is not specified, this operation returns the details for all the configuration aggregators associated with the account. This call returns one page. Use describeConfigurationAggregatorsPages to read subsequent pages. */
-      describeConfigurationAggregators: bindOperation(
-        describeConfigurationAggregatorsOperationDefinition,
-      ),
-      /** Returns the current status of the configuration recorder you specify as well as the status of the last recording event for the configuration recorders. */
-      describeConfigurationRecorderStatus: bindOperation(
-        describeConfigurationRecorderStatusOperation(),
-      ),
-      /** Returns details for the configuration recorder you specify. */
-      describeConfigurationRecorders: bindOperation(
-        describeConfigurationRecordersOperation(),
-      ),
-      /** Returns compliance details for each rule in that conformance pack. This call returns one page. Use describeConformancePackCompliancePages to read subsequent pages. */
-      describeConformancePackCompliance: bindOperation(
-        describeConformancePackComplianceOperationDefinition,
-      ),
-      /** Provides one or more conformance packs deployment status. This call returns one page. Use describeConformancePackStatusPages to read subsequent pages. */
-      describeConformancePackStatus: bindOperation(
-        describeConformancePackStatusOperationDefinition,
-      ),
-      /** Returns a list of one or more conformance packs. This call returns one page. Use describeConformancePacksPages to read subsequent pages. */
-      describeConformancePacks: bindOperation(
-        describeConformancePacksOperationDefinition,
-      ),
-      /** Returns the current status of the specified delivery channel. If a delivery channel is not specified, this operation returns the current status of all delivery channels associated with the account. */
-      describeDeliveryChannelStatus: bindOperation(
-        describeDeliveryChannelStatusOperation(),
-      ),
-      /** Returns details about the specified delivery channel. If a delivery channel is not specified, this operation returns the details of all delivery channels associated with the account. */
-      describeDeliveryChannels: bindOperation(
-        describeDeliveryChannelsOperation(),
-      ),
-      /** Provides organization Config rule deployment status for an organization. This call returns one page. Use describeOrganizationConfigRuleStatusesPages to read subsequent pages. */
-      describeOrganizationConfigRuleStatuses: bindOperation(
-        describeOrganizationConfigRuleStatusesOperationDefinition,
-      ),
-      /** Returns a list of organization Config rules. This call returns one page. Use describeOrganizationConfigRulesPages to read subsequent pages. */
-      describeOrganizationConfigRules: bindOperation(
-        describeOrganizationConfigRulesOperationDefinition,
-      ),
-      /** Provides organization conformance pack deployment status for an organization. This call returns one page. Use describeOrganizationConformancePackStatusesPages to read subsequent pages. */
-      describeOrganizationConformancePackStatuses: bindOperation(
-        describeOrganizationConformancePackStatusesOperationDefinition,
-      ),
-      /** Returns a list of organization conformance packs. This call returns one page. Use describeOrganizationConformancePacksPages to read subsequent pages. */
-      describeOrganizationConformancePacks: bindOperation(
-        describeOrganizationConformancePacksOperationDefinition,
-      ),
-      /** Returns a list of all pending aggregation requests. This call returns one page. Use describePendingAggregationRequestsPages to read subsequent pages. */
-      describePendingAggregationRequests: bindOperation(
-        describePendingAggregationRequestsOperationDefinition,
-      ),
-      /** Returns the details of one or more remediation configurations. */
-      describeRemediationConfigurations: bindOperation(
-        describeRemediationConfigurationsOperation(),
-      ),
-      /** Returns the details of one or more remediation exceptions. A detailed view of a remediation exception for a set of resources that includes an explanation of an exception and the time when the exception will be deleted. When you specify the limit and the next token, you receive a paginated response. This call returns one page. Use describeRemediationExceptionsPages to read subsequent pages. */
-      describeRemediationExceptions: bindOperation(
-        describeRemediationExceptionsOperationDefinition,
-      ),
-      /** Provides a detailed view of a Remediation Execution for a set of resources including state, timestamps for when steps for the remediation execution occur, and any error messages for steps that have failed. When you specify the limit and the next token, you receive a paginated response. This call returns one page. Use describeRemediationExecutionStatusPages to read subsequent pages. */
-      describeRemediationExecutionStatus: bindOperation(
-        describeRemediationExecutionStatusOperationDefinition,
-      ),
-      /** Returns the details of one or more retention configurations. If the retention configuration name is not specified, this operation returns the details for all the retention configurations for that account. This call returns one page. Use describeRetentionConfigurationsPages to read subsequent pages. */
-      describeRetentionConfigurations: bindOperation(
-        describeRetentionConfigurationsOperationDefinition,
-      ),
-      /** Removes all resource types specified in the ResourceTypes list from the RecordingGroup of configuration recorder and excludes these resource types when recording. */
-      disassociateResourceTypes: bindOperation(
-        disassociateResourceTypesOperation(),
-      ),
-      /** Returns the evaluation results for the specified Config rule for a specific resource in a rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. This call returns one page. Use getAggregateComplianceDetailsByConfigRulePages to read subsequent pages. */
-      getAggregateComplianceDetailsByConfigRule: bindOperation(
-        getAggregateComplianceDetailsByConfigRuleOperationDefinition,
-      ),
-      /** Returns the number of compliant and noncompliant rules for one or more accounts and regions in an aggregator. This call returns one page. Use getAggregateConfigRuleComplianceSummaryPages to read subsequent pages. */
-      getAggregateConfigRuleComplianceSummary: bindOperation(
-        getAggregateConfigRuleComplianceSummaryOperationDefinition,
-      ),
-      /** Returns the count of compliant and noncompliant conformance packs across all Amazon Web Services accounts and Amazon Web Services Regions in an aggregator. You can filter based on Amazon Web Services account ID or Amazon Web Services Region. This call returns one page. Use getAggregateConformancePackComplianceSummaryPages to read subsequent pages. */
-      getAggregateConformancePackComplianceSummary: bindOperation(
-        getAggregateConformancePackComplianceSummaryOperationDefinition,
-      ),
-      /** Returns the resource counts across accounts and regions that are present in your Config aggregator. You can request the resource counts by providing filters and GroupByKey. This call returns one page. Use getAggregateDiscoveredResourceCountsPages to read subsequent pages. */
-      getAggregateDiscoveredResourceCounts: bindOperation(
-        getAggregateDiscoveredResourceCountsOperationDefinition,
-      ),
-      /** Returns configuration item that is aggregated for your specific resource in a specific source account and region. */
-      getAggregateResourceConfig: bindOperation(
-        getAggregateResourceConfigOperation(),
-      ),
-      /** Returns the evaluation results for the specified Config rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. This call returns one page. Use getComplianceDetailsByConfigRulePages to read subsequent pages. */
-      getComplianceDetailsByConfigRule: bindOperation(
-        getComplianceDetailsByConfigRuleOperationDefinition,
-      ),
-      /** Returns the evaluation results for the specified Amazon Web Services resource. The results indicate which Config rules were used to evaluate the resource, when each rule was last invoked, and whether the resource complies with each rule. This call returns one page. Use getComplianceDetailsByResourcePages to read subsequent pages. */
-      getComplianceDetailsByResource: bindOperation(
-        getComplianceDetailsByResourceOperationDefinition,
-      ),
-      /** Returns the number of Config rules that are compliant and noncompliant, up to a maximum of 25 for each. */
-      getComplianceSummaryByConfigRule: bindOperation(
-        getComplianceSummaryByConfigRuleOperation(),
-      ),
-      /** Returns the number of resources that are compliant and the number that are noncompliant. You can specify one or more resource types to get these numbers for each resource type. The maximum number returned is 100. */
-      getComplianceSummaryByResourceType: bindOperation(
-        getComplianceSummaryByResourceTypeOperation(),
-      ),
-      /** Returns compliance details of a conformance pack for all Amazon Web Services resources that are monitered by conformance pack. This call returns one page. Use getConformancePackComplianceDetailsPages to read subsequent pages. */
-      getConformancePackComplianceDetails: bindOperation(
-        getConformancePackComplianceDetailsOperationDefinition,
-      ),
-      /** Returns compliance details for the conformance pack based on the cumulative compliance results of all the rules in that conformance pack. This call returns one page. Use getConformancePackComplianceSummaryPages to read subsequent pages. */
-      getConformancePackComplianceSummary: bindOperation(
-        getConformancePackComplianceSummaryOperationDefinition,
-      ),
-      /** Returns the details of the specified connector. */
-      getConnector: bindOperation(getConnectorOperation()),
-      /** Returns the policy definition containing the logic for your Config Custom Policy rule. */
-      getCustomRulePolicy: bindOperation(getCustomRulePolicyOperation()),
-      /** Returns the resource types, the number of each resource type, and the total number of resources that Config is recording in this region for your Amazon Web Services account. This call returns one page. Use getDiscoveredResourceCountsPages to read subsequent pages. */
-      getDiscoveredResourceCounts: bindOperation(
-        getDiscoveredResourceCountsOperationDefinition,
-      ),
-      /** Returns detailed status for each member account within an organization for a given organization Config rule. This call returns one page. Use getOrganizationConfigRuleDetailedStatusPages to read subsequent pages. */
-      getOrganizationConfigRuleDetailedStatus: bindOperation(
-        getOrganizationConfigRuleDetailedStatusOperationDefinition,
-      ),
-      /** Returns detailed status for each member account within an organization for a given organization conformance pack. This call returns one page. Use getOrganizationConformancePackDetailedStatusPages to read subsequent pages. */
-      getOrganizationConformancePackDetailedStatus: bindOperation(
-        getOrganizationConformancePackDetailedStatusOperationDefinition,
-      ),
-      /** Returns the policy definition containing the logic for your organization Config Custom Policy rule. */
-      getOrganizationCustomRulePolicy: bindOperation(
-        getOrganizationCustomRulePolicyOperation(),
-      ),
-      /** For accurate reporting on the compliance status, you must record the AWS::Config::ResourceCompliance resource type. This call returns one page. Use getResourceConfigHistoryPages to read subsequent pages. */
-      getResourceConfigHistory: bindOperation(
-        getResourceConfigHistoryOperationDefinition,
-      ),
-      /** Returns a summary of resource evaluation for the specified resource evaluation ID from the proactive rules that were run. The results indicate which evaluation context was used to evaluate the rules, which resource details were evaluated, the evaluation mode that was run, and whether the resource details comply with the configuration of the proactive rules. */
-      getResourceEvaluationSummary: bindOperation(
-        getResourceEvaluationSummaryOperation(),
-      ),
-      /** Returns the details of a specific stored query. */
-      getStoredQuery: bindOperation(getStoredQueryOperation()),
-      /** Accepts a resource type and returns a list of resource identifiers that are aggregated for a specific resource type across accounts and regions. A resource identifier includes the resource type, ID, (if available) the custom resource name, source account, and source region. You can narrow the results to include only resources that have specific resource IDs, or a resource name, or source account ID, or source region. This call returns one page. Use listAggregateDiscoveredResourcesPages to read subsequent pages. */
-      listAggregateDiscoveredResources: bindOperation(
-        listAggregateDiscoveredResourcesOperationDefinition,
-      ),
-      /** Returns a list of configuration recorders depending on the filters you specify. This call returns one page. Use listConfigurationRecordersPages to read subsequent pages. */
-      listConfigurationRecorders: bindOperation(
-        listConfigurationRecordersOperationDefinition,
-      ),
-      /** Returns a list of conformance pack compliance scores. A compliance score is the percentage of the number of compliant rule-resource combinations in a conformance pack compared to the number of total possible rule-resource combinations in the conformance pack. This metric provides you with a high-level view of the compliance state of your conformance packs. You can use it to identify, investigate, and understand the level of compliance in your conformance packs. This call returns one page. Use listConformancePackComplianceScoresPages to read subsequent pages. */
-      listConformancePackComplianceScores: bindOperation(
-        listConformancePackComplianceScoresOperationDefinition,
-      ),
-      /** Returns a list of connectors depending on the filters you specify. This call returns one page. Use listConnectorsPages to read subsequent pages. */
-      listConnectors: bindOperation(listConnectorsOperationDefinition),
-      /** Returns a list of resource resource identifiers for the specified resource types for the resources of that type. A resource identifier includes the resource type, ID, and (if available) the custom resource name. This call returns one page. Use listDiscoveredResourcesPages to read subsequent pages. */
-      listDiscoveredResources: bindOperation(
-        listDiscoveredResourcesOperationDefinition,
-      ),
-      /** Returns a list of proactive resource evaluations. This call returns one page. Use listResourceEvaluationsPages to read subsequent pages. */
-      listResourceEvaluations: bindOperation(
-        listResourceEvaluationsOperationDefinition,
-      ),
-      /** Lists the stored queries for a single Amazon Web Services account and a single Amazon Web Services Region. The default is 100. This call returns one page. Use listStoredQueriesPages to read subsequent pages. */
-      listStoredQueries: bindOperation(listStoredQueriesOperationDefinition),
-      /** List the tags for Config resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
-      listTagsForResource: bindOperation(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Authorizes the aggregator account and region to collect data from the source account and region. */
-      putAggregationAuthorization: bindOperation(
-        putAggregationAuthorizationOperation(),
-      ),
-      /** Adds or updates an Config rule to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many Config rules you can have per account, see Service Limits in the Config Developer Guide. Success means AWS accepted the request. */
-      putConfigRule: bindOperation(putConfigRuleOperation()),
-      /** Creates and updates the configuration aggregator with the selected source accounts and regions. The source account can be individual account(s) or an organization. */
-      putConfigurationAggregator: bindOperation(
-        putConfigurationAggregatorOperation(),
-      ),
-      /** Creates or updates the customer managed configuration recorder. Success means AWS accepted the request. */
-      putConfigurationRecorder: bindOperation(
-        putConfigurationRecorderOperation(),
-      ),
-      /** Creates or updates a conformance pack. A conformance pack is a collection of Config rules that can be easily deployed in an account and a region and across an organization. For information on how many conformance packs you can have per account, see Service Limits in the Config Developer Guide. */
-      putConformancePack: bindOperation(putConformancePackOperation()),
-      /** Creates a connector that specifies the connection between a third-party cloud service provider and Config. */
-      putConnector: bindOperation(putConnectorOperation()),
-      /** Creates or updates a delivery channel to deliver configuration information and other compliance information. Success means AWS accepted the request. */
-      putDeliveryChannel: bindOperation(putDeliveryChannelOperation()),
-      /** Used by an Lambda function to deliver evaluation results to Config. This operation is required in every Lambda function that is invoked by an Config rule. */
-      putEvaluations: bindOperation(putEvaluationsOperation()),
-      /** Add or updates the evaluations for process checks. This API checks if the rule is a process check when the name of the Config rule is provided. Success means AWS accepted the request. */
-      putExternalEvaluation: bindOperation(putExternalEvaluationOperation()),
-      /** Adds or updates an Config rule for your entire organization to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many organization Config rules you can have per account, see Service Limits in the Config Developer Guide. */
-      putOrganizationConfigRule: bindOperation(
-        putOrganizationConfigRuleOperation(),
-      ),
-      /** Deploys conformance packs across member accounts in an Amazon Web Services Organization. For information on how many organization conformance packs and how many Config rules you can have per account, see Service Limits in the Config Developer Guide. */
-      putOrganizationConformancePack: bindOperation(
-        putOrganizationConformancePackOperation(),
-      ),
-      /** Adds or updates the remediation configuration with a specific Config rule with the selected target or action. The API creates the RemediationConfiguration object for the Config rule. The Config rule must already exist for you to add a remediation configuration. The target (SSM document) must exist and have permissions to use the target. */
-      putRemediationConfigurations: bindOperation(
-        putRemediationConfigurationsOperation(),
-      ),
-      /** A remediation exception is when a specified resource is no longer considered for auto-remediation. This API adds a new exception or updates an existing exception for a specified resource with a specified Config rule. */
-      putRemediationExceptions: bindOperation(
-        putRemediationExceptionsOperation(),
-      ),
-      /** Records the configuration state for the resource provided in the request. The configuration state of a resource is represented in Config as Configuration Items. Once this API records the configuration item, you can retrieve the list of configuration items for the custom resource type using existing Config APIs. Success means AWS accepted the request. */
-      putResourceConfig: bindOperation(putResourceConfigOperation()),
-      /** Creates and updates the retention configuration with details about retention period (number of days) that Config stores your historical information. The API creates the RetentionConfiguration object and names the object as default. When you have a RetentionConfiguration object named default, calling the API modifies the default object. */
-      putRetentionConfiguration: bindOperation(
-        putRetentionConfigurationOperation(),
-      ),
-      /** Creates a service-linked configuration recorder that is linked to a specific Amazon Web Services service based on the ServicePrincipal you specify. */
-      putServiceLinkedConfigurationRecorder: bindOperation(
-        putServiceLinkedConfigurationRecorderOperation(),
-      ),
-      /** Saves a new query or updates an existing saved query. The QueryName must be unique for a single Amazon Web Services account and a single Amazon Web Services Region. You can create upto 300 queries in a single Amazon Web Services account and a single Amazon Web Services Region. */
-      putStoredQuery: bindOperation(putStoredQueryOperation()),
-      /** Creates or updates a service-linked configuration recorder that is linked to a third-party cloud service provider based on the ConnectorArn you specify. */
-      putThirdPartyServiceLinkedConfigurationRecorder: bindOperation(
-        putThirdPartyServiceLinkedConfigurationRecorderOperation(),
-      ),
-      /** Accepts a structured query language (SQL) SELECT command and an aggregator to query configuration state of Amazon Web Services resources across multiple accounts and regions, performs the corresponding search, and returns resource configurations matching the properties. This call returns one page. Use selectAggregateResourceConfigPages to read subsequent pages. */
-      selectAggregateResourceConfig: bindOperation(
-        selectAggregateResourceConfigOperationDefinition,
-      ),
-      /** Accepts a structured query language (SQL) SELECT command, performs the corresponding search, and returns resource configurations matching the properties. This call returns one page. Use selectResourceConfigPages to read subsequent pages. */
-      selectResourceConfig: bindOperation(
-        selectResourceConfigOperationDefinition,
-      ),
-      /** Runs an on-demand evaluation for the specified Config rules against the last known configuration state of the resources. Use StartConfigRulesEvaluation when you want to test that a rule you updated is working as expected. StartConfigRulesEvaluation does not re-record the latest configuration state for your resources. It re-runs an evaluation against the last known state of your resources. Success means AWS accepted the request. */
-      startConfigRulesEvaluation: bindOperation(
-        startConfigRulesEvaluationOperation(),
-      ),
-      /** Starts the customer managed configuration recorder. The customer managed configuration recorder will begin recording configuration changes for the resource types you specify. Success means AWS accepted the request. */
-      startConfigurationRecorder: bindOperation(
-        startConfigurationRecorderOperation(),
-      ),
-      /** Runs an on-demand remediation for the specified Config rules against the last known remediation configuration. It runs an execution against the current state of your resources. Remediation execution is asynchronous. */
-      startRemediationExecution: bindOperation(
-        startRemediationExecutionOperation(),
-      ),
-      /** Runs an on-demand evaluation for the specified resource to determine whether the resource details will comply with configured Config rules. You can also use it for evaluation purposes. Config recommends using an evaluation context. It runs an execution against the resource details with all of the Config rules in your account that match with the specified proactive mode and resource type. */
-      startResourceEvaluation: bindOperation(
-        startResourceEvaluationOperation(),
-      ),
-      /** Stops the customer managed configuration recorder. The customer managed configuration recorder will stop recording configuration changes for the resource types you have specified. Success means AWS accepted the request. */
-      stopConfigurationRecorder: bindOperation(
-        stopConfigurationRecorderOperation(),
-      ),
-      /** Associates the specified tags to a resource with the specified ResourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. If existing tags are specified, however, then their values will be updated. When a resource is deleted, the tags associated with that resource are deleted as well. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Deletes specified tags from a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeAggregateComplianceByConfigRulesPages: bindOperationPages(
-        describeAggregateComplianceByConfigRulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeAggregateComplianceByConformancePacksPages: bindOperationPages(
-        describeAggregateComplianceByConformancePacksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeAggregationAuthorizationsPages: bindOperationPages(
-        describeAggregationAuthorizationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeComplianceByConfigRulePages: bindOperationPages(
-        describeComplianceByConfigRuleOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeComplianceByResourcePages: bindOperationPages(
-        describeComplianceByResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConfigRuleEvaluationStatusPages: bindOperationPages(
-        describeConfigRuleEvaluationStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConfigRulesPages: bindOperationPages(
-        describeConfigRulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConfigurationAggregatorSourcesStatusPages: bindOperationPages(
-        describeConfigurationAggregatorSourcesStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConfigurationAggregatorsPages: bindOperationPages(
-        describeConfigurationAggregatorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConformancePackCompliancePages: bindOperationPages(
-        describeConformancePackComplianceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConformancePackStatusPages: bindOperationPages(
-        describeConformancePackStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeConformancePacksPages: bindOperationPages(
-        describeConformancePacksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeOrganizationConfigRuleStatusesPages: bindOperationPages(
-        describeOrganizationConfigRuleStatusesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeOrganizationConfigRulesPages: bindOperationPages(
-        describeOrganizationConfigRulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeOrganizationConformancePackStatusesPages: bindOperationPages(
-        describeOrganizationConformancePackStatusesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeOrganizationConformancePacksPages: bindOperationPages(
-        describeOrganizationConformancePacksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describePendingAggregationRequestsPages: bindOperationPages(
-        describePendingAggregationRequestsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeRemediationExceptionsPages: bindOperationPages(
-        describeRemediationExceptionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeRemediationExecutionStatusPages: bindOperationPages(
-        describeRemediationExecutionStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeRetentionConfigurationsPages: bindOperationPages(
-        describeRetentionConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAggregateComplianceDetailsByConfigRulePages: bindOperationPages(
-        getAggregateComplianceDetailsByConfigRuleOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAggregateConfigRuleComplianceSummaryPages: bindOperationPages(
-        getAggregateConfigRuleComplianceSummaryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAggregateConformancePackComplianceSummaryPages: bindOperationPages(
-        getAggregateConformancePackComplianceSummaryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getAggregateDiscoveredResourceCountsPages: bindOperationPages(
-        getAggregateDiscoveredResourceCountsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getComplianceDetailsByConfigRulePages: bindOperationPages(
-        getComplianceDetailsByConfigRuleOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getComplianceDetailsByResourcePages: bindOperationPages(
-        getComplianceDetailsByResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getConformancePackComplianceDetailsPages: bindOperationPages(
-        getConformancePackComplianceDetailsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getConformancePackComplianceSummaryPages: bindOperationPages(
-        getConformancePackComplianceSummaryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getDiscoveredResourceCountsPages: bindOperationPages(
-        getDiscoveredResourceCountsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getOrganizationConfigRuleDetailedStatusPages: bindOperationPages(
-        getOrganizationConfigRuleDetailedStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getOrganizationConformancePackDetailedStatusPages: bindOperationPages(
-        getOrganizationConformancePackDetailedStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getResourceConfigHistoryPages: bindOperationPages(
-        getResourceConfigHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAggregateDiscoveredResourcesPages: bindOperationPages(
-        listAggregateDiscoveredResourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfigurationRecordersPages: bindOperationPages(
-        listConfigurationRecordersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConformancePackComplianceScoresPages: bindOperationPages(
-        listConformancePackComplianceScoresOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectorsPages: bindOperationPages(
-        listConnectorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDiscoveredResourcesPages: bindOperationPages(
-        listDiscoveredResourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listResourceEvaluationsPages: bindOperationPages(
-        listResourceEvaluationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listStoredQueriesPages: bindOperationPages(
-        listStoredQueriesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTagsForResourcePages: bindOperationPages(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      selectAggregateResourceConfigPages: bindOperationPages(
-        selectAggregateResourceConfigOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      selectResourceConfigPages: bindOperationPages(
-        selectResourceConfigOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeConfigServiceClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(configServiceService);
+  const bindOperationPages = aws.bindOperationPages(configServiceService);
+  const describeAggregateComplianceByConfigRulesOperationDefinition =
+    describeAggregateComplianceByConfigRulesOperation();
+  const describeAggregateComplianceByConformancePacksOperationDefinition =
+    describeAggregateComplianceByConformancePacksOperation();
+  const describeAggregationAuthorizationsOperationDefinition =
+    describeAggregationAuthorizationsOperation();
+  const describeComplianceByConfigRuleOperationDefinition =
+    describeComplianceByConfigRuleOperation();
+  const describeComplianceByResourceOperationDefinition =
+    describeComplianceByResourceOperation();
+  const describeConfigRuleEvaluationStatusOperationDefinition =
+    describeConfigRuleEvaluationStatusOperation();
+  const describeConfigRulesOperationDefinition = describeConfigRulesOperation();
+  const describeConfigurationAggregatorSourcesStatusOperationDefinition =
+    describeConfigurationAggregatorSourcesStatusOperation();
+  const describeConfigurationAggregatorsOperationDefinition =
+    describeConfigurationAggregatorsOperation();
+  const describeConformancePackComplianceOperationDefinition =
+    describeConformancePackComplianceOperation();
+  const describeConformancePackStatusOperationDefinition =
+    describeConformancePackStatusOperation();
+  const describeConformancePacksOperationDefinition =
+    describeConformancePacksOperation();
+  const describeOrganizationConfigRuleStatusesOperationDefinition =
+    describeOrganizationConfigRuleStatusesOperation();
+  const describeOrganizationConfigRulesOperationDefinition =
+    describeOrganizationConfigRulesOperation();
+  const describeOrganizationConformancePackStatusesOperationDefinition =
+    describeOrganizationConformancePackStatusesOperation();
+  const describeOrganizationConformancePacksOperationDefinition =
+    describeOrganizationConformancePacksOperation();
+  const describePendingAggregationRequestsOperationDefinition =
+    describePendingAggregationRequestsOperation();
+  const describeRemediationExceptionsOperationDefinition =
+    describeRemediationExceptionsOperation();
+  const describeRemediationExecutionStatusOperationDefinition =
+    describeRemediationExecutionStatusOperation();
+  const describeRetentionConfigurationsOperationDefinition =
+    describeRetentionConfigurationsOperation();
+  const getAggregateComplianceDetailsByConfigRuleOperationDefinition =
+    getAggregateComplianceDetailsByConfigRuleOperation();
+  const getAggregateConfigRuleComplianceSummaryOperationDefinition =
+    getAggregateConfigRuleComplianceSummaryOperation();
+  const getAggregateConformancePackComplianceSummaryOperationDefinition =
+    getAggregateConformancePackComplianceSummaryOperation();
+  const getAggregateDiscoveredResourceCountsOperationDefinition =
+    getAggregateDiscoveredResourceCountsOperation();
+  const getComplianceDetailsByConfigRuleOperationDefinition =
+    getComplianceDetailsByConfigRuleOperation();
+  const getComplianceDetailsByResourceOperationDefinition =
+    getComplianceDetailsByResourceOperation();
+  const getConformancePackComplianceDetailsOperationDefinition =
+    getConformancePackComplianceDetailsOperation();
+  const getConformancePackComplianceSummaryOperationDefinition =
+    getConformancePackComplianceSummaryOperation();
+  const getDiscoveredResourceCountsOperationDefinition =
+    getDiscoveredResourceCountsOperation();
+  const getOrganizationConfigRuleDetailedStatusOperationDefinition =
+    getOrganizationConfigRuleDetailedStatusOperation();
+  const getOrganizationConformancePackDetailedStatusOperationDefinition =
+    getOrganizationConformancePackDetailedStatusOperation();
+  const getResourceConfigHistoryOperationDefinition =
+    getResourceConfigHistoryOperation();
+  const listAggregateDiscoveredResourcesOperationDefinition =
+    listAggregateDiscoveredResourcesOperation();
+  const listConfigurationRecordersOperationDefinition =
+    listConfigurationRecordersOperation();
+  const listConformancePackComplianceScoresOperationDefinition =
+    listConformancePackComplianceScoresOperation();
+  const listConnectorsOperationDefinition = listConnectorsOperation();
+  const listDiscoveredResourcesOperationDefinition =
+    listDiscoveredResourcesOperation();
+  const listResourceEvaluationsOperationDefinition =
+    listResourceEvaluationsOperation();
+  const listStoredQueriesOperationDefinition = listStoredQueriesOperation();
+  const listTagsForResourceOperationDefinition = listTagsForResourceOperation();
+  const selectAggregateResourceConfigOperationDefinition =
+    selectAggregateResourceConfigOperation();
+  const selectResourceConfigOperationDefinition =
+    selectResourceConfigOperation();
+  return {
+    /** Adds all resource types specified in the ResourceTypes list to the RecordingGroup of specified configuration recorder and includes those resource types when recording. */
+    associateResourceTypes: bindOperation(associateResourceTypesOperation()),
+    /** Returns the current configuration items for resources that are present in your Config aggregator. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceIdentifiers list. */
+    batchGetAggregateResourceConfig: bindOperation(
+      batchGetAggregateResourceConfigOperation(),
+    ),
+    /** Returns the BaseConfigurationItem for one or more requested resources. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceKeys list. */
+    batchGetResourceConfig: bindOperation(batchGetResourceConfigOperation()),
+    /** Deletes the authorization granted to the specified configuration aggregator account in a specified region. Success means AWS accepted the request. */
+    deleteAggregationAuthorization: bindOperation(
+      deleteAggregationAuthorizationOperation(),
+    ),
+    /** Deletes the specified Config rule and all of its evaluation results. Success means AWS accepted the request. */
+    deleteConfigRule: bindOperation(deleteConfigRuleOperation()),
+    /** Deletes the specified configuration aggregator and the aggregated data associated with the aggregator. Success means AWS accepted the request. */
+    deleteConfigurationAggregator: bindOperation(
+      deleteConfigurationAggregatorOperation(),
+    ),
+    /** Deletes the customer managed configuration recorder. Success means AWS accepted the request. */
+    deleteConfigurationRecorder: bindOperation(
+      deleteConfigurationRecorderOperation(),
+    ),
+    /** Deletes the specified conformance pack and all the Config rules, remediation actions, and all evaluation results within that conformance pack. Success means AWS accepted the request. */
+    deleteConformancePack: bindOperation(deleteConformancePackOperation()),
+    /** Deletes the specified connector. Success means AWS accepted the request. */
+    deleteConnector: bindOperation(deleteConnectorOperation()),
+    /** Deletes the delivery channel. Success means AWS accepted the request. */
+    deleteDeliveryChannel: bindOperation(deleteDeliveryChannelOperation()),
+    /** Deletes the evaluation results for the specified Config rule. You can specify one Config rule per request. After you delete the evaluation results, you can call the StartConfigRulesEvaluation API to start evaluating your Amazon Web Services resources against the rule. Success means AWS accepted the request. */
+    deleteEvaluationResults: bindOperation(deleteEvaluationResultsOperation()),
+    /** Deletes the specified organization Config rule and all of its evaluation results from all member accounts in that organization. Success means AWS accepted the request. */
+    deleteOrganizationConfigRule: bindOperation(
+      deleteOrganizationConfigRuleOperation(),
+    ),
+    /** Deletes the specified organization conformance pack and all of the Config rules and remediation actions from all member accounts in that organization. Success means AWS accepted the request. */
+    deleteOrganizationConformancePack: bindOperation(
+      deleteOrganizationConformancePackOperation(),
+    ),
+    /** Deletes pending authorization requests for a specified aggregator account in a specified region. Success means AWS accepted the request. */
+    deletePendingAggregationRequest: bindOperation(
+      deletePendingAggregationRequestOperation(),
+    ),
+    /** Deletes the remediation configuration. Success means AWS accepted the request. */
+    deleteRemediationConfiguration: bindOperation(
+      deleteRemediationConfigurationOperation(),
+    ),
+    /** Deletes one or more remediation exceptions mentioned in the resource keys. */
+    deleteRemediationExceptions: bindOperation(
+      deleteRemediationExceptionsOperation(),
+    ),
+    /** Records the configuration state for a custom resource that has been deleted. This API records a new ConfigurationItem with a ResourceDeleted status. You can retrieve the ConfigurationItems recorded for this resource in your Config History. Success means AWS accepted the request. */
+    deleteResourceConfig: bindOperation(deleteResourceConfigOperation()),
+    /** Deletes the retention configuration. Success means AWS accepted the request. */
+    deleteRetentionConfiguration: bindOperation(
+      deleteRetentionConfigurationOperation(),
+    ),
+    /** Deletes an existing service-linked configuration recorder. */
+    deleteServiceLinkedConfigurationRecorder: bindOperation(
+      deleteServiceLinkedConfigurationRecorderOperation(),
+    ),
+    /** Deletes the stored query for a single Amazon Web Services account and a single Amazon Web Services Region. Success means AWS accepted the request. */
+    deleteStoredQuery: bindOperation(deleteStoredQueryOperation()),
+    /** Schedules delivery of a configuration snapshot to the Amazon S3 bucket in the specified delivery channel. After the delivery has started, Config sends the following notifications using an Amazon SNS topic that you have specified. */
+    deliverConfigSnapshot: bindOperation(deliverConfigSnapshotOperation()),
+    /** Returns a list of compliant and noncompliant rules with the number of resources for compliant and noncompliant rules. Does not display rules that do not have compliance results. This call returns one page. Use describeAggregateComplianceByConfigRulesPages to read subsequent pages. */
+    describeAggregateComplianceByConfigRules: bindOperation(
+      describeAggregateComplianceByConfigRulesOperationDefinition,
+    ),
+    /** Returns a list of the existing and deleted conformance packs and their associated compliance status with the count of compliant and noncompliant Config rules within each conformance pack. Also returns the total rule count which includes compliant rules, noncompliant rules, and rules that cannot be evaluated due to insufficient data. This call returns one page. Use describeAggregateComplianceByConformancePacksPages to read subsequent pages. */
+    describeAggregateComplianceByConformancePacks: bindOperation(
+      describeAggregateComplianceByConformancePacksOperationDefinition,
+    ),
+    /** Returns a list of authorizations granted to various aggregator accounts and regions. This call returns one page. Use describeAggregationAuthorizationsPages to read subsequent pages. */
+    describeAggregationAuthorizations: bindOperation(
+      describeAggregationAuthorizationsOperationDefinition,
+    ),
+    /** Indicates whether the specified Config rules are compliant. If a rule is noncompliant, this operation returns the number of Amazon Web Services resources that do not comply with the rule. This call returns one page. Use describeComplianceByConfigRulePages to read subsequent pages. */
+    describeComplianceByConfigRule: bindOperation(
+      describeComplianceByConfigRuleOperationDefinition,
+    ),
+    /** Indicates whether the specified Amazon Web Services resources are compliant. If a resource is noncompliant, this operation returns the number of Config rules that the resource does not comply with. This call returns one page. Use describeComplianceByResourcePages to read subsequent pages. */
+    describeComplianceByResource: bindOperation(
+      describeComplianceByResourceOperationDefinition,
+    ),
+    /** Returns status information for each of your Config managed rules. The status includes information such as the last time Config invoked the rule, the last time Config failed to invoke the rule, and the related error for the last failure. This call returns one page. Use describeConfigRuleEvaluationStatusPages to read subsequent pages. */
+    describeConfigRuleEvaluationStatus: bindOperation(
+      describeConfigRuleEvaluationStatusOperationDefinition,
+    ),
+    /** Returns details about your Config rules. This call returns one page. Use describeConfigRulesPages to read subsequent pages. */
+    describeConfigRules: bindOperation(describeConfigRulesOperationDefinition),
+    /** Returns status information for sources within an aggregator. The status includes information about the last time Config verified authorization between the source account and an aggregator account. In case of a failure, the status contains the related error code or message. This call returns one page. Use describeConfigurationAggregatorSourcesStatusPages to read subsequent pages. */
+    describeConfigurationAggregatorSourcesStatus: bindOperation(
+      describeConfigurationAggregatorSourcesStatusOperationDefinition,
+    ),
+    /** Returns the details of one or more configuration aggregators. If the configuration aggregator is not specified, this operation returns the details for all the configuration aggregators associated with the account. This call returns one page. Use describeConfigurationAggregatorsPages to read subsequent pages. */
+    describeConfigurationAggregators: bindOperation(
+      describeConfigurationAggregatorsOperationDefinition,
+    ),
+    /** Returns the current status of the configuration recorder you specify as well as the status of the last recording event for the configuration recorders. */
+    describeConfigurationRecorderStatus: bindOperation(
+      describeConfigurationRecorderStatusOperation(),
+    ),
+    /** Returns details for the configuration recorder you specify. */
+    describeConfigurationRecorders: bindOperation(
+      describeConfigurationRecordersOperation(),
+    ),
+    /** Returns compliance details for each rule in that conformance pack. This call returns one page. Use describeConformancePackCompliancePages to read subsequent pages. */
+    describeConformancePackCompliance: bindOperation(
+      describeConformancePackComplianceOperationDefinition,
+    ),
+    /** Provides one or more conformance packs deployment status. This call returns one page. Use describeConformancePackStatusPages to read subsequent pages. */
+    describeConformancePackStatus: bindOperation(
+      describeConformancePackStatusOperationDefinition,
+    ),
+    /** Returns a list of one or more conformance packs. This call returns one page. Use describeConformancePacksPages to read subsequent pages. */
+    describeConformancePacks: bindOperation(
+      describeConformancePacksOperationDefinition,
+    ),
+    /** Returns the current status of the specified delivery channel. If a delivery channel is not specified, this operation returns the current status of all delivery channels associated with the account. */
+    describeDeliveryChannelStatus: bindOperation(
+      describeDeliveryChannelStatusOperation(),
+    ),
+    /** Returns details about the specified delivery channel. If a delivery channel is not specified, this operation returns the details of all delivery channels associated with the account. */
+    describeDeliveryChannels: bindOperation(
+      describeDeliveryChannelsOperation(),
+    ),
+    /** Provides organization Config rule deployment status for an organization. This call returns one page. Use describeOrganizationConfigRuleStatusesPages to read subsequent pages. */
+    describeOrganizationConfigRuleStatuses: bindOperation(
+      describeOrganizationConfigRuleStatusesOperationDefinition,
+    ),
+    /** Returns a list of organization Config rules. This call returns one page. Use describeOrganizationConfigRulesPages to read subsequent pages. */
+    describeOrganizationConfigRules: bindOperation(
+      describeOrganizationConfigRulesOperationDefinition,
+    ),
+    /** Provides organization conformance pack deployment status for an organization. This call returns one page. Use describeOrganizationConformancePackStatusesPages to read subsequent pages. */
+    describeOrganizationConformancePackStatuses: bindOperation(
+      describeOrganizationConformancePackStatusesOperationDefinition,
+    ),
+    /** Returns a list of organization conformance packs. This call returns one page. Use describeOrganizationConformancePacksPages to read subsequent pages. */
+    describeOrganizationConformancePacks: bindOperation(
+      describeOrganizationConformancePacksOperationDefinition,
+    ),
+    /** Returns a list of all pending aggregation requests. This call returns one page. Use describePendingAggregationRequestsPages to read subsequent pages. */
+    describePendingAggregationRequests: bindOperation(
+      describePendingAggregationRequestsOperationDefinition,
+    ),
+    /** Returns the details of one or more remediation configurations. */
+    describeRemediationConfigurations: bindOperation(
+      describeRemediationConfigurationsOperation(),
+    ),
+    /** Returns the details of one or more remediation exceptions. A detailed view of a remediation exception for a set of resources that includes an explanation of an exception and the time when the exception will be deleted. When you specify the limit and the next token, you receive a paginated response. This call returns one page. Use describeRemediationExceptionsPages to read subsequent pages. */
+    describeRemediationExceptions: bindOperation(
+      describeRemediationExceptionsOperationDefinition,
+    ),
+    /** Provides a detailed view of a Remediation Execution for a set of resources including state, timestamps for when steps for the remediation execution occur, and any error messages for steps that have failed. When you specify the limit and the next token, you receive a paginated response. This call returns one page. Use describeRemediationExecutionStatusPages to read subsequent pages. */
+    describeRemediationExecutionStatus: bindOperation(
+      describeRemediationExecutionStatusOperationDefinition,
+    ),
+    /** Returns the details of one or more retention configurations. If the retention configuration name is not specified, this operation returns the details for all the retention configurations for that account. This call returns one page. Use describeRetentionConfigurationsPages to read subsequent pages. */
+    describeRetentionConfigurations: bindOperation(
+      describeRetentionConfigurationsOperationDefinition,
+    ),
+    /** Removes all resource types specified in the ResourceTypes list from the RecordingGroup of configuration recorder and excludes these resource types when recording. */
+    disassociateResourceTypes: bindOperation(
+      disassociateResourceTypesOperation(),
+    ),
+    /** Returns the evaluation results for the specified Config rule for a specific resource in a rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. This call returns one page. Use getAggregateComplianceDetailsByConfigRulePages to read subsequent pages. */
+    getAggregateComplianceDetailsByConfigRule: bindOperation(
+      getAggregateComplianceDetailsByConfigRuleOperationDefinition,
+    ),
+    /** Returns the number of compliant and noncompliant rules for one or more accounts and regions in an aggregator. This call returns one page. Use getAggregateConfigRuleComplianceSummaryPages to read subsequent pages. */
+    getAggregateConfigRuleComplianceSummary: bindOperation(
+      getAggregateConfigRuleComplianceSummaryOperationDefinition,
+    ),
+    /** Returns the count of compliant and noncompliant conformance packs across all Amazon Web Services accounts and Amazon Web Services Regions in an aggregator. You can filter based on Amazon Web Services account ID or Amazon Web Services Region. This call returns one page. Use getAggregateConformancePackComplianceSummaryPages to read subsequent pages. */
+    getAggregateConformancePackComplianceSummary: bindOperation(
+      getAggregateConformancePackComplianceSummaryOperationDefinition,
+    ),
+    /** Returns the resource counts across accounts and regions that are present in your Config aggregator. You can request the resource counts by providing filters and GroupByKey. This call returns one page. Use getAggregateDiscoveredResourceCountsPages to read subsequent pages. */
+    getAggregateDiscoveredResourceCounts: bindOperation(
+      getAggregateDiscoveredResourceCountsOperationDefinition,
+    ),
+    /** Returns configuration item that is aggregated for your specific resource in a specific source account and region. */
+    getAggregateResourceConfig: bindOperation(
+      getAggregateResourceConfigOperation(),
+    ),
+    /** Returns the evaluation results for the specified Config rule. The results indicate which Amazon Web Services resources were evaluated by the rule, when each resource was last evaluated, and whether each resource complies with the rule. This call returns one page. Use getComplianceDetailsByConfigRulePages to read subsequent pages. */
+    getComplianceDetailsByConfigRule: bindOperation(
+      getComplianceDetailsByConfigRuleOperationDefinition,
+    ),
+    /** Returns the evaluation results for the specified Amazon Web Services resource. The results indicate which Config rules were used to evaluate the resource, when each rule was last invoked, and whether the resource complies with each rule. This call returns one page. Use getComplianceDetailsByResourcePages to read subsequent pages. */
+    getComplianceDetailsByResource: bindOperation(
+      getComplianceDetailsByResourceOperationDefinition,
+    ),
+    /** Returns the number of Config rules that are compliant and noncompliant, up to a maximum of 25 for each. */
+    getComplianceSummaryByConfigRule: bindOperation(
+      getComplianceSummaryByConfigRuleOperation(),
+    ),
+    /** Returns the number of resources that are compliant and the number that are noncompliant. You can specify one or more resource types to get these numbers for each resource type. The maximum number returned is 100. */
+    getComplianceSummaryByResourceType: bindOperation(
+      getComplianceSummaryByResourceTypeOperation(),
+    ),
+    /** Returns compliance details of a conformance pack for all Amazon Web Services resources that are monitered by conformance pack. This call returns one page. Use getConformancePackComplianceDetailsPages to read subsequent pages. */
+    getConformancePackComplianceDetails: bindOperation(
+      getConformancePackComplianceDetailsOperationDefinition,
+    ),
+    /** Returns compliance details for the conformance pack based on the cumulative compliance results of all the rules in that conformance pack. This call returns one page. Use getConformancePackComplianceSummaryPages to read subsequent pages. */
+    getConformancePackComplianceSummary: bindOperation(
+      getConformancePackComplianceSummaryOperationDefinition,
+    ),
+    /** Returns the details of the specified connector. */
+    getConnector: bindOperation(getConnectorOperation()),
+    /** Returns the policy definition containing the logic for your Config Custom Policy rule. */
+    getCustomRulePolicy: bindOperation(getCustomRulePolicyOperation()),
+    /** Returns the resource types, the number of each resource type, and the total number of resources that Config is recording in this region for your Amazon Web Services account. This call returns one page. Use getDiscoveredResourceCountsPages to read subsequent pages. */
+    getDiscoveredResourceCounts: bindOperation(
+      getDiscoveredResourceCountsOperationDefinition,
+    ),
+    /** Returns detailed status for each member account within an organization for a given organization Config rule. This call returns one page. Use getOrganizationConfigRuleDetailedStatusPages to read subsequent pages. */
+    getOrganizationConfigRuleDetailedStatus: bindOperation(
+      getOrganizationConfigRuleDetailedStatusOperationDefinition,
+    ),
+    /** Returns detailed status for each member account within an organization for a given organization conformance pack. This call returns one page. Use getOrganizationConformancePackDetailedStatusPages to read subsequent pages. */
+    getOrganizationConformancePackDetailedStatus: bindOperation(
+      getOrganizationConformancePackDetailedStatusOperationDefinition,
+    ),
+    /** Returns the policy definition containing the logic for your organization Config Custom Policy rule. */
+    getOrganizationCustomRulePolicy: bindOperation(
+      getOrganizationCustomRulePolicyOperation(),
+    ),
+    /** For accurate reporting on the compliance status, you must record the AWS::Config::ResourceCompliance resource type. This call returns one page. Use getResourceConfigHistoryPages to read subsequent pages. */
+    getResourceConfigHistory: bindOperation(
+      getResourceConfigHistoryOperationDefinition,
+    ),
+    /** Returns a summary of resource evaluation for the specified resource evaluation ID from the proactive rules that were run. The results indicate which evaluation context was used to evaluate the rules, which resource details were evaluated, the evaluation mode that was run, and whether the resource details comply with the configuration of the proactive rules. */
+    getResourceEvaluationSummary: bindOperation(
+      getResourceEvaluationSummaryOperation(),
+    ),
+    /** Returns the details of a specific stored query. */
+    getStoredQuery: bindOperation(getStoredQueryOperation()),
+    /** Accepts a resource type and returns a list of resource identifiers that are aggregated for a specific resource type across accounts and regions. A resource identifier includes the resource type, ID, (if available) the custom resource name, source account, and source region. You can narrow the results to include only resources that have specific resource IDs, or a resource name, or source account ID, or source region. This call returns one page. Use listAggregateDiscoveredResourcesPages to read subsequent pages. */
+    listAggregateDiscoveredResources: bindOperation(
+      listAggregateDiscoveredResourcesOperationDefinition,
+    ),
+    /** Returns a list of configuration recorders depending on the filters you specify. This call returns one page. Use listConfigurationRecordersPages to read subsequent pages. */
+    listConfigurationRecorders: bindOperation(
+      listConfigurationRecordersOperationDefinition,
+    ),
+    /** Returns a list of conformance pack compliance scores. A compliance score is the percentage of the number of compliant rule-resource combinations in a conformance pack compared to the number of total possible rule-resource combinations in the conformance pack. This metric provides you with a high-level view of the compliance state of your conformance packs. You can use it to identify, investigate, and understand the level of compliance in your conformance packs. This call returns one page. Use listConformancePackComplianceScoresPages to read subsequent pages. */
+    listConformancePackComplianceScores: bindOperation(
+      listConformancePackComplianceScoresOperationDefinition,
+    ),
+    /** Returns a list of connectors depending on the filters you specify. This call returns one page. Use listConnectorsPages to read subsequent pages. */
+    listConnectors: bindOperation(listConnectorsOperationDefinition),
+    /** Returns a list of resource resource identifiers for the specified resource types for the resources of that type. A resource identifier includes the resource type, ID, and (if available) the custom resource name. This call returns one page. Use listDiscoveredResourcesPages to read subsequent pages. */
+    listDiscoveredResources: bindOperation(
+      listDiscoveredResourcesOperationDefinition,
+    ),
+    /** Returns a list of proactive resource evaluations. This call returns one page. Use listResourceEvaluationsPages to read subsequent pages. */
+    listResourceEvaluations: bindOperation(
+      listResourceEvaluationsOperationDefinition,
+    ),
+    /** Lists the stored queries for a single Amazon Web Services account and a single Amazon Web Services Region. The default is 100. This call returns one page. Use listStoredQueriesPages to read subsequent pages. */
+    listStoredQueries: bindOperation(listStoredQueriesOperationDefinition),
+    /** List the tags for Config resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
+    listTagsForResource: bindOperation(listTagsForResourceOperationDefinition),
+    /** Authorizes the aggregator account and region to collect data from the source account and region. */
+    putAggregationAuthorization: bindOperation(
+      putAggregationAuthorizationOperation(),
+    ),
+    /** Adds or updates an Config rule to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many Config rules you can have per account, see Service Limits in the Config Developer Guide. Success means AWS accepted the request. */
+    putConfigRule: bindOperation(putConfigRuleOperation()),
+    /** Creates and updates the configuration aggregator with the selected source accounts and regions. The source account can be individual account(s) or an organization. */
+    putConfigurationAggregator: bindOperation(
+      putConfigurationAggregatorOperation(),
+    ),
+    /** Creates or updates the customer managed configuration recorder. Success means AWS accepted the request. */
+    putConfigurationRecorder: bindOperation(
+      putConfigurationRecorderOperation(),
+    ),
+    /** Creates or updates a conformance pack. A conformance pack is a collection of Config rules that can be easily deployed in an account and a region and across an organization. For information on how many conformance packs you can have per account, see Service Limits in the Config Developer Guide. */
+    putConformancePack: bindOperation(putConformancePackOperation()),
+    /** Creates a connector that specifies the connection between a third-party cloud service provider and Config. */
+    putConnector: bindOperation(putConnectorOperation()),
+    /** Creates or updates a delivery channel to deliver configuration information and other compliance information. Success means AWS accepted the request. */
+    putDeliveryChannel: bindOperation(putDeliveryChannelOperation()),
+    /** Used by an Lambda function to deliver evaluation results to Config. This operation is required in every Lambda function that is invoked by an Config rule. */
+    putEvaluations: bindOperation(putEvaluationsOperation()),
+    /** Add or updates the evaluations for process checks. This API checks if the rule is a process check when the name of the Config rule is provided. Success means AWS accepted the request. */
+    putExternalEvaluation: bindOperation(putExternalEvaluationOperation()),
+    /** Adds or updates an Config rule for your entire organization to evaluate if your Amazon Web Services resources comply with your desired configurations. For information on how many organization Config rules you can have per account, see Service Limits in the Config Developer Guide. */
+    putOrganizationConfigRule: bindOperation(
+      putOrganizationConfigRuleOperation(),
+    ),
+    /** Deploys conformance packs across member accounts in an Amazon Web Services Organization. For information on how many organization conformance packs and how many Config rules you can have per account, see Service Limits in the Config Developer Guide. */
+    putOrganizationConformancePack: bindOperation(
+      putOrganizationConformancePackOperation(),
+    ),
+    /** Adds or updates the remediation configuration with a specific Config rule with the selected target or action. The API creates the RemediationConfiguration object for the Config rule. The Config rule must already exist for you to add a remediation configuration. The target (SSM document) must exist and have permissions to use the target. */
+    putRemediationConfigurations: bindOperation(
+      putRemediationConfigurationsOperation(),
+    ),
+    /** A remediation exception is when a specified resource is no longer considered for auto-remediation. This API adds a new exception or updates an existing exception for a specified resource with a specified Config rule. */
+    putRemediationExceptions: bindOperation(
+      putRemediationExceptionsOperation(),
+    ),
+    /** Records the configuration state for the resource provided in the request. The configuration state of a resource is represented in Config as Configuration Items. Once this API records the configuration item, you can retrieve the list of configuration items for the custom resource type using existing Config APIs. Success means AWS accepted the request. */
+    putResourceConfig: bindOperation(putResourceConfigOperation()),
+    /** Creates and updates the retention configuration with details about retention period (number of days) that Config stores your historical information. The API creates the RetentionConfiguration object and names the object as default. When you have a RetentionConfiguration object named default, calling the API modifies the default object. */
+    putRetentionConfiguration: bindOperation(
+      putRetentionConfigurationOperation(),
+    ),
+    /** Creates a service-linked configuration recorder that is linked to a specific Amazon Web Services service based on the ServicePrincipal you specify. */
+    putServiceLinkedConfigurationRecorder: bindOperation(
+      putServiceLinkedConfigurationRecorderOperation(),
+    ),
+    /** Saves a new query or updates an existing saved query. The QueryName must be unique for a single Amazon Web Services account and a single Amazon Web Services Region. You can create upto 300 queries in a single Amazon Web Services account and a single Amazon Web Services Region. */
+    putStoredQuery: bindOperation(putStoredQueryOperation()),
+    /** Creates or updates a service-linked configuration recorder that is linked to a third-party cloud service provider based on the ConnectorArn you specify. */
+    putThirdPartyServiceLinkedConfigurationRecorder: bindOperation(
+      putThirdPartyServiceLinkedConfigurationRecorderOperation(),
+    ),
+    /** Accepts a structured query language (SQL) SELECT command and an aggregator to query configuration state of Amazon Web Services resources across multiple accounts and regions, performs the corresponding search, and returns resource configurations matching the properties. This call returns one page. Use selectAggregateResourceConfigPages to read subsequent pages. */
+    selectAggregateResourceConfig: bindOperation(
+      selectAggregateResourceConfigOperationDefinition,
+    ),
+    /** Accepts a structured query language (SQL) SELECT command, performs the corresponding search, and returns resource configurations matching the properties. This call returns one page. Use selectResourceConfigPages to read subsequent pages. */
+    selectResourceConfig: bindOperation(
+      selectResourceConfigOperationDefinition,
+    ),
+    /** Runs an on-demand evaluation for the specified Config rules against the last known configuration state of the resources. Use StartConfigRulesEvaluation when you want to test that a rule you updated is working as expected. StartConfigRulesEvaluation does not re-record the latest configuration state for your resources. It re-runs an evaluation against the last known state of your resources. Success means AWS accepted the request. */
+    startConfigRulesEvaluation: bindOperation(
+      startConfigRulesEvaluationOperation(),
+    ),
+    /** Starts the customer managed configuration recorder. The customer managed configuration recorder will begin recording configuration changes for the resource types you specify. Success means AWS accepted the request. */
+    startConfigurationRecorder: bindOperation(
+      startConfigurationRecorderOperation(),
+    ),
+    /** Runs an on-demand remediation for the specified Config rules against the last known remediation configuration. It runs an execution against the current state of your resources. Remediation execution is asynchronous. */
+    startRemediationExecution: bindOperation(
+      startRemediationExecutionOperation(),
+    ),
+    /** Runs an on-demand evaluation for the specified resource to determine whether the resource details will comply with configured Config rules. You can also use it for evaluation purposes. Config recommends using an evaluation context. It runs an execution against the resource details with all of the Config rules in your account that match with the specified proactive mode and resource type. */
+    startResourceEvaluation: bindOperation(startResourceEvaluationOperation()),
+    /** Stops the customer managed configuration recorder. The customer managed configuration recorder will stop recording configuration changes for the resource types you have specified. Success means AWS accepted the request. */
+    stopConfigurationRecorder: bindOperation(
+      stopConfigurationRecorderOperation(),
+    ),
+    /** Associates the specified tags to a resource with the specified ResourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. If existing tags are specified, however, then their values will be updated. When a resource is deleted, the tags associated with that resource are deleted as well. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Deletes specified tags from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeAggregateComplianceByConfigRulesPages: bindOperationPages(
+      describeAggregateComplianceByConfigRulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeAggregateComplianceByConformancePacksPages: bindOperationPages(
+      describeAggregateComplianceByConformancePacksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeAggregationAuthorizationsPages: bindOperationPages(
+      describeAggregationAuthorizationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeComplianceByConfigRulePages: bindOperationPages(
+      describeComplianceByConfigRuleOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeComplianceByResourcePages: bindOperationPages(
+      describeComplianceByResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConfigRuleEvaluationStatusPages: bindOperationPages(
+      describeConfigRuleEvaluationStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConfigRulesPages: bindOperationPages(
+      describeConfigRulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConfigurationAggregatorSourcesStatusPages: bindOperationPages(
+      describeConfigurationAggregatorSourcesStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConfigurationAggregatorsPages: bindOperationPages(
+      describeConfigurationAggregatorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConformancePackCompliancePages: bindOperationPages(
+      describeConformancePackComplianceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConformancePackStatusPages: bindOperationPages(
+      describeConformancePackStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeConformancePacksPages: bindOperationPages(
+      describeConformancePacksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeOrganizationConfigRuleStatusesPages: bindOperationPages(
+      describeOrganizationConfigRuleStatusesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeOrganizationConfigRulesPages: bindOperationPages(
+      describeOrganizationConfigRulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeOrganizationConformancePackStatusesPages: bindOperationPages(
+      describeOrganizationConformancePackStatusesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeOrganizationConformancePacksPages: bindOperationPages(
+      describeOrganizationConformancePacksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describePendingAggregationRequestsPages: bindOperationPages(
+      describePendingAggregationRequestsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeRemediationExceptionsPages: bindOperationPages(
+      describeRemediationExceptionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeRemediationExecutionStatusPages: bindOperationPages(
+      describeRemediationExecutionStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeRetentionConfigurationsPages: bindOperationPages(
+      describeRetentionConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAggregateComplianceDetailsByConfigRulePages: bindOperationPages(
+      getAggregateComplianceDetailsByConfigRuleOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAggregateConfigRuleComplianceSummaryPages: bindOperationPages(
+      getAggregateConfigRuleComplianceSummaryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAggregateConformancePackComplianceSummaryPages: bindOperationPages(
+      getAggregateConformancePackComplianceSummaryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getAggregateDiscoveredResourceCountsPages: bindOperationPages(
+      getAggregateDiscoveredResourceCountsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getComplianceDetailsByConfigRulePages: bindOperationPages(
+      getComplianceDetailsByConfigRuleOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getComplianceDetailsByResourcePages: bindOperationPages(
+      getComplianceDetailsByResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getConformancePackComplianceDetailsPages: bindOperationPages(
+      getConformancePackComplianceDetailsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getConformancePackComplianceSummaryPages: bindOperationPages(
+      getConformancePackComplianceSummaryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDiscoveredResourceCountsPages: bindOperationPages(
+      getDiscoveredResourceCountsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getOrganizationConfigRuleDetailedStatusPages: bindOperationPages(
+      getOrganizationConfigRuleDetailedStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getOrganizationConformancePackDetailedStatusPages: bindOperationPages(
+      getOrganizationConformancePackDetailedStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getResourceConfigHistoryPages: bindOperationPages(
+      getResourceConfigHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAggregateDiscoveredResourcesPages: bindOperationPages(
+      listAggregateDiscoveredResourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfigurationRecordersPages: bindOperationPages(
+      listConfigurationRecordersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConformancePackComplianceScoresPages: bindOperationPages(
+      listConformancePackComplianceScoresOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectorsPages: bindOperationPages(listConnectorsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDiscoveredResourcesPages: bindOperationPages(
+      listDiscoveredResourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listResourceEvaluationsPages: bindOperationPages(
+      listResourceEvaluationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listStoredQueriesPages: bindOperationPages(
+      listStoredQueriesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTagsForResourcePages: bindOperationPages(
+      listTagsForResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    selectAggregateResourceConfigPages: bindOperationPages(
+      selectAggregateResourceConfigOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    selectResourceConfigPages: bindOperationPages(
+      selectResourceConfigOperationDefinition,
+    ),
+  };
+});

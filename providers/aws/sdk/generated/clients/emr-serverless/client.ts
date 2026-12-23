@@ -3,54 +3,54 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  CancelJobRunRequest as Schemas_CancelJobRunRequest,
-  CancelJobRunResponseContent as Schemas_CancelJobRunResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateApplicationRequest as Schemas_CreateApplicationRequest,
-  CreateApplicationResponseContent as Schemas_CreateApplicationResponseContent,
-  DeleteApplicationRequest as Schemas_DeleteApplicationRequest,
-  GetApplicationRequest as Schemas_GetApplicationRequest,
-  GetApplicationResponseContent as Schemas_GetApplicationResponseContent,
-  GetDashboardForJobRunRequest as Schemas_GetDashboardForJobRunRequest,
-  GetDashboardForJobRunResponseContent as Schemas_GetDashboardForJobRunResponseContent,
-  GetJobRunRequest as Schemas_GetJobRunRequest,
-  GetJobRunResponseContent as Schemas_GetJobRunResponseContent,
-  GetResourceDashboardRequest as Schemas_GetResourceDashboardRequest,
-  GetResourceDashboardResponseContent as Schemas_GetResourceDashboardResponseContent,
-  GetSessionEndpointRequest as Schemas_GetSessionEndpointRequest,
-  GetSessionEndpointResponseContent as Schemas_GetSessionEndpointResponseContent,
-  GetSessionRequest as Schemas_GetSessionRequest,
-  GetSessionResponseContent as Schemas_GetSessionResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListApplicationsRequest as Schemas_ListApplicationsRequest,
-  ListApplicationsResponseContent as Schemas_ListApplicationsResponseContent,
-  ListJobRunAttemptsRequest as Schemas_ListJobRunAttemptsRequest,
-  ListJobRunAttemptsResponseContent as Schemas_ListJobRunAttemptsResponseContent,
-  ListJobRunsRequest as Schemas_ListJobRunsRequest,
-  ListJobRunsResponseContent as Schemas_ListJobRunsResponseContent,
-  ListSessionsRequest as Schemas_ListSessionsRequest,
-  ListSessionsResponseContent as Schemas_ListSessionsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartApplicationRequest as Schemas_StartApplicationRequest,
-  StartJobRunRequest as Schemas_StartJobRunRequest,
-  StartJobRunResponseContent as Schemas_StartJobRunResponseContent,
-  StartSessionRequest as Schemas_StartSessionRequest,
-  StartSessionResponseContent as Schemas_StartSessionResponseContent,
-  StopApplicationRequest as Schemas_StopApplicationRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TerminateSessionRequest as Schemas_TerminateSessionRequest,
-  TerminateSessionResponseContent as Schemas_TerminateSessionResponseContent,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateApplicationRequest as Schemas_UpdateApplicationRequest,
-  UpdateApplicationResponseContent as Schemas_UpdateApplicationResponseContent,
-  ValidationException as Schemas_ValidationException,
+  CancelJobRunRequest,
+  CancelJobRunResponseContent,
+  ConflictException,
+  CreateApplicationRequest,
+  CreateApplicationResponseContent,
+  DeleteApplicationRequest,
+  GetApplicationRequest,
+  GetApplicationResponseContent,
+  GetDashboardForJobRunRequest,
+  GetDashboardForJobRunResponseContent,
+  GetJobRunRequest,
+  GetJobRunResponseContent,
+  GetResourceDashboardRequest,
+  GetResourceDashboardResponseContent,
+  GetSessionEndpointRequest,
+  GetSessionEndpointResponseContent,
+  GetSessionRequest,
+  GetSessionResponseContent,
+  InternalServerException,
+  ListApplicationsRequest,
+  ListApplicationsResponseContent,
+  ListJobRunAttemptsRequest,
+  ListJobRunAttemptsResponseContent,
+  ListJobRunsRequest,
+  ListJobRunsResponseContent,
+  ListSessionsRequest,
+  ListSessionsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartApplicationRequest,
+  StartJobRunRequest,
+  StartJobRunResponseContent,
+  StartSessionRequest,
+  StartSessionResponseContent,
+  StopApplicationRequest,
+  TagResourceRequest,
+  TerminateSessionRequest,
+  TerminateSessionResponseContent,
+  UntagResourceRequest,
+  UpdateApplicationRequest,
+  UpdateApplicationResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const emrServerlessService: AwsServiceDefinition = {
@@ -183,31 +183,31 @@ export const emrServerlessService: AwsServiceDefinition = {
 const emrServerlessErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const emrServerlessErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const emrServerlessErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const emrServerlessErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const emrServerlessErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const cancelJobRunOperation = () =>
@@ -219,15 +219,15 @@ const cancelJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelJobRunRequest.mapFields(
-        FxStruct_pick(["applicationId", "jobRunId"]),
+      params: CancelJobRunRequest.mapFields(
+        pick(["applicationId", "jobRunId"]),
       ),
-      query: Schemas_CancelJobRunRequest.mapFields(
-        FxStruct_pick(["shutdownGracePeriodInSeconds"]),
+      query: CancelJobRunRequest.mapFields(
+        pick(["shutdownGracePeriodInSeconds"]),
       ),
     },
-    input: Schemas_CancelJobRunRequest,
-    output: Schemas_CancelJobRunResponseContent,
+    input: CancelJobRunRequest,
+    output: CancelJobRunResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -245,8 +245,8 @@ const createApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateApplicationRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateApplicationRequest.mapFields(
+        pick([
           "identityCenterConfiguration",
           "networkConfiguration",
           "clientToken",
@@ -270,8 +270,8 @@ const createApplicationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateApplicationRequest,
-    output: Schemas_CreateApplicationResponseContent,
+    input: CreateApplicationRequest,
+    output: CreateApplicationResponseContent,
     errors: [
       emrServerlessErrorConflictException,
       emrServerlessErrorInternalServerException,
@@ -289,12 +289,10 @@ const deleteApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteApplicationRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
+      params: DeleteApplicationRequest.mapFields(pick(["applicationId"])),
     },
-    input: Schemas_DeleteApplicationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteApplicationRequest,
+    output: Empty(200),
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -311,12 +309,10 @@ const getApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetApplicationRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
+      params: GetApplicationRequest.mapFields(pick(["applicationId"])),
     },
-    input: Schemas_GetApplicationRequest,
-    output: Schemas_GetApplicationResponseContent,
+    input: GetApplicationRequest,
+    output: GetApplicationResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -333,15 +329,15 @@ const getDashboardForJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDashboardForJobRunRequest.mapFields(
-        FxStruct_pick(["applicationId", "jobRunId"]),
+      params: GetDashboardForJobRunRequest.mapFields(
+        pick(["applicationId", "jobRunId"]),
       ),
-      query: Schemas_GetDashboardForJobRunRequest.mapFields(
-        FxStruct_pick(["accessSystemProfileLogs", "attempt"]),
+      query: GetDashboardForJobRunRequest.mapFields(
+        pick(["accessSystemProfileLogs", "attempt"]),
       ),
     },
-    input: Schemas_GetDashboardForJobRunRequest,
-    output: Schemas_GetDashboardForJobRunResponseContent,
+    input: GetDashboardForJobRunRequest,
+    output: GetDashboardForJobRunResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -358,13 +354,11 @@ const getJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetJobRunRequest.mapFields(
-        FxStruct_pick(["applicationId", "jobRunId"]),
-      ),
-      query: Schemas_GetJobRunRequest.mapFields(FxStruct_pick(["attempt"])),
+      params: GetJobRunRequest.mapFields(pick(["applicationId", "jobRunId"])),
+      query: GetJobRunRequest.mapFields(pick(["attempt"])),
     },
-    input: Schemas_GetJobRunRequest,
-    output: Schemas_GetJobRunResponseContent,
+    input: GetJobRunRequest,
+    output: GetJobRunResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -381,19 +375,13 @@ const getResourceDashboardOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetResourceDashboardRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
-      query: Schemas_GetResourceDashboardRequest.mapFields(
-        FxStruct_pick([
-          "resourceId",
-          "accessSystemProfileLogs",
-          "resourceType",
-        ]),
+      params: GetResourceDashboardRequest.mapFields(pick(["applicationId"])),
+      query: GetResourceDashboardRequest.mapFields(
+        pick(["resourceId", "accessSystemProfileLogs", "resourceType"]),
       ),
     },
-    input: Schemas_GetResourceDashboardRequest,
-    output: Schemas_GetResourceDashboardResponseContent,
+    input: GetResourceDashboardRequest,
+    output: GetResourceDashboardResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -410,12 +398,10 @@ const getSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSessionRequest.mapFields(
-        FxStruct_pick(["sessionId", "applicationId"]),
-      ),
+      params: GetSessionRequest.mapFields(pick(["sessionId", "applicationId"])),
     },
-    input: Schemas_GetSessionRequest,
-    output: Schemas_GetSessionResponseContent,
+    input: GetSessionRequest,
+    output: GetSessionResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -432,12 +418,12 @@ const getSessionEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSessionEndpointRequest.mapFields(
-        FxStruct_pick(["sessionId", "applicationId"]),
+      params: GetSessionEndpointRequest.mapFields(
+        pick(["sessionId", "applicationId"]),
       ),
     },
-    input: Schemas_GetSessionEndpointRequest,
-    output: Schemas_GetSessionEndpointResponseContent,
+    input: GetSessionEndpointRequest,
+    output: GetSessionEndpointResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -458,12 +444,12 @@ const listApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListApplicationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "states"]),
+      query: ListApplicationsRequest.mapFields(
+        pick(["nextToken", "maxResults", "states"]),
       ),
     },
-    input: Schemas_ListApplicationsRequest,
-    output: Schemas_ListApplicationsResponseContent,
+    input: ListApplicationsRequest,
+    output: ListApplicationsResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorValidationException,
@@ -483,15 +469,15 @@ const listJobRunAttemptsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListJobRunAttemptsRequest.mapFields(
-        FxStruct_pick(["applicationId", "jobRunId"]),
+      params: ListJobRunAttemptsRequest.mapFields(
+        pick(["applicationId", "jobRunId"]),
       ),
-      query: Schemas_ListJobRunAttemptsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListJobRunAttemptsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListJobRunAttemptsRequest,
-    output: Schemas_ListJobRunAttemptsResponseContent,
+    input: ListJobRunAttemptsRequest,
+    output: ListJobRunAttemptsResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -512,11 +498,9 @@ const listJobRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListJobRunsRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
-      query: Schemas_ListJobRunsRequest.mapFields(
-        FxStruct_pick([
+      params: ListJobRunsRequest.mapFields(pick(["applicationId"])),
+      query: ListJobRunsRequest.mapFields(
+        pick([
           "mode",
           "createdAtAfter",
           "nextToken",
@@ -526,8 +510,8 @@ const listJobRunsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListJobRunsRequest,
-    output: Schemas_ListJobRunsResponseContent,
+    input: ListJobRunsRequest,
+    output: ListJobRunsResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorValidationException,
@@ -547,11 +531,9 @@ const listSessionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSessionsRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
-      query: Schemas_ListSessionsRequest.mapFields(
-        FxStruct_pick([
+      params: ListSessionsRequest.mapFields(pick(["applicationId"])),
+      query: ListSessionsRequest.mapFields(
+        pick([
           "createdAtAfter",
           "nextToken",
           "maxResults",
@@ -560,8 +542,8 @@ const listSessionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListSessionsRequest,
-    output: Schemas_ListSessionsResponseContent,
+    input: ListSessionsRequest,
+    output: ListSessionsResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -578,12 +560,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -600,12 +580,10 @@ const startApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartApplicationRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
+      params: StartApplicationRequest.mapFields(pick(["applicationId"])),
     },
-    input: Schemas_StartApplicationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StartApplicationRequest,
+    output: Empty(200),
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -624,17 +602,16 @@ const startJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartJobRunRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
-      payload: Schemas_StartJobRunRequest.mapFields(
-        FxStruct_pick([
+      params: StartJobRunRequest.mapFields(pick(["applicationId"])),
+      payload: StartJobRunRequest.mapFields(
+        pick([
           "executionTimeoutMinutes",
           "mode",
           "configurationOverrides",
           "retryPolicy",
           "executionRoleArn",
           "clientToken",
+          "flexExecution",
           "name",
           "jobDriver",
           "executionIamPolicy",
@@ -642,8 +619,8 @@ const startJobRunOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartJobRunRequest,
-    output: Schemas_StartJobRunResponseContent,
+    input: StartJobRunRequest,
+    output: StartJobRunResponseContent,
     errors: [
       emrServerlessErrorConflictException,
       emrServerlessErrorInternalServerException,
@@ -662,11 +639,9 @@ const startSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartSessionRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
-      payload: Schemas_StartSessionRequest.mapFields(
-        FxStruct_pick([
+      params: StartSessionRequest.mapFields(pick(["applicationId"])),
+      payload: StartSessionRequest.mapFields(
+        pick([
           "configurationOverrides",
           "executionRoleArn",
           "clientToken",
@@ -676,8 +651,8 @@ const startSessionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartSessionRequest,
-    output: Schemas_StartSessionResponseContent,
+    input: StartSessionRequest,
+    output: StartSessionResponseContent,
     errors: [
       emrServerlessErrorConflictException,
       emrServerlessErrorInternalServerException,
@@ -696,12 +671,10 @@ const stopApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopApplicationRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
+      params: StopApplicationRequest.mapFields(pick(["applicationId"])),
     },
-    input: Schemas_StopApplicationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StopApplicationRequest,
+    output: Empty(200),
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -718,13 +691,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -741,12 +712,12 @@ const terminateSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TerminateSessionRequest.mapFields(
-        FxStruct_pick(["sessionId", "applicationId"]),
+      params: TerminateSessionRequest.mapFields(
+        pick(["sessionId", "applicationId"]),
       ),
     },
-    input: Schemas_TerminateSessionRequest,
-    output: Schemas_TerminateSessionResponseContent,
+    input: TerminateSessionRequest,
+    output: TerminateSessionResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -763,13 +734,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -787,11 +756,9 @@ const updateApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateApplicationRequest.mapFields(
-        FxStruct_pick(["applicationId"]),
-      ),
-      payload: Schemas_UpdateApplicationRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateApplicationRequest.mapFields(pick(["applicationId"])),
+      payload: UpdateApplicationRequest.mapFields(
+        pick([
           "identityCenterConfiguration",
           "networkConfiguration",
           "clientToken",
@@ -812,8 +779,8 @@ const updateApplicationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateApplicationRequest,
-    output: Schemas_UpdateApplicationResponseContent,
+    input: UpdateApplicationRequest,
+    output: UpdateApplicationResponseContent,
     errors: [
       emrServerlessErrorInternalServerException,
       emrServerlessErrorResourceNotFoundException,
@@ -823,203 +790,200 @@ const updateApplicationOperation = () =>
 
 /** Cancels a job run. */
 export const makeCancelJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(cancelJobRunOperation()),
   );
 
 /** Creates an application. */
 export const makeCreateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(createApplicationOperation()),
   );
 
 /** Deletes an application. An application has to be in a stopped or created state in order to be deleted. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(deleteApplicationOperation()),
   );
 
 /** Displays detailed information about a specified application. */
 export const makeGetApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(getApplicationOperation()),
   );
 
 /** Creates and returns a URL that you can use to access the application UIs for a job run. */
 export const makeGetDashboardForJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(getDashboardForJobRunOperation()),
   );
 
 /** Displays detailed information about a job run. */
 export const makeGetJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(getJobRunOperation()),
   );
 
 /** Returns a URL that you can use to access the application UIs for a specified resource, such as a session. */
 export const makeGetResourceDashboard = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(getResourceDashboardOperation()),
   );
 
 /** Displays detailed information about a session. */
 export const makeGetSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(getSessionOperation()),
   );
 
 /** Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token. */
 export const makeGetSessionEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(getSessionEndpointOperation()),
   );
 
 /** Lists applications based on a set of parameters. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(listApplicationsOperation()),
   );
 
 /** Lists all attempt of a job run. This call returns one page. Use listJobRunAttemptsPages to read subsequent pages. */
 export const makeListJobRunAttempts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(listJobRunAttemptsOperation()),
   );
 
 /** Lists job runs based on a set of parameters. This call returns one page. Use listJobRunsPages to read subsequent pages. */
 export const makeListJobRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(listJobRunsOperation()),
   );
 
 /** Lists sessions for the specified application. You can filter sessions by state and creation time. This call returns one page. Use listSessionsPages to read subsequent pages. */
 export const makeListSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(listSessionsOperation()),
   );
 
 /** Lists the tags assigned to the resources. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(listTagsForResourceOperation()),
   );
 
 /** Starts a specified application and initializes initial capacity if configured. Success means AWS accepted the request. */
 export const makeStartApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(startApplicationOperation()),
   );
 
 /** Starts a job run. */
 export const makeStartJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(startJobRunOperation()),
   );
 
 /** Creates and starts a new session on the specified application. The application must be in the STARTED state or have AutoStart enabled, and have interactive sessions enabled. This operation is supported for EMR release 7.13.0 and later. */
 export const makeStartSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(startSessionOperation()),
   );
 
 /** Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application. Success means AWS accepted the request. */
 export const makeStopApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(stopApplicationOperation()),
   );
 
 /** Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(tagResourceOperation()),
   );
 
 /** Terminates the specified session. After you terminate a session, it enters the TERMINATING state and then the TERMINATED state. You can still access the Spark History Server for a terminated session through the GetResourceDashboard operation. */
 export const makeTerminateSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(terminateSessionOperation()),
   );
 
 /** Removes tags from resources. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(untagResourceOperation()),
   );
 
 /** Updates a specified application. An application has to be in a stopped or created state in order to be updated. */
 export const makeUpdateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrServerlessService)(updateApplicationOperation()),
   );
 
 /** The makeEMRServerlessClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEMRServerlessClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(emrServerlessService);
-    const bindOperationPages = aws.bindOperationPages(emrServerlessService);
-    const listApplicationsOperationDefinition = listApplicationsOperation();
-    const listJobRunAttemptsOperationDefinition = listJobRunAttemptsOperation();
-    const listJobRunsOperationDefinition = listJobRunsOperation();
-    const listSessionsOperationDefinition = listSessionsOperation();
-    return {
-      /** Cancels a job run. */
-      cancelJobRun: bindOperation(cancelJobRunOperation()),
-      /** Creates an application. */
-      createApplication: bindOperation(createApplicationOperation()),
-      /** Deletes an application. An application has to be in a stopped or created state in order to be deleted. Success means AWS accepted the request. */
-      deleteApplication: bindOperation(deleteApplicationOperation()),
-      /** Displays detailed information about a specified application. */
-      getApplication: bindOperation(getApplicationOperation()),
-      /** Creates and returns a URL that you can use to access the application UIs for a job run. */
-      getDashboardForJobRun: bindOperation(getDashboardForJobRunOperation()),
-      /** Displays detailed information about a job run. */
-      getJobRun: bindOperation(getJobRunOperation()),
-      /** Returns a URL that you can use to access the application UIs for a specified resource, such as a session. */
-      getResourceDashboard: bindOperation(getResourceDashboardOperation()),
-      /** Displays detailed information about a session. */
-      getSession: bindOperation(getSessionOperation()),
-      /** Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token. */
-      getSessionEndpoint: bindOperation(getSessionEndpointOperation()),
-      /** Lists applications based on a set of parameters. This call returns one page. Use listApplicationsPages to read subsequent pages. */
-      listApplications: bindOperation(listApplicationsOperationDefinition),
-      /** Lists all attempt of a job run. This call returns one page. Use listJobRunAttemptsPages to read subsequent pages. */
-      listJobRunAttempts: bindOperation(listJobRunAttemptsOperationDefinition),
-      /** Lists job runs based on a set of parameters. This call returns one page. Use listJobRunsPages to read subsequent pages. */
-      listJobRuns: bindOperation(listJobRunsOperationDefinition),
-      /** Lists sessions for the specified application. You can filter sessions by state and creation time. This call returns one page. Use listSessionsPages to read subsequent pages. */
-      listSessions: bindOperation(listSessionsOperationDefinition),
-      /** Lists the tags assigned to the resources. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Starts a specified application and initializes initial capacity if configured. Success means AWS accepted the request. */
-      startApplication: bindOperation(startApplicationOperation()),
-      /** Starts a job run. */
-      startJobRun: bindOperation(startJobRunOperation()),
-      /** Creates and starts a new session on the specified application. The application must be in the STARTED state or have AutoStart enabled, and have interactive sessions enabled. This operation is supported for EMR release 7.13.0 and later. */
-      startSession: bindOperation(startSessionOperation()),
-      /** Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application. Success means AWS accepted the request. */
-      stopApplication: bindOperation(stopApplicationOperation()),
-      /** Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Terminates the specified session. After you terminate a session, it enters the TERMINATING state and then the TERMINATED state. You can still access the Spark History Server for a terminated session through the GetResourceDashboard operation. */
-      terminateSession: bindOperation(terminateSessionOperation()),
-      /** Removes tags from resources. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates a specified application. An application has to be in a stopped or created state in order to be updated. */
-      updateApplication: bindOperation(updateApplicationOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listApplicationsPages: bindOperationPages(
-        listApplicationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobRunAttemptsPages: bindOperationPages(
-        listJobRunAttemptsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobRunsPages: bindOperationPages(listJobRunsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSessionsPages: bindOperationPages(listSessionsOperationDefinition),
-    };
-  },
-);
+export const makeEMRServerlessClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(emrServerlessService);
+  const bindOperationPages = aws.bindOperationPages(emrServerlessService);
+  const listApplicationsOperationDefinition = listApplicationsOperation();
+  const listJobRunAttemptsOperationDefinition = listJobRunAttemptsOperation();
+  const listJobRunsOperationDefinition = listJobRunsOperation();
+  const listSessionsOperationDefinition = listSessionsOperation();
+  return {
+    /** Cancels a job run. */
+    cancelJobRun: bindOperation(cancelJobRunOperation()),
+    /** Creates an application. */
+    createApplication: bindOperation(createApplicationOperation()),
+    /** Deletes an application. An application has to be in a stopped or created state in order to be deleted. Success means AWS accepted the request. */
+    deleteApplication: bindOperation(deleteApplicationOperation()),
+    /** Displays detailed information about a specified application. */
+    getApplication: bindOperation(getApplicationOperation()),
+    /** Creates and returns a URL that you can use to access the application UIs for a job run. */
+    getDashboardForJobRun: bindOperation(getDashboardForJobRunOperation()),
+    /** Displays detailed information about a job run. */
+    getJobRun: bindOperation(getJobRunOperation()),
+    /** Returns a URL that you can use to access the application UIs for a specified resource, such as a session. */
+    getResourceDashboard: bindOperation(getResourceDashboardOperation()),
+    /** Displays detailed information about a session. */
+    getSession: bindOperation(getSessionOperation()),
+    /** Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token. */
+    getSessionEndpoint: bindOperation(getSessionEndpointOperation()),
+    /** Lists applications based on a set of parameters. This call returns one page. Use listApplicationsPages to read subsequent pages. */
+    listApplications: bindOperation(listApplicationsOperationDefinition),
+    /** Lists all attempt of a job run. This call returns one page. Use listJobRunAttemptsPages to read subsequent pages. */
+    listJobRunAttempts: bindOperation(listJobRunAttemptsOperationDefinition),
+    /** Lists job runs based on a set of parameters. This call returns one page. Use listJobRunsPages to read subsequent pages. */
+    listJobRuns: bindOperation(listJobRunsOperationDefinition),
+    /** Lists sessions for the specified application. You can filter sessions by state and creation time. This call returns one page. Use listSessionsPages to read subsequent pages. */
+    listSessions: bindOperation(listSessionsOperationDefinition),
+    /** Lists the tags assigned to the resources. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Starts a specified application and initializes initial capacity if configured. Success means AWS accepted the request. */
+    startApplication: bindOperation(startApplicationOperation()),
+    /** Starts a job run. */
+    startJobRun: bindOperation(startJobRunOperation()),
+    /** Creates and starts a new session on the specified application. The application must be in the STARTED state or have AutoStart enabled, and have interactive sessions enabled. This operation is supported for EMR release 7.13.0 and later. */
+    startSession: bindOperation(startSessionOperation()),
+    /** Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application. Success means AWS accepted the request. */
+    stopApplication: bindOperation(stopApplicationOperation()),
+    /** Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Terminates the specified session. After you terminate a session, it enters the TERMINATING state and then the TERMINATED state. You can still access the Spark History Server for a terminated session through the GetResourceDashboard operation. */
+    terminateSession: bindOperation(terminateSessionOperation()),
+    /** Removes tags from resources. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates a specified application. An application has to be in a stopped or created state in order to be updated. */
+    updateApplication: bindOperation(updateApplicationOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listApplicationsPages: bindOperationPages(
+      listApplicationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobRunAttemptsPages: bindOperationPages(
+      listJobRunAttemptsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobRunsPages: bindOperationPages(listJobRunsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSessionsPages: bindOperationPages(listSessionsOperationDefinition),
+  };
+});

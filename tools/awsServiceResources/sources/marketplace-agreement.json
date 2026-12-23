@@ -2,8 +2,8 @@
   "serviceName": "MarketplaceAgreement",
   "smithy": {
     "specification": "refs/aws-api-models/models/marketplace-agreement/service/2020-03-01/marketplace-agreement-2020-03-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "05e3e94382c23c780b840410ab86af46f8a2c83a03f5e616a1a26ee1b70cb578",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "b0c9043ea2f95db154dabeee9f2aa99617460ff9aa8f8399ae39ff87cae10d8f",
     "serviceId": "com.amazonaws.marketplaceagreement#AWSMPCommerceService_v20200301"
   }
 }

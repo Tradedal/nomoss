@@ -4,46 +4,54 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptChannelHandshakeRequest as Schemas_AcceptChannelHandshakeRequest,
-  AcceptChannelHandshakeResponse as Schemas_AcceptChannelHandshakeResponse,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CancelChannelHandshakeRequest as Schemas_CancelChannelHandshakeRequest,
-  CancelChannelHandshakeResponse as Schemas_CancelChannelHandshakeResponse,
-  ConflictException as Schemas_ConflictException,
-  CreateChannelHandshakeRequest as Schemas_CreateChannelHandshakeRequest,
-  CreateChannelHandshakeResponse as Schemas_CreateChannelHandshakeResponse,
-  CreateProgramManagementAccountRequest as Schemas_CreateProgramManagementAccountRequest,
-  CreateProgramManagementAccountResponse as Schemas_CreateProgramManagementAccountResponse,
-  CreateRelationshipRequest as Schemas_CreateRelationshipRequest,
-  CreateRelationshipResponse as Schemas_CreateRelationshipResponse,
-  DeleteProgramManagementAccountRequest as Schemas_DeleteProgramManagementAccountRequest,
-  DeleteRelationshipRequest as Schemas_DeleteRelationshipRequest,
-  GetRelationshipRequest as Schemas_GetRelationshipRequest,
-  GetRelationshipResponse as Schemas_GetRelationshipResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListChannelHandshakesRequest as Schemas_ListChannelHandshakesRequest,
-  ListChannelHandshakesResponse as Schemas_ListChannelHandshakesResponse,
-  ListProgramManagementAccountsRequest as Schemas_ListProgramManagementAccountsRequest,
-  ListProgramManagementAccountsResponse as Schemas_ListProgramManagementAccountsResponse,
-  ListRelationshipsRequest as Schemas_ListRelationshipsRequest,
-  ListRelationshipsResponse as Schemas_ListRelationshipsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  RejectChannelHandshakeRequest as Schemas_RejectChannelHandshakeRequest,
-  RejectChannelHandshakeResponse as Schemas_RejectChannelHandshakeResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateProgramManagementAccountRequest as Schemas_UpdateProgramManagementAccountRequest,
-  UpdateProgramManagementAccountResponse as Schemas_UpdateProgramManagementAccountResponse,
-  UpdateRelationshipRequest as Schemas_UpdateRelationshipRequest,
-  UpdateRelationshipResponse as Schemas_UpdateRelationshipResponse,
-  ValidationException as Schemas_ValidationException,
+  AcceptChannelHandshakeRequest,
+  AcceptChannelHandshakeResponse,
+  AccessDeniedException,
+  CancelChannelContractRequest,
+  CancelChannelContractResponse,
+  CancelChannelHandshakeRequest,
+  CancelChannelHandshakeResponse,
+  ConflictException,
+  CreateChannelContractRequest,
+  CreateChannelContractResponse,
+  CreateChannelHandshakeRequest,
+  CreateChannelHandshakeResponse,
+  CreateProgramManagementAccountRequest,
+  CreateProgramManagementAccountResponse,
+  CreateRelationshipRequest,
+  CreateRelationshipResponse,
+  DeleteProgramManagementAccountRequest,
+  DeleteRelationshipRequest,
+  GetChannelContractRequest,
+  GetChannelContractResponse,
+  GetRelationshipRequest,
+  GetRelationshipResponse,
+  InternalServerException,
+  ListChannelContractsRequest,
+  ListChannelContractsResponse,
+  ListChannelHandshakesRequest,
+  ListChannelHandshakesResponse,
+  ListProgramManagementAccountsRequest,
+  ListProgramManagementAccountsResponse,
+  ListRelationshipsRequest,
+  ListRelationshipsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  RejectChannelHandshakeRequest,
+  RejectChannelHandshakeResponse,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateProgramManagementAccountRequest,
+  UpdateProgramManagementAccountResponse,
+  UpdateRelationshipRequest,
+  UpdateRelationshipResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const partnerCentralChannelService: AwsServiceDefinition = {
@@ -164,19 +172,19 @@ export const partnerCentralChannelService: AwsServiceDefinition = {
 const partnerCentralChannelErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const partnerCentralChannelErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const partnerCentralChannelErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const partnerCentralChannelErrorThrottlingException = {
@@ -184,25 +192,25 @@ const partnerCentralChannelErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const partnerCentralChannelErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
-};
-
-const partnerCentralChannelErrorServiceQuotaExceededException = {
-  name: "ServiceQuotaExceededException",
-  retryable: {},
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: InternalServerException,
 };
 
 const partnerCentralChannelErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
+};
+
+const partnerCentralChannelErrorServiceQuotaExceededException = {
+  name: "ServiceQuotaExceededException",
+  retryable: {},
+  schema: ServiceQuotaExceededException,
 };
 
 const acceptChannelHandshakeOperation = () =>
@@ -215,18 +223,47 @@ const acceptChannelHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AcceptChannelHandshakeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptChannelHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AcceptChannelHandshakeRequest,
-    output: Schemas_AcceptChannelHandshakeResponse,
+    input: AcceptChannelHandshakeRequest,
+    output: AcceptChannelHandshakeResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
       partnerCentralChannelErrorResourceNotFoundException,
+      partnerCentralChannelErrorThrottlingException,
+      partnerCentralChannelErrorInternalServerException,
+    ],
+  }) as const;
+
+const cancelChannelContractOperation = () =>
+  ({
+    name: "CancelChannelContract",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralChannel.CancelChannelContract",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: CancelChannelContractRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CancelChannelContractRequest,
+    output: CancelChannelContractResponse,
+    errors: [
+      partnerCentralChannelErrorValidationException,
+      partnerCentralChannelErrorAccessDeniedException,
+      partnerCentralChannelErrorResourceNotFoundException,
+      partnerCentralChannelErrorConflictException,
       partnerCentralChannelErrorThrottlingException,
       partnerCentralChannelErrorInternalServerException,
     ],
@@ -242,18 +279,48 @@ const cancelChannelHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CancelChannelHandshakeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelChannelHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CancelChannelHandshakeRequest,
-    output: Schemas_CancelChannelHandshakeResponse,
+    input: CancelChannelHandshakeRequest,
+    output: CancelChannelHandshakeResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
       partnerCentralChannelErrorResourceNotFoundException,
+      partnerCentralChannelErrorThrottlingException,
+      partnerCentralChannelErrorInternalServerException,
+    ],
+  }) as const;
+
+const createChannelContractOperation = () =>
+  ({
+    name: "CreateChannelContract",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralChannel.CreateChannelContract",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: CreateChannelContractRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CreateChannelContractRequest,
+    output: CreateChannelContractResponse,
+    errors: [
+      partnerCentralChannelErrorValidationException,
+      partnerCentralChannelErrorServiceQuotaExceededException,
+      partnerCentralChannelErrorAccessDeniedException,
+      partnerCentralChannelErrorResourceNotFoundException,
+      partnerCentralChannelErrorConflictException,
       partnerCentralChannelErrorThrottlingException,
       partnerCentralChannelErrorInternalServerException,
     ],
@@ -270,14 +337,14 @@ const createChannelHandshakeOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateChannelHandshakeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateChannelHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateChannelHandshakeRequest,
-    output: Schemas_CreateChannelHandshakeResponse,
+    input: CreateChannelHandshakeRequest,
+    output: CreateChannelHandshakeResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorServiceQuotaExceededException,
@@ -300,14 +367,14 @@ const createProgramManagementAccountOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateProgramManagementAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateProgramManagementAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateProgramManagementAccountRequest,
-    output: Schemas_CreateProgramManagementAccountResponse,
+    input: CreateProgramManagementAccountRequest,
+    output: CreateProgramManagementAccountResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorServiceQuotaExceededException,
@@ -330,14 +397,14 @@ const createRelationshipOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateRelationshipRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRelationshipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateRelationshipRequest,
-    output: Schemas_CreateRelationshipResponse,
+    input: CreateRelationshipRequest,
+    output: CreateRelationshipResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorServiceQuotaExceededException,
@@ -360,13 +427,13 @@ const deleteProgramManagementAccountOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteProgramManagementAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteProgramManagementAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteProgramManagementAccountRequest,
+    input: DeleteProgramManagementAccountRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralChannelErrorValidationException,
@@ -389,19 +456,46 @@ const deleteRelationshipOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteRelationshipRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRelationshipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteRelationshipRequest,
+    input: DeleteRelationshipRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
       partnerCentralChannelErrorResourceNotFoundException,
       partnerCentralChannelErrorConflictException,
+      partnerCentralChannelErrorThrottlingException,
+      partnerCentralChannelErrorInternalServerException,
+    ],
+  }) as const;
+
+const getChannelContractOperation = () =>
+  ({
+    name: "GetChannelContract",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralChannel.GetChannelContract",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetChannelContractRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetChannelContractRequest,
+    output: GetChannelContractResponse,
+    errors: [
+      partnerCentralChannelErrorValidationException,
+      partnerCentralChannelErrorAccessDeniedException,
+      partnerCentralChannelErrorResourceNotFoundException,
       partnerCentralChannelErrorThrottlingException,
       partnerCentralChannelErrorInternalServerException,
     ],
@@ -417,14 +511,45 @@ const getRelationshipOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRelationshipRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelationshipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRelationshipRequest,
-    output: Schemas_GetRelationshipResponse,
+    input: GetRelationshipRequest,
+    output: GetRelationshipResponse,
+    errors: [
+      partnerCentralChannelErrorValidationException,
+      partnerCentralChannelErrorAccessDeniedException,
+      partnerCentralChannelErrorResourceNotFoundException,
+      partnerCentralChannelErrorThrottlingException,
+      partnerCentralChannelErrorInternalServerException,
+    ],
+  }) as const;
+
+const listChannelContractsOperation = () =>
+  ({
+    name: "ListChannelContracts",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralChannel.ListChannelContracts",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    requestFields: {
+      payload: ListChannelContractsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListChannelContractsRequest,
+    output: ListChannelContractsResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -448,14 +573,14 @@ const listChannelHandshakesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListChannelHandshakesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListChannelHandshakesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListChannelHandshakesRequest,
-    output: Schemas_ListChannelHandshakesResponse,
+    input: ListChannelHandshakesRequest,
+    output: ListChannelHandshakesResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -479,14 +604,14 @@ const listProgramManagementAccountsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListProgramManagementAccountsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProgramManagementAccountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListProgramManagementAccountsRequest,
-    output: Schemas_ListProgramManagementAccountsResponse,
+    input: ListProgramManagementAccountsRequest,
+    output: ListProgramManagementAccountsResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -510,14 +635,14 @@ const listRelationshipsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListRelationshipsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRelationshipsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRelationshipsRequest,
-    output: Schemas_ListRelationshipsResponse,
+    input: ListRelationshipsRequest,
+    output: ListRelationshipsResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -537,14 +662,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -564,14 +689,14 @@ const rejectChannelHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RejectChannelHandshakeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RejectChannelHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RejectChannelHandshakeRequest,
-    output: Schemas_RejectChannelHandshakeResponse,
+    input: RejectChannelHandshakeRequest,
+    output: RejectChannelHandshakeResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -591,13 +716,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralChannelErrorValidationException,
@@ -619,13 +744,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralChannelErrorValidationException,
@@ -647,14 +772,14 @@ const updateProgramManagementAccountOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateProgramManagementAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateProgramManagementAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateProgramManagementAccountRequest,
-    output: Schemas_UpdateProgramManagementAccountResponse,
+    input: UpdateProgramManagementAccountRequest,
+    output: UpdateProgramManagementAccountResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -675,14 +800,14 @@ const updateRelationshipOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateRelationshipRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRelationshipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateRelationshipRequest,
-    output: Schemas_UpdateRelationshipResponse,
+    input: UpdateRelationshipRequest,
+    output: UpdateRelationshipResponse,
     errors: [
       partnerCentralChannelErrorValidationException,
       partnerCentralChannelErrorAccessDeniedException,
@@ -695,23 +820,39 @@ const updateRelationshipOperation = () =>
 
 /** Accepts a pending channel handshake request from another AWS account. */
 export const makeAcceptChannelHandshake = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       acceptChannelHandshakeOperation(),
     ),
   );
 
+/** Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException. */
+export const makeCancelChannelContract = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralChannelService)(
+      cancelChannelContractOperation(),
+    ),
+  );
+
 /** Cancels a pending channel handshake request. */
 export const makeCancelChannelHandshake = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       cancelChannelHandshakeOperation(),
     ),
   );
 
+/** Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically. */
+export const makeCreateChannelContract = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralChannelService)(
+      createChannelContractOperation(),
+    ),
+  );
+
 /** Creates a new channel handshake request to establish a partnership with another AWS account. */
 export const makeCreateChannelHandshake = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       createChannelHandshakeOperation(),
     ),
@@ -719,7 +860,7 @@ export const makeCreateChannelHandshake = () =>
 
 /** Creates a new program management account for managing partner relationships. */
 export const makeCreateProgramManagementAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       createProgramManagementAccountOperation(),
     ),
@@ -727,7 +868,7 @@ export const makeCreateProgramManagementAccount = () =>
 
 /** Creates a new partner relationship between accounts. */
 export const makeCreateRelationship = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       createRelationshipOperation(),
     ),
@@ -735,7 +876,7 @@ export const makeCreateRelationship = () =>
 
 /** Deletes a program management account. Success means AWS accepted the request. */
 export const makeDeleteProgramManagementAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       deleteProgramManagementAccountOperation(),
     ),
@@ -743,21 +884,37 @@ export const makeDeleteProgramManagementAccount = () =>
 
 /** Deletes a partner relationship. Success means AWS accepted the request. */
 export const makeDeleteRelationship = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       deleteRelationshipOperation(),
     ),
   );
 
+/** Retrieves details of a specific channel contract. */
+export const makeGetChannelContract = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralChannelService)(
+      getChannelContractOperation(),
+    ),
+  );
+
 /** Retrieves details of a specific partner relationship. */
 export const makeGetRelationship = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(getRelationshipOperation()),
+  );
+
+/** Lists channel contracts based on specified criteria. This call returns one page. Use listChannelContractsPages to read subsequent pages. */
+export const makeListChannelContracts = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralChannelService)(
+      listChannelContractsOperation(),
+    ),
   );
 
 /** Lists channel handshakes based on specified criteria. This call returns one page. Use listChannelHandshakesPages to read subsequent pages. */
 export const makeListChannelHandshakes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       listChannelHandshakesOperation(),
     ),
@@ -765,7 +922,7 @@ export const makeListChannelHandshakes = () =>
 
 /** Lists program management accounts based on specified criteria. This call returns one page. Use listProgramManagementAccountsPages to read subsequent pages. */
 export const makeListProgramManagementAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       listProgramManagementAccountsOperation(),
     ),
@@ -773,7 +930,7 @@ export const makeListProgramManagementAccounts = () =>
 
 /** Lists partner relationships based on specified criteria. This call returns one page. Use listRelationshipsPages to read subsequent pages. */
 export const makeListRelationships = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       listRelationshipsOperation(),
     ),
@@ -781,7 +938,7 @@ export const makeListRelationships = () =>
 
 /** Lists tags associated with a specific resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       listTagsForResourceOperation(),
     ),
@@ -789,7 +946,7 @@ export const makeListTagsForResource = () =>
 
 /** Rejects a pending channel handshake request. */
 export const makeRejectChannelHandshake = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       rejectChannelHandshakeOperation(),
     ),
@@ -797,19 +954,19 @@ export const makeRejectChannelHandshake = () =>
 
 /** Adds or updates tags for a specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(tagResourceOperation()),
   );
 
 /** Removes tags from a specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(untagResourceOperation()),
   );
 
 /** Updates the properties of a program management account. */
 export const makeUpdateProgramManagementAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       updateProgramManagementAccountOperation(),
     ),
@@ -817,20 +974,22 @@ export const makeUpdateProgramManagementAccount = () =>
 
 /** Updates the properties of a partner relationship. */
 export const makeUpdateRelationship = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralChannelService)(
       updateRelationshipOperation(),
     ),
   );
 
 /** The makePartnerCentralChannelClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePartnerCentralChannelClient = /* @__PURE__ */ FxEffect_map(
+export const makePartnerCentralChannelClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(partnerCentralChannelService);
     const bindOperationPages = aws.bindOperationPages(
       partnerCentralChannelService,
     );
+    const listChannelContractsOperationDefinition =
+      listChannelContractsOperation();
     const listChannelHandshakesOperationDefinition =
       listChannelHandshakesOperation();
     const listProgramManagementAccountsOperationDefinition =
@@ -839,8 +998,12 @@ export const makePartnerCentralChannelClient = /* @__PURE__ */ FxEffect_map(
     return {
       /** Accepts a pending channel handshake request from another AWS account. */
       acceptChannelHandshake: bindOperation(acceptChannelHandshakeOperation()),
+      /** Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException. */
+      cancelChannelContract: bindOperation(cancelChannelContractOperation()),
       /** Cancels a pending channel handshake request. */
       cancelChannelHandshake: bindOperation(cancelChannelHandshakeOperation()),
+      /** Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically. */
+      createChannelContract: bindOperation(createChannelContractOperation()),
       /** Creates a new channel handshake request to establish a partnership with another AWS account. */
       createChannelHandshake: bindOperation(createChannelHandshakeOperation()),
       /** Creates a new program management account for managing partner relationships. */
@@ -855,8 +1018,14 @@ export const makePartnerCentralChannelClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Deletes a partner relationship. Success means AWS accepted the request. */
       deleteRelationship: bindOperation(deleteRelationshipOperation()),
+      /** Retrieves details of a specific channel contract. */
+      getChannelContract: bindOperation(getChannelContractOperation()),
       /** Retrieves details of a specific partner relationship. */
       getRelationship: bindOperation(getRelationshipOperation()),
+      /** Lists channel contracts based on specified criteria. This call returns one page. Use listChannelContractsPages to read subsequent pages. */
+      listChannelContracts: bindOperation(
+        listChannelContractsOperationDefinition,
+      ),
       /** Lists channel handshakes based on specified criteria. This call returns one page. Use listChannelHandshakesPages to read subsequent pages. */
       listChannelHandshakes: bindOperation(
         listChannelHandshakesOperationDefinition,
@@ -881,6 +1050,10 @@ export const makePartnerCentralChannelClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Updates the properties of a partner relationship. */
       updateRelationship: bindOperation(updateRelationshipOperation()),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listChannelContractsPages: bindOperationPages(
+        listChannelContractsOperationDefinition,
+      ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listChannelHandshakesPages: bindOperationPages(
         listChannelHandshakesOperationDefinition,

@@ -2,48 +2,71 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\-]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z][-a-zA-Z0-9]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z][-a-zA-Z0-9]*$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9-_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9-_]+$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w+=,.@-]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^s3:\\/\\/", "u")),
+  isPattern(new globalThis.RegExp("^s3:\\/\\/", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-Za-z0-9-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9-]+$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z\\-]*:config:[a-z\\-\\d]+:\\d+:stored-query\\/[a-zA-Z0-9-_]+\\/query-[a-zA-Z\\d_/-]+$",
       "u",
@@ -52,7 +75,7 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z\\-]*:config:[a-z\\-\\d]+:\\d+:config-aggregator\\/config-aggregator-[a-z\\d]+$",
       "u",
@@ -61,35 +84,44 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\S+$", "u")),
+  isPattern(new globalThis.RegExp("^\\S+$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^[0-9a-zA-Z\\\\*\\\\.\\\\\\/\\\\?-]*$", "u"),
   ),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,200}$", "u")),
+  isPattern(
+    new globalThis.RegExp(
+      "^[a-z][a-z0-9\\-]*@[a-z][a-z0-9\\-]*[a-z0-9]\\.iam\\.gserviceaccount\\.com$",
+      "u",
+    ),
+  ),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-.:/]{3,200}$", "u")),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)$", "u"),
   ),
 );
 
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^guard-2\\.x\\.x$", "u")),
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^guard-2\\.x\\.x$", "u")),
 );
 
-const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^[a-zA-Z0-9]{2,64}::[a-zA-Z0-9]{2,64}::[a-zA-Z0-9]{2,64}$",
       "u",
@@ -97,9 +129,18 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^projects\\/[0-9]+\\/locations\\/global\\/workloadIdentityPools\\/[^/]+\\/providers\\/[^/]+$",
+      "u",
+    ),
+  ),
+);
+
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -208,8 +249,8 @@ export type NoSuchRetentionConfigurationException =
 
 export const DeliverConfigSnapshotResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      configSnapshotId: Schema.optionalKey(Schema.String),
+    Struct({
+      configSnapshotId: optionalKey(Schema_String),
     }),
 );
 
@@ -226,19 +267,19 @@ export type InvalidNextTokenException = typeof InvalidNextTokenException.Type;
 
 export const DescribeAggregationAuthorizationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -252,19 +293,19 @@ export type NoSuchConfigRuleInConformancePackException =
 
 export const DescribePendingAggregationRequestsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -282,7 +323,7 @@ export type ResourceNotDiscoveredException =
   typeof ResourceNotDiscoveredException.Type;
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = typeof Unit.Type;
@@ -292,15 +333,15 @@ export const InvalidTimeRangeException = ConflictException;
 export type InvalidTimeRangeException = typeof InvalidTimeRangeException.Type;
 
 export const ListStoredQueriesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -428,13 +469,13 @@ export type MaxActiveResourcesExceededException =
 
 export const PutRetentionConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RetentionPeriodInDays: Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(30).annotate({
+    Struct({
+      RetentionPeriodInDays: Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(30).annotate({
           expected: "a value greater than or equal to 30",
         }),
-        Schema.isLessThanOrEqualTo(2557).annotate({
+        isLessThanOrEqualTo(2557).annotate({
           expected: "a value less than or equal to 2557",
         }),
       ),
@@ -474,556 +515,549 @@ export type IdempotentParameterMismatch =
   typeof IdempotentParameterMismatch.Type;
 
 export const AmazonResourceName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1000).annotate({
-      identifier: "AmazonResourceName",
-      expected: "a string with at most 1000 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1000).annotate({ identifier: "AmazonResourceName" }),
   ),
 );
 
 export type AmazonResourceName = typeof AmazonResourceName.Type;
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AWS::EC2::CustomerGateway"),
-    Schema.Literal("AWS::EC2::EIP"),
-    Schema.Literal("AWS::EC2::Host"),
-    Schema.Literal("AWS::EC2::Instance"),
-    Schema.Literal("AWS::EC2::InternetGateway"),
-    Schema.Literal("AWS::EC2::NetworkAcl"),
-    Schema.Literal("AWS::EC2::NetworkInterface"),
-    Schema.Literal("AWS::EC2::RouteTable"),
-    Schema.Literal("AWS::EC2::SecurityGroup"),
-    Schema.Literal("AWS::EC2::Subnet"),
-    Schema.Literal("AWS::CloudTrail::Trail"),
-    Schema.Literal("AWS::EC2::Volume"),
-    Schema.Literal("AWS::EC2::VPC"),
-    Schema.Literal("AWS::EC2::VPNConnection"),
-    Schema.Literal("AWS::EC2::VPNGateway"),
-    Schema.Literal("AWS::EC2::RegisteredHAInstance"),
-    Schema.Literal("AWS::EC2::NatGateway"),
-    Schema.Literal("AWS::EC2::EgressOnlyInternetGateway"),
-    Schema.Literal("AWS::EC2::VPCEndpoint"),
-    Schema.Literal("AWS::EC2::VPCEndpointService"),
-    Schema.Literal("AWS::EC2::FlowLog"),
-    Schema.Literal("AWS::EC2::VPCPeeringConnection"),
-    Schema.Literal("AWS::Elasticsearch::Domain"),
-    Schema.Literal("AWS::IAM::Group"),
-    Schema.Literal("AWS::IAM::Policy"),
-    Schema.Literal("AWS::IAM::Role"),
-    Schema.Literal("AWS::IAM::User"),
-    Schema.Literal("AWS::ElasticLoadBalancingV2::LoadBalancer"),
-    Schema.Literal("AWS::ACM::Certificate"),
-    Schema.Literal("AWS::RDS::DBInstance"),
-    Schema.Literal("AWS::RDS::DBSubnetGroup"),
-    Schema.Literal("AWS::RDS::DBSecurityGroup"),
-    Schema.Literal("AWS::RDS::DBSnapshot"),
-    Schema.Literal("AWS::RDS::DBCluster"),
-    Schema.Literal("AWS::RDS::DBClusterSnapshot"),
-    Schema.Literal("AWS::RDS::EventSubscription"),
-    Schema.Literal("AWS::S3::Bucket"),
-    Schema.Literal("AWS::S3::AccountPublicAccessBlock"),
-    Schema.Literal("AWS::Redshift::Cluster"),
-    Schema.Literal("AWS::Redshift::ClusterSnapshot"),
-    Schema.Literal("AWS::Redshift::ClusterParameterGroup"),
-    Schema.Literal("AWS::Redshift::ClusterSecurityGroup"),
-    Schema.Literal("AWS::Redshift::ClusterSubnetGroup"),
-    Schema.Literal("AWS::Redshift::EventSubscription"),
-    Schema.Literal("AWS::SSM::ManagedInstanceInventory"),
-    Schema.Literal("AWS::CloudWatch::Alarm"),
-    Schema.Literal("AWS::CloudFormation::Stack"),
-    Schema.Literal("AWS::ElasticLoadBalancing::LoadBalancer"),
-    Schema.Literal("AWS::AutoScaling::AutoScalingGroup"),
-    Schema.Literal("AWS::AutoScaling::LaunchConfiguration"),
-    Schema.Literal("AWS::AutoScaling::ScalingPolicy"),
-    Schema.Literal("AWS::AutoScaling::ScheduledAction"),
-    Schema.Literal("AWS::DynamoDB::Table"),
-    Schema.Literal("AWS::CodeBuild::Project"),
-    Schema.Literal("AWS::WAF::RateBasedRule"),
-    Schema.Literal("AWS::WAF::Rule"),
-    Schema.Literal("AWS::WAF::RuleGroup"),
-    Schema.Literal("AWS::WAF::WebACL"),
-    Schema.Literal("AWS::WAFRegional::RateBasedRule"),
-    Schema.Literal("AWS::WAFRegional::Rule"),
-    Schema.Literal("AWS::WAFRegional::RuleGroup"),
-    Schema.Literal("AWS::WAFRegional::WebACL"),
-    Schema.Literal("AWS::CloudFront::Distribution"),
-    Schema.Literal("AWS::CloudFront::StreamingDistribution"),
-    Schema.Literal("AWS::Lambda::Function"),
-    Schema.Literal("AWS::NetworkFirewall::Firewall"),
-    Schema.Literal("AWS::NetworkFirewall::FirewallPolicy"),
-    Schema.Literal("AWS::NetworkFirewall::RuleGroup"),
-    Schema.Literal("AWS::ElasticBeanstalk::Application"),
-    Schema.Literal("AWS::ElasticBeanstalk::ApplicationVersion"),
-    Schema.Literal("AWS::ElasticBeanstalk::Environment"),
-    Schema.Literal("AWS::WAFv2::WebACL"),
-    Schema.Literal("AWS::WAFv2::RuleGroup"),
-    Schema.Literal("AWS::WAFv2::IPSet"),
-    Schema.Literal("AWS::WAFv2::RegexPatternSet"),
-    Schema.Literal("AWS::WAFv2::ManagedRuleSet"),
-    Schema.Literal("AWS::XRay::EncryptionConfig"),
-    Schema.Literal("AWS::SSM::AssociationCompliance"),
-    Schema.Literal("AWS::SSM::PatchCompliance"),
-    Schema.Literal("AWS::Shield::Protection"),
-    Schema.Literal("AWS::ShieldRegional::Protection"),
-    Schema.Literal("AWS::Config::ConformancePackCompliance"),
-    Schema.Literal("AWS::Config::ResourceCompliance"),
-    Schema.Literal("AWS::ApiGateway::Stage"),
-    Schema.Literal("AWS::ApiGateway::RestApi"),
-    Schema.Literal("AWS::ApiGatewayV2::Stage"),
-    Schema.Literal("AWS::ApiGatewayV2::Api"),
-    Schema.Literal("AWS::CodePipeline::Pipeline"),
-    Schema.Literal("AWS::ServiceCatalog::CloudFormationProvisionedProduct"),
-    Schema.Literal("AWS::ServiceCatalog::CloudFormationProduct"),
-    Schema.Literal("AWS::ServiceCatalog::Portfolio"),
-    Schema.Literal("AWS::SQS::Queue"),
-    Schema.Literal("AWS::KMS::Key"),
-    Schema.Literal("AWS::QLDB::Ledger"),
-    Schema.Literal("AWS::SecretsManager::Secret"),
-    Schema.Literal("AWS::SNS::Topic"),
-    Schema.Literal("AWS::SSM::FileData"),
-    Schema.Literal("AWS::Backup::BackupPlan"),
-    Schema.Literal("AWS::Backup::BackupSelection"),
-    Schema.Literal("AWS::Backup::BackupVault"),
-    Schema.Literal("AWS::Backup::RecoveryPoint"),
-    Schema.Literal("AWS::ECR::Repository"),
-    Schema.Literal("AWS::ECS::Cluster"),
-    Schema.Literal("AWS::ECS::Service"),
-    Schema.Literal("AWS::ECS::TaskDefinition"),
-    Schema.Literal("AWS::EFS::AccessPoint"),
-    Schema.Literal("AWS::EFS::FileSystem"),
-    Schema.Literal("AWS::EKS::Cluster"),
-    Schema.Literal("AWS::OpenSearch::Domain"),
-    Schema.Literal("AWS::EC2::TransitGateway"),
-    Schema.Literal("AWS::Kinesis::Stream"),
-    Schema.Literal("AWS::Kinesis::StreamConsumer"),
-    Schema.Literal("AWS::CodeDeploy::Application"),
-    Schema.Literal("AWS::CodeDeploy::DeploymentConfig"),
-    Schema.Literal("AWS::CodeDeploy::DeploymentGroup"),
-    Schema.Literal("AWS::EC2::LaunchTemplate"),
-    Schema.Literal("AWS::ECR::PublicRepository"),
-    Schema.Literal("AWS::GuardDuty::Detector"),
-    Schema.Literal("AWS::EMR::SecurityConfiguration"),
-    Schema.Literal("AWS::SageMaker::CodeRepository"),
-    Schema.Literal("AWS::Route53Resolver::ResolverEndpoint"),
-    Schema.Literal("AWS::Route53Resolver::ResolverRule"),
-    Schema.Literal("AWS::Route53Resolver::ResolverRuleAssociation"),
-    Schema.Literal("AWS::DMS::ReplicationSubnetGroup"),
-    Schema.Literal("AWS::DMS::EventSubscription"),
-    Schema.Literal("AWS::MSK::Cluster"),
-    Schema.Literal("AWS::StepFunctions::Activity"),
-    Schema.Literal("AWS::WorkSpaces::Workspace"),
-    Schema.Literal("AWS::WorkSpaces::ConnectionAlias"),
-    Schema.Literal("AWS::SageMaker::Model"),
-    Schema.Literal("AWS::ElasticLoadBalancingV2::Listener"),
-    Schema.Literal("AWS::StepFunctions::StateMachine"),
-    Schema.Literal("AWS::Batch::JobQueue"),
-    Schema.Literal("AWS::Batch::ComputeEnvironment"),
-    Schema.Literal("AWS::AccessAnalyzer::Analyzer"),
-    Schema.Literal("AWS::Athena::WorkGroup"),
-    Schema.Literal("AWS::Athena::DataCatalog"),
-    Schema.Literal("AWS::Detective::Graph"),
-    Schema.Literal("AWS::GlobalAccelerator::Accelerator"),
-    Schema.Literal("AWS::GlobalAccelerator::EndpointGroup"),
-    Schema.Literal("AWS::GlobalAccelerator::Listener"),
-    Schema.Literal("AWS::EC2::TransitGatewayAttachment"),
-    Schema.Literal("AWS::EC2::TransitGatewayRouteTable"),
-    Schema.Literal("AWS::DMS::Certificate"),
-    Schema.Literal("AWS::AppConfig::Application"),
-    Schema.Literal("AWS::AppSync::GraphQLApi"),
-    Schema.Literal("AWS::DataSync::LocationSMB"),
-    Schema.Literal("AWS::DataSync::LocationFSxLustre"),
-    Schema.Literal("AWS::DataSync::LocationS3"),
-    Schema.Literal("AWS::DataSync::LocationEFS"),
-    Schema.Literal("AWS::DataSync::Task"),
-    Schema.Literal("AWS::DataSync::LocationNFS"),
-    Schema.Literal("AWS::EC2::NetworkInsightsAccessScopeAnalysis"),
-    Schema.Literal("AWS::EKS::FargateProfile"),
-    Schema.Literal("AWS::Glue::Job"),
-    Schema.Literal("AWS::GuardDuty::ThreatIntelSet"),
-    Schema.Literal("AWS::GuardDuty::IPSet"),
-    Schema.Literal("AWS::SageMaker::Workteam"),
-    Schema.Literal("AWS::SageMaker::NotebookInstanceLifecycleConfig"),
-    Schema.Literal("AWS::ServiceDiscovery::Service"),
-    Schema.Literal("AWS::ServiceDiscovery::PublicDnsNamespace"),
-    Schema.Literal("AWS::SES::ContactList"),
-    Schema.Literal("AWS::SES::ConfigurationSet"),
-    Schema.Literal("AWS::Route53::HostedZone"),
-    Schema.Literal("AWS::IoTEvents::Input"),
-    Schema.Literal("AWS::IoTEvents::DetectorModel"),
-    Schema.Literal("AWS::IoTEvents::AlarmModel"),
-    Schema.Literal("AWS::ServiceDiscovery::HttpNamespace"),
-    Schema.Literal("AWS::Events::EventBus"),
-    Schema.Literal("AWS::ImageBuilder::ContainerRecipe"),
-    Schema.Literal("AWS::ImageBuilder::DistributionConfiguration"),
-    Schema.Literal("AWS::ImageBuilder::InfrastructureConfiguration"),
-    Schema.Literal("AWS::DataSync::LocationObjectStorage"),
-    Schema.Literal("AWS::DataSync::LocationHDFS"),
-    Schema.Literal("AWS::Glue::Classifier"),
-    Schema.Literal("AWS::Route53RecoveryReadiness::Cell"),
-    Schema.Literal("AWS::Route53RecoveryReadiness::ReadinessCheck"),
-    Schema.Literal("AWS::ECR::RegistryPolicy"),
-    Schema.Literal("AWS::Backup::ReportPlan"),
-    Schema.Literal("AWS::Lightsail::Certificate"),
-    Schema.Literal("AWS::RUM::AppMonitor"),
-    Schema.Literal("AWS::Events::Endpoint"),
-    Schema.Literal("AWS::SES::ReceiptRuleSet"),
-    Schema.Literal("AWS::Events::Archive"),
-    Schema.Literal("AWS::Events::ApiDestination"),
-    Schema.Literal("AWS::Lightsail::Disk"),
-    Schema.Literal("AWS::FIS::ExperimentTemplate"),
-    Schema.Literal("AWS::DataSync::LocationFSxWindows"),
-    Schema.Literal("AWS::SES::ReceiptFilter"),
-    Schema.Literal("AWS::GuardDuty::Filter"),
-    Schema.Literal("AWS::SES::Template"),
-    Schema.Literal("AWS::AmazonMQ::Broker"),
-    Schema.Literal("AWS::AppConfig::Environment"),
-    Schema.Literal("AWS::AppConfig::ConfigurationProfile"),
-    Schema.Literal("AWS::Cloud9::EnvironmentEC2"),
-    Schema.Literal("AWS::EventSchemas::Registry"),
-    Schema.Literal("AWS::EventSchemas::RegistryPolicy"),
-    Schema.Literal("AWS::EventSchemas::Discoverer"),
-    Schema.Literal("AWS::FraudDetector::Label"),
-    Schema.Literal("AWS::FraudDetector::EntityType"),
-    Schema.Literal("AWS::FraudDetector::Variable"),
-    Schema.Literal("AWS::FraudDetector::Outcome"),
-    Schema.Literal("AWS::IoT::Authorizer"),
-    Schema.Literal("AWS::IoT::SecurityProfile"),
-    Schema.Literal("AWS::IoT::RoleAlias"),
-    Schema.Literal("AWS::IoT::Dimension"),
-    Schema.Literal("AWS::IoTAnalytics::Datastore"),
-    Schema.Literal("AWS::Lightsail::Bucket"),
-    Schema.Literal("AWS::Lightsail::StaticIp"),
-    Schema.Literal("AWS::MediaPackage::PackagingGroup"),
-    Schema.Literal("AWS::Route53RecoveryReadiness::RecoveryGroup"),
-    Schema.Literal("AWS::ResilienceHub::ResiliencyPolicy"),
-    Schema.Literal("AWS::Transfer::Workflow"),
-    Schema.Literal("AWS::EKS::IdentityProviderConfig"),
-    Schema.Literal("AWS::EKS::Addon"),
-    Schema.Literal("AWS::Glue::MLTransform"),
-    Schema.Literal("AWS::IoT::Policy"),
-    Schema.Literal("AWS::IoT::MitigationAction"),
-    Schema.Literal("AWS::IoTTwinMaker::Workspace"),
-    Schema.Literal("AWS::IoTTwinMaker::Entity"),
-    Schema.Literal("AWS::IoTAnalytics::Dataset"),
-    Schema.Literal("AWS::IoTAnalytics::Pipeline"),
-    Schema.Literal("AWS::IoTAnalytics::Channel"),
-    Schema.Literal("AWS::IoTSiteWise::Dashboard"),
-    Schema.Literal("AWS::IoTSiteWise::Project"),
-    Schema.Literal("AWS::IoTSiteWise::Portal"),
-    Schema.Literal("AWS::IoTSiteWise::AssetModel"),
-    Schema.Literal("AWS::IVS::Channel"),
-    Schema.Literal("AWS::IVS::RecordingConfiguration"),
-    Schema.Literal("AWS::IVS::PlaybackKeyPair"),
-    Schema.Literal("AWS::KinesisAnalyticsV2::Application"),
-    Schema.Literal("AWS::RDS::GlobalCluster"),
-    Schema.Literal("AWS::S3::MultiRegionAccessPoint"),
-    Schema.Literal("AWS::DeviceFarm::TestGridProject"),
-    Schema.Literal("AWS::Budgets::BudgetsAction"),
-    Schema.Literal("AWS::Lex::Bot"),
-    Schema.Literal("AWS::CodeGuruReviewer::RepositoryAssociation"),
-    Schema.Literal("AWS::IoT::CustomMetric"),
-    Schema.Literal("AWS::Route53Resolver::FirewallDomainList"),
-    Schema.Literal("AWS::RoboMaker::RobotApplicationVersion"),
-    Schema.Literal("AWS::EC2::TrafficMirrorSession"),
-    Schema.Literal("AWS::IoTSiteWise::Gateway"),
-    Schema.Literal("AWS::Lex::BotAlias"),
-    Schema.Literal("AWS::LookoutMetrics::Alert"),
-    Schema.Literal("AWS::IoT::AccountAuditConfiguration"),
-    Schema.Literal("AWS::EC2::TrafficMirrorTarget"),
-    Schema.Literal("AWS::S3::StorageLens"),
-    Schema.Literal("AWS::IoT::ScheduledAudit"),
-    Schema.Literal("AWS::Events::Connection"),
-    Schema.Literal("AWS::EventSchemas::Schema"),
-    Schema.Literal("AWS::MediaPackage::PackagingConfiguration"),
-    Schema.Literal("AWS::KinesisVideo::SignalingChannel"),
-    Schema.Literal("AWS::AppStream::DirectoryConfig"),
-    Schema.Literal("AWS::LookoutVision::Project"),
-    Schema.Literal("AWS::Route53RecoveryControl::Cluster"),
-    Schema.Literal("AWS::Route53RecoveryControl::SafetyRule"),
-    Schema.Literal("AWS::Route53RecoveryControl::ControlPanel"),
-    Schema.Literal("AWS::Route53RecoveryControl::RoutingControl"),
-    Schema.Literal("AWS::Route53RecoveryReadiness::ResourceSet"),
-    Schema.Literal("AWS::RoboMaker::SimulationApplication"),
-    Schema.Literal("AWS::RoboMaker::RobotApplication"),
-    Schema.Literal("AWS::HealthLake::FHIRDatastore"),
-    Schema.Literal("AWS::Pinpoint::Segment"),
-    Schema.Literal("AWS::Pinpoint::ApplicationSettings"),
-    Schema.Literal("AWS::Events::Rule"),
-    Schema.Literal("AWS::EC2::DHCPOptions"),
-    Schema.Literal("AWS::EC2::NetworkInsightsPath"),
-    Schema.Literal("AWS::EC2::TrafficMirrorFilter"),
-    Schema.Literal("AWS::EC2::IPAM"),
-    Schema.Literal("AWS::IoTTwinMaker::Scene"),
-    Schema.Literal("AWS::NetworkManager::TransitGatewayRegistration"),
-    Schema.Literal("AWS::CustomerProfiles::Domain"),
-    Schema.Literal("AWS::AutoScaling::WarmPool"),
-    Schema.Literal("AWS::Connect::PhoneNumber"),
-    Schema.Literal("AWS::AppConfig::DeploymentStrategy"),
-    Schema.Literal("AWS::AppFlow::Flow"),
-    Schema.Literal("AWS::AuditManager::Assessment"),
-    Schema.Literal("AWS::CloudWatch::MetricStream"),
-    Schema.Literal("AWS::DeviceFarm::InstanceProfile"),
-    Schema.Literal("AWS::DeviceFarm::Project"),
-    Schema.Literal("AWS::EC2::EC2Fleet"),
-    Schema.Literal("AWS::EC2::SubnetRouteTableAssociation"),
-    Schema.Literal("AWS::ECR::PullThroughCacheRule"),
-    Schema.Literal("AWS::GroundStation::Config"),
-    Schema.Literal("AWS::ImageBuilder::ImagePipeline"),
-    Schema.Literal("AWS::IoT::FleetMetric"),
-    Schema.Literal("AWS::IoTWireless::ServiceProfile"),
-    Schema.Literal("AWS::NetworkManager::Device"),
-    Schema.Literal("AWS::NetworkManager::GlobalNetwork"),
-    Schema.Literal("AWS::NetworkManager::Link"),
-    Schema.Literal("AWS::NetworkManager::Site"),
-    Schema.Literal("AWS::Panorama::Package"),
-    Schema.Literal("AWS::Pinpoint::App"),
-    Schema.Literal("AWS::Redshift::ScheduledAction"),
-    Schema.Literal("AWS::Route53Resolver::FirewallRuleGroupAssociation"),
-    Schema.Literal("AWS::SageMaker::AppImageConfig"),
-    Schema.Literal("AWS::SageMaker::Image"),
-    Schema.Literal("AWS::ECS::TaskSet"),
-    Schema.Literal("AWS::Cassandra::Keyspace"),
-    Schema.Literal("AWS::Signer::SigningProfile"),
-    Schema.Literal("AWS::Amplify::App"),
-    Schema.Literal("AWS::AppMesh::VirtualNode"),
-    Schema.Literal("AWS::AppMesh::VirtualService"),
-    Schema.Literal("AWS::AppRunner::VpcConnector"),
-    Schema.Literal("AWS::AppStream::Application"),
-    Schema.Literal("AWS::CodeArtifact::Repository"),
-    Schema.Literal("AWS::EC2::PrefixList"),
-    Schema.Literal("AWS::EC2::SpotFleet"),
-    Schema.Literal("AWS::Evidently::Project"),
-    Schema.Literal("AWS::Forecast::Dataset"),
-    Schema.Literal("AWS::IAM::SAMLProvider"),
-    Schema.Literal("AWS::IAM::ServerCertificate"),
-    Schema.Literal("AWS::Pinpoint::Campaign"),
-    Schema.Literal("AWS::Pinpoint::InAppTemplate"),
-    Schema.Literal("AWS::SageMaker::Domain"),
-    Schema.Literal("AWS::Transfer::Agreement"),
-    Schema.Literal("AWS::Transfer::Connector"),
-    Schema.Literal("AWS::KinesisFirehose::DeliveryStream"),
-    Schema.Literal("AWS::Amplify::Branch"),
-    Schema.Literal("AWS::AppIntegrations::EventIntegration"),
-    Schema.Literal("AWS::AppMesh::Route"),
-    Schema.Literal("AWS::Athena::PreparedStatement"),
-    Schema.Literal("AWS::EC2::IPAMScope"),
-    Schema.Literal("AWS::Evidently::Launch"),
-    Schema.Literal("AWS::Forecast::DatasetGroup"),
-    Schema.Literal("AWS::GreengrassV2::ComponentVersion"),
-    Schema.Literal("AWS::GroundStation::MissionProfile"),
-    Schema.Literal("AWS::MediaConnect::FlowEntitlement"),
-    Schema.Literal("AWS::MediaConnect::FlowVpcInterface"),
-    Schema.Literal("AWS::MediaTailor::PlaybackConfiguration"),
-    Schema.Literal("AWS::MSK::Configuration"),
-    Schema.Literal("AWS::Personalize::Dataset"),
-    Schema.Literal("AWS::Personalize::Schema"),
-    Schema.Literal("AWS::Personalize::Solution"),
-    Schema.Literal("AWS::Pinpoint::EmailTemplate"),
-    Schema.Literal("AWS::Pinpoint::EventStream"),
-    Schema.Literal("AWS::ResilienceHub::App"),
-    Schema.Literal("AWS::ACMPCA::CertificateAuthority"),
-    Schema.Literal("AWS::AppConfig::HostedConfigurationVersion"),
-    Schema.Literal("AWS::AppMesh::VirtualGateway"),
-    Schema.Literal("AWS::AppMesh::VirtualRouter"),
-    Schema.Literal("AWS::AppRunner::Service"),
-    Schema.Literal("AWS::CustomerProfiles::ObjectType"),
-    Schema.Literal("AWS::DMS::Endpoint"),
-    Schema.Literal("AWS::EC2::CapacityReservation"),
-    Schema.Literal("AWS::EC2::ClientVpnEndpoint"),
-    Schema.Literal("AWS::Kendra::Index"),
-    Schema.Literal("AWS::KinesisVideo::Stream"),
-    Schema.Literal("AWS::Logs::Destination"),
-    Schema.Literal("AWS::Pinpoint::EmailChannel"),
-    Schema.Literal("AWS::S3::AccessPoint"),
-    Schema.Literal("AWS::NetworkManager::CustomerGatewayAssociation"),
-    Schema.Literal("AWS::NetworkManager::LinkAssociation"),
-    Schema.Literal("AWS::IoTWireless::MulticastGroup"),
-    Schema.Literal("AWS::Personalize::DatasetGroup"),
-    Schema.Literal("AWS::IoTTwinMaker::ComponentType"),
-    Schema.Literal("AWS::CodeBuild::ReportGroup"),
-    Schema.Literal("AWS::SageMaker::FeatureGroup"),
-    Schema.Literal("AWS::MSK::BatchScramSecret"),
-    Schema.Literal("AWS::AppStream::Stack"),
-    Schema.Literal("AWS::IoT::JobTemplate"),
-    Schema.Literal("AWS::IoTWireless::FuotaTask"),
-    Schema.Literal("AWS::IoT::ProvisioningTemplate"),
-    Schema.Literal("AWS::InspectorV2::Filter"),
-    Schema.Literal(
-      "AWS::Route53Resolver::ResolverQueryLoggingConfigAssociation",
-    ),
-    Schema.Literal("AWS::ServiceDiscovery::Instance"),
-    Schema.Literal("AWS::Transfer::Certificate"),
-    Schema.Literal("AWS::MediaConnect::FlowSource"),
-    Schema.Literal("AWS::APS::RuleGroupsNamespace"),
-    Schema.Literal("AWS::CodeGuruProfiler::ProfilingGroup"),
-    Schema.Literal("AWS::Route53Resolver::ResolverQueryLoggingConfig"),
-    Schema.Literal("AWS::Batch::SchedulingPolicy"),
-    Schema.Literal("AWS::ACMPCA::CertificateAuthorityActivation"),
-    Schema.Literal("AWS::AppMesh::GatewayRoute"),
-    Schema.Literal("AWS::AppMesh::Mesh"),
-    Schema.Literal("AWS::Connect::Instance"),
-    Schema.Literal("AWS::Connect::QuickConnect"),
-    Schema.Literal("AWS::EC2::CarrierGateway"),
-    Schema.Literal("AWS::EC2::IPAMPool"),
-    Schema.Literal("AWS::EC2::TransitGatewayConnect"),
-    Schema.Literal("AWS::EC2::TransitGatewayMulticastDomain"),
-    Schema.Literal("AWS::ECS::CapacityProvider"),
-    Schema.Literal("AWS::IAM::InstanceProfile"),
-    Schema.Literal("AWS::IoT::CACertificate"),
-    Schema.Literal("AWS::IoTTwinMaker::SyncJob"),
-    Schema.Literal("AWS::KafkaConnect::Connector"),
-    Schema.Literal("AWS::Lambda::CodeSigningConfig"),
-    Schema.Literal("AWS::NetworkManager::ConnectPeer"),
-    Schema.Literal("AWS::ResourceExplorer2::Index"),
-    Schema.Literal("AWS::AppStream::Fleet"),
-    Schema.Literal("AWS::Cognito::UserPool"),
-    Schema.Literal("AWS::Cognito::UserPoolClient"),
-    Schema.Literal("AWS::Cognito::UserPoolGroup"),
-    Schema.Literal("AWS::EC2::NetworkInsightsAccessScope"),
-    Schema.Literal("AWS::EC2::NetworkInsightsAnalysis"),
-    Schema.Literal("AWS::Grafana::Workspace"),
-    Schema.Literal("AWS::GroundStation::DataflowEndpointGroup"),
-    Schema.Literal("AWS::ImageBuilder::ImageRecipe"),
-    Schema.Literal("AWS::KMS::Alias"),
-    Schema.Literal("AWS::M2::Environment"),
-    Schema.Literal("AWS::QuickSight::DataSource"),
-    Schema.Literal("AWS::QuickSight::Template"),
-    Schema.Literal("AWS::QuickSight::Theme"),
-    Schema.Literal("AWS::RDS::OptionGroup"),
-    Schema.Literal("AWS::Redshift::EndpointAccess"),
-    Schema.Literal("AWS::Route53Resolver::FirewallRuleGroup"),
-    Schema.Literal("AWS::SSM::Document"),
-    Schema.Literal("AWS::AppConfig::ExtensionAssociation"),
-    Schema.Literal("AWS::AppIntegrations::Application"),
-    Schema.Literal("AWS::AppSync::ApiCache"),
-    Schema.Literal("AWS::Bedrock::Guardrail"),
-    Schema.Literal("AWS::Bedrock::KnowledgeBase"),
-    Schema.Literal("AWS::Cognito::IdentityPool"),
-    Schema.Literal("AWS::Connect::Rule"),
-    Schema.Literal("AWS::Connect::User"),
-    Schema.Literal("AWS::EC2::ClientVpnTargetNetworkAssociation"),
-    Schema.Literal("AWS::EC2::EIPAssociation"),
-    Schema.Literal("AWS::EC2::IPAMResourceDiscovery"),
-    Schema.Literal("AWS::EC2::IPAMResourceDiscoveryAssociation"),
-    Schema.Literal("AWS::EC2::InstanceConnectEndpoint"),
-    Schema.Literal("AWS::EC2::SnapshotBlockPublicAccess"),
-    Schema.Literal("AWS::EC2::VPCBlockPublicAccessExclusion"),
-    Schema.Literal("AWS::EC2::VPCBlockPublicAccessOptions"),
-    Schema.Literal("AWS::EC2::VPCEndpointConnectionNotification"),
-    Schema.Literal("AWS::EC2::VPNConnectionRoute"),
-    Schema.Literal("AWS::Evidently::Segment"),
-    Schema.Literal("AWS::IAM::OIDCProvider"),
-    Schema.Literal("AWS::InspectorV2::Activation"),
-    Schema.Literal("AWS::MSK::ClusterPolicy"),
-    Schema.Literal("AWS::MSK::VpcConnection"),
-    Schema.Literal("AWS::MediaConnect::Gateway"),
-    Schema.Literal("AWS::MemoryDB::SubnetGroup"),
-    Schema.Literal("AWS::OpenSearchServerless::Collection"),
-    Schema.Literal("AWS::OpenSearchServerless::VpcEndpoint"),
-    Schema.Literal("AWS::Redshift::EndpointAuthorization"),
-    Schema.Literal("AWS::Route53Profiles::Profile"),
-    Schema.Literal("AWS::S3::StorageLensGroup"),
-    Schema.Literal("AWS::S3Express::BucketPolicy"),
-    Schema.Literal("AWS::S3Express::DirectoryBucket"),
-    Schema.Literal("AWS::SageMaker::InferenceExperiment"),
-    Schema.Literal("AWS::SecurityHub::Standard"),
-    Schema.Literal("AWS::Transfer::Profile"),
-    Schema.Literal("AWS::CloudFormation::StackSet"),
-    Schema.Literal("AWS::MediaPackageV2::Channel"),
-    Schema.Literal("AWS::S3::AccessGrantsLocation"),
-    Schema.Literal("AWS::S3::AccessGrant"),
-    Schema.Literal("AWS::S3::AccessGrantsInstance"),
-    Schema.Literal("AWS::EMRServerless::Application"),
-    Schema.Literal("AWS::Config::AggregationAuthorization"),
-    Schema.Literal("AWS::Bedrock::ApplicationInferenceProfile"),
-    Schema.Literal("AWS::ApiGatewayV2::Integration"),
-    Schema.Literal("AWS::SageMaker::MlflowTrackingServer"),
-    Schema.Literal("AWS::SageMaker::ModelBiasJobDefinition"),
-    Schema.Literal("AWS::SecretsManager::RotationSchedule"),
-    Schema.Literal("AWS::Deadline::QueueFleetAssociation"),
-    Schema.Literal("AWS::ECR::RepositoryCreationTemplate"),
-    Schema.Literal("AWS::CloudFormation::LambdaHook"),
-    Schema.Literal("AWS::EC2::SubnetNetworkAclAssociation"),
-    Schema.Literal("AWS::ApiGateway::UsagePlan"),
-    Schema.Literal("AWS::AppConfig::Extension"),
-    Schema.Literal("AWS::Deadline::Fleet"),
-    Schema.Literal("AWS::EMR::Studio"),
-    Schema.Literal("AWS::S3Tables::TableBucket"),
-    Schema.Literal("AWS::CloudFront::RealtimeLogConfig"),
-    Schema.Literal("AWS::BackupGateway::Hypervisor"),
-    Schema.Literal("AWS::BCMDataExports::Export"),
-    Schema.Literal("AWS::CloudFormation::GuardHook"),
-    Schema.Literal("AWS::CloudFront::PublicKey"),
-    Schema.Literal("AWS::CloudTrail::EventDataStore"),
-    Schema.Literal("AWS::EntityResolution::IdMappingWorkflow"),
-    Schema.Literal("AWS::EntityResolution::SchemaMapping"),
-    Schema.Literal("AWS::IoT::DomainConfiguration"),
-    Schema.Literal("AWS::PCAConnectorAD::DirectoryRegistration"),
-    Schema.Literal("AWS::RDS::Integration"),
-    Schema.Literal("AWS::Config::ConformancePack"),
-    Schema.Literal("AWS::RolesAnywhere::Profile"),
-    Schema.Literal("AWS::CodeArtifact::Domain"),
-    Schema.Literal("AWS::Backup::RestoreTestingPlan"),
-    Schema.Literal("AWS::Config::StoredQuery"),
-    Schema.Literal("AWS::SageMaker::DataQualityJobDefinition"),
-    Schema.Literal("AWS::SageMaker::ModelExplainabilityJobDefinition"),
-    Schema.Literal("AWS::SageMaker::ModelQualityJobDefinition"),
-    Schema.Literal("AWS::SageMaker::StudioLifecycleConfig"),
-    Schema.Literal("AWS::SES::DedicatedIpPool"),
-    Schema.Literal("AWS::SES::MailManagerTrafficPolicy"),
-    Schema.Literal("AWS::SSM::ResourceDataSync"),
-    Schema.Literal("AWS::BedrockAgentCore::Runtime"),
-    Schema.Literal("AWS::BedrockAgentCore::BrowserCustom"),
-    Schema.Literal("AWS::ElasticLoadBalancingV2::TargetGroup"),
-    Schema.Literal("AWS::EMRContainers::VirtualCluster"),
-    Schema.Literal("AWS::EntityResolution::MatchingWorkflow"),
-    Schema.Literal("AWS::IoTCoreDeviceAdvisor::SuiteDefinition"),
-    Schema.Literal("AWS::EC2::SecurityGroupVpcAssociation"),
-    Schema.Literal("AWS::EC2::VerifiedAccessInstance"),
-    Schema.Literal("AWS::KafkaConnect::CustomPlugin"),
-    Schema.Literal("AWS::NetworkManager::TransitGatewayPeering"),
-    Schema.Literal("AWS::OpenSearchServerless::SecurityConfig"),
-    Schema.Literal("AWS::Redshift::Integration"),
-    Schema.Literal("AWS::RolesAnywhere::TrustAnchor"),
-    Schema.Literal("AWS::Route53Profiles::ProfileAssociation"),
-    Schema.Literal("AWS::SSMIncidents::ResponsePlan"),
-    Schema.Literal("AWS::Transfer::Server"),
-    Schema.Literal("AWS::Glue::Database"),
-    Schema.Literal("AWS::Organizations::OrganizationalUnit"),
-    Schema.Literal("AWS::EC2::IPAMPoolCidr"),
-    Schema.Literal("AWS::EC2::VPCGatewayAttachment"),
-    Schema.Literal("AWS::Bedrock::Prompt"),
-    Schema.Literal("AWS::Comprehend::Flywheel"),
-    Schema.Literal("AWS::DataSync::Agent"),
-    Schema.Literal("AWS::MediaTailor::LiveSource"),
-    Schema.Literal("AWS::MSK::ServerlessCluster"),
-    Schema.Literal("AWS::IoTSiteWise::Asset"),
-    Schema.Literal("AWS::B2BI::Capability"),
-    Schema.Literal("AWS::CloudFront::KeyValueStore"),
-    Schema.Literal("AWS::Deadline::Monitor"),
-    Schema.Literal("AWS::GuardDuty::MalwareProtectionPlan"),
-    Schema.Literal("AWS::Location::APIKey"),
-    Schema.Literal("AWS::MediaPackageV2::OriginEndpoint"),
-    Schema.Literal("AWS::PCAConnectorAD::Connector"),
-    Schema.Literal("AWS::S3Tables::TableBucketPolicy"),
-    Schema.Literal("AWS::SecretsManager::ResourcePolicy"),
-    Schema.Literal("AWS::SSMContacts::Contact"),
-    Schema.Literal("AWS::IoT::ThingGroup"),
-    Schema.Literal("AWS::ImageBuilder::LifecyclePolicy"),
-    Schema.Literal("AWS::GameLift::Build"),
-    Schema.Literal("AWS::ECR::ReplicationConfiguration"),
-    Schema.Literal("AWS::EC2::SubnetCidrBlock"),
-    Schema.Literal("AWS::Connect::SecurityProfile"),
-    Schema.Literal("AWS::CleanRoomsML::TrainingDataset"),
-    Schema.Literal("AWS::AppStream::AppBlockBuilder"),
-    Schema.Literal("AWS::Route53::DNSSEC"),
-    Schema.Literal("AWS::SageMaker::UserProfile"),
-    Schema.Literal("AWS::ApiGateway::Method"),
+  Union([
+    Literal("AWS::EC2::CustomerGateway"),
+    Literal("AWS::EC2::EIP"),
+    Literal("AWS::EC2::Host"),
+    Literal("AWS::EC2::Instance"),
+    Literal("AWS::EC2::InternetGateway"),
+    Literal("AWS::EC2::NetworkAcl"),
+    Literal("AWS::EC2::NetworkInterface"),
+    Literal("AWS::EC2::RouteTable"),
+    Literal("AWS::EC2::SecurityGroup"),
+    Literal("AWS::EC2::Subnet"),
+    Literal("AWS::CloudTrail::Trail"),
+    Literal("AWS::EC2::Volume"),
+    Literal("AWS::EC2::VPC"),
+    Literal("AWS::EC2::VPNConnection"),
+    Literal("AWS::EC2::VPNGateway"),
+    Literal("AWS::EC2::RegisteredHAInstance"),
+    Literal("AWS::EC2::NatGateway"),
+    Literal("AWS::EC2::EgressOnlyInternetGateway"),
+    Literal("AWS::EC2::VPCEndpoint"),
+    Literal("AWS::EC2::VPCEndpointService"),
+    Literal("AWS::EC2::FlowLog"),
+    Literal("AWS::EC2::VPCPeeringConnection"),
+    Literal("AWS::Elasticsearch::Domain"),
+    Literal("AWS::IAM::Group"),
+    Literal("AWS::IAM::Policy"),
+    Literal("AWS::IAM::Role"),
+    Literal("AWS::IAM::User"),
+    Literal("AWS::ElasticLoadBalancingV2::LoadBalancer"),
+    Literal("AWS::ACM::Certificate"),
+    Literal("AWS::RDS::DBInstance"),
+    Literal("AWS::RDS::DBSubnetGroup"),
+    Literal("AWS::RDS::DBSecurityGroup"),
+    Literal("AWS::RDS::DBSnapshot"),
+    Literal("AWS::RDS::DBCluster"),
+    Literal("AWS::RDS::DBClusterSnapshot"),
+    Literal("AWS::RDS::EventSubscription"),
+    Literal("AWS::S3::Bucket"),
+    Literal("AWS::S3::AccountPublicAccessBlock"),
+    Literal("AWS::Redshift::Cluster"),
+    Literal("AWS::Redshift::ClusterSnapshot"),
+    Literal("AWS::Redshift::ClusterParameterGroup"),
+    Literal("AWS::Redshift::ClusterSecurityGroup"),
+    Literal("AWS::Redshift::ClusterSubnetGroup"),
+    Literal("AWS::Redshift::EventSubscription"),
+    Literal("AWS::SSM::ManagedInstanceInventory"),
+    Literal("AWS::CloudWatch::Alarm"),
+    Literal("AWS::CloudFormation::Stack"),
+    Literal("AWS::ElasticLoadBalancing::LoadBalancer"),
+    Literal("AWS::AutoScaling::AutoScalingGroup"),
+    Literal("AWS::AutoScaling::LaunchConfiguration"),
+    Literal("AWS::AutoScaling::ScalingPolicy"),
+    Literal("AWS::AutoScaling::ScheduledAction"),
+    Literal("AWS::DynamoDB::Table"),
+    Literal("AWS::CodeBuild::Project"),
+    Literal("AWS::WAF::RateBasedRule"),
+    Literal("AWS::WAF::Rule"),
+    Literal("AWS::WAF::RuleGroup"),
+    Literal("AWS::WAF::WebACL"),
+    Literal("AWS::WAFRegional::RateBasedRule"),
+    Literal("AWS::WAFRegional::Rule"),
+    Literal("AWS::WAFRegional::RuleGroup"),
+    Literal("AWS::WAFRegional::WebACL"),
+    Literal("AWS::CloudFront::Distribution"),
+    Literal("AWS::CloudFront::StreamingDistribution"),
+    Literal("AWS::Lambda::Function"),
+    Literal("AWS::NetworkFirewall::Firewall"),
+    Literal("AWS::NetworkFirewall::FirewallPolicy"),
+    Literal("AWS::NetworkFirewall::RuleGroup"),
+    Literal("AWS::ElasticBeanstalk::Application"),
+    Literal("AWS::ElasticBeanstalk::ApplicationVersion"),
+    Literal("AWS::ElasticBeanstalk::Environment"),
+    Literal("AWS::WAFv2::WebACL"),
+    Literal("AWS::WAFv2::RuleGroup"),
+    Literal("AWS::WAFv2::IPSet"),
+    Literal("AWS::WAFv2::RegexPatternSet"),
+    Literal("AWS::WAFv2::ManagedRuleSet"),
+    Literal("AWS::XRay::EncryptionConfig"),
+    Literal("AWS::SSM::AssociationCompliance"),
+    Literal("AWS::SSM::PatchCompliance"),
+    Literal("AWS::Shield::Protection"),
+    Literal("AWS::ShieldRegional::Protection"),
+    Literal("AWS::Config::ConformancePackCompliance"),
+    Literal("AWS::Config::ResourceCompliance"),
+    Literal("AWS::ApiGateway::Stage"),
+    Literal("AWS::ApiGateway::RestApi"),
+    Literal("AWS::ApiGatewayV2::Stage"),
+    Literal("AWS::ApiGatewayV2::Api"),
+    Literal("AWS::CodePipeline::Pipeline"),
+    Literal("AWS::ServiceCatalog::CloudFormationProvisionedProduct"),
+    Literal("AWS::ServiceCatalog::CloudFormationProduct"),
+    Literal("AWS::ServiceCatalog::Portfolio"),
+    Literal("AWS::SQS::Queue"),
+    Literal("AWS::KMS::Key"),
+    Literal("AWS::QLDB::Ledger"),
+    Literal("AWS::SecretsManager::Secret"),
+    Literal("AWS::SNS::Topic"),
+    Literal("AWS::SSM::FileData"),
+    Literal("AWS::Backup::BackupPlan"),
+    Literal("AWS::Backup::BackupSelection"),
+    Literal("AWS::Backup::BackupVault"),
+    Literal("AWS::Backup::RecoveryPoint"),
+    Literal("AWS::ECR::Repository"),
+    Literal("AWS::ECS::Cluster"),
+    Literal("AWS::ECS::Service"),
+    Literal("AWS::ECS::TaskDefinition"),
+    Literal("AWS::EFS::AccessPoint"),
+    Literal("AWS::EFS::FileSystem"),
+    Literal("AWS::EKS::Cluster"),
+    Literal("AWS::OpenSearch::Domain"),
+    Literal("AWS::EC2::TransitGateway"),
+    Literal("AWS::Kinesis::Stream"),
+    Literal("AWS::Kinesis::StreamConsumer"),
+    Literal("AWS::CodeDeploy::Application"),
+    Literal("AWS::CodeDeploy::DeploymentConfig"),
+    Literal("AWS::CodeDeploy::DeploymentGroup"),
+    Literal("AWS::EC2::LaunchTemplate"),
+    Literal("AWS::ECR::PublicRepository"),
+    Literal("AWS::GuardDuty::Detector"),
+    Literal("AWS::EMR::SecurityConfiguration"),
+    Literal("AWS::SageMaker::CodeRepository"),
+    Literal("AWS::Route53Resolver::ResolverEndpoint"),
+    Literal("AWS::Route53Resolver::ResolverRule"),
+    Literal("AWS::Route53Resolver::ResolverRuleAssociation"),
+    Literal("AWS::DMS::ReplicationSubnetGroup"),
+    Literal("AWS::DMS::EventSubscription"),
+    Literal("AWS::MSK::Cluster"),
+    Literal("AWS::StepFunctions::Activity"),
+    Literal("AWS::WorkSpaces::Workspace"),
+    Literal("AWS::WorkSpaces::ConnectionAlias"),
+    Literal("AWS::SageMaker::Model"),
+    Literal("AWS::ElasticLoadBalancingV2::Listener"),
+    Literal("AWS::StepFunctions::StateMachine"),
+    Literal("AWS::Batch::JobQueue"),
+    Literal("AWS::Batch::ComputeEnvironment"),
+    Literal("AWS::AccessAnalyzer::Analyzer"),
+    Literal("AWS::Athena::WorkGroup"),
+    Literal("AWS::Athena::DataCatalog"),
+    Literal("AWS::Detective::Graph"),
+    Literal("AWS::GlobalAccelerator::Accelerator"),
+    Literal("AWS::GlobalAccelerator::EndpointGroup"),
+    Literal("AWS::GlobalAccelerator::Listener"),
+    Literal("AWS::EC2::TransitGatewayAttachment"),
+    Literal("AWS::EC2::TransitGatewayRouteTable"),
+    Literal("AWS::DMS::Certificate"),
+    Literal("AWS::AppConfig::Application"),
+    Literal("AWS::AppSync::GraphQLApi"),
+    Literal("AWS::DataSync::LocationSMB"),
+    Literal("AWS::DataSync::LocationFSxLustre"),
+    Literal("AWS::DataSync::LocationS3"),
+    Literal("AWS::DataSync::LocationEFS"),
+    Literal("AWS::DataSync::Task"),
+    Literal("AWS::DataSync::LocationNFS"),
+    Literal("AWS::EC2::NetworkInsightsAccessScopeAnalysis"),
+    Literal("AWS::EKS::FargateProfile"),
+    Literal("AWS::Glue::Job"),
+    Literal("AWS::GuardDuty::ThreatIntelSet"),
+    Literal("AWS::GuardDuty::IPSet"),
+    Literal("AWS::SageMaker::Workteam"),
+    Literal("AWS::SageMaker::NotebookInstanceLifecycleConfig"),
+    Literal("AWS::ServiceDiscovery::Service"),
+    Literal("AWS::ServiceDiscovery::PublicDnsNamespace"),
+    Literal("AWS::SES::ContactList"),
+    Literal("AWS::SES::ConfigurationSet"),
+    Literal("AWS::Route53::HostedZone"),
+    Literal("AWS::IoTEvents::Input"),
+    Literal("AWS::IoTEvents::DetectorModel"),
+    Literal("AWS::IoTEvents::AlarmModel"),
+    Literal("AWS::ServiceDiscovery::HttpNamespace"),
+    Literal("AWS::Events::EventBus"),
+    Literal("AWS::ImageBuilder::ContainerRecipe"),
+    Literal("AWS::ImageBuilder::DistributionConfiguration"),
+    Literal("AWS::ImageBuilder::InfrastructureConfiguration"),
+    Literal("AWS::DataSync::LocationObjectStorage"),
+    Literal("AWS::DataSync::LocationHDFS"),
+    Literal("AWS::Glue::Classifier"),
+    Literal("AWS::Route53RecoveryReadiness::Cell"),
+    Literal("AWS::Route53RecoveryReadiness::ReadinessCheck"),
+    Literal("AWS::ECR::RegistryPolicy"),
+    Literal("AWS::Backup::ReportPlan"),
+    Literal("AWS::Lightsail::Certificate"),
+    Literal("AWS::RUM::AppMonitor"),
+    Literal("AWS::Events::Endpoint"),
+    Literal("AWS::SES::ReceiptRuleSet"),
+    Literal("AWS::Events::Archive"),
+    Literal("AWS::Events::ApiDestination"),
+    Literal("AWS::Lightsail::Disk"),
+    Literal("AWS::FIS::ExperimentTemplate"),
+    Literal("AWS::DataSync::LocationFSxWindows"),
+    Literal("AWS::SES::ReceiptFilter"),
+    Literal("AWS::GuardDuty::Filter"),
+    Literal("AWS::SES::Template"),
+    Literal("AWS::AmazonMQ::Broker"),
+    Literal("AWS::AppConfig::Environment"),
+    Literal("AWS::AppConfig::ConfigurationProfile"),
+    Literal("AWS::Cloud9::EnvironmentEC2"),
+    Literal("AWS::EventSchemas::Registry"),
+    Literal("AWS::EventSchemas::RegistryPolicy"),
+    Literal("AWS::EventSchemas::Discoverer"),
+    Literal("AWS::FraudDetector::Label"),
+    Literal("AWS::FraudDetector::EntityType"),
+    Literal("AWS::FraudDetector::Variable"),
+    Literal("AWS::FraudDetector::Outcome"),
+    Literal("AWS::IoT::Authorizer"),
+    Literal("AWS::IoT::SecurityProfile"),
+    Literal("AWS::IoT::RoleAlias"),
+    Literal("AWS::IoT::Dimension"),
+    Literal("AWS::IoTAnalytics::Datastore"),
+    Literal("AWS::Lightsail::Bucket"),
+    Literal("AWS::Lightsail::StaticIp"),
+    Literal("AWS::MediaPackage::PackagingGroup"),
+    Literal("AWS::Route53RecoveryReadiness::RecoveryGroup"),
+    Literal("AWS::ResilienceHub::ResiliencyPolicy"),
+    Literal("AWS::Transfer::Workflow"),
+    Literal("AWS::EKS::IdentityProviderConfig"),
+    Literal("AWS::EKS::Addon"),
+    Literal("AWS::Glue::MLTransform"),
+    Literal("AWS::IoT::Policy"),
+    Literal("AWS::IoT::MitigationAction"),
+    Literal("AWS::IoTTwinMaker::Workspace"),
+    Literal("AWS::IoTTwinMaker::Entity"),
+    Literal("AWS::IoTAnalytics::Dataset"),
+    Literal("AWS::IoTAnalytics::Pipeline"),
+    Literal("AWS::IoTAnalytics::Channel"),
+    Literal("AWS::IoTSiteWise::Dashboard"),
+    Literal("AWS::IoTSiteWise::Project"),
+    Literal("AWS::IoTSiteWise::Portal"),
+    Literal("AWS::IoTSiteWise::AssetModel"),
+    Literal("AWS::IVS::Channel"),
+    Literal("AWS::IVS::RecordingConfiguration"),
+    Literal("AWS::IVS::PlaybackKeyPair"),
+    Literal("AWS::KinesisAnalyticsV2::Application"),
+    Literal("AWS::RDS::GlobalCluster"),
+    Literal("AWS::S3::MultiRegionAccessPoint"),
+    Literal("AWS::DeviceFarm::TestGridProject"),
+    Literal("AWS::Budgets::BudgetsAction"),
+    Literal("AWS::Lex::Bot"),
+    Literal("AWS::CodeGuruReviewer::RepositoryAssociation"),
+    Literal("AWS::IoT::CustomMetric"),
+    Literal("AWS::Route53Resolver::FirewallDomainList"),
+    Literal("AWS::RoboMaker::RobotApplicationVersion"),
+    Literal("AWS::EC2::TrafficMirrorSession"),
+    Literal("AWS::IoTSiteWise::Gateway"),
+    Literal("AWS::Lex::BotAlias"),
+    Literal("AWS::LookoutMetrics::Alert"),
+    Literal("AWS::IoT::AccountAuditConfiguration"),
+    Literal("AWS::EC2::TrafficMirrorTarget"),
+    Literal("AWS::S3::StorageLens"),
+    Literal("AWS::IoT::ScheduledAudit"),
+    Literal("AWS::Events::Connection"),
+    Literal("AWS::EventSchemas::Schema"),
+    Literal("AWS::MediaPackage::PackagingConfiguration"),
+    Literal("AWS::KinesisVideo::SignalingChannel"),
+    Literal("AWS::AppStream::DirectoryConfig"),
+    Literal("AWS::LookoutVision::Project"),
+    Literal("AWS::Route53RecoveryControl::Cluster"),
+    Literal("AWS::Route53RecoveryControl::SafetyRule"),
+    Literal("AWS::Route53RecoveryControl::ControlPanel"),
+    Literal("AWS::Route53RecoveryControl::RoutingControl"),
+    Literal("AWS::Route53RecoveryReadiness::ResourceSet"),
+    Literal("AWS::RoboMaker::SimulationApplication"),
+    Literal("AWS::RoboMaker::RobotApplication"),
+    Literal("AWS::HealthLake::FHIRDatastore"),
+    Literal("AWS::Pinpoint::Segment"),
+    Literal("AWS::Pinpoint::ApplicationSettings"),
+    Literal("AWS::Events::Rule"),
+    Literal("AWS::EC2::DHCPOptions"),
+    Literal("AWS::EC2::NetworkInsightsPath"),
+    Literal("AWS::EC2::TrafficMirrorFilter"),
+    Literal("AWS::EC2::IPAM"),
+    Literal("AWS::IoTTwinMaker::Scene"),
+    Literal("AWS::NetworkManager::TransitGatewayRegistration"),
+    Literal("AWS::CustomerProfiles::Domain"),
+    Literal("AWS::AutoScaling::WarmPool"),
+    Literal("AWS::Connect::PhoneNumber"),
+    Literal("AWS::AppConfig::DeploymentStrategy"),
+    Literal("AWS::AppFlow::Flow"),
+    Literal("AWS::AuditManager::Assessment"),
+    Literal("AWS::CloudWatch::MetricStream"),
+    Literal("AWS::DeviceFarm::InstanceProfile"),
+    Literal("AWS::DeviceFarm::Project"),
+    Literal("AWS::EC2::EC2Fleet"),
+    Literal("AWS::EC2::SubnetRouteTableAssociation"),
+    Literal("AWS::ECR::PullThroughCacheRule"),
+    Literal("AWS::GroundStation::Config"),
+    Literal("AWS::ImageBuilder::ImagePipeline"),
+    Literal("AWS::IoT::FleetMetric"),
+    Literal("AWS::IoTWireless::ServiceProfile"),
+    Literal("AWS::NetworkManager::Device"),
+    Literal("AWS::NetworkManager::GlobalNetwork"),
+    Literal("AWS::NetworkManager::Link"),
+    Literal("AWS::NetworkManager::Site"),
+    Literal("AWS::Panorama::Package"),
+    Literal("AWS::Pinpoint::App"),
+    Literal("AWS::Redshift::ScheduledAction"),
+    Literal("AWS::Route53Resolver::FirewallRuleGroupAssociation"),
+    Literal("AWS::SageMaker::AppImageConfig"),
+    Literal("AWS::SageMaker::Image"),
+    Literal("AWS::ECS::TaskSet"),
+    Literal("AWS::Cassandra::Keyspace"),
+    Literal("AWS::Signer::SigningProfile"),
+    Literal("AWS::Amplify::App"),
+    Literal("AWS::AppMesh::VirtualNode"),
+    Literal("AWS::AppMesh::VirtualService"),
+    Literal("AWS::AppRunner::VpcConnector"),
+    Literal("AWS::AppStream::Application"),
+    Literal("AWS::CodeArtifact::Repository"),
+    Literal("AWS::EC2::PrefixList"),
+    Literal("AWS::EC2::SpotFleet"),
+    Literal("AWS::Evidently::Project"),
+    Literal("AWS::Forecast::Dataset"),
+    Literal("AWS::IAM::SAMLProvider"),
+    Literal("AWS::IAM::ServerCertificate"),
+    Literal("AWS::Pinpoint::Campaign"),
+    Literal("AWS::Pinpoint::InAppTemplate"),
+    Literal("AWS::SageMaker::Domain"),
+    Literal("AWS::Transfer::Agreement"),
+    Literal("AWS::Transfer::Connector"),
+    Literal("AWS::KinesisFirehose::DeliveryStream"),
+    Literal("AWS::Amplify::Branch"),
+    Literal("AWS::AppIntegrations::EventIntegration"),
+    Literal("AWS::AppMesh::Route"),
+    Literal("AWS::Athena::PreparedStatement"),
+    Literal("AWS::EC2::IPAMScope"),
+    Literal("AWS::Evidently::Launch"),
+    Literal("AWS::Forecast::DatasetGroup"),
+    Literal("AWS::GreengrassV2::ComponentVersion"),
+    Literal("AWS::GroundStation::MissionProfile"),
+    Literal("AWS::MediaConnect::FlowEntitlement"),
+    Literal("AWS::MediaConnect::FlowVpcInterface"),
+    Literal("AWS::MediaTailor::PlaybackConfiguration"),
+    Literal("AWS::MSK::Configuration"),
+    Literal("AWS::Personalize::Dataset"),
+    Literal("AWS::Personalize::Schema"),
+    Literal("AWS::Personalize::Solution"),
+    Literal("AWS::Pinpoint::EmailTemplate"),
+    Literal("AWS::Pinpoint::EventStream"),
+    Literal("AWS::ResilienceHub::App"),
+    Literal("AWS::ACMPCA::CertificateAuthority"),
+    Literal("AWS::AppConfig::HostedConfigurationVersion"),
+    Literal("AWS::AppMesh::VirtualGateway"),
+    Literal("AWS::AppMesh::VirtualRouter"),
+    Literal("AWS::AppRunner::Service"),
+    Literal("AWS::CustomerProfiles::ObjectType"),
+    Literal("AWS::DMS::Endpoint"),
+    Literal("AWS::EC2::CapacityReservation"),
+    Literal("AWS::EC2::ClientVpnEndpoint"),
+    Literal("AWS::Kendra::Index"),
+    Literal("AWS::KinesisVideo::Stream"),
+    Literal("AWS::Logs::Destination"),
+    Literal("AWS::Pinpoint::EmailChannel"),
+    Literal("AWS::S3::AccessPoint"),
+    Literal("AWS::NetworkManager::CustomerGatewayAssociation"),
+    Literal("AWS::NetworkManager::LinkAssociation"),
+    Literal("AWS::IoTWireless::MulticastGroup"),
+    Literal("AWS::Personalize::DatasetGroup"),
+    Literal("AWS::IoTTwinMaker::ComponentType"),
+    Literal("AWS::CodeBuild::ReportGroup"),
+    Literal("AWS::SageMaker::FeatureGroup"),
+    Literal("AWS::MSK::BatchScramSecret"),
+    Literal("AWS::AppStream::Stack"),
+    Literal("AWS::IoT::JobTemplate"),
+    Literal("AWS::IoTWireless::FuotaTask"),
+    Literal("AWS::IoT::ProvisioningTemplate"),
+    Literal("AWS::InspectorV2::Filter"),
+    Literal("AWS::Route53Resolver::ResolverQueryLoggingConfigAssociation"),
+    Literal("AWS::ServiceDiscovery::Instance"),
+    Literal("AWS::Transfer::Certificate"),
+    Literal("AWS::MediaConnect::FlowSource"),
+    Literal("AWS::APS::RuleGroupsNamespace"),
+    Literal("AWS::CodeGuruProfiler::ProfilingGroup"),
+    Literal("AWS::Route53Resolver::ResolverQueryLoggingConfig"),
+    Literal("AWS::Batch::SchedulingPolicy"),
+    Literal("AWS::ACMPCA::CertificateAuthorityActivation"),
+    Literal("AWS::AppMesh::GatewayRoute"),
+    Literal("AWS::AppMesh::Mesh"),
+    Literal("AWS::Connect::Instance"),
+    Literal("AWS::Connect::QuickConnect"),
+    Literal("AWS::EC2::CarrierGateway"),
+    Literal("AWS::EC2::IPAMPool"),
+    Literal("AWS::EC2::TransitGatewayConnect"),
+    Literal("AWS::EC2::TransitGatewayMulticastDomain"),
+    Literal("AWS::ECS::CapacityProvider"),
+    Literal("AWS::IAM::InstanceProfile"),
+    Literal("AWS::IoT::CACertificate"),
+    Literal("AWS::IoTTwinMaker::SyncJob"),
+    Literal("AWS::KafkaConnect::Connector"),
+    Literal("AWS::Lambda::CodeSigningConfig"),
+    Literal("AWS::NetworkManager::ConnectPeer"),
+    Literal("AWS::ResourceExplorer2::Index"),
+    Literal("AWS::AppStream::Fleet"),
+    Literal("AWS::Cognito::UserPool"),
+    Literal("AWS::Cognito::UserPoolClient"),
+    Literal("AWS::Cognito::UserPoolGroup"),
+    Literal("AWS::EC2::NetworkInsightsAccessScope"),
+    Literal("AWS::EC2::NetworkInsightsAnalysis"),
+    Literal("AWS::Grafana::Workspace"),
+    Literal("AWS::GroundStation::DataflowEndpointGroup"),
+    Literal("AWS::ImageBuilder::ImageRecipe"),
+    Literal("AWS::KMS::Alias"),
+    Literal("AWS::M2::Environment"),
+    Literal("AWS::QuickSight::DataSource"),
+    Literal("AWS::QuickSight::Template"),
+    Literal("AWS::QuickSight::Theme"),
+    Literal("AWS::RDS::OptionGroup"),
+    Literal("AWS::Redshift::EndpointAccess"),
+    Literal("AWS::Route53Resolver::FirewallRuleGroup"),
+    Literal("AWS::SSM::Document"),
+    Literal("AWS::AppConfig::ExtensionAssociation"),
+    Literal("AWS::AppIntegrations::Application"),
+    Literal("AWS::AppSync::ApiCache"),
+    Literal("AWS::Bedrock::Guardrail"),
+    Literal("AWS::Bedrock::KnowledgeBase"),
+    Literal("AWS::Cognito::IdentityPool"),
+    Literal("AWS::Connect::Rule"),
+    Literal("AWS::Connect::User"),
+    Literal("AWS::EC2::ClientVpnTargetNetworkAssociation"),
+    Literal("AWS::EC2::EIPAssociation"),
+    Literal("AWS::EC2::IPAMResourceDiscovery"),
+    Literal("AWS::EC2::IPAMResourceDiscoveryAssociation"),
+    Literal("AWS::EC2::InstanceConnectEndpoint"),
+    Literal("AWS::EC2::SnapshotBlockPublicAccess"),
+    Literal("AWS::EC2::VPCBlockPublicAccessExclusion"),
+    Literal("AWS::EC2::VPCBlockPublicAccessOptions"),
+    Literal("AWS::EC2::VPCEndpointConnectionNotification"),
+    Literal("AWS::EC2::VPNConnectionRoute"),
+    Literal("AWS::Evidently::Segment"),
+    Literal("AWS::IAM::OIDCProvider"),
+    Literal("AWS::InspectorV2::Activation"),
+    Literal("AWS::MSK::ClusterPolicy"),
+    Literal("AWS::MSK::VpcConnection"),
+    Literal("AWS::MediaConnect::Gateway"),
+    Literal("AWS::MemoryDB::SubnetGroup"),
+    Literal("AWS::OpenSearchServerless::Collection"),
+    Literal("AWS::OpenSearchServerless::VpcEndpoint"),
+    Literal("AWS::Redshift::EndpointAuthorization"),
+    Literal("AWS::Route53Profiles::Profile"),
+    Literal("AWS::S3::StorageLensGroup"),
+    Literal("AWS::S3Express::BucketPolicy"),
+    Literal("AWS::S3Express::DirectoryBucket"),
+    Literal("AWS::SageMaker::InferenceExperiment"),
+    Literal("AWS::SecurityHub::Standard"),
+    Literal("AWS::Transfer::Profile"),
+    Literal("AWS::CloudFormation::StackSet"),
+    Literal("AWS::MediaPackageV2::Channel"),
+    Literal("AWS::S3::AccessGrantsLocation"),
+    Literal("AWS::S3::AccessGrant"),
+    Literal("AWS::S3::AccessGrantsInstance"),
+    Literal("AWS::EMRServerless::Application"),
+    Literal("AWS::Config::AggregationAuthorization"),
+    Literal("AWS::Bedrock::ApplicationInferenceProfile"),
+    Literal("AWS::ApiGatewayV2::Integration"),
+    Literal("AWS::SageMaker::MlflowTrackingServer"),
+    Literal("AWS::SageMaker::ModelBiasJobDefinition"),
+    Literal("AWS::SecretsManager::RotationSchedule"),
+    Literal("AWS::Deadline::QueueFleetAssociation"),
+    Literal("AWS::ECR::RepositoryCreationTemplate"),
+    Literal("AWS::CloudFormation::LambdaHook"),
+    Literal("AWS::EC2::SubnetNetworkAclAssociation"),
+    Literal("AWS::ApiGateway::UsagePlan"),
+    Literal("AWS::AppConfig::Extension"),
+    Literal("AWS::Deadline::Fleet"),
+    Literal("AWS::EMR::Studio"),
+    Literal("AWS::S3Tables::TableBucket"),
+    Literal("AWS::CloudFront::RealtimeLogConfig"),
+    Literal("AWS::BackupGateway::Hypervisor"),
+    Literal("AWS::BCMDataExports::Export"),
+    Literal("AWS::CloudFormation::GuardHook"),
+    Literal("AWS::CloudFront::PublicKey"),
+    Literal("AWS::CloudTrail::EventDataStore"),
+    Literal("AWS::EntityResolution::IdMappingWorkflow"),
+    Literal("AWS::EntityResolution::SchemaMapping"),
+    Literal("AWS::IoT::DomainConfiguration"),
+    Literal("AWS::PCAConnectorAD::DirectoryRegistration"),
+    Literal("AWS::RDS::Integration"),
+    Literal("AWS::Config::ConformancePack"),
+    Literal("AWS::RolesAnywhere::Profile"),
+    Literal("AWS::CodeArtifact::Domain"),
+    Literal("AWS::Backup::RestoreTestingPlan"),
+    Literal("AWS::Config::StoredQuery"),
+    Literal("AWS::SageMaker::DataQualityJobDefinition"),
+    Literal("AWS::SageMaker::ModelExplainabilityJobDefinition"),
+    Literal("AWS::SageMaker::ModelQualityJobDefinition"),
+    Literal("AWS::SageMaker::StudioLifecycleConfig"),
+    Literal("AWS::SES::DedicatedIpPool"),
+    Literal("AWS::SES::MailManagerTrafficPolicy"),
+    Literal("AWS::SSM::ResourceDataSync"),
+    Literal("AWS::BedrockAgentCore::Runtime"),
+    Literal("AWS::BedrockAgentCore::BrowserCustom"),
+    Literal("AWS::ElasticLoadBalancingV2::TargetGroup"),
+    Literal("AWS::EMRContainers::VirtualCluster"),
+    Literal("AWS::EntityResolution::MatchingWorkflow"),
+    Literal("AWS::IoTCoreDeviceAdvisor::SuiteDefinition"),
+    Literal("AWS::EC2::SecurityGroupVpcAssociation"),
+    Literal("AWS::EC2::VerifiedAccessInstance"),
+    Literal("AWS::KafkaConnect::CustomPlugin"),
+    Literal("AWS::NetworkManager::TransitGatewayPeering"),
+    Literal("AWS::OpenSearchServerless::SecurityConfig"),
+    Literal("AWS::Redshift::Integration"),
+    Literal("AWS::RolesAnywhere::TrustAnchor"),
+    Literal("AWS::Route53Profiles::ProfileAssociation"),
+    Literal("AWS::SSMIncidents::ResponsePlan"),
+    Literal("AWS::Transfer::Server"),
+    Literal("AWS::Glue::Database"),
+    Literal("AWS::Organizations::OrganizationalUnit"),
+    Literal("AWS::EC2::IPAMPoolCidr"),
+    Literal("AWS::EC2::VPCGatewayAttachment"),
+    Literal("AWS::Bedrock::Prompt"),
+    Literal("AWS::Comprehend::Flywheel"),
+    Literal("AWS::DataSync::Agent"),
+    Literal("AWS::MediaTailor::LiveSource"),
+    Literal("AWS::MSK::ServerlessCluster"),
+    Literal("AWS::IoTSiteWise::Asset"),
+    Literal("AWS::B2BI::Capability"),
+    Literal("AWS::CloudFront::KeyValueStore"),
+    Literal("AWS::Deadline::Monitor"),
+    Literal("AWS::GuardDuty::MalwareProtectionPlan"),
+    Literal("AWS::Location::APIKey"),
+    Literal("AWS::MediaPackageV2::OriginEndpoint"),
+    Literal("AWS::PCAConnectorAD::Connector"),
+    Literal("AWS::S3Tables::TableBucketPolicy"),
+    Literal("AWS::SecretsManager::ResourcePolicy"),
+    Literal("AWS::SSMContacts::Contact"),
+    Literal("AWS::IoT::ThingGroup"),
+    Literal("AWS::ImageBuilder::LifecyclePolicy"),
+    Literal("AWS::GameLift::Build"),
+    Literal("AWS::ECR::ReplicationConfiguration"),
+    Literal("AWS::EC2::SubnetCidrBlock"),
+    Literal("AWS::Connect::SecurityProfile"),
+    Literal("AWS::CleanRoomsML::TrainingDataset"),
+    Literal("AWS::AppStream::AppBlockBuilder"),
+    Literal("AWS::Route53::DNSSEC"),
+    Literal("AWS::SageMaker::UserProfile"),
+    Literal("AWS::ApiGateway::Method"),
   ]).annotate({ identifier: "ResourceType" }),
 );
 
@@ -1031,13 +1065,9 @@ export type ResourceType = typeof ResourceType.Type;
 
 export const ConfigurationAggregatorName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern.annotate({ identifier: "ConfigurationAggregatorName" }),
     ),
 );
@@ -1046,33 +1076,24 @@ export type ConfigurationAggregatorName =
   typeof ConfigurationAggregatorName.Type;
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_2.annotate({ identifier: "AccountId" })),
+  Schema_String.check(schemaPattern_2.annotate({ identifier: "AccountId" })),
 );
 
 export type AccountId = typeof AccountId.Type;
 
 export const AwsRegion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      identifier: "AwsRegion",
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "AwsRegion" }),
   ),
 );
 
 export type AwsRegion = typeof AwsRegion.Type;
 
 export const ConfigRuleName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_3.annotate({ identifier: "ConfigRuleName" }),
   ),
 );
@@ -1080,27 +1101,18 @@ export const ConfigRuleName = /* @__PURE__ */ initializeSchema(() =>
 export type ConfigRuleName = typeof ConfigRuleName.Type;
 
 export const RecorderName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "RecorderName",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "RecorderName" }),
   ),
 );
 
 export type RecorderName = typeof RecorderName.Type;
 
 export const ConformancePackName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_4.annotate({ identifier: "ConformancePackName" }),
   ),
 );
@@ -1108,41 +1120,27 @@ export const ConformancePackName = /* @__PURE__ */ initializeSchema(() =>
 export type ConformancePackName = typeof ConformancePackName.Type;
 
 export const ChannelName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ChannelName",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ChannelName" }),
   ),
 );
 
 export type ChannelName = typeof ChannelName.Type;
 
 export const StringWithCharLimit64 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      identifier: "StringWithCharLimit64",
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "StringWithCharLimit64" }),
   ),
 );
 
 export type StringWithCharLimit64 = typeof StringWithCharLimit64.Type;
 
 export const OrganizationConfigRuleName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
     schemaPattern_5.annotate({ identifier: "OrganizationConfigRuleName" }),
   ),
 );
@@ -1151,13 +1149,9 @@ export type OrganizationConfigRuleName = typeof OrganizationConfigRuleName.Type;
 
 export const OrganizationConformancePackName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(128).annotate({
-        expected: "a string with at most 128 code points",
-      }),
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_4.annotate({
         identifier: "OrganizationConformancePackName",
       }),
@@ -1168,41 +1162,27 @@ export type OrganizationConformancePackName =
   typeof OrganizationConformancePackName.Type;
 
 export const ResourceTypeString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(196).annotate({
-      identifier: "ResourceTypeString",
-      expected: "a string with at most 196 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(196).annotate({ identifier: "ResourceTypeString" }),
   ),
 );
 
 export type ResourceTypeString = typeof ResourceTypeString.Type;
 
 export const ResourceId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(768).annotate({
-      identifier: "ResourceId",
-      expected: "a string with at most 768 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(768).annotate({ identifier: "ResourceId" }),
   ),
 );
 
 export type ResourceId = typeof ResourceId.Type;
 
 export const RetentionConfigurationName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern.annotate({ identifier: "RetentionConfigurationName" }),
   ),
 );
@@ -1210,13 +1190,9 @@ export const RetentionConfigurationName = /* @__PURE__ */ initializeSchema(() =>
 export type RetentionConfigurationName = typeof RetentionConfigurationName.Type;
 
 export const ServicePrincipal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_6.annotate({ identifier: "ServicePrincipal" }),
   ),
 );
@@ -1224,13 +1200,9 @@ export const ServicePrincipal = /* @__PURE__ */ initializeSchema(() =>
 export type ServicePrincipal = typeof ServicePrincipal.Type;
 
 export const QueryName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
     schemaPattern_7.annotate({ identifier: "QueryName" }),
   ),
 );
@@ -1238,49 +1210,39 @@ export const QueryName = /* @__PURE__ */ initializeSchema(() =>
 export type QueryName = typeof QueryName.Type;
 
 export const ComplianceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("COMPLIANT"),
-    Schema.Literal("NON_COMPLIANT"),
-    Schema.Literal("NOT_APPLICABLE"),
-    Schema.Literal("INSUFFICIENT_DATA"),
+  Union([
+    Literal("COMPLIANT"),
+    Literal("NON_COMPLIANT"),
+    Literal("NOT_APPLICABLE"),
+    Literal("INSUFFICIENT_DATA"),
   ]).annotate({ identifier: "ComplianceType" }),
 );
 
 export type ComplianceType = typeof ComplianceType.Type;
 
 export const StringWithCharLimit256 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "StringWithCharLimit256",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "StringWithCharLimit256" }),
   ),
 );
 
 export type StringWithCharLimit256 = typeof StringWithCharLimit256.Type;
 
 export const BaseResourceId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(768).annotate({
-      identifier: "BaseResourceId",
-      expected: "a string with at most 768 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(768).annotate({ identifier: "BaseResourceId" }),
   ),
 );
 
 export type BaseResourceId = typeof BaseResourceId.Type;
 
 export const AggregatedSourceStatusType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FAILED"),
-    Schema.Literal("SUCCEEDED"),
-    Schema.Literal("OUTDATED"),
+  Union([
+    Literal("FAILED"),
+    Literal("SUCCEEDED"),
+    Literal("OUTDATED"),
   ]).annotate({ identifier: "AggregatedSourceStatusType" }),
 );
 
@@ -1288,10 +1250,9 @@ export type AggregatedSourceStatusType = typeof AggregatedSourceStatusType.Type;
 
 export const ConfigRuleComplianceSummaryGroupKey =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ACCOUNT_ID"),
-      Schema.Literal("AWS_REGION"),
-    ]).annotate({ identifier: "ConfigRuleComplianceSummaryGroupKey" }),
+    Union([Literal("ACCOUNT_ID"), Literal("AWS_REGION")]).annotate({
+      identifier: "ConfigRuleComplianceSummaryGroupKey",
+    }),
   );
 
 export type ConfigRuleComplianceSummaryGroupKey =
@@ -1299,10 +1260,7 @@ export type ConfigRuleComplianceSummaryGroupKey =
 
 export const AggregateConformancePackComplianceSummaryGroupKey =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ACCOUNT_ID"),
-      Schema.Literal("AWS_REGION"),
-    ]).annotate({
+    Union([Literal("ACCOUNT_ID"), Literal("AWS_REGION")]).annotate({
       identifier: "AggregateConformancePackComplianceSummaryGroupKey",
     }),
   );
@@ -1311,89 +1269,71 @@ export type AggregateConformancePackComplianceSummaryGroupKey =
   typeof AggregateConformancePackComplianceSummaryGroupKey.Type;
 
 export const ResourceCountGroupKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RESOURCE_TYPE"),
-    Schema.Literal("ACCOUNT_ID"),
-    Schema.Literal("AWS_REGION"),
+  Union([
+    Literal("RESOURCE_TYPE"),
+    Literal("ACCOUNT_ID"),
+    Literal("AWS_REGION"),
   ]).annotate({ identifier: "ResourceCountGroupKey" }),
 );
 
 export type ResourceCountGroupKey = typeof ResourceCountGroupKey.Type;
 
 export const ResourceEvaluationId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "ResourceEvaluationId",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "ResourceEvaluationId" }),
   ),
 );
 
 export type ResourceEvaluationId = typeof ResourceEvaluationId.Type;
 
 export const PolicyText = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(10000).annotate({
-      identifier: "PolicyText",
-      expected: "a string with at most 10000 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(10000).annotate({ identifier: "PolicyText" }),
   ),
 );
 
 export type PolicyText = typeof PolicyText.Type;
 
 export const ChronologicalOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("Reverse"), Schema.Literal("Forward")]).annotate(
-    { identifier: "ChronologicalOrder" },
-  ),
+  Union([Literal("Reverse"), Literal("Forward")]).annotate({
+    identifier: "ChronologicalOrder",
+  }),
 );
 
 export type ChronologicalOrder = typeof ChronologicalOrder.Type;
 
 export const EvaluationMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DETECTIVE"),
-    Schema.Literal("PROACTIVE"),
-  ]).annotate({ identifier: "EvaluationMode" }),
+  Union([Literal("DETECTIVE"), Literal("PROACTIVE")]).annotate({
+    identifier: "EvaluationMode",
+  }),
 );
 
 export type EvaluationMode = typeof EvaluationMode.Type;
 
 export const SortOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ASCENDING"),
-    Schema.Literal("DESCENDING"),
-  ]).annotate({ identifier: "SortOrder" }),
+  Union([Literal("ASCENDING"), Literal("DESCENDING")]).annotate({
+    identifier: "SortOrder",
+  }),
 );
 
 export type SortOrder = typeof SortOrder.Type;
 
 export const SortBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("SCORE").annotate({ identifier: "SortBy" }),
+  Literal("SCORE").annotate({ identifier: "SortBy" }),
 );
 
 export type SortBy = typeof SortBy.Type;
 
 export const OrganizationAggregationSource = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RoleArn: Schema.String,
-      AwsRegions: Schema.optionalKey(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
+    Struct({
+      RoleArn: Schema_String,
+      AwsRegions: optionalKey(
+        Schema_Array(Schema_String).check(isMinLength(1)),
       ),
-      AllAwsRegions: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
-      ),
+      AllAwsRegions: optionalKey(Schema_Boolean.annotate({ default: false })),
     }).annotate({ identifier: "OrganizationAggregationSource" }),
 );
 
@@ -1401,13 +1341,9 @@ export type OrganizationAggregationSource =
   typeof OrganizationAggregationSource.Type;
 
 export const TemplateS3Uri = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024),
     schemaPattern_8.annotate({ identifier: "TemplateS3Uri" }),
   ),
 );
@@ -1415,83 +1351,54 @@ export const TemplateS3Uri = /* @__PURE__ */ initializeSchema(() =>
 export type TemplateS3Uri = typeof TemplateS3Uri.Type;
 
 export const TemplateBody = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(51200).annotate({
-      identifier: "TemplateBody",
-      expected: "a string with at most 51200 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(51200).annotate({ identifier: "TemplateBody" }),
   ),
 );
 
 export type TemplateBody = typeof TemplateBody.Type;
 
 export const DeliveryS3Bucket = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(63).annotate({
-      identifier: "DeliveryS3Bucket",
-      expected: "a string with at most 63 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(63).annotate({ identifier: "DeliveryS3Bucket" }),
   ),
 );
 
 export type DeliveryS3Bucket = typeof DeliveryS3Bucket.Type;
 
 export const DeliveryS3KeyPrefix = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "DeliveryS3KeyPrefix",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "DeliveryS3KeyPrefix" }),
   ),
 );
 
 export type DeliveryS3KeyPrefix = typeof DeliveryS3KeyPrefix.Type;
 
 export const ConformancePackArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "ConformancePackArn",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "ConformancePackArn" }),
   ),
 );
 
 export type ConformancePackArn = typeof ConformancePackArn.Type;
 
 export const StringWithCharLimit1024 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "StringWithCharLimit1024",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "StringWithCharLimit1024" }),
   ),
 );
 
 export type StringWithCharLimit1024 = typeof StringWithCharLimit1024.Type;
 
 export const SchemaVersionId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_9.annotate({ identifier: "SchemaVersionId" }),
   ),
 );
@@ -1499,8 +1406,8 @@ export const SchemaVersionId = /* @__PURE__ */ initializeSchema(() =>
 export type SchemaVersionId = typeof SchemaVersionId.Type;
 
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "Tags",
       expected: "an object with property names matching the schema",
     }),
@@ -1510,13 +1417,9 @@ export const Tags = /* @__PURE__ */ initializeSchema(() =>
 export type Tags = typeof Tags.Type;
 
 export const QueryArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(500).annotate({
-      expected: "a string with at most 500 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(500),
     schemaPattern_10.annotate({ identifier: "QueryArn" }),
   ),
 );
@@ -1524,49 +1427,34 @@ export const QueryArn = /* @__PURE__ */ initializeSchema(() =>
 export type QueryArn = typeof QueryArn.Type;
 
 export const Expression = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(4096).annotate({
-      identifier: "Expression",
-      expected: "a string with at most 4096 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(4096).annotate({ identifier: "Expression" }),
   ),
 );
 
 export type Expression = typeof Expression.Type;
 
 export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(64).annotate({
-      expected: "a string with at least 64 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ClientToken",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(64),
+    isMaxCodePoints(256).annotate({ identifier: "ClientToken" }),
   ),
 );
 
 export type ClientToken = typeof ClientToken.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "TagKey",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
   ),
 );
 
 export type TagKey = typeof TagKey.Type;
 
 export const RecordingScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("INTERNAL"), Schema.Literal("PAID")]).annotate({
+  Union([Literal("INTERNAL"), Literal("PAID")]).annotate({
     identifier: "RecordingScope",
   }),
 );
@@ -1574,20 +1462,20 @@ export const RecordingScope = /* @__PURE__ */ initializeSchema(() =>
 export type RecordingScope = typeof RecordingScope.Type;
 
 export const ConfigurationItemStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("OK"),
-    Schema.Literal("ResourceDiscovered"),
-    Schema.Literal("ResourceNotRecorded"),
-    Schema.Literal("ResourceDeleted"),
-    Schema.Literal("ResourceDeletedNotRecorded"),
+  Union([
+    Literal("OK"),
+    Literal("ResourceDiscovered"),
+    Literal("ResourceNotRecorded"),
+    Literal("ResourceDeleted"),
+    Literal("ResourceDeletedNotRecorded"),
   ]).annotate({ identifier: "ConfigurationItemStatus" }),
 );
 
 export type ConfigurationItemStatus = typeof ConfigurationItemStatus.Type;
 
 export const SupplementaryConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "SupplementaryConfiguration",
       expected: "an object with property names matching the schema",
     }),
@@ -1597,20 +1485,19 @@ export const SupplementaryConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type SupplementaryConfiguration = typeof SupplementaryConfiguration.Type;
 
 export const RecordingFrequency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CONTINUOUS"),
-    Schema.Literal("DAILY"),
-  ]).annotate({ identifier: "RecordingFrequency" }),
+  Union([Literal("CONTINUOUS"), Literal("DAILY")]).annotate({
+    identifier: "RecordingFrequency",
+  }),
 );
 
 export type RecordingFrequency = typeof RecordingFrequency.Type;
 
 export const ConformancePackComplianceType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("COMPLIANT"),
-      Schema.Literal("NON_COMPLIANT"),
-      Schema.Literal("INSUFFICIENT_DATA"),
+    Union([
+      Literal("COMPLIANT"),
+      Literal("NON_COMPLIANT"),
+      Literal("INSUFFICIENT_DATA"),
     ]).annotate({ identifier: "ConformancePackComplianceType" }),
 );
 
@@ -1618,23 +1505,19 @@ export type ConformancePackComplianceType =
   typeof ConformancePackComplianceType.Type;
 
 export const RuleEvaluationVisibility = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EXTERNAL"),
-    Schema.Literal("INTERNAL"),
-  ]).annotate({ identifier: "RuleEvaluationVisibility" }),
+  Union([Literal("EXTERNAL"), Literal("INTERNAL")]).annotate({
+    identifier: "RuleEvaluationVisibility",
+  }),
 );
 
 export type RuleEvaluationVisibility = typeof RuleEvaluationVisibility.Type;
 
 export const EmptiableStringWithCharLimit256 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(256).annotate({
         identifier: "EmptiableStringWithCharLimit256",
-        expected: "a string with at most 256 code points",
       }),
     ),
 );
@@ -1643,39 +1526,38 @@ export type EmptiableStringWithCharLimit256 =
   typeof EmptiableStringWithCharLimit256.Type;
 
 export const MaximumExecutionFrequency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("One_Hour"),
-    Schema.Literal("Three_Hours"),
-    Schema.Literal("Six_Hours"),
-    Schema.Literal("Twelve_Hours"),
-    Schema.Literal("TwentyFour_Hours"),
+  Union([
+    Literal("One_Hour"),
+    Literal("Three_Hours"),
+    Literal("Six_Hours"),
+    Literal("Twelve_Hours"),
+    Literal("TwentyFour_Hours"),
   ]).annotate({ identifier: "MaximumExecutionFrequency" }),
 );
 
 export type MaximumExecutionFrequency = typeof MaximumExecutionFrequency.Type;
 
 export const ConfigRuleState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("DELETING_RESULTS"),
-    Schema.Literal("EVALUATING"),
+  Union([
+    Literal("ACTIVE"),
+    Literal("DELETING"),
+    Literal("DELETING_RESULTS"),
+    Literal("EVALUATING"),
   ]).annotate({ identifier: "ConfigRuleState" }),
 );
 
 export type ConfigRuleState = typeof ConfigRuleState.Type;
 
 export const AggregatedSourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCOUNT"),
-    Schema.Literal("ORGANIZATION"),
-  ]).annotate({ identifier: "AggregatedSourceType" }),
+  Union([Literal("ACCOUNT"), Literal("ORGANIZATION")]).annotate({
+    identifier: "AggregatedSourceType",
+  }),
 );
 
 export type AggregatedSourceType = typeof AggregatedSourceType.Type;
 
 export const ConfigurationAggregatorArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
+  Schema_String.check(
     schemaPattern_11.annotate({ identifier: "ConfigurationAggregatorArn" }),
   ),
 );
@@ -1683,65 +1565,61 @@ export const ConfigurationAggregatorArn = /* @__PURE__ */ initializeSchema(() =>
 export type ConfigurationAggregatorArn = typeof ConfigurationAggregatorArn.Type;
 
 export const RecorderStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Pending"),
-    Schema.Literal("Success"),
-    Schema.Literal("Failure"),
-    Schema.Literal("NotApplicable"),
+  Union([
+    Literal("Pending"),
+    Literal("Success"),
+    Literal("Failure"),
+    Literal("NotApplicable"),
   ]).annotate({ identifier: "RecorderStatus" }),
 );
 
 export type RecorderStatus = typeof RecorderStatus.Type;
 
 export const StringWithCharLimit128 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "StringWithCharLimit128",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "StringWithCharLimit128" }),
   ),
 );
 
 export type StringWithCharLimit128 = typeof StringWithCharLimit128.Type;
 
+export const ConformancePackType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("CUSTOM"), Literal("MANAGED")]).annotate({
+    identifier: "ConformancePackType",
+  }),
+);
+
+export type ConformancePackType = typeof ConformancePackType.Type;
+
 export const ConformancePackId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "ConformancePackId",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "ConformancePackId" }),
   ),
 );
 
 export type ConformancePackId = typeof ConformancePackId.Type;
 
 export const ConformancePackState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATE_IN_PROGRESS"),
-    Schema.Literal("CREATE_COMPLETE"),
-    Schema.Literal("CREATE_FAILED"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-    Schema.Literal("DELETE_FAILED"),
+  Union([
+    Literal("CREATE_IN_PROGRESS"),
+    Literal("CREATE_COMPLETE"),
+    Literal("CREATE_FAILED"),
+    Literal("UPDATE_IN_PROGRESS"),
+    Literal("UPDATE_COMPLETE"),
+    Literal("UPDATE_FAILED"),
+    Literal("DELETE_IN_PROGRESS"),
+    Literal("DELETE_FAILED"),
   ]).annotate({ identifier: "ConformancePackState" }),
 );
 
 export type ConformancePackState = typeof ConformancePackState.Type;
 
 export const StackArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "StackArn",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "StackArn" }),
   ),
 );
 
@@ -1749,13 +1627,10 @@ export type StackArn = typeof StackArn.Type;
 
 export const ConformancePackStatusReason = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(2000).annotate({
+    Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(2000).annotate({
         identifier: "ConformancePackStatusReason",
-        expected: "a string with at most 2000 code points",
       }),
     ),
 );
@@ -1764,52 +1639,50 @@ export type ConformancePackStatusReason =
   typeof ConformancePackStatusReason.Type;
 
 export const OrganizationRuleStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATE_SUCCESSFUL"),
-    Schema.Literal("CREATE_IN_PROGRESS"),
-    Schema.Literal("CREATE_FAILED"),
-    Schema.Literal("DELETE_SUCCESSFUL"),
-    Schema.Literal("DELETE_FAILED"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_SUCCESSFUL"),
-    Schema.Literal("UPDATE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_FAILED"),
+  Union([
+    Literal("CREATE_SUCCESSFUL"),
+    Literal("CREATE_IN_PROGRESS"),
+    Literal("CREATE_FAILED"),
+    Literal("DELETE_SUCCESSFUL"),
+    Literal("DELETE_FAILED"),
+    Literal("DELETE_IN_PROGRESS"),
+    Literal("UPDATE_SUCCESSFUL"),
+    Literal("UPDATE_IN_PROGRESS"),
+    Literal("UPDATE_FAILED"),
   ]).annotate({ identifier: "OrganizationRuleStatus" }),
 );
 
 export type OrganizationRuleStatus = typeof OrganizationRuleStatus.Type;
 
 export const OrganizationResourceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATE_SUCCESSFUL"),
-    Schema.Literal("CREATE_IN_PROGRESS"),
-    Schema.Literal("CREATE_FAILED"),
-    Schema.Literal("DELETE_SUCCESSFUL"),
-    Schema.Literal("DELETE_FAILED"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_SUCCESSFUL"),
-    Schema.Literal("UPDATE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_FAILED"),
+  Union([
+    Literal("CREATE_SUCCESSFUL"),
+    Literal("CREATE_IN_PROGRESS"),
+    Literal("CREATE_FAILED"),
+    Literal("DELETE_SUCCESSFUL"),
+    Literal("DELETE_FAILED"),
+    Literal("DELETE_IN_PROGRESS"),
+    Literal("UPDATE_SUCCESSFUL"),
+    Literal("UPDATE_IN_PROGRESS"),
+    Literal("UPDATE_FAILED"),
   ]).annotate({ identifier: "OrganizationResourceStatus" }),
 );
 
 export type OrganizationResourceStatus = typeof OrganizationResourceStatus.Type;
 
 export const RemediationTargetType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("SSM_DOCUMENT").annotate({
-    identifier: "RemediationTargetType",
-  }),
+  Literal("SSM_DOCUMENT").annotate({ identifier: "RemediationTargetType" }),
 );
 
 export type RemediationTargetType = typeof RemediationTargetType.Type;
 
 export const RemediationExecutionState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("QUEUED"),
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("SUCCEEDED"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("UNKNOWN"),
+  Union([
+    Literal("QUEUED"),
+    Literal("IN_PROGRESS"),
+    Literal("SUCCEEDED"),
+    Literal("FAILED"),
+    Literal("UNKNOWN"),
   ]).annotate({ identifier: "RemediationExecutionState" }),
 );
 
@@ -1817,16 +1690,12 @@ export type RemediationExecutionState = typeof RemediationExecutionState.Type;
 
 export const AggregateConformancePackComplianceCount =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CompliantConformancePackCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      CompliantConformancePackCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      NonCompliantConformancePackCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      NonCompliantConformancePackCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
     }).annotate({ identifier: "AggregateConformancePackComplianceCount" }),
   );
@@ -1835,59 +1704,45 @@ export type AggregateConformancePackComplianceCount =
   typeof AggregateConformancePackComplianceCount.Type;
 
 export const ComplianceContributorCount = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CappedCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    CappedCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    CapExceeded: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
+    CapExceeded: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "ComplianceContributorCount" }),
 );
 
 export type ComplianceContributorCount = typeof ComplianceContributorCount.Type;
 
 export const Annotation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "Annotation",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "Annotation" }),
   ),
 );
 
 export type Annotation = typeof Annotation.Type;
 
 export const ConnectorName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ConnectorName",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ConnectorName" }),
   ),
 );
 
 export type ConnectorName = typeof ConnectorName.Type;
 
 export const MemberAccountRuleStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATE_SUCCESSFUL"),
-    Schema.Literal("CREATE_IN_PROGRESS"),
-    Schema.Literal("CREATE_FAILED"),
-    Schema.Literal("DELETE_SUCCESSFUL"),
-    Schema.Literal("DELETE_FAILED"),
-    Schema.Literal("DELETE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_SUCCESSFUL"),
-    Schema.Literal("UPDATE_IN_PROGRESS"),
-    Schema.Literal("UPDATE_FAILED"),
+  Union([
+    Literal("CREATE_SUCCESSFUL"),
+    Literal("CREATE_IN_PROGRESS"),
+    Literal("CREATE_FAILED"),
+    Literal("DELETE_SUCCESSFUL"),
+    Literal("DELETE_FAILED"),
+    Literal("DELETE_IN_PROGRESS"),
+    Literal("UPDATE_SUCCESSFUL"),
+    Literal("UPDATE_IN_PROGRESS"),
+    Literal("UPDATE_FAILED"),
   ]).annotate({ identifier: "MemberAccountRuleStatus" }),
 );
 
@@ -1895,16 +1750,16 @@ export type MemberAccountRuleStatus = typeof MemberAccountRuleStatus.Type;
 
 export const OrganizationResourceDetailedStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("CREATE_SUCCESSFUL"),
-      Schema.Literal("CREATE_IN_PROGRESS"),
-      Schema.Literal("CREATE_FAILED"),
-      Schema.Literal("DELETE_SUCCESSFUL"),
-      Schema.Literal("DELETE_FAILED"),
-      Schema.Literal("DELETE_IN_PROGRESS"),
-      Schema.Literal("UPDATE_SUCCESSFUL"),
-      Schema.Literal("UPDATE_IN_PROGRESS"),
-      Schema.Literal("UPDATE_FAILED"),
+    Union([
+      Literal("CREATE_SUCCESSFUL"),
+      Literal("CREATE_IN_PROGRESS"),
+      Literal("CREATE_FAILED"),
+      Literal("DELETE_SUCCESSFUL"),
+      Literal("DELETE_FAILED"),
+      Literal("DELETE_IN_PROGRESS"),
+      Literal("UPDATE_SUCCESSFUL"),
+      Literal("UPDATE_IN_PROGRESS"),
+      Literal("UPDATE_FAILED"),
     ]).annotate({ identifier: "OrganizationResourceDetailedStatus" }),
   );
 
@@ -1912,10 +1767,10 @@ export type OrganizationResourceDetailedStatus =
   typeof OrganizationResourceDetailedStatus.Type;
 
 export const ResourceEvaluationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("SUCCEEDED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("FAILED"),
+    Literal("SUCCEEDED"),
   ]).annotate({ identifier: "ResourceEvaluationStatus" }),
 );
 
@@ -1923,13 +1778,10 @@ export type ResourceEvaluationStatus = typeof ResourceEvaluationStatus.Type;
 
 export const EvaluationContextIdentifier = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(128).annotate({
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128).annotate({
         identifier: "EvaluationContextIdentifier",
-        expected: "a string with at most 128 code points",
       }),
     ),
 );
@@ -1938,14 +1790,9 @@ export type EvaluationContextIdentifier =
   typeof EvaluationContextIdentifier.Type;
 
 export const ResourceConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(51200).annotate({
-      identifier: "ResourceConfiguration",
-      expected: "a string with at most 51200 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(51200).annotate({ identifier: "ResourceConfiguration" }),
   ),
 );
 
@@ -1953,7 +1800,7 @@ export type ResourceConfiguration = typeof ResourceConfiguration.Type;
 
 export const ResourceConfigurationSchemaType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("CFN_RESOURCE_SCHEMA").annotate({
+    Literal("CFN_RESOURCE_SCHEMA").annotate({
       identifier: "ResourceConfigurationSchemaType",
     }),
 );
@@ -1962,13 +1809,9 @@ export type ResourceConfigurationSchemaType =
   typeof ResourceConfigurationSchemaType.Type;
 
 export const QueryId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(36).annotate({
-      expected: "a string with at most 36 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(36),
     schemaPattern_12.annotate({ identifier: "QueryId" }),
   ),
 );
@@ -1976,13 +1819,9 @@ export const QueryId = /* @__PURE__ */ initializeSchema(() =>
 export type QueryId = typeof QueryId.Type;
 
 export const QueryDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_13.annotate({ identifier: "QueryDescription" }),
   ),
 );
@@ -1990,13 +1829,9 @@ export const QueryDescription = /* @__PURE__ */ initializeSchema(() =>
 export type QueryDescription = typeof QueryDescription.Type;
 
 export const QueryExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(4096).annotate({
-      expected: "a string with at most 4096 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(4096),
     schemaPattern_13.annotate({ identifier: "QueryExpression" }),
   ),
 );
@@ -2005,7 +1840,7 @@ export type QueryExpression = typeof QueryExpression.Type;
 
 export const ConfigurationRecorderFilterName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("recordingScope").annotate({
+    Literal("recordingScope").annotate({
       identifier: "ConfigurationRecorderFilterName",
     }),
 );
@@ -2015,7 +1850,7 @@ export type ConfigurationRecorderFilterName =
 
 export const ConfigurationRecorderFilterValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
+    Schema_String.check(
       schemaPattern_14.annotate({
         identifier: "ConfigurationRecorderFilterValue",
       }),
@@ -2026,42 +1861,54 @@ export type ConfigurationRecorderFilterValue =
   typeof ConfigurationRecorderFilterValue.Type;
 
 export const Provider = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("AZURE").annotate({ identifier: "Provider" }),
+  Union([Literal("AZURE"), Literal("GCP")]).annotate({
+    identifier: "Provider",
+  }),
 );
 
 export type Provider = typeof Provider.Type;
 
 export const ConnectorFilterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("provider").annotate({ identifier: "ConnectorFilterName" }),
+  Literal("provider").annotate({ identifier: "ConnectorFilterName" }),
 );
 
 export type ConnectorFilterName = typeof ConnectorFilterName.Type;
 
 export const AzureTenantIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "AzureTenantIdentifier",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "AzureTenantIdentifier" }),
   ),
 );
 
 export type AzureTenantIdentifier = typeof AzureTenantIdentifier.Type;
 
+export const GcpOrganizationId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(20).annotate({ identifier: "GcpOrganizationId" }),
+  ),
+);
+
+export type GcpOrganizationId = typeof GcpOrganizationId.Type;
+
+export const GcpServiceAccountEmail = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
+    schemaPattern_15.annotate({ identifier: "GcpServiceAccountEmail" }),
+  ),
+);
+
+export type GcpServiceAccountEmail = typeof GcpServiceAccountEmail.Type;
+
 export const TimeWindow = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    StartTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TimeWindow" }),
 );
@@ -2069,86 +1916,74 @@ export const TimeWindow = /* @__PURE__ */ initializeSchema(() =>
 export type TimeWindow = typeof TimeWindow.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "TagValue",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
   ),
 );
 
 export type TagValue = typeof TagValue.Type;
 
 export const ParameterName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "ParameterName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(255).annotate({ identifier: "ParameterName" }),
   ),
 );
 
 export type ParameterName = typeof ParameterName.Type;
 
 export const ParameterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(4096).annotate({
-      identifier: "ParameterValue",
-      expected: "a string with at most 4096 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(4096).annotate({ identifier: "ParameterValue" }),
   ),
 );
 
 export type ParameterValue = typeof ParameterValue.Type;
 
 export const SSMDocumentName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_15.annotate({ identifier: "SSMDocumentName" }),
+  Schema_String.check(
+    schemaPattern_16.annotate({ identifier: "SSMDocumentName" }),
   ),
 );
 
 export type SSMDocumentName = typeof SSMDocumentName.Type;
 
 export const SSMDocumentVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    schemaPattern_16.annotate({ identifier: "SSMDocumentVersion" }),
+  Schema_String.check(
+    schemaPattern_17.annotate({ identifier: "SSMDocumentVersion" }),
   ),
 );
 
 export type SSMDocumentVersion = typeof SSMDocumentVersion.Type;
 
+export const ConformancePackSourceIdentifier = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256).annotate({
+        identifier: "ConformancePackSourceIdentifier",
+      }),
+    ),
+);
+
+export type ConformancePackSourceIdentifier =
+  typeof ConformancePackSourceIdentifier.Type;
+
 export const StringWithCharLimit256Min0 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "StringWithCharLimit256Min0",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "StringWithCharLimit256Min0" }),
   ),
 );
 
 export type StringWithCharLimit256Min0 = typeof StringWithCharLimit256Min0.Type;
 
 export const StringWithCharLimit768 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(768).annotate({
-      identifier: "StringWithCharLimit768",
-      expected: "a string with at most 768 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(768).annotate({ identifier: "StringWithCharLimit768" }),
   ),
 );
 
@@ -2156,10 +1991,10 @@ export type StringWithCharLimit768 = typeof StringWithCharLimit768.Type;
 
 export const OrganizationConfigRuleTriggerType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ConfigurationItemChangeNotification"),
-      Schema.Literal("OversizedConfigurationItemChangeNotification"),
-      Schema.Literal("ScheduledNotification"),
+    Union([
+      Literal("ConfigurationItemChangeNotification"),
+      Literal("OversizedConfigurationItemChangeNotification"),
+      Literal("ScheduledNotification"),
     ]).annotate({ identifier: "OrganizationConfigRuleTriggerType" }),
   );
 
@@ -2168,9 +2003,9 @@ export type OrganizationConfigRuleTriggerType =
 
 export const OrganizationConfigRuleTriggerTypeNoSN =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ConfigurationItemChangeNotification"),
-      Schema.Literal("OversizedConfigurationItemChangeNotification"),
+    Union([
+      Literal("ConfigurationItemChangeNotification"),
+      Literal("OversizedConfigurationItemChangeNotification"),
     ]).annotate({ identifier: "OrganizationConfigRuleTriggerTypeNoSN" }),
   );
 
@@ -2178,109 +2013,90 @@ export type OrganizationConfigRuleTriggerTypeNoSN =
   typeof OrganizationConfigRuleTriggerTypeNoSN.Type;
 
 export const PolicyRuntime = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
-    schemaPattern_17.annotate({ identifier: "PolicyRuntime" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_18.annotate({ identifier: "PolicyRuntime" }),
   ),
 );
 
 export type PolicyRuntime = typeof PolicyRuntime.Type;
 
 export const ScopeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ScopeType",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ScopeType" }),
   ),
 );
 
 export type ScopeType = typeof ScopeType.Type;
 
 export const ScopeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "ScopeValue",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "ScopeValue" }),
   ),
 );
 
 export type ScopeValue = typeof ScopeValue.Type;
 
 export const ThirdPartyCloudRegion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "ThirdPartyCloudRegion",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "ThirdPartyCloudRegion" }),
   ),
 );
 
 export type ThirdPartyCloudRegion = typeof ThirdPartyCloudRegion.Type;
 
 export const FieldInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(Schema.String),
+  Struct({
+    Name: optionalKey(Schema_String),
   }).annotate({ identifier: "FieldInfo" }),
 );
 
 export type FieldInfo = typeof FieldInfo.Type;
 
 export const Owner = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CUSTOM_LAMBDA"),
-    Schema.Literal("AWS"),
-    Schema.Literal("CUSTOM_POLICY"),
+  Union([
+    Literal("CUSTOM_LAMBDA"),
+    Literal("AWS"),
+    Literal("CUSTOM_POLICY"),
   ]).annotate({ identifier: "Owner" }),
 );
 
 export type Owner = typeof Owner.Type;
 
 export const DeliveryStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Success"),
-    Schema.Literal("Failure"),
-    Schema.Literal("Not_Applicable"),
+  Union([
+    Literal("Success"),
+    Literal("Failure"),
+    Literal("Not_Applicable"),
   ]).annotate({ identifier: "DeliveryStatus" }),
 );
 
 export type DeliveryStatus = typeof DeliveryStatus.Type;
 
 export const SsmControls = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConcurrentExecutionRatePercentage: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    ConcurrentExecutionRatePercentage: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    ErrorPercentage: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    ErrorPercentage: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -2292,13 +2108,13 @@ export type SsmControls = typeof SsmControls.Type;
 
 export const RemediationExecutionStepState = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("SUCCEEDED"),
-      Schema.Literal("PENDING"),
-      Schema.Literal("FAILED"),
-      Schema.Literal("IN_PROGRESS"),
-      Schema.Literal("EXITED"),
-      Schema.Literal("UNKNOWN"),
+    Union([
+      Literal("SUCCEEDED"),
+      Literal("PENDING"),
+      Literal("FAILED"),
+      Literal("IN_PROGRESS"),
+      Literal("EXITED"),
+      Literal("UNKNOWN"),
     ]).annotate({ identifier: "RemediationExecutionStepState" }),
 );
 
@@ -2306,33 +2122,25 @@ export type RemediationExecutionStepState =
   typeof RemediationExecutionStepState.Type;
 
 export const AggregatorFilterType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("INCLUDE").annotate({ identifier: "AggregatorFilterType" }),
+  Literal("INCLUDE").annotate({ identifier: "AggregatorFilterType" }),
 );
 
 export type AggregatorFilterType = typeof AggregatorFilterType.Type;
 
 export const ResourceTypeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_18.annotate({ identifier: "ResourceTypeValue" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
+    schemaPattern_19.annotate({ identifier: "ResourceTypeValue" }),
   ),
 );
 
 export type ResourceTypeValue = typeof ResourceTypeValue.Type;
 
 export const ServicePrincipalValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_6.annotate({ identifier: "ServicePrincipalValue" }),
   ),
 );
@@ -2340,68 +2148,72 @@ export const ServicePrincipalValue = /* @__PURE__ */ initializeSchema(() =>
 export type ServicePrincipalValue = typeof ServicePrincipalValue.Type;
 
 export const AzureClientIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "AzureClientIdentifier",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "AzureClientIdentifier" }),
   ),
 );
 
 export type AzureClientIdentifier = typeof AzureClientIdentifier.Type;
 
+export const GcpWorkloadIdentityPoolProvider = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(512),
+      schemaPattern_20.annotate({
+        identifier: "GcpWorkloadIdentityPoolProvider",
+      }),
+    ),
+);
+
+export type GcpWorkloadIdentityPoolProvider =
+  typeof GcpWorkloadIdentityPoolProvider.Type;
+
 export const RecordingStrategyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ALL_SUPPORTED_RESOURCE_TYPES"),
-    Schema.Literal("INCLUSION_BY_RESOURCE_TYPES"),
-    Schema.Literal("EXCLUSION_BY_RESOURCE_TYPES"),
+  Union([
+    Literal("ALL_SUPPORTED_RESOURCE_TYPES"),
+    Literal("INCLUSION_BY_RESOURCE_TYPES"),
+    Literal("EXCLUSION_BY_RESOURCE_TYPES"),
   ]).annotate({ identifier: "RecordingStrategyType" }),
 );
 
 export type RecordingStrategyType = typeof RecordingStrategyType.Type;
 
 export const Description = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "Description",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "Description" }),
   ),
 );
 
 export type Description = typeof Description.Type;
 
 export const EventSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("aws.config").annotate({ identifier: "EventSource" }),
+  Literal("aws.config").annotate({ identifier: "EventSource" }),
 );
 
 export type EventSource = typeof EventSource.Type;
 
 export const MessageType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ConfigurationItemChangeNotification"),
-    Schema.Literal("ConfigurationSnapshotDeliveryCompleted"),
-    Schema.Literal("ScheduledNotification"),
-    Schema.Literal("OversizedConfigurationItemChangeNotification"),
+  Union([
+    Literal("ConfigurationItemChangeNotification"),
+    Literal("ConfigurationSnapshotDeliveryCompleted"),
+    Literal("ScheduledNotification"),
+    Literal("OversizedConfigurationItemChangeNotification"),
   ]).annotate({ identifier: "MessageType" }),
 );
 
 export type MessageType = typeof MessageType.Type;
 
 export const ResourceValueType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("RESOURCE_ID").annotate({ identifier: "ResourceValueType" }),
+  Literal("RESOURCE_ID").annotate({ identifier: "ResourceValueType" }),
 );
 
 export type ResourceValueType = typeof ResourceValueType.Type;
 
 export const DeleteConnectorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Arn: AmazonResourceName,
   }),
 );
@@ -2413,20 +2225,20 @@ export const GetConnectorRequest = DeleteConnectorRequest;
 export type GetConnectorRequest = typeof GetConnectorRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: AmazonResourceName,
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -2438,9 +2250,9 @@ export type PutConnectorResponse = typeof PutConnectorResponse.Type;
 
 export const AssociateResourceTypesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConfigurationRecorderArn: AmazonResourceName,
-      ResourceTypes: Schema.Array(ResourceType),
+      ResourceTypes: Schema_Array(ResourceType),
     }),
 );
 
@@ -2453,12 +2265,10 @@ export type DisassociateResourceTypesRequest =
   typeof DisassociateResourceTypesRequest.Type;
 
 export const ResourceCount = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceType: Schema.optionalKey(ResourceType),
-    count: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    resourceType: optionalKey(ResourceType),
+    count: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(isInt()),
     ),
   }).annotate({ identifier: "ResourceCount" }),
 );
@@ -2466,8 +2276,8 @@ export const ResourceCount = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceCount = typeof ResourceCount.Type;
 
 export const ExclusionByResourceTypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceTypes: Schema.optionalKey(Schema.Array(ResourceType)),
+  Struct({
+    resourceTypes: optionalKey(Schema_Array(ResourceType)),
   }).annotate({ identifier: "ExclusionByResourceTypes" }),
 );
 
@@ -2475,7 +2285,7 @@ export type ExclusionByResourceTypes = typeof ExclusionByResourceTypes.Type;
 
 export const DeleteConfigurationAggregatorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
     }),
   );
@@ -2485,25 +2295,21 @@ export type DeleteConfigurationAggregatorRequest =
 
 export const DescribeConfigurationAggregatorsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationAggregatorNames: Schema.optionalKey(
-        Schema.Array(ConfigurationAggregatorName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
+    Struct({
+      ConfigurationAggregatorNames: optionalKey(
+        Schema_Array(ConfigurationAggregatorName).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      NextToken: optionalKey(Schema_String),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -2515,22 +2321,10 @@ export type DescribeConfigurationAggregatorsRequest =
   typeof DescribeConfigurationAggregatorsRequest.Type;
 
 export const AccountAggregationSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountIds: Schema.Array(AccountId).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-    AllAwsRegions: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    AwsRegions: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
+  Struct({
+    AccountIds: Schema_Array(AccountId).check(isMinLength(1)),
+    AllAwsRegions: optionalKey(Schema_Boolean.annotate({ default: false })),
+    AwsRegions: optionalKey(Schema_Array(Schema_String).check(isMinLength(1))),
   }).annotate({ identifier: "AccountAggregationSource" }),
 );
 
@@ -2538,7 +2332,7 @@ export type AccountAggregationSource = typeof AccountAggregationSource.Type;
 
 export const DeleteAggregationAuthorizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AuthorizedAccountId: AccountId,
       AuthorizedAwsRegion: AwsRegion,
     }),
@@ -2549,7 +2343,7 @@ export type DeleteAggregationAuthorizationRequest =
 
 export const DeletePendingAggregationRequestRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       RequesterAccountId: AccountId,
       RequesterAwsRegion: AwsRegion,
     }),
@@ -2559,14 +2353,12 @@ export type DeletePendingAggregationRequestRequest =
   typeof DeletePendingAggregationRequestRequest.Type;
 
 export const AggregationAuthorization = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AggregationAuthorizationArn: Schema.optionalKey(Schema.String),
-    AuthorizedAccountId: Schema.optionalKey(AccountId),
-    AuthorizedAwsRegion: Schema.optionalKey(AwsRegion),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AggregationAuthorizationArn: optionalKey(Schema_String),
+    AuthorizedAccountId: optionalKey(AccountId),
+    AuthorizedAwsRegion: optionalKey(AwsRegion),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AggregationAuthorization" }),
 );
@@ -2574,9 +2366,9 @@ export const AggregationAuthorization = /* @__PURE__ */ initializeSchema(() =>
 export type AggregationAuthorization = typeof AggregationAuthorization.Type;
 
 export const PendingAggregationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RequesterAccountId: Schema.optionalKey(AccountId),
-    RequesterAwsRegion: Schema.optionalKey(AwsRegion),
+  Struct({
+    RequesterAccountId: optionalKey(AccountId),
+    RequesterAwsRegion: optionalKey(AwsRegion),
   }).annotate({ identifier: "PendingAggregationRequest" }),
 );
 
@@ -2584,9 +2376,9 @@ export type PendingAggregationRequest = typeof PendingAggregationRequest.Type;
 
 export const ConfigRuleComplianceSummaryFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(AccountId),
-      AwsRegion: Schema.optionalKey(AwsRegion),
+    Struct({
+      AccountId: optionalKey(AccountId),
+      AwsRegion: optionalKey(AwsRegion),
     }).annotate({ identifier: "ConfigRuleComplianceSummaryFilters" }),
   );
 
@@ -2595,9 +2387,9 @@ export type ConfigRuleComplianceSummaryFilters =
 
 export const AggregateConformancePackComplianceSummaryFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(AccountId),
-      AwsRegion: Schema.optionalKey(AwsRegion),
+    Struct({
+      AccountId: optionalKey(AccountId),
+      AwsRegion: optionalKey(AwsRegion),
     }).annotate({
       identifier: "AggregateConformancePackComplianceSummaryFilters",
     }),
@@ -2607,17 +2399,17 @@ export type AggregateConformancePackComplianceSummaryFilters =
   typeof AggregateConformancePackComplianceSummaryFilters.Type;
 
 export const ResourceCountFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(ResourceType),
-    AccountId: Schema.optionalKey(AccountId),
-    Region: Schema.optionalKey(AwsRegion),
+  Struct({
+    ResourceType: optionalKey(ResourceType),
+    AccountId: optionalKey(AccountId),
+    Region: optionalKey(AwsRegion),
   }).annotate({ identifier: "ResourceCountFilters" }),
 );
 
 export type ResourceCountFilters = typeof ResourceCountFilters.Type;
 
 export const DeleteConfigRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConfigRuleName: ConfigRuleName,
   }),
 );
@@ -2626,9 +2418,9 @@ export type DeleteConfigRuleRequest = typeof DeleteConfigRuleRequest.Type;
 
 export const DeleteRemediationConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
-      ResourceType: Schema.optionalKey(Schema.String),
+      ResourceType: optionalKey(Schema_String),
     }),
   );
 
@@ -2637,25 +2429,18 @@ export type DeleteRemediationConfigurationRequest =
 
 export const DescribeConfigRuleEvaluationStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRuleNames: Schema.optionalKey(
-        Schema.Array(ConfigRuleName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
-        ),
+    Struct({
+      ConfigRuleNames: optionalKey(
+        Schema_Array(ConfigRuleName).check(isMinLength(0), isMaxLength(25)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      NextToken: optionalKey(Schema_String),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
@@ -2668,14 +2453,10 @@ export type DescribeConfigRuleEvaluationStatusRequest =
 
 export const DescribeRemediationConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRuleNames: Schema.Array(ConfigRuleName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
+    Struct({
+      ConfigRuleNames: Schema_Array(ConfigRuleName).check(
+        isMinLength(0),
+        isMaxLength(25),
       ),
     }),
   );
@@ -2684,8 +2465,8 @@ export type DescribeRemediationConfigurationsRequest =
   typeof DescribeRemediationConfigurationsRequest.Type;
 
 export const GetCustomRulePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigRuleName: Schema.optionalKey(ConfigRuleName),
+  Struct({
+    ConfigRuleName: optionalKey(ConfigRuleName),
   }),
 );
 
@@ -2693,16 +2474,9 @@ export type GetCustomRulePolicyRequest = typeof GetCustomRulePolicyRequest.Type;
 
 export const StartConfigRulesEvaluationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRuleNames: Schema.optionalKey(
-        Schema.Array(ConfigRuleName).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
-        ),
+    Struct({
+      ConfigRuleNames: optionalKey(
+        Schema_Array(ConfigRuleName).check(isMinLength(1), isMaxLength(25)),
       ),
     }),
   );
@@ -2711,51 +2485,37 @@ export type StartConfigRulesEvaluationRequest =
   typeof StartConfigRulesEvaluationRequest.Type;
 
 export const ConfigRuleEvaluationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigRuleName: Schema.optionalKey(ConfigRuleName),
-    ConfigRuleArn: Schema.optionalKey(Schema.String),
-    ConfigRuleId: Schema.optionalKey(Schema.String),
-    LastSuccessfulInvocationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ConfigRuleName: optionalKey(ConfigRuleName),
+    ConfigRuleArn: optionalKey(Schema_String),
+    ConfigRuleId: optionalKey(Schema_String),
+    LastSuccessfulInvocationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastFailedInvocationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastFailedInvocationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastSuccessfulEvaluationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastSuccessfulEvaluationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastFailedEvaluationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastFailedEvaluationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    FirstActivatedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    FirstActivatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastDeactivatedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastDeactivatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastErrorCode: Schema.optionalKey(Schema.String),
-    LastErrorMessage: Schema.optionalKey(Schema.String),
-    FirstEvaluationStarted: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    LastErrorCode: optionalKey(Schema_String),
+    LastErrorMessage: optionalKey(Schema_String),
+    FirstEvaluationStarted: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    LastDebugLogDeliveryStatus: Schema.optionalKey(Schema.String),
-    LastDebugLogDeliveryStatusReason: Schema.optionalKey(Schema.String),
-    LastDebugLogDeliveryTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastDebugLogDeliveryStatus: optionalKey(Schema_String),
+    LastDebugLogDeliveryStatusReason: optionalKey(Schema_String),
+    LastDebugLogDeliveryTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ConfigRuleEvaluationStatus" }),
 );
@@ -2764,7 +2524,7 @@ export type ConfigRuleEvaluationStatus = typeof ConfigRuleEvaluationStatus.Type;
 
 export const DeleteConfigurationRecorderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationRecorderName: RecorderName,
     }),
   );
@@ -2774,7 +2534,7 @@ export type DeleteConfigurationRecorderRequest =
 
 export const DeleteServiceLinkedConfigurationRecorderResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Arn: AmazonResourceName,
       Name: RecorderName,
     }),
@@ -2785,9 +2545,9 @@ export type DeleteServiceLinkedConfigurationRecorderResponse =
 
 export const PutServiceLinkedConfigurationRecorderResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Arn: Schema.optionalKey(AmazonResourceName),
-      Name: Schema.optionalKey(RecorderName),
+    Struct({
+      Arn: optionalKey(AmazonResourceName),
+      Name: optionalKey(RecorderName),
     }),
   );
 
@@ -2814,7 +2574,7 @@ export type StopConfigurationRecorderRequest =
 
 export const DeleteConformancePackRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
     }),
 );
@@ -2822,66 +2582,25 @@ export const DeleteConformancePackRequest = /* @__PURE__ */ initializeSchema(
 export type DeleteConformancePackRequest =
   typeof DeleteConformancePackRequest.Type;
 
-export const DescribeConformancePackStatusRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackNames: Schema.optionalKey(
-        Schema.Array(ConformancePackName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
-        ),
-      ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-          Schema.isLessThanOrEqualTo(20).annotate({
-            expected: "a value less than or equal to 20",
-          }),
-        ),
-      ),
-      NextToken: Schema.optionalKey(Schema.String),
-    }),
-  );
-
-export type DescribeConformancePackStatusRequest =
-  typeof DescribeConformancePackStatusRequest.Type;
-
-export const DescribeConformancePacksRequest =
-  DescribeConformancePackStatusRequest;
-
-export type DescribeConformancePacksRequest =
-  typeof DescribeConformancePacksRequest.Type;
-
 export const GetConformancePackComplianceSummaryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackNames: Schema.Array(ConformancePackName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
+    Struct({
+      ConformancePackNames: Schema_Array(ConformancePackName).check(
+        isMinLength(1),
+        isMaxLength(5),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -2890,14 +2609,10 @@ export type GetConformancePackComplianceSummaryRequest =
 
 export const ConformancePackComplianceScoresFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackNames: Schema.Array(ConformancePackName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
+    Struct({
+      ConformancePackNames: Schema_Array(ConformancePackName).check(
+        isMinLength(1),
+        isMaxLength(25),
       ),
     }).annotate({ identifier: "ConformancePackComplianceScoresFilters" }),
   );
@@ -2907,13 +2622,11 @@ export type ConformancePackComplianceScoresFilters =
 
 export const ConformancePackComplianceScore = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Score: Schema.optionalKey(Schema.String),
-      ConformancePackName: Schema.optionalKey(ConformancePackName),
-      LastUpdatedTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      Score: optionalKey(Schema_String),
+      ConformancePackName: optionalKey(ConformancePackName),
+      LastUpdatedTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "ConformancePackComplianceScore" }),
 );
@@ -2923,7 +2636,7 @@ export type ConformancePackComplianceScore =
 
 export const DeleteDeliveryChannelRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       DeliveryChannelName: ChannelName,
     }),
 );
@@ -2933,7 +2646,7 @@ export type DeleteDeliveryChannelRequest =
 
 export const DeliverConfigSnapshotRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       deliveryChannelName: ChannelName,
     }),
 );
@@ -2943,8 +2656,8 @@ export type DeliverConfigSnapshotRequest =
 
 export const DescribeDeliveryChannelStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeliveryChannelNames: Schema.optionalKey(Schema.Array(ChannelName)),
+    Struct({
+      DeliveryChannelNames: optionalKey(Schema_Array(ChannelName)),
     }),
   );
 
@@ -2959,7 +2672,7 @@ export type DescribeDeliveryChannelsRequest =
 
 export const DeleteEvaluationResultsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: StringWithCharLimit64,
     }),
 );
@@ -2969,29 +2682,25 @@ export type DeleteEvaluationResultsRequest =
 
 export const DescribeOrganizationConfigRuleStatusesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConfigRuleNames: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit64).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
+    Struct({
+      OrganizationConfigRuleNames: optionalKey(
+        Schema_Array(StringWithCharLimit64).check(
+          isMinLength(0),
+          isMaxLength(25),
         ),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3006,7 +2715,7 @@ export type DescribeOrganizationConfigRulesRequest =
 
 export const DeleteOrganizationConfigRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConfigRuleName: OrganizationConfigRuleName,
     }),
   );
@@ -3022,7 +2731,7 @@ export type GetOrganizationCustomRulePolicyRequest =
 
 export const DeleteOrganizationConformancePackRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConformancePackName: OrganizationConformancePackName,
     }),
   );
@@ -3032,29 +2741,25 @@ export type DeleteOrganizationConformancePackRequest =
 
 export const DescribeOrganizationConformancePackStatusesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConformancePackNames: Schema.optionalKey(
-        Schema.Array(OrganizationConformancePackName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
+    Struct({
+      OrganizationConformancePackNames: optionalKey(
+        Schema_Array(OrganizationConformancePackName).check(
+          isMinLength(0),
+          isMaxLength(25),
         ),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3069,7 +2774,7 @@ export type DescribeOrganizationConformancePacksRequest =
 
 export const DeleteResourceConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ResourceType: ResourceTypeString,
       ResourceId: ResourceId,
     }),
@@ -3080,25 +2785,25 @@ export type DeleteResourceConfigRequest =
 
 export const ListDiscoveredResourcesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       resourceType: ResourceType,
-      resourceIds: Schema.optionalKey(Schema.Array(ResourceId)),
-      resourceName: Schema.optionalKey(Schema.String),
-      limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      resourceIds: optionalKey(Schema_Array(ResourceId)),
+      resourceName: optionalKey(Schema_String),
+      limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      includeDeletedResources: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
+      includeDeletedResources: optionalKey(
+        Schema_Boolean.annotate({ default: false }),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3107,12 +2812,12 @@ export type ListDiscoveredResourcesRequest =
 
 export const AggregateResourceIdentifier = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       SourceAccountId: AccountId,
       SourceRegion: AwsRegion,
       ResourceId: ResourceId,
       ResourceType: ResourceType,
-      ResourceName: Schema.optionalKey(Schema.String),
+      ResourceName: optionalKey(Schema_String),
     }).annotate({ identifier: "AggregateResourceIdentifier" }),
 );
 
@@ -3120,7 +2825,7 @@ export type AggregateResourceIdentifier =
   typeof AggregateResourceIdentifier.Type;
 
 export const ResourceKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     resourceType: ResourceType,
     resourceId: ResourceId,
   }).annotate({ identifier: "ResourceKey" }),
@@ -3129,25 +2834,23 @@ export const ResourceKey = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceKey = typeof ResourceKey.Type;
 
 export const ResourceFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(AccountId),
-    ResourceId: Schema.optionalKey(ResourceId),
-    ResourceName: Schema.optionalKey(Schema.String),
-    Region: Schema.optionalKey(AwsRegion),
+  Struct({
+    AccountId: optionalKey(AccountId),
+    ResourceId: optionalKey(ResourceId),
+    ResourceName: optionalKey(Schema_String),
+    Region: optionalKey(AwsRegion),
   }).annotate({ identifier: "ResourceFilters" }),
 );
 
 export type ResourceFilters = typeof ResourceFilters.Type;
 
 export const ResourceIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceType: Schema.optionalKey(ResourceType),
-    resourceId: Schema.optionalKey(ResourceId),
-    resourceName: Schema.optionalKey(Schema.String),
-    resourceDeletionTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    resourceType: optionalKey(ResourceType),
+    resourceId: optionalKey(ResourceId),
+    resourceName: optionalKey(Schema_String),
+    resourceDeletionTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ResourceIdentifier" }),
 );
@@ -3155,11 +2858,11 @@ export const ResourceIdentifier = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceIdentifier = typeof ResourceIdentifier.Type;
 
 export const Relationship = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceType: Schema.optionalKey(ResourceType),
-    resourceId: Schema.optionalKey(ResourceId),
-    resourceName: Schema.optionalKey(Schema.String),
-    relationshipName: Schema.optionalKey(Schema.String),
+  Struct({
+    resourceType: optionalKey(ResourceType),
+    resourceId: optionalKey(ResourceId),
+    resourceName: optionalKey(Schema_String),
+    relationshipName: optionalKey(Schema_String),
   }).annotate({ identifier: "Relationship" }),
 );
 
@@ -3167,7 +2870,7 @@ export type Relationship = typeof Relationship.Type;
 
 export const DeleteRetentionConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       RetentionConfigurationName: RetentionConfigurationName,
     }),
   );
@@ -3177,18 +2880,14 @@ export type DeleteRetentionConfigurationRequest =
 
 export const DescribeRetentionConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RetentionConfigurationNames: Schema.optionalKey(
-        Schema.Array(RetentionConfigurationName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+    Struct({
+      RetentionConfigurationNames: optionalKey(
+        Schema_Array(RetentionConfigurationName).check(
+          isMinLength(0),
+          isMaxLength(1),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3196,14 +2895,14 @@ export type DescribeRetentionConfigurationsRequest =
   typeof DescribeRetentionConfigurationsRequest.Type;
 
 export const RetentionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Name: RetentionConfigurationName,
-    RetentionPeriodInDays: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(30).annotate({
+    RetentionPeriodInDays: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(30).annotate({
         expected: "a value greater than or equal to 30",
       }),
-      Schema.isLessThanOrEqualTo(2557).annotate({
+      isLessThanOrEqualTo(2557).annotate({
         expected: "a value less than or equal to 2557",
       }),
     ),
@@ -3214,9 +2913,9 @@ export type RetentionConfiguration = typeof RetentionConfiguration.Type;
 
 export const DeleteServiceLinkedConfigurationRecorderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ServicePrincipal: Schema.optionalKey(ServicePrincipal),
-      Arn: Schema.optionalKey(AmazonResourceName),
+    Struct({
+      ServicePrincipal: optionalKey(ServicePrincipal),
+      Arn: optionalKey(AmazonResourceName),
     }),
   );
 
@@ -3225,12 +2924,10 @@ export type DeleteServiceLinkedConfigurationRecorderRequest =
 
 export const DescribeConfigurationRecorderStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationRecorderNames: Schema.optionalKey(
-        Schema.Array(RecorderName),
-      ),
-      ServicePrincipal: Schema.optionalKey(ServicePrincipal),
-      Arn: Schema.optionalKey(AmazonResourceName),
+    Struct({
+      ConfigurationRecorderNames: optionalKey(Schema_Array(RecorderName)),
+      ServicePrincipal: optionalKey(ServicePrincipal),
+      Arn: optionalKey(AmazonResourceName),
     }),
   );
 
@@ -3244,7 +2941,7 @@ export type DescribeConfigurationRecordersRequest =
   typeof DescribeConfigurationRecordersRequest.Type;
 
 export const DeleteStoredQueryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     QueryName: QueryName,
   }),
 );
@@ -3257,28 +2954,14 @@ export type GetStoredQueryRequest = typeof GetStoredQueryRequest.Type;
 
 export const DescribeComplianceByConfigRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRuleNames: Schema.optionalKey(
-        Schema.Array(ConfigRuleName).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
-        ),
+    Struct({
+      ConfigRuleNames: optionalKey(
+        Schema_Array(ConfigRuleName).check(isMinLength(0), isMaxLength(25)),
       ),
-      ComplianceTypes: Schema.optionalKey(
-        Schema.Array(ComplianceType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
+      ComplianceTypes: optionalKey(
+        Schema_Array(ComplianceType).check(isMinLength(0), isMaxLength(3)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3287,24 +2970,24 @@ export type DescribeComplianceByConfigRuleRequest =
 
 export const GetAggregateComplianceDetailsByConfigRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
       ConfigRuleName: ConfigRuleName,
       AccountId: AccountId,
       AwsRegion: AwsRegion,
-      ComplianceType: Schema.optionalKey(ComplianceType),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      ComplianceType: optionalKey(ComplianceType),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3313,30 +2996,23 @@ export type GetAggregateComplianceDetailsByConfigRuleRequest =
 
 export const GetComplianceDetailsByConfigRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: StringWithCharLimit64,
-      ComplianceTypes: Schema.optionalKey(
-        Schema.Array(ComplianceType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
+      ComplianceTypes: optionalKey(
+        Schema_Array(ComplianceType).check(isMinLength(0), isMaxLength(3)),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3345,11 +3021,11 @@ export type GetComplianceDetailsByConfigRuleRequest =
 
 export const ConfigRuleComplianceFilters = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ConfigRuleName: Schema.optionalKey(ConfigRuleName),
-      ComplianceType: Schema.optionalKey(ComplianceType),
-      AccountId: Schema.optionalKey(AccountId),
-      AwsRegion: Schema.optionalKey(AwsRegion),
+    Struct({
+      ConfigRuleName: optionalKey(ConfigRuleName),
+      ComplianceType: optionalKey(ComplianceType),
+      AccountId: optionalKey(AccountId),
+      AwsRegion: optionalKey(AwsRegion),
     }).annotate({ identifier: "ConfigRuleComplianceFilters" }),
 );
 
@@ -3358,15 +3034,11 @@ export type ConfigRuleComplianceFilters =
 
 export const GetComplianceSummaryByResourceTypeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceTypes: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+    Struct({
+      ResourceTypes: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
     }),
@@ -3377,29 +3049,25 @@ export type GetComplianceSummaryByResourceTypeRequest =
 
 export const GetDiscoveredResourceCountsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceTypes: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+    Struct({
+      resourceTypes: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
-      limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3408,8 +3076,8 @@ export type GetDiscoveredResourceCountsRequest =
 
 export const PutOrganizationConfigRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConfigRuleArn: Schema.optionalKey(StringWithCharLimit256),
+    Struct({
+      OrganizationConfigRuleArn: optionalKey(StringWithCharLimit256),
     }),
   );
 
@@ -3418,10 +3086,8 @@ export type PutOrganizationConfigRuleResponse =
 
 export const PutOrganizationConformancePackResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConformancePackArn: Schema.optionalKey(
-        StringWithCharLimit256,
-      ),
+    Struct({
+      OrganizationConformancePackArn: optionalKey(StringWithCharLimit256),
     }),
   );
 
@@ -3429,26 +3095,22 @@ export type PutOrganizationConformancePackResponse =
   typeof PutOrganizationConformancePackResponse.Type;
 
 export const GroupedResourceCount = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     GroupName: StringWithCharLimit256,
-    ResourceCount: Schema.Number.annotate({
+    ResourceCount: Schema_Number.annotate({
       format: "int64",
       default: 0,
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(isInt()),
   }).annotate({ identifier: "GroupedResourceCount" }),
 );
 
 export type GroupedResourceCount = typeof GroupedResourceCount.Type;
 
 export const StaticValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Values: Schema.Array(StringWithCharLimit256).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(25).annotate({
-        expected: "a value with a length of at most 25",
-      }),
+  Struct({
+    Values: Schema_Array(StringWithCharLimit256).check(
+      isMinLength(0),
+      isMaxLength(25),
     ),
   }).annotate({ identifier: "StaticValue" }),
 );
@@ -3457,31 +3119,24 @@ export type StaticValue = typeof StaticValue.Type;
 
 export const DescribeComplianceByResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(StringWithCharLimit256),
-      ResourceId: Schema.optionalKey(BaseResourceId),
-      ComplianceTypes: Schema.optionalKey(
-        Schema.Array(ComplianceType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
+    Struct({
+      ResourceType: optionalKey(StringWithCharLimit256),
+      ResourceId: optionalKey(BaseResourceId),
+      ComplianceTypes: optionalKey(
+        Schema_Array(ComplianceType).check(isMinLength(0), isMaxLength(3)),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3489,13 +3144,13 @@ export type DescribeComplianceByResourceRequest =
   typeof DescribeComplianceByResourceRequest.Type;
 
 export const Evaluation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ComplianceResourceType: StringWithCharLimit256,
     ComplianceResourceId: BaseResourceId,
     ComplianceType: ComplianceType,
-    Annotation: Schema.optionalKey(StringWithCharLimit256),
-    OrderingTimestamp: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    Annotation: optionalKey(StringWithCharLimit256),
+    OrderingTimestamp: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "Evaluation" }),
 );
@@ -3503,13 +3158,13 @@ export const Evaluation = /* @__PURE__ */ initializeSchema(() =>
 export type Evaluation = typeof Evaluation.Type;
 
 export const ExternalEvaluation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ComplianceResourceType: StringWithCharLimit256,
     ComplianceResourceId: BaseResourceId,
     ComplianceType: ComplianceType,
-    Annotation: Schema.optionalKey(StringWithCharLimit256),
-    OrderingTimestamp: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    Annotation: optionalKey(StringWithCharLimit256),
+    OrderingTimestamp: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "ExternalEvaluation" }),
 );
@@ -3518,23 +3173,19 @@ export type ExternalEvaluation = typeof ExternalEvaluation.Type;
 
 export const DescribeConfigurationAggregatorSourcesStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      UpdateStatus: Schema.optionalKey(
-        Schema.Array(AggregatedSourceStatusType).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
+      UpdateStatus: optionalKey(
+        Schema_Array(AggregatedSourceStatusType).check(isMinLength(1)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      NextToken: optionalKey(Schema_String),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -3547,21 +3198,14 @@ export type DescribeConfigurationAggregatorSourcesStatusRequest =
 
 export const GetComplianceDetailsByResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(StringWithCharLimit256),
-      ResourceId: Schema.optionalKey(BaseResourceId),
-      ComplianceTypes: Schema.optionalKey(
-        Schema.Array(ComplianceType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(3).annotate({
-            expected: "a value with a length of at most 3",
-          }),
-        ),
+    Struct({
+      ResourceType: optionalKey(StringWithCharLimit256),
+      ResourceId: optionalKey(BaseResourceId),
+      ComplianceTypes: optionalKey(
+        Schema_Array(ComplianceType).check(isMinLength(0), isMaxLength(3)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
-      ResourceEvaluationId: Schema.optionalKey(ResourceEvaluationId),
+      NextToken: optionalKey(Schema_String),
+      ResourceEvaluationId: optionalKey(ResourceEvaluationId),
     }),
   );
 
@@ -3570,7 +3214,7 @@ export type GetComplianceDetailsByResourceRequest =
 
 export const GetResourceEvaluationSummaryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ResourceEvaluationId: ResourceEvaluationId,
     }),
   );
@@ -3580,8 +3224,8 @@ export type GetResourceEvaluationSummaryRequest =
 
 export const StartResourceEvaluationResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceEvaluationId: Schema.optionalKey(ResourceEvaluationId),
+    Struct({
+      ResourceEvaluationId: optionalKey(ResourceEvaluationId),
     }),
 );
 
@@ -3590,8 +3234,8 @@ export type StartResourceEvaluationResponse =
 
 export const GetCustomRulePolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PolicyText: Schema.optionalKey(PolicyText),
+    Struct({
+      PolicyText: optionalKey(PolicyText),
     }),
 );
 
@@ -3606,32 +3250,28 @@ export type GetOrganizationCustomRulePolicyResponse =
 
 export const GetResourceConfigHistoryRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       resourceType: ResourceType,
       resourceId: ResourceId,
-      laterTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      laterTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      earlierTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      earlierTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      chronologicalOrder: Schema.optionalKey(ChronologicalOrder),
-      limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      chronologicalOrder: optionalKey(ChronologicalOrder),
+      limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema.optionalKey(Schema.String),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3639,13 +3279,11 @@ export type GetResourceConfigHistoryRequest =
   typeof GetResourceConfigHistoryRequest.Type;
 
 export const ResourceEvaluation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceEvaluationId: Schema.optionalKey(ResourceEvaluationId),
-    EvaluationMode: Schema.optionalKey(EvaluationMode),
-    EvaluationStartTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ResourceEvaluationId: optionalKey(ResourceEvaluationId),
+    EvaluationMode: optionalKey(EvaluationMode),
+    EvaluationStartTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ResourceEvaluation" }),
 );
@@ -3654,8 +3292,8 @@ export type ResourceEvaluation = typeof ResourceEvaluation.Type;
 
 export const EvaluationModeConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Mode: Schema.optionalKey(EvaluationMode),
+    Struct({
+      Mode: optionalKey(EvaluationMode),
     }).annotate({ identifier: "EvaluationModeConfiguration" }),
 );
 
@@ -3663,19 +3301,19 @@ export type EvaluationModeConfiguration =
   typeof EvaluationModeConfiguration.Type;
 
 export const EvaluationResultQualifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigRuleName: Schema.optionalKey(ConfigRuleName),
-    ResourceType: Schema.optionalKey(StringWithCharLimit256),
-    ResourceId: Schema.optionalKey(BaseResourceId),
-    EvaluationMode: Schema.optionalKey(EvaluationMode),
+  Struct({
+    ConfigRuleName: optionalKey(ConfigRuleName),
+    ResourceType: optionalKey(StringWithCharLimit256),
+    ResourceId: optionalKey(BaseResourceId),
+    EvaluationMode: optionalKey(EvaluationMode),
   }).annotate({ identifier: "EvaluationResultQualifier" }),
 );
 
 export type EvaluationResultQualifier = typeof EvaluationResultQualifier.Type;
 
 export const PutConformancePackResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConformancePackArn: Schema.optionalKey(ConformancePackArn),
+  Struct({
+    ConformancePackArn: optionalKey(ConformancePackArn),
   }),
 );
 
@@ -3683,9 +3321,9 @@ export type PutConformancePackResponse = typeof PutConformancePackResponse.Type;
 
 export const RemediationExceptionResourceKey = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(StringWithCharLimit256),
-      ResourceId: Schema.optionalKey(StringWithCharLimit1024),
+    Struct({
+      ResourceType: optionalKey(StringWithCharLimit256),
+      ResourceId: optionalKey(StringWithCharLimit1024),
     }).annotate({ identifier: "RemediationExceptionResourceKey" }),
 );
 
@@ -3693,15 +3331,13 @@ export type RemediationExceptionResourceKey =
   typeof RemediationExceptionResourceKey.Type;
 
 export const RemediationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConfigRuleName: ConfigRuleName,
     ResourceType: StringWithCharLimit256,
     ResourceId: StringWithCharLimit1024,
-    Message: Schema.optionalKey(StringWithCharLimit1024),
-    ExpirationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Message: optionalKey(StringWithCharLimit1024),
+    ExpirationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RemediationException" }),
 );
@@ -3709,21 +3345,21 @@ export const RemediationException = /* @__PURE__ */ initializeSchema(() =>
 export type RemediationException = typeof RemediationException.Type;
 
 export const PutResourceConfigRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceType: ResourceTypeString,
     SchemaVersionId: SchemaVersionId,
     ResourceId: ResourceId,
-    ResourceName: Schema.optionalKey(Schema.String),
-    Configuration: Schema.String,
-    Tags: Schema.optionalKey(Tags),
+    ResourceName: optionalKey(Schema_String),
+    Configuration: Schema_String,
+    Tags: optionalKey(Tags),
   }),
 );
 
 export type PutResourceConfigRequest = typeof PutResourceConfigRequest.Type;
 
 export const PutStoredQueryResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    QueryArn: Schema.optionalKey(QueryArn),
+  Struct({
+    QueryArn: optionalKey(QueryArn),
   }),
 );
 
@@ -3731,32 +3367,32 @@ export type PutStoredQueryResponse = typeof PutStoredQueryResponse.Type;
 
 export const SelectAggregateResourceConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Expression: Expression,
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -3765,20 +3401,20 @@ export type SelectAggregateResourceConfigRequest =
 
 export const SelectResourceConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       Expression: Expression,
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -3786,50 +3422,37 @@ export type SelectResourceConfigRequest =
   typeof SelectResourceConfigRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: AmazonResourceName,
-    TagKeys: Schema.Array(TagKey).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    TagKeys: Schema_Array(TagKey).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const BaseConfigurationItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    version: Schema.optionalKey(Schema.String),
-    accountId: Schema.optionalKey(AccountId),
-    configurationItemCaptureTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    version: optionalKey(Schema_String),
+    accountId: optionalKey(AccountId),
+    configurationItemCaptureTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    configurationItemStatus: Schema.optionalKey(ConfigurationItemStatus),
-    configurationStateId: Schema.optionalKey(Schema.String),
-    arn: Schema.optionalKey(Schema.String),
-    resourceType: Schema.optionalKey(ResourceType),
-    resourceId: Schema.optionalKey(ResourceId),
-    resourceName: Schema.optionalKey(Schema.String),
-    awsRegion: Schema.optionalKey(AwsRegion),
-    availabilityZone: Schema.optionalKey(Schema.String),
-    resourceCreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    configurationItemStatus: optionalKey(ConfigurationItemStatus),
+    configurationStateId: optionalKey(Schema_String),
+    arn: optionalKey(Schema_String),
+    resourceType: optionalKey(ResourceType),
+    resourceId: optionalKey(ResourceId),
+    resourceName: optionalKey(Schema_String),
+    awsRegion: optionalKey(AwsRegion),
+    availabilityZone: optionalKey(Schema_String),
+    resourceCreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    configuration: Schema.optionalKey(Schema.String),
-    supplementaryConfiguration: Schema.optionalKey(SupplementaryConfiguration),
-    recordingFrequency: Schema.optionalKey(RecordingFrequency),
-    configurationItemDeliveryTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    configuration: optionalKey(Schema_String),
+    supplementaryConfiguration: optionalKey(SupplementaryConfiguration),
+    recordingFrequency: optionalKey(RecordingFrequency),
+    configurationItemDeliveryTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "BaseConfigurationItem" }),
 );
@@ -3838,11 +3461,11 @@ export type BaseConfigurationItem = typeof BaseConfigurationItem.Type;
 
 export const AggregateConformancePackComplianceFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackName: Schema.optionalKey(ConformancePackName),
-      ComplianceType: Schema.optionalKey(ConformancePackComplianceType),
-      AccountId: Schema.optionalKey(AccountId),
-      AwsRegion: Schema.optionalKey(AwsRegion),
+    Struct({
+      ConformancePackName: optionalKey(ConformancePackName),
+      ComplianceType: optionalKey(ConformancePackComplianceType),
+      AccountId: optionalKey(AccountId),
+      AwsRegion: optionalKey(AwsRegion),
     }).annotate({ identifier: "AggregateConformancePackComplianceFilters" }),
   );
 
@@ -3851,18 +3474,14 @@ export type AggregateConformancePackComplianceFilters =
 
 export const ConformancePackComplianceFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRuleNames: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit64).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
+    Struct({
+      ConfigRuleNames: optionalKey(
+        Schema_Array(StringWithCharLimit64).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
-      ComplianceType: Schema.optionalKey(ConformancePackComplianceType),
+      ComplianceType: optionalKey(ConformancePackComplianceType),
     }).annotate({ identifier: "ConformancePackComplianceFilters" }),
   );
 
@@ -3871,27 +3490,19 @@ export type ConformancePackComplianceFilters =
 
 export const ConformancePackEvaluationFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRuleNames: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit64).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
+    Struct({
+      ConfigRuleNames: optionalKey(
+        Schema_Array(StringWithCharLimit64).check(
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
-      ComplianceType: Schema.optionalKey(ConformancePackComplianceType),
-      ResourceType: Schema.optionalKey(StringWithCharLimit256),
-      ResourceIds: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
+      ComplianceType: optionalKey(ConformancePackComplianceType),
+      ResourceType: optionalKey(StringWithCharLimit256),
+      ResourceIds: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(5),
         ),
       ),
     }).annotate({ identifier: "ConformancePackEvaluationFilters" }),
@@ -3902,7 +3513,7 @@ export type ConformancePackEvaluationFilters =
 
 export const ConformancePackComplianceSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
       ConformancePackComplianceStatus: ConformancePackComplianceType,
     }).annotate({ identifier: "ConformancePackComplianceSummary" }),
@@ -3913,22 +3524,16 @@ export type ConformancePackComplianceSummary =
 
 export const AggregateConformancePackCompliance =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ComplianceType: Schema.optionalKey(ConformancePackComplianceType),
-      CompliantRuleCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      ComplianceType: optionalKey(ConformancePackComplianceType),
+      CompliantRuleCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      NonCompliantRuleCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      NonCompliantRuleCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      TotalRuleCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      TotalRuleCount: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
     }).annotate({ identifier: "AggregateConformancePackCompliance" }),
   );
@@ -3937,9 +3542,9 @@ export type AggregateConformancePackCompliance =
   typeof AggregateConformancePackCompliance.Type;
 
 export const DescribeConfigRulesFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EvaluationMode: Schema.optionalKey(EvaluationMode),
-    RuleEvaluationVisibility: Schema.optionalKey(RuleEvaluationVisibility),
+  Struct({
+    EvaluationMode: optionalKey(EvaluationMode),
+    RuleEvaluationVisibility: optionalKey(RuleEvaluationVisibility),
   }).annotate({ identifier: "DescribeConfigRulesFilters" }),
 );
 
@@ -3947,8 +3552,8 @@ export type DescribeConfigRulesFilters = typeof DescribeConfigRulesFilters.Type;
 
 export const ConfigSnapshotDeliveryProperties =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      deliveryFrequency: Schema.optionalKey(MaximumExecutionFrequency),
+    Struct({
+      deliveryFrequency: optionalKey(MaximumExecutionFrequency),
     }).annotate({ identifier: "ConfigSnapshotDeliveryProperties" }),
   );
 
@@ -3956,18 +3561,16 @@ export type ConfigSnapshotDeliveryProperties =
   typeof ConfigSnapshotDeliveryProperties.Type;
 
 export const AggregatedSourceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SourceId: Schema.optionalKey(Schema.String),
-    SourceType: Schema.optionalKey(AggregatedSourceType),
-    AwsRegion: Schema.optionalKey(AwsRegion),
-    LastUpdateStatus: Schema.optionalKey(AggregatedSourceStatusType),
-    LastUpdateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    SourceId: optionalKey(Schema_String),
+    SourceType: optionalKey(AggregatedSourceType),
+    AwsRegion: optionalKey(AwsRegion),
+    LastUpdateStatus: optionalKey(AggregatedSourceStatusType),
+    LastUpdateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastErrorCode: Schema.optionalKey(Schema.String),
-    LastErrorMessage: Schema.optionalKey(Schema.String),
+    LastErrorCode: optionalKey(Schema_String),
+    LastErrorMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "AggregatedSourceStatus" }),
 );
 
@@ -3975,31 +3578,23 @@ export type AggregatedSourceStatus = typeof AggregatedSourceStatus.Type;
 
 export const ConfigurationRecorderStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      arn: Schema.optionalKey(AmazonResourceName),
-      name: Schema.optionalKey(Schema.String),
-      lastStartTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      arn: optionalKey(AmazonResourceName),
+      name: optionalKey(Schema_String),
+      lastStartTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      lastStopTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      lastStopTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      recording: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
+      recording: optionalKey(Schema_Boolean.annotate({ default: false })),
+      lastStatus: optionalKey(RecorderStatus),
+      lastErrorCode: optionalKey(Schema_String),
+      lastErrorMessage: optionalKey(Schema_String),
+      lastStatusChangeTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      lastStatus: Schema.optionalKey(RecorderStatus),
-      lastErrorCode: Schema.optionalKey(Schema.String),
-      lastErrorMessage: Schema.optionalKey(Schema.String),
-      lastStatusChangeTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-      servicePrincipal: Schema.optionalKey(ServicePrincipal),
+      servicePrincipal: optionalKey(ServicePrincipal),
     }).annotate({ identifier: "ConfigurationRecorderStatus" }),
 );
 
@@ -4008,17 +3603,13 @@ export type ConfigurationRecorderStatus =
 
 export const ConformancePackRuleCompliance = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ConfigRuleName: Schema.optionalKey(ConfigRuleName),
-      ComplianceType: Schema.optionalKey(ConformancePackComplianceType),
-      Controls: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit128).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+    Struct({
+      ConfigRuleName: optionalKey(ConfigRuleName),
+      ComplianceType: optionalKey(ConformancePackComplianceType),
+      Controls: optionalKey(
+        Schema_Array(StringWithCharLimit128).check(
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
     }).annotate({ identifier: "ConformancePackRuleCompliance" }),
@@ -4028,28 +3619,20 @@ export type ConformancePackRuleCompliance =
   typeof ConformancePackRuleCompliance.Type;
 
 export const Scope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ComplianceResourceTypes: Schema.optionalKey(
-      Schema.Array(StringWithCharLimit256).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+  Struct({
+    ComplianceResourceTypes: optionalKey(
+      Schema_Array(StringWithCharLimit256).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
-    TagKey: Schema.optionalKey(StringWithCharLimit128),
-    TagValue: Schema.optionalKey(StringWithCharLimit256),
-    ComplianceResourceId: Schema.optionalKey(BaseResourceId),
-    ServicePrincipals: Schema.optionalKey(
-      Schema.Array(StringWithCharLimit128).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    TagKey: optionalKey(StringWithCharLimit128),
+    TagValue: optionalKey(StringWithCharLimit256),
+    ComplianceResourceId: optionalKey(BaseResourceId),
+    ServicePrincipals: optionalKey(
+      Schema_Array(StringWithCharLimit128).check(
+        isMinLength(0),
+        isMaxLength(100),
       ),
     ),
   }).annotate({ identifier: "Scope" }),
@@ -4057,25 +3640,34 @@ export const Scope = /* @__PURE__ */ initializeSchema(() =>
 
 export type Scope = typeof Scope.Type;
 
+export const DescribeConformancePacksFilters = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Types: optionalKey(
+        Schema_Array(ConformancePackType).check(isMinLength(1), isMaxLength(2)),
+      ),
+    }).annotate({ identifier: "DescribeConformancePacksFilters" }),
+);
+
+export type DescribeConformancePacksFilters =
+  typeof DescribeConformancePacksFilters.Type;
+
 export const ConformancePackStatusDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
       ConformancePackId: ConformancePackId,
       ConformancePackArn: ConformancePackArn,
       ConformancePackState: ConformancePackState,
-      StackArn: StackArn,
-      ConformancePackStatusReason: Schema.optionalKey(
-        ConformancePackStatusReason,
-      ),
-      LastUpdateRequestedTime: Schema.Number.annotate({
+      StackArn: optionalKey(StackArn),
+      ConformancePackStatusReason: optionalKey(ConformancePackStatusReason),
+      LastUpdateRequestedTime: Schema_Number.annotate({
         format: "double",
-      }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
-      LastUpdateCompletedTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      }).check(Schema_isFinite()),
+      LastUpdateCompletedTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
+      Type: optionalKey(ConformancePackType),
     }).annotate({ identifier: "ConformancePackStatusDetail" }),
 );
 
@@ -4084,15 +3676,13 @@ export type ConformancePackStatusDetail =
 
 export const OrganizationConfigRuleStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       OrganizationConfigRuleName: OrganizationConfigRuleName,
       OrganizationRuleStatus: OrganizationRuleStatus,
-      ErrorCode: Schema.optionalKey(Schema.String),
-      ErrorMessage: Schema.optionalKey(Schema.String),
-      LastUpdateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      ErrorCode: optionalKey(Schema_String),
+      ErrorMessage: optionalKey(Schema_String),
+      LastUpdateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "OrganizationConfigRuleStatus" }),
 );
@@ -4102,15 +3692,13 @@ export type OrganizationConfigRuleStatus =
 
 export const OrganizationConformancePackStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConformancePackName: OrganizationConformancePackName,
       Status: OrganizationResourceStatus,
-      ErrorCode: Schema.optionalKey(Schema.String),
-      ErrorMessage: Schema.optionalKey(Schema.String),
-      LastUpdateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      ErrorCode: optionalKey(Schema_String),
+      ErrorMessage: optionalKey(Schema_String),
+      LastUpdateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "OrganizationConformancePackStatus" }),
   );
@@ -4120,11 +3708,9 @@ export type OrganizationConformancePackStatus =
 
 export const AggregateConformancePackComplianceSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ComplianceSummary: Schema.optionalKey(
-        AggregateConformancePackComplianceCount,
-      ),
-      GroupName: Schema.optionalKey(StringWithCharLimit256),
+    Struct({
+      ComplianceSummary: optionalKey(AggregateConformancePackComplianceCount),
+      GroupName: optionalKey(StringWithCharLimit256),
     }).annotate({ identifier: "AggregateConformancePackComplianceSummary" }),
   );
 
@@ -4132,13 +3718,11 @@ export type AggregateConformancePackComplianceSummary =
   typeof AggregateConformancePackComplianceSummary.Type;
 
 export const ComplianceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CompliantResourceCount: Schema.optionalKey(ComplianceContributorCount),
-    NonCompliantResourceCount: Schema.optionalKey(ComplianceContributorCount),
-    ComplianceSummaryTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    CompliantResourceCount: optionalKey(ComplianceContributorCount),
+    NonCompliantResourceCount: optionalKey(ComplianceContributorCount),
+    ComplianceSummaryTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ComplianceSummary" }),
 );
@@ -4146,34 +3730,32 @@ export const ComplianceSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ComplianceSummary = typeof ComplianceSummary.Type;
 
 export const Compliance = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ComplianceType: Schema.optionalKey(ComplianceType),
-    ComplianceContributorCount: Schema.optionalKey(ComplianceContributorCount),
+  Struct({
+    ComplianceType: optionalKey(ComplianceType),
+    ComplianceContributorCount: optionalKey(ComplianceContributorCount),
   }).annotate({ identifier: "Compliance" }),
 );
 
 export type Compliance = typeof Compliance.Type;
 
 export const StatusDetailFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(AccountId),
-    MemberAccountRuleStatus: Schema.optionalKey(MemberAccountRuleStatus),
+  Struct({
+    AccountId: optionalKey(AccountId),
+    MemberAccountRuleStatus: optionalKey(MemberAccountRuleStatus),
   }).annotate({ identifier: "StatusDetailFilters" }),
 );
 
 export type StatusDetailFilters = typeof StatusDetailFilters.Type;
 
 export const MemberAccountStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AccountId: AccountId,
     ConfigRuleName: StringWithCharLimit64,
     MemberAccountRuleStatus: MemberAccountRuleStatus,
-    ErrorCode: Schema.optionalKey(Schema.String),
-    ErrorMessage: Schema.optionalKey(Schema.String),
-    LastUpdateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ErrorCode: optionalKey(Schema_String),
+    ErrorMessage: optionalKey(Schema_String),
+    LastUpdateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "MemberAccountStatus" }),
 );
@@ -4182,9 +3764,9 @@ export type MemberAccountStatus = typeof MemberAccountStatus.Type;
 
 export const OrganizationResourceDetailedStatusFilters =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(AccountId),
-      Status: Schema.optionalKey(OrganizationResourceDetailedStatus),
+    Struct({
+      AccountId: optionalKey(AccountId),
+      Status: optionalKey(OrganizationResourceDetailedStatus),
     }).annotate({ identifier: "OrganizationResourceDetailedStatusFilters" }),
   );
 
@@ -4193,16 +3775,14 @@ export type OrganizationResourceDetailedStatusFilters =
 
 export const OrganizationConformancePackDetailedStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AccountId: AccountId,
       ConformancePackName: StringWithCharLimit256,
       Status: OrganizationResourceDetailedStatus,
-      ErrorCode: Schema.optionalKey(Schema.String),
-      ErrorMessage: Schema.optionalKey(Schema.String),
-      LastUpdateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      ErrorCode: optionalKey(Schema_String),
+      ErrorMessage: optionalKey(Schema_String),
+      LastUpdateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "OrganizationConformancePackDetailedStatus" }),
   );
@@ -4211,30 +3791,28 @@ export type OrganizationConformancePackDetailedStatus =
   typeof OrganizationConformancePackDetailedStatus.Type;
 
 export const EvaluationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Status: ResourceEvaluationStatus,
-    FailureReason: Schema.optionalKey(StringWithCharLimit1024),
+    FailureReason: optionalKey(StringWithCharLimit1024),
   }).annotate({ identifier: "EvaluationStatus" }),
 );
 
 export type EvaluationStatus = typeof EvaluationStatus.Type;
 
 export const EvaluationContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EvaluationContextIdentifier: Schema.optionalKey(
-      EvaluationContextIdentifier,
-    ),
+  Struct({
+    EvaluationContextIdentifier: optionalKey(EvaluationContextIdentifier),
   }).annotate({ identifier: "EvaluationContext" }),
 );
 
 export type EvaluationContext = typeof EvaluationContext.Type;
 
 export const ResourceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceId: BaseResourceId,
     ResourceType: StringWithCharLimit256,
     ResourceConfiguration: ResourceConfiguration,
-    ResourceConfigurationSchemaType: Schema.optionalKey(
+    ResourceConfigurationSchemaType: optionalKey(
       ResourceConfigurationSchemaType,
     ),
   }).annotate({ identifier: "ResourceDetails" }),
@@ -4243,23 +3821,23 @@ export const ResourceDetails = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceDetails = typeof ResourceDetails.Type;
 
 export const StoredQueryMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     QueryId: QueryId,
     QueryArn: QueryArn,
     QueryName: QueryName,
-    Description: Schema.optionalKey(QueryDescription),
+    Description: optionalKey(QueryDescription),
   }).annotate({ identifier: "StoredQueryMetadata" }),
 );
 
 export type StoredQueryMetadata = typeof StoredQueryMetadata.Type;
 
 export const StoredQuery = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    QueryId: Schema.optionalKey(QueryId),
-    QueryArn: Schema.optionalKey(QueryArn),
+  Struct({
+    QueryId: optionalKey(QueryId),
+    QueryArn: optionalKey(QueryArn),
     QueryName: QueryName,
-    Description: Schema.optionalKey(QueryDescription),
-    Expression: Schema.optionalKey(QueryExpression),
+    Description: optionalKey(QueryDescription),
+    Expression: optionalKey(QueryExpression),
   }).annotate({ identifier: "StoredQuery" }),
 );
 
@@ -4267,11 +3845,9 @@ export type StoredQuery = typeof StoredQuery.Type;
 
 export const ConfigurationRecorderFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      filterName: Schema.optionalKey(ConfigurationRecorderFilterName),
-      filterValue: Schema.optionalKey(
-        Schema.Array(ConfigurationRecorderFilterValue),
-      ),
+    Struct({
+      filterName: optionalKey(ConfigurationRecorderFilterName),
+      filterValue: optionalKey(Schema_Array(ConfigurationRecorderFilterValue)),
     }).annotate({ identifier: "ConfigurationRecorderFilter" }),
 );
 
@@ -4280,12 +3856,12 @@ export type ConfigurationRecorderFilter =
 
 export const ConfigurationRecorderSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       arn: AmazonResourceName,
       name: RecorderName,
-      servicePrincipal: Schema.optionalKey(ServicePrincipal),
+      servicePrincipal: optionalKey(ServicePrincipal),
       recordingScope: RecordingScope,
-      provider: Schema.optionalKey(Provider),
+      provider: optionalKey(Provider),
     }).annotate({ identifier: "ConfigurationRecorderSummary" }),
 );
 
@@ -4293,17 +3869,10 @@ export type ConfigurationRecorderSummary =
   typeof ConfigurationRecorderSummary.Type;
 
 export const ConnectorFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    filterName: Schema.optionalKey(ConnectorFilterName),
-    filterValues: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+  Struct({
+    filterName: optionalKey(ConnectorFilterName),
+    filterValues: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(10)),
     ),
   }).annotate({ identifier: "ConnectorFilter" }),
 );
@@ -4311,13 +3880,15 @@ export const ConnectorFilter = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectorFilter = typeof ConnectorFilter.Type;
 
 export const ConnectorSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     arn: AmazonResourceName,
     name: ConnectorName,
     provider: Provider,
-    tenantIdentifier: AzureTenantIdentifier,
-    createdTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    tenantIdentifier: optionalKey(AzureTenantIdentifier),
+    gcpOrganizationId: optionalKey(GcpOrganizationId),
+    serviceAccountEmail: optionalKey(GcpServiceAccountEmail),
+    createdTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "ConnectorSummary" }),
 );
@@ -4325,29 +3896,36 @@ export const ConnectorSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectorSummary = typeof ConnectorSummary.Type;
 
 export const ResourceEvaluationFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EvaluationMode: Schema.optionalKey(EvaluationMode),
-    TimeWindow: Schema.optionalKey(TimeWindow),
-    EvaluationContextIdentifier: Schema.optionalKey(
-      EvaluationContextIdentifier,
-    ),
+  Struct({
+    EvaluationMode: optionalKey(EvaluationMode),
+    TimeWindow: optionalKey(TimeWindow),
+    EvaluationContextIdentifier: optionalKey(EvaluationContextIdentifier),
   }).annotate({ identifier: "ResourceEvaluationFilters" }),
 );
 
 export type ResourceEvaluationFilters = typeof ResourceEvaluationFilters.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.optionalKey(TagKey),
-    Value: Schema.optionalKey(TagValue),
+  Struct({
+    Key: optionalKey(TagKey),
+    Value: optionalKey(TagValue),
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag = typeof Tag.Type;
 
+export const ConformancePackScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TagKey: TagKey,
+    TagValue: optionalKey(TagValue),
+  }).annotate({ identifier: "ConformancePackScope" }),
+);
+
+export type ConformancePackScope = typeof ConformancePackScope.Type;
+
 export const ConformancePackInputParameter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ParameterName: ParameterName,
       ParameterValue: ParameterValue,
     }).annotate({ identifier: "ConformancePackInputParameter" }),
@@ -4357,34 +3935,38 @@ export type ConformancePackInputParameter =
   typeof ConformancePackInputParameter.Type;
 
 export const TemplateSSMDocumentDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DocumentName: SSMDocumentName,
-    DocumentVersion: Schema.optionalKey(SSMDocumentVersion),
+    DocumentVersion: optionalKey(SSMDocumentVersion),
   }).annotate({ identifier: "TemplateSSMDocumentDetails" }),
 );
 
 export type TemplateSSMDocumentDetails = typeof TemplateSSMDocumentDetails.Type;
 
+export const ConformancePackSource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SourceIdentifier: ConformancePackSourceIdentifier,
+  }).annotate({ identifier: "ConformancePackSource" }),
+);
+
+export type ConformancePackSource = typeof ConformancePackSource.Type;
+
 export const OrganizationManagedRuleMetadata = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Description: Schema.optionalKey(StringWithCharLimit256Min0),
+    Struct({
+      Description: optionalKey(StringWithCharLimit256Min0),
       RuleIdentifier: StringWithCharLimit256,
-      InputParameters: Schema.optionalKey(StringWithCharLimit1024),
-      MaximumExecutionFrequency: Schema.optionalKey(MaximumExecutionFrequency),
-      ResourceTypesScope: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      InputParameters: optionalKey(StringWithCharLimit1024),
+      MaximumExecutionFrequency: optionalKey(MaximumExecutionFrequency),
+      ResourceTypesScope: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      ResourceIdScope: Schema.optionalKey(StringWithCharLimit768),
-      TagKeyScope: Schema.optionalKey(StringWithCharLimit128),
-      TagValueScope: Schema.optionalKey(StringWithCharLimit256),
+      ResourceIdScope: optionalKey(StringWithCharLimit768),
+      TagKeyScope: optionalKey(StringWithCharLimit128),
+      TagValueScope: optionalKey(StringWithCharLimit256),
     }).annotate({ identifier: "OrganizationManagedRuleMetadata" }),
 );
 
@@ -4393,27 +3975,23 @@ export type OrganizationManagedRuleMetadata =
 
 export const OrganizationCustomRuleMetadata = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Description: Schema.optionalKey(StringWithCharLimit256Min0),
+    Struct({
+      Description: optionalKey(StringWithCharLimit256Min0),
       LambdaFunctionArn: StringWithCharLimit256,
-      OrganizationConfigRuleTriggerTypes: Schema.Array(
+      OrganizationConfigRuleTriggerTypes: Schema_Array(
         OrganizationConfigRuleTriggerType,
       ),
-      InputParameters: Schema.optionalKey(StringWithCharLimit1024),
-      MaximumExecutionFrequency: Schema.optionalKey(MaximumExecutionFrequency),
-      ResourceTypesScope: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      InputParameters: optionalKey(StringWithCharLimit1024),
+      MaximumExecutionFrequency: optionalKey(MaximumExecutionFrequency),
+      ResourceTypesScope: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      ResourceIdScope: Schema.optionalKey(StringWithCharLimit768),
-      TagKeyScope: Schema.optionalKey(StringWithCharLimit128),
-      TagValueScope: Schema.optionalKey(StringWithCharLimit256),
+      ResourceIdScope: optionalKey(StringWithCharLimit768),
+      TagKeyScope: optionalKey(StringWithCharLimit128),
+      TagValueScope: optionalKey(StringWithCharLimit256),
     }).annotate({ identifier: "OrganizationCustomRuleMetadata" }),
 );
 
@@ -4422,37 +4000,26 @@ export type OrganizationCustomRuleMetadata =
 
 export const OrganizationCustomPolicyRuleMetadata =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Description: Schema.optionalKey(StringWithCharLimit256Min0),
-      OrganizationConfigRuleTriggerTypes: Schema.optionalKey(
-        Schema.Array(OrganizationConfigRuleTriggerTypeNoSN),
+    Struct({
+      Description: optionalKey(StringWithCharLimit256Min0),
+      OrganizationConfigRuleTriggerTypes: optionalKey(
+        Schema_Array(OrganizationConfigRuleTriggerTypeNoSN),
       ),
-      InputParameters: Schema.optionalKey(StringWithCharLimit1024),
-      MaximumExecutionFrequency: Schema.optionalKey(MaximumExecutionFrequency),
-      ResourceTypesScope: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      InputParameters: optionalKey(StringWithCharLimit1024),
+      MaximumExecutionFrequency: optionalKey(MaximumExecutionFrequency),
+      ResourceTypesScope: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      ResourceIdScope: Schema.optionalKey(StringWithCharLimit768),
-      TagKeyScope: Schema.optionalKey(StringWithCharLimit128),
-      TagValueScope: Schema.optionalKey(StringWithCharLimit256),
+      ResourceIdScope: optionalKey(StringWithCharLimit768),
+      TagKeyScope: optionalKey(StringWithCharLimit128),
+      TagValueScope: optionalKey(StringWithCharLimit256),
       PolicyRuntime: PolicyRuntime,
       PolicyText: PolicyText,
-      DebugLogDeliveryAccounts: Schema.optionalKey(
-        Schema.Array(AccountId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
-        ),
+      DebugLogDeliveryAccounts: optionalKey(
+        Schema_Array(AccountId).check(isMinLength(0), isMaxLength(1000)),
       ),
     }).annotate({ identifier: "OrganizationCustomPolicyRuleMetadata" }),
   );
@@ -4462,36 +4029,25 @@ export type OrganizationCustomPolicyRuleMetadata =
 
 export const OrganizationCustomPolicyRuleMetadataNoPolicy =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Description: Schema.optionalKey(StringWithCharLimit256Min0),
-      OrganizationConfigRuleTriggerTypes: Schema.optionalKey(
-        Schema.Array(OrganizationConfigRuleTriggerTypeNoSN),
+    Struct({
+      Description: optionalKey(StringWithCharLimit256Min0),
+      OrganizationConfigRuleTriggerTypes: optionalKey(
+        Schema_Array(OrganizationConfigRuleTriggerTypeNoSN),
       ),
-      InputParameters: Schema.optionalKey(StringWithCharLimit1024),
-      MaximumExecutionFrequency: Schema.optionalKey(MaximumExecutionFrequency),
-      ResourceTypesScope: Schema.optionalKey(
-        Schema.Array(StringWithCharLimit256).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      InputParameters: optionalKey(StringWithCharLimit1024),
+      MaximumExecutionFrequency: optionalKey(MaximumExecutionFrequency),
+      ResourceTypesScope: optionalKey(
+        Schema_Array(StringWithCharLimit256).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      ResourceIdScope: Schema.optionalKey(StringWithCharLimit768),
-      TagKeyScope: Schema.optionalKey(StringWithCharLimit128),
-      TagValueScope: Schema.optionalKey(StringWithCharLimit256),
-      PolicyRuntime: Schema.optionalKey(PolicyRuntime),
-      DebugLogDeliveryAccounts: Schema.optionalKey(
-        Schema.Array(AccountId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
-        ),
+      ResourceIdScope: optionalKey(StringWithCharLimit768),
+      TagKeyScope: optionalKey(StringWithCharLimit128),
+      TagValueScope: optionalKey(StringWithCharLimit256),
+      PolicyRuntime: optionalKey(PolicyRuntime),
+      DebugLogDeliveryAccounts: optionalKey(
+        Schema_Array(AccountId).check(isMinLength(0), isMaxLength(1000)),
       ),
     }).annotate({ identifier: "OrganizationCustomPolicyRuleMetadataNoPolicy" }),
   );
@@ -4500,11 +4056,11 @@ export type OrganizationCustomPolicyRuleMetadataNoPolicy =
   typeof OrganizationCustomPolicyRuleMetadataNoPolicy.Type;
 
 export const CustomPolicyDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     PolicyRuntime: PolicyRuntime,
     PolicyText: PolicyText,
-    EnableDebugLogDelivery: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    EnableDebugLogDelivery: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
   }).annotate({ identifier: "CustomPolicyDetails" }),
 );
@@ -4512,18 +4068,14 @@ export const CustomPolicyDetails = /* @__PURE__ */ initializeSchema(() =>
 export type CustomPolicyDetails = typeof CustomPolicyDetails.Type;
 
 export const ScopeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     scopeType: ScopeType,
-    scopeValues: Schema.optionalKey(Schema.Array(ScopeValue)),
-    allRegions: Schema.Boolean.annotate({ default: false }),
-    includedRegions: Schema.optionalKey(
-      Schema.Array(ThirdPartyCloudRegion).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(200).annotate({
-          expected: "a value with a length of at most 200",
-        }),
+    scopeValues: optionalKey(Schema_Array(ScopeValue)),
+    allRegions: Schema_Boolean.annotate({ default: false }),
+    includedRegions: optionalKey(
+      Schema_Array(ThirdPartyCloudRegion).check(
+        isMinLength(0),
+        isMaxLength(200),
       ),
     ),
   }).annotate({ identifier: "ScopeConfiguration" }),
@@ -4532,32 +4084,26 @@ export const ScopeConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type ScopeConfiguration = typeof ScopeConfiguration.Type;
 
 export const QueryInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SelectFields: Schema.optionalKey(Schema.Array(FieldInfo)),
+  Struct({
+    SelectFields: optionalKey(Schema_Array(FieldInfo)),
   }).annotate({ identifier: "QueryInfo" }),
 );
 
 export type QueryInfo = typeof QueryInfo.Type;
 
 export const ConfigExportDeliveryInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    lastStatus: Schema.optionalKey(DeliveryStatus),
-    lastErrorCode: Schema.optionalKey(Schema.String),
-    lastErrorMessage: Schema.optionalKey(Schema.String),
-    lastAttemptTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    lastStatus: optionalKey(DeliveryStatus),
+    lastErrorCode: optionalKey(Schema_String),
+    lastErrorMessage: optionalKey(Schema_String),
+    lastAttemptTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastSuccessfulTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    lastSuccessfulTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    nextDeliveryTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    nextDeliveryTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ConfigExportDeliveryInfo" }),
 );
@@ -4565,14 +4111,12 @@ export const ConfigExportDeliveryInfo = /* @__PURE__ */ initializeSchema(() =>
 export type ConfigExportDeliveryInfo = typeof ConfigExportDeliveryInfo.Type;
 
 export const ConfigStreamDeliveryInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    lastStatus: Schema.optionalKey(DeliveryStatus),
-    lastErrorCode: Schema.optionalKey(Schema.String),
-    lastErrorMessage: Schema.optionalKey(Schema.String),
-    lastStatusChangeTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    lastStatus: optionalKey(DeliveryStatus),
+    lastErrorCode: optionalKey(Schema_String),
+    lastErrorMessage: optionalKey(Schema_String),
+    lastStatusChangeTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ConfigStreamDeliveryInfo" }),
 );
@@ -4580,27 +4124,23 @@ export const ConfigStreamDeliveryInfo = /* @__PURE__ */ initializeSchema(() =>
 export type ConfigStreamDeliveryInfo = typeof ConfigStreamDeliveryInfo.Type;
 
 export const ExecutionControls = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SsmControls: Schema.optionalKey(SsmControls),
+  Struct({
+    SsmControls: optionalKey(SsmControls),
   }).annotate({ identifier: "ExecutionControls" }),
 );
 
 export type ExecutionControls = typeof ExecutionControls.Type;
 
 export const RemediationExecutionStep = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(Schema.String),
-    State: Schema.optionalKey(RemediationExecutionStepState),
-    ErrorMessage: Schema.optionalKey(Schema.String),
-    StartTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Name: optionalKey(Schema_String),
+    State: optionalKey(RemediationExecutionStepState),
+    ErrorMessage: optionalKey(Schema_String),
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    StopTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    StopTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RemediationExecutionStep" }),
 );
@@ -4609,9 +4149,9 @@ export type RemediationExecutionStep = typeof RemediationExecutionStep.Type;
 
 export const AggregatorFilterResourceType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Type: Schema.optionalKey(AggregatorFilterType),
-      Value: Schema.optionalKey(Schema.Array(ResourceTypeValue)),
+    Struct({
+      Type: optionalKey(AggregatorFilterType),
+      Value: optionalKey(Schema_Array(ResourceTypeValue)),
     }).annotate({ identifier: "AggregatorFilterResourceType" }),
 );
 
@@ -4620,9 +4160,9 @@ export type AggregatorFilterResourceType =
 
 export const AggregatorFilterServicePrincipal =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Type: Schema.optionalKey(AggregatorFilterType),
-      Value: Schema.optionalKey(Schema.Array(ServicePrincipalValue)),
+    Struct({
+      Type: optionalKey(AggregatorFilterType),
+      Value: optionalKey(Schema_Array(ServicePrincipalValue)),
     }).annotate({ identifier: "AggregatorFilterServicePrincipal" }),
   );
 
@@ -4631,7 +4171,7 @@ export type AggregatorFilterServicePrincipal =
 
 export const AzureConnectorConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       tenantIdentifier: AzureTenantIdentifier,
       clientIdentifier: AzureClientIdentifier,
     }).annotate({ identifier: "AzureConnectorConfiguration" }),
@@ -4640,18 +4180,28 @@ export const AzureConnectorConfiguration = /* @__PURE__ */ initializeSchema(
 export type AzureConnectorConfiguration =
   typeof AzureConnectorConfiguration.Type;
 
+export const GcpConnectorConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    gcpOrganizationId: optionalKey(GcpOrganizationId),
+    serviceAccountEmail: GcpServiceAccountEmail,
+    workloadIdentityPoolProvider: GcpWorkloadIdentityPoolProvider,
+  }).annotate({ identifier: "GcpConnectorConfiguration" }),
+);
+
+export type GcpConnectorConfiguration = typeof GcpConnectorConfiguration.Type;
+
 export const RecordingStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    useOnly: Schema.optionalKey(RecordingStrategyType),
+  Struct({
+    useOnly: optionalKey(RecordingStrategyType),
   }).annotate({ identifier: "RecordingStrategy" }),
 );
 
 export type RecordingStrategy = typeof RecordingStrategy.Type;
 
 export const RecordingModeOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    description: Schema.optionalKey(Description),
-    resourceTypes: Schema.Array(ResourceType),
+  Struct({
+    description: optionalKey(Description),
+    resourceTypes: Schema_Array(ResourceType),
     recordingFrequency: RecordingFrequency,
   }).annotate({ identifier: "RecordingModeOverride" }),
 );
@@ -4659,17 +4209,17 @@ export const RecordingModeOverride = /* @__PURE__ */ initializeSchema(() =>
 export type RecordingModeOverride = typeof RecordingModeOverride.Type;
 
 export const SourceDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EventSource: Schema.optionalKey(EventSource),
-    MessageType: Schema.optionalKey(MessageType),
-    MaximumExecutionFrequency: Schema.optionalKey(MaximumExecutionFrequency),
+  Struct({
+    EventSource: optionalKey(EventSource),
+    MessageType: optionalKey(MessageType),
+    MaximumExecutionFrequency: optionalKey(MaximumExecutionFrequency),
   }).annotate({ identifier: "SourceDetail" }),
 );
 
 export type SourceDetail = typeof SourceDetail.Type;
 
 export const ResourceValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Value: ResourceValueType,
   }).annotate({ identifier: "ResourceValue" }),
 );
@@ -4678,14 +4228,12 @@ export type ResourceValue = typeof ResourceValue.Type;
 
 export const GetDiscoveredResourceCountsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      totalDiscoveredResources: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      totalDiscoveredResources: optionalKey(
+        Schema_Number.annotate({ format: "int64", default: 0 }).check(isInt()),
       ),
-      resourceCounts: Schema.optionalKey(Schema.Array(ResourceCount)),
-      nextToken: Schema.optionalKey(Schema.String),
+      resourceCounts: optionalKey(Schema_Array(ResourceCount)),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4694,11 +4242,11 @@ export type GetDiscoveredResourceCountsResponse =
 
 export const DescribeAggregationAuthorizationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregationAuthorizations: Schema.optionalKey(
-        Schema.Array(AggregationAuthorization),
+    Struct({
+      AggregationAuthorizations: optionalKey(
+        Schema_Array(AggregationAuthorization),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4707,8 +4255,8 @@ export type DescribeAggregationAuthorizationsResponse =
 
 export const PutAggregationAuthorizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregationAuthorization: Schema.optionalKey(AggregationAuthorization),
+    Struct({
+      AggregationAuthorization: optionalKey(AggregationAuthorization),
     }),
   );
 
@@ -4717,11 +4265,11 @@ export type PutAggregationAuthorizationResponse =
 
 export const DescribePendingAggregationRequestsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PendingAggregationRequests: Schema.optionalKey(
-        Schema.Array(PendingAggregationRequest),
+    Struct({
+      PendingAggregationRequests: optionalKey(
+        Schema_Array(PendingAggregationRequest),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4730,22 +4278,22 @@ export type DescribePendingAggregationRequestsResponse =
 
 export const GetAggregateConfigRuleComplianceSummaryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      Filters: Schema.optionalKey(ConfigRuleComplianceSummaryFilters),
-      GroupByKey: Schema.optionalKey(ConfigRuleComplianceSummaryGroupKey),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(ConfigRuleComplianceSummaryFilters),
+      GroupByKey: optionalKey(ConfigRuleComplianceSummaryGroupKey),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4754,26 +4302,24 @@ export type GetAggregateConfigRuleComplianceSummaryRequest =
 
 export const GetAggregateConformancePackComplianceSummaryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      Filters: Schema.optionalKey(
-        AggregateConformancePackComplianceSummaryFilters,
-      ),
-      GroupByKey: Schema.optionalKey(
+      Filters: optionalKey(AggregateConformancePackComplianceSummaryFilters),
+      GroupByKey: optionalKey(
         AggregateConformancePackComplianceSummaryGroupKey,
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4782,22 +4328,22 @@ export type GetAggregateConformancePackComplianceSummaryRequest =
 
 export const GetAggregateDiscoveredResourceCountsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      Filters: Schema.optionalKey(ResourceCountFilters),
-      GroupByKey: Schema.optionalKey(ResourceCountGroupKey),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(ResourceCountFilters),
+      GroupByKey: optionalKey(ResourceCountGroupKey),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4806,11 +4352,11 @@ export type GetAggregateDiscoveredResourceCountsRequest =
 
 export const DescribeConfigRuleEvaluationStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigRulesEvaluationStatus: Schema.optionalKey(
-        Schema.Array(ConfigRuleEvaluationStatus),
+    Struct({
+      ConfigRulesEvaluationStatus: optionalKey(
+        Schema_Array(ConfigRuleEvaluationStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4819,22 +4365,22 @@ export type DescribeConfigRuleEvaluationStatusResponse =
 
 export const ListConformancePackComplianceScoresRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(ConformancePackComplianceScoresFilters),
-      SortOrder: Schema.optionalKey(SortOrder),
-      SortBy: Schema.optionalKey(SortBy),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      Filters: optionalKey(ConformancePackComplianceScoresFilters),
+      SortOrder: optionalKey(SortOrder),
+      SortBy: optionalKey(SortBy),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4843,9 +4389,9 @@ export type ListConformancePackComplianceScoresRequest =
 
 export const ListConformancePackComplianceScoresResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(Schema.String),
-      ConformancePackComplianceScores: Schema.Array(
+    Struct({
+      NextToken: optionalKey(Schema_String),
+      ConformancePackComplianceScores: Schema_Array(
         ConformancePackComplianceScore,
       ),
     }),
@@ -4856,15 +4402,11 @@ export type ListConformancePackComplianceScoresResponse =
 
 export const BatchGetAggregateResourceConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      ResourceIdentifiers: Schema.Array(AggregateResourceIdentifier).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+      ResourceIdentifiers: Schema_Array(AggregateResourceIdentifier).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     }),
   );
@@ -4874,7 +4416,7 @@ export type BatchGetAggregateResourceConfigRequest =
 
 export const GetAggregateResourceConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
       ResourceIdentifier: AggregateResourceIdentifier,
     }),
@@ -4885,11 +4427,11 @@ export type GetAggregateResourceConfigRequest =
 
 export const ListAggregateDiscoveredResourcesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceIdentifiers: Schema.optionalKey(
-        Schema.Array(AggregateResourceIdentifier),
+    Struct({
+      ResourceIdentifiers: optionalKey(
+        Schema_Array(AggregateResourceIdentifier),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4898,14 +4440,10 @@ export type ListAggregateDiscoveredResourcesResponse =
 
 export const BatchGetResourceConfigRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      resourceKeys: Schema.Array(ResourceKey).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    Struct({
+      resourceKeys: Schema_Array(ResourceKey).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     }),
 );
@@ -4915,30 +4453,23 @@ export type BatchGetResourceConfigRequest =
 
 export const DescribeRemediationExecutionStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
-      ResourceKeys: Schema.optionalKey(
-        Schema.Array(ResourceKey).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+      ResourceKeys: optionalKey(
+        Schema_Array(ResourceKey).check(isMinLength(1), isMaxLength(100)),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -4947,15 +4478,11 @@ export type DescribeRemediationExecutionStatusRequest =
 
 export const StartRemediationExecutionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
-      ResourceKeys: Schema.Array(ResourceKey).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+      ResourceKeys: Schema_Array(ResourceKey).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     }),
   );
@@ -4965,17 +4492,10 @@ export type StartRemediationExecutionRequest =
 
 export const StartRemediationExecutionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FailureMessage: Schema.optionalKey(Schema.String),
-      FailedItems: Schema.optionalKey(
-        Schema.Array(ResourceKey).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+    Struct({
+      FailureMessage: optionalKey(Schema_String),
+      FailedItems: optionalKey(
+        Schema_Array(ResourceKey).check(isMinLength(1), isMaxLength(100)),
       ),
     }),
   );
@@ -4985,22 +4505,22 @@ export type StartRemediationExecutionResponse =
 
 export const ListAggregateDiscoveredResourcesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
       ResourceType: ResourceType,
-      Filters: Schema.optionalKey(ResourceFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(ResourceFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5009,9 +4529,9 @@ export type ListAggregateDiscoveredResourcesRequest =
 
 export const ListDiscoveredResourcesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      resourceIdentifiers: Schema.optionalKey(Schema.Array(ResourceIdentifier)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      resourceIdentifiers: optionalKey(Schema_Array(ResourceIdentifier)),
+      nextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -5019,38 +4539,32 @@ export type ListDiscoveredResourcesResponse =
   typeof ListDiscoveredResourcesResponse.Type;
 
 export const ConfigurationItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    version: Schema.optionalKey(Schema.String),
-    accountId: Schema.optionalKey(AccountId),
-    configurationItemCaptureTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    version: optionalKey(Schema_String),
+    accountId: optionalKey(AccountId),
+    configurationItemCaptureTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    configurationItemStatus: Schema.optionalKey(ConfigurationItemStatus),
-    configurationStateId: Schema.optionalKey(Schema.String),
-    configurationItemMD5Hash: Schema.optionalKey(Schema.String),
-    arn: Schema.optionalKey(Schema.String),
-    resourceType: Schema.optionalKey(ResourceType),
-    resourceId: Schema.optionalKey(ResourceId),
-    resourceName: Schema.optionalKey(Schema.String),
-    awsRegion: Schema.optionalKey(AwsRegion),
-    availabilityZone: Schema.optionalKey(Schema.String),
-    resourceCreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    configurationItemStatus: optionalKey(ConfigurationItemStatus),
+    configurationStateId: optionalKey(Schema_String),
+    configurationItemMD5Hash: optionalKey(Schema_String),
+    arn: optionalKey(Schema_String),
+    resourceType: optionalKey(ResourceType),
+    resourceId: optionalKey(ResourceId),
+    resourceName: optionalKey(Schema_String),
+    awsRegion: optionalKey(AwsRegion),
+    availabilityZone: optionalKey(Schema_String),
+    resourceCreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    tags: Schema.optionalKey(Tags),
-    relatedEvents: Schema.optionalKey(Schema.Array(Schema.String)),
-    relationships: Schema.optionalKey(Schema.Array(Relationship)),
-    configuration: Schema.optionalKey(Schema.String),
-    supplementaryConfiguration: Schema.optionalKey(SupplementaryConfiguration),
-    recordingFrequency: Schema.optionalKey(RecordingFrequency),
-    configurationItemDeliveryTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    tags: optionalKey(Tags),
+    relatedEvents: optionalKey(Schema_Array(Schema_String)),
+    relationships: optionalKey(Schema_Array(Relationship)),
+    configuration: optionalKey(Schema_String),
+    supplementaryConfiguration: optionalKey(SupplementaryConfiguration),
+    recordingFrequency: optionalKey(RecordingFrequency),
+    configurationItemDeliveryTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ConfigurationItem" }),
 );
@@ -5059,11 +4573,11 @@ export type ConfigurationItem = typeof ConfigurationItem.Type;
 
 export const DescribeRetentionConfigurationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RetentionConfigurations: Schema.optionalKey(
-        Schema.Array(RetentionConfiguration),
+    Struct({
+      RetentionConfigurations: optionalKey(
+        Schema_Array(RetentionConfiguration),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5072,8 +4586,8 @@ export type DescribeRetentionConfigurationsResponse =
 
 export const PutRetentionConfigurationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RetentionConfiguration: Schema.optionalKey(RetentionConfiguration),
+    Struct({
+      RetentionConfiguration: optionalKey(RetentionConfiguration),
     }),
   );
 
@@ -5082,21 +4596,21 @@ export type PutRetentionConfigurationResponse =
 
 export const DescribeAggregateComplianceByConfigRulesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      Filters: Schema.optionalKey(ConfigRuleComplianceFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(ConfigRuleComplianceFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5105,16 +4619,14 @@ export type DescribeAggregateComplianceByConfigRulesRequest =
 
 export const GetAggregateDiscoveredResourceCountsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TotalDiscoveredResources: Schema.Number.annotate({
+    Struct({
+      TotalDiscoveredResources: Schema_Number.annotate({
         format: "int64",
         default: 0,
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
-      GroupByKey: Schema.optionalKey(StringWithCharLimit256),
-      GroupedResourceCounts: Schema.optionalKey(
-        Schema.Array(GroupedResourceCount),
-      ),
-      NextToken: Schema.optionalKey(Schema.String),
+      }).check(isInt()),
+      GroupByKey: optionalKey(StringWithCharLimit256),
+      GroupedResourceCounts: optionalKey(Schema_Array(GroupedResourceCount)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5122,35 +4634,21 @@ export type GetAggregateDiscoveredResourceCountsResponse =
   typeof GetAggregateDiscoveredResourceCountsResponse.Type;
 
 export const PutEvaluationsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Evaluations: Schema.optionalKey(
-      Schema.Array(Evaluation).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    Evaluations: optionalKey(
+      Schema_Array(Evaluation).check(isMinLength(0), isMaxLength(100)),
     ),
-    ResultToken: Schema.String,
-    TestMode: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+    ResultToken: Schema_String,
+    TestMode: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
 export type PutEvaluationsRequest = typeof PutEvaluationsRequest.Type;
 
 export const PutEvaluationsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FailedEvaluations: Schema.optionalKey(
-      Schema.Array(Evaluation).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    FailedEvaluations: optionalKey(
+      Schema_Array(Evaluation).check(isMinLength(0), isMaxLength(100)),
     ),
   }),
 );
@@ -5159,7 +4657,7 @@ export type PutEvaluationsResponse = typeof PutEvaluationsResponse.Type;
 
 export const PutExternalEvaluationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
       ExternalEvaluation: ExternalEvaluation,
     }),
@@ -5170,9 +4668,9 @@ export type PutExternalEvaluationRequest =
 
 export const ListResourceEvaluationsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceEvaluations: Schema.optionalKey(Schema.Array(ResourceEvaluation)),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      ResourceEvaluations: optionalKey(Schema_Array(ResourceEvaluation)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -5180,14 +4678,12 @@ export type ListResourceEvaluationsResponse =
   typeof ListResourceEvaluationsResponse.Type;
 
 export const EvaluationResultIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EvaluationResultQualifier: Schema.optionalKey(EvaluationResultQualifier),
-    OrderingTimestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    EvaluationResultQualifier: optionalKey(EvaluationResultQualifier),
+    OrderingTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ResourceEvaluationId: Schema.optionalKey(ResourceEvaluationId),
+    ResourceEvaluationId: optionalKey(ResourceEvaluationId),
   }).annotate({ identifier: "EvaluationResultIdentifier" }),
 );
 
@@ -5195,15 +4691,11 @@ export type EvaluationResultIdentifier = typeof EvaluationResultIdentifier.Type;
 
 export const DeleteRemediationExceptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
-      ResourceKeys: Schema.Array(RemediationExceptionResourceKey).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+      ResourceKeys: Schema_Array(RemediationExceptionResourceKey).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     }),
   );
@@ -5213,30 +4705,26 @@ export type DeleteRemediationExceptionsRequest =
 
 export const DescribeRemediationExceptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
-      ResourceKeys: Schema.optionalKey(
-        Schema.Array(RemediationExceptionResourceKey).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      ResourceKeys: optionalKey(
+        Schema_Array(RemediationExceptionResourceKey).check(
+          isMinLength(1),
+          isMaxLength(100),
         ),
       ),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5245,21 +4733,15 @@ export type DescribeRemediationExceptionsRequest =
 
 export const PutRemediationExceptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConfigRuleName: ConfigRuleName,
-      ResourceKeys: Schema.Array(RemediationExceptionResourceKey).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+      ResourceKeys: Schema_Array(RemediationExceptionResourceKey).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
-      Message: Schema.optionalKey(StringWithCharLimit1024),
-      ExpirationTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      Message: optionalKey(StringWithCharLimit1024),
+      ExpirationTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
@@ -5269,16 +4751,12 @@ export type PutRemediationExceptionsRequest =
 
 export const FailedDeleteRemediationExceptionsBatch =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FailureMessage: Schema.optionalKey(Schema.String),
-      FailedItems: Schema.optionalKey(
-        Schema.Array(RemediationExceptionResourceKey).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+    Struct({
+      FailureMessage: optionalKey(Schema_String),
+      FailedItems: optionalKey(
+        Schema_Array(RemediationExceptionResourceKey).check(
+          isMinLength(1),
+          isMaxLength(100),
         ),
       ),
     }).annotate({ identifier: "FailedDeleteRemediationExceptionsBatch" }),
@@ -5289,18 +4767,14 @@ export type FailedDeleteRemediationExceptionsBatch =
 
 export const DescribeRemediationExceptionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RemediationExceptions: Schema.optionalKey(
-        Schema.Array(RemediationException).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
+    Struct({
+      RemediationExceptions: optionalKey(
+        Schema_Array(RemediationException).check(
+          isMinLength(0),
+          isMaxLength(25),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5309,16 +4783,12 @@ export type DescribeRemediationExceptionsResponse =
 
 export const FailedRemediationExceptionBatch = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FailureMessage: Schema.optionalKey(Schema.String),
-      FailedItems: Schema.optionalKey(
-        Schema.Array(RemediationException).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
+    Struct({
+      FailureMessage: optionalKey(Schema_String),
+      FailedItems: optionalKey(
+        Schema_Array(RemediationException).check(
+          isMinLength(0),
+          isMaxLength(25),
         ),
       ),
     }).annotate({ identifier: "FailedRemediationExceptionBatch" }),
@@ -5329,12 +4799,10 @@ export type FailedRemediationExceptionBatch =
 
 export const BatchGetAggregateResourceConfigResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BaseConfigurationItems: Schema.optionalKey(
-        Schema.Array(BaseConfigurationItem),
-      ),
-      UnprocessedResourceIdentifiers: Schema.optionalKey(
-        Schema.Array(AggregateResourceIdentifier),
+    Struct({
+      BaseConfigurationItems: optionalKey(Schema_Array(BaseConfigurationItem)),
+      UnprocessedResourceIdentifiers: optionalKey(
+        Schema_Array(AggregateResourceIdentifier),
       ),
     }),
   );
@@ -5344,19 +4812,10 @@ export type BatchGetAggregateResourceConfigResponse =
 
 export const BatchGetResourceConfigResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      baseConfigurationItems: Schema.optionalKey(
-        Schema.Array(BaseConfigurationItem),
-      ),
-      unprocessedResourceKeys: Schema.optionalKey(
-        Schema.Array(ResourceKey).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+    Struct({
+      baseConfigurationItems: optionalKey(Schema_Array(BaseConfigurationItem)),
+      unprocessedResourceKeys: optionalKey(
+        Schema_Array(ResourceKey).check(isMinLength(1), isMaxLength(100)),
       ),
     }),
 );
@@ -5366,21 +4825,21 @@ export type BatchGetResourceConfigResponse =
 
 export const DescribeAggregateComplianceByConformancePacksRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      Filters: Schema.optionalKey(AggregateConformancePackComplianceFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(AggregateConformancePackComplianceFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5389,21 +4848,21 @@ export type DescribeAggregateComplianceByConformancePacksRequest =
 
 export const DescribeConformancePackComplianceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
-      Filters: Schema.optionalKey(ConformancePackComplianceFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(ConformancePackComplianceFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5412,21 +4871,21 @@ export type DescribeConformancePackComplianceRequest =
 
 export const GetConformancePackComplianceDetailsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
-      Filters: Schema.optionalKey(ConformancePackEvaluationFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(ConformancePackEvaluationFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5435,18 +4894,14 @@ export type GetConformancePackComplianceDetailsRequest =
 
 export const GetConformancePackComplianceSummaryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackComplianceSummaryList: Schema.optionalKey(
-        Schema.Array(ConformancePackComplianceSummary).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(5).annotate({
-            expected: "a value with a length of at most 5",
-          }),
+    Struct({
+      ConformancePackComplianceSummaryList: optionalKey(
+        Schema_Array(ConformancePackComplianceSummary).check(
+          isMinLength(1),
+          isMaxLength(5),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5455,11 +4910,11 @@ export type GetConformancePackComplianceSummaryResponse =
 
 export const AggregateComplianceByConformancePack =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackName: Schema.optionalKey(ConformancePackName),
-      Compliance: Schema.optionalKey(AggregateConformancePackCompliance),
-      AccountId: Schema.optionalKey(AccountId),
-      AwsRegion: Schema.optionalKey(AwsRegion),
+    Struct({
+      ConformancePackName: optionalKey(ConformancePackName),
+      Compliance: optionalKey(AggregateConformancePackCompliance),
+      AccountId: optionalKey(AccountId),
+      AwsRegion: optionalKey(AwsRegion),
     }).annotate({ identifier: "AggregateComplianceByConformancePack" }),
   );
 
@@ -5467,32 +4922,25 @@ export type AggregateComplianceByConformancePack =
   typeof AggregateComplianceByConformancePack.Type;
 
 export const DescribeConfigRulesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigRuleNames: Schema.optionalKey(
-      Schema.Array(ConfigRuleName).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
-      ),
+  Struct({
+    ConfigRuleNames: optionalKey(
+      Schema_Array(ConfigRuleName).check(isMinLength(0), isMaxLength(25)),
     ),
-    Filters: Schema.optionalKey(DescribeConfigRulesFilters),
-    NextToken: Schema.optionalKey(Schema.String),
+    Filters: optionalKey(DescribeConfigRulesFilters),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type DescribeConfigRulesRequest = typeof DescribeConfigRulesRequest.Type;
 
 export const DeliveryChannel = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(ChannelName),
-    s3BucketName: Schema.optionalKey(Schema.String),
-    s3KeyPrefix: Schema.optionalKey(Schema.String),
-    s3KmsKeyArn: Schema.optionalKey(Schema.String),
-    snsTopicARN: Schema.optionalKey(Schema.String),
-    configSnapshotDeliveryProperties: Schema.optionalKey(
+  Struct({
+    name: optionalKey(ChannelName),
+    s3BucketName: optionalKey(Schema_String),
+    s3KeyPrefix: optionalKey(Schema_String),
+    s3KmsKeyArn: optionalKey(Schema_String),
+    snsTopicARN: optionalKey(Schema_String),
+    configSnapshotDeliveryProperties: optionalKey(
       ConfigSnapshotDeliveryProperties,
     ),
   }).annotate({ identifier: "DeliveryChannel" }),
@@ -5502,11 +4950,11 @@ export type DeliveryChannel = typeof DeliveryChannel.Type;
 
 export const DescribeConfigurationAggregatorSourcesStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregatedSourceStatusList: Schema.optionalKey(
-        Schema.Array(AggregatedSourceStatus),
+    Struct({
+      AggregatedSourceStatusList: optionalKey(
+        Schema_Array(AggregatedSourceStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5515,9 +4963,9 @@ export type DescribeConfigurationAggregatorSourcesStatusResponse =
 
 export const DescribeConfigurationRecorderStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationRecordersStatus: Schema.optionalKey(
-        Schema.Array(ConfigurationRecorderStatus),
+    Struct({
+      ConfigurationRecordersStatus: optionalKey(
+        Schema_Array(ConfigurationRecorderStatus),
       ),
     }),
   );
@@ -5527,39 +4975,62 @@ export type DescribeConfigurationRecorderStatusResponse =
 
 export const DescribeConformancePackComplianceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
-      ConformancePackRuleComplianceList: Schema.Array(
+      ConformancePackRuleComplianceList: Schema_Array(
         ConformancePackRuleCompliance,
-      ).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(1000).annotate({
-          expected: "a value with a length of at most 1000",
-        }),
-      ),
-      NextToken: Schema.optionalKey(Schema.String),
+      ).check(isMinLength(0), isMaxLength(1000)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
 export type DescribeConformancePackComplianceResponse =
   typeof DescribeConformancePackComplianceResponse.Type;
 
-export const DescribeConformancePackStatusResponse =
+export const DescribeConformancePackStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackStatusDetails: Schema.optionalKey(
-        Schema.Array(ConformancePackStatusDetail).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
+    Struct({
+      ConformancePackNames: optionalKey(
+        Schema_Array(ConformancePackName).check(
+          isMinLength(0),
+          isMaxLength(25),
+        ),
+      ),
+      Filters: optionalKey(DescribeConformancePacksFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
           }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
+          isLessThanOrEqualTo(20).annotate({
+            expected: "a value less than or equal to 20",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
+    }),
+  );
+
+export type DescribeConformancePackStatusRequest =
+  typeof DescribeConformancePackStatusRequest.Type;
+
+export const DescribeConformancePacksRequest =
+  DescribeConformancePackStatusRequest;
+
+export type DescribeConformancePacksRequest =
+  typeof DescribeConformancePacksRequest.Type;
+
+export const DescribeConformancePackStatusResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ConformancePackStatusDetails: optionalKey(
+        Schema_Array(ConformancePackStatusDetail).check(
+          isMinLength(0),
+          isMaxLength(25),
+        ),
+      ),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5568,11 +5039,11 @@ export type DescribeConformancePackStatusResponse =
 
 export const DescribeOrganizationConfigRuleStatusesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConfigRuleStatuses: Schema.optionalKey(
-        Schema.Array(OrganizationConfigRuleStatus),
+    Struct({
+      OrganizationConfigRuleStatuses: optionalKey(
+        Schema_Array(OrganizationConfigRuleStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5581,11 +5052,11 @@ export type DescribeOrganizationConfigRuleStatusesResponse =
 
 export const DescribeOrganizationConformancePackStatusesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConformancePackStatuses: Schema.optionalKey(
-        Schema.Array(OrganizationConformancePackStatus),
+    Struct({
+      OrganizationConformancePackStatuses: optionalKey(
+        Schema_Array(OrganizationConformancePackStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5594,12 +5065,12 @@ export type DescribeOrganizationConformancePackStatusesResponse =
 
 export const GetAggregateConformancePackComplianceSummaryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregateConformancePackComplianceSummaries: Schema.optionalKey(
-        Schema.Array(AggregateConformancePackComplianceSummary),
+    Struct({
+      AggregateConformancePackComplianceSummaries: optionalKey(
+        Schema_Array(AggregateConformancePackComplianceSummary),
       ),
-      GroupByKey: Schema.optionalKey(StringWithCharLimit256),
-      NextToken: Schema.optionalKey(Schema.String),
+      GroupByKey: optionalKey(StringWithCharLimit256),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5608,8 +5079,8 @@ export type GetAggregateConformancePackComplianceSummaryResponse =
 
 export const GetComplianceSummaryByConfigRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ComplianceSummary: Schema.optionalKey(ComplianceSummary),
+    Struct({
+      ComplianceSummary: optionalKey(ComplianceSummary),
     }),
   );
 
@@ -5617,9 +5088,9 @@ export type GetComplianceSummaryByConfigRuleResponse =
   typeof GetComplianceSummaryByConfigRuleResponse.Type;
 
 export const AggregateComplianceCount = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GroupName: Schema.optionalKey(StringWithCharLimit256),
-    ComplianceSummary: Schema.optionalKey(ComplianceSummary),
+  Struct({
+    GroupName: optionalKey(StringWithCharLimit256),
+    ComplianceSummary: optionalKey(ComplianceSummary),
   }).annotate({ identifier: "AggregateComplianceCount" }),
 );
 
@@ -5627,9 +5098,9 @@ export type AggregateComplianceCount = typeof AggregateComplianceCount.Type;
 
 export const ComplianceSummaryByResourceType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(StringWithCharLimit256),
-      ComplianceSummary: Schema.optionalKey(ComplianceSummary),
+    Struct({
+      ResourceType: optionalKey(StringWithCharLimit256),
+      ComplianceSummary: optionalKey(ComplianceSummary),
     }).annotate({ identifier: "ComplianceSummaryByResourceType" }),
 );
 
@@ -5638,11 +5109,11 @@ export type ComplianceSummaryByResourceType =
 
 export const AggregateComplianceByConfigRule = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ConfigRuleName: Schema.optionalKey(ConfigRuleName),
-      Compliance: Schema.optionalKey(Compliance),
-      AccountId: Schema.optionalKey(AccountId),
-      AwsRegion: Schema.optionalKey(AwsRegion),
+    Struct({
+      ConfigRuleName: optionalKey(ConfigRuleName),
+      Compliance: optionalKey(Compliance),
+      AccountId: optionalKey(AccountId),
+      AwsRegion: optionalKey(AwsRegion),
     }).annotate({ identifier: "AggregateComplianceByConfigRule" }),
 );
 
@@ -5650,19 +5121,19 @@ export type AggregateComplianceByConfigRule =
   typeof AggregateComplianceByConfigRule.Type;
 
 export const ComplianceByConfigRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigRuleName: Schema.optionalKey(StringWithCharLimit64),
-    Compliance: Schema.optionalKey(Compliance),
+  Struct({
+    ConfigRuleName: optionalKey(StringWithCharLimit64),
+    Compliance: optionalKey(Compliance),
   }).annotate({ identifier: "ComplianceByConfigRule" }),
 );
 
 export type ComplianceByConfigRule = typeof ComplianceByConfigRule.Type;
 
 export const ComplianceByResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(StringWithCharLimit256),
-    ResourceId: Schema.optionalKey(BaseResourceId),
-    Compliance: Schema.optionalKey(Compliance),
+  Struct({
+    ResourceType: optionalKey(StringWithCharLimit256),
+    ResourceId: optionalKey(BaseResourceId),
+    Compliance: optionalKey(Compliance),
   }).annotate({ identifier: "ComplianceByResource" }),
 );
 
@@ -5670,21 +5141,21 @@ export type ComplianceByResource = typeof ComplianceByResource.Type;
 
 export const GetOrganizationConfigRuleDetailedStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConfigRuleName: OrganizationConfigRuleName,
-      Filters: Schema.optionalKey(StatusDetailFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(StatusDetailFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5693,11 +5164,11 @@ export type GetOrganizationConfigRuleDetailedStatusRequest =
 
 export const GetOrganizationConfigRuleDetailedStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConfigRuleDetailedStatus: Schema.optionalKey(
-        Schema.Array(MemberAccountStatus),
+    Struct({
+      OrganizationConfigRuleDetailedStatus: optionalKey(
+        Schema_Array(MemberAccountStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5706,21 +5177,21 @@ export type GetOrganizationConfigRuleDetailedStatusResponse =
 
 export const GetOrganizationConformancePackDetailedStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConformancePackName: OrganizationConformancePackName,
-      Filters: Schema.optionalKey(OrganizationResourceDetailedStatusFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      Filters: optionalKey(OrganizationResourceDetailedStatusFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5729,11 +5200,11 @@ export type GetOrganizationConformancePackDetailedStatusRequest =
 
 export const GetOrganizationConformancePackDetailedStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConformancePackDetailedStatuses: Schema.optionalKey(
-        Schema.Array(OrganizationConformancePackDetailedStatus),
+    Struct({
+      OrganizationConformancePackDetailedStatuses: optionalKey(
+        Schema_Array(OrganizationConformancePackDetailedStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5742,18 +5213,16 @@ export type GetOrganizationConformancePackDetailedStatusResponse =
 
 export const GetResourceEvaluationSummaryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceEvaluationId: Schema.optionalKey(ResourceEvaluationId),
-      EvaluationMode: Schema.optionalKey(EvaluationMode),
-      EvaluationStatus: Schema.optionalKey(EvaluationStatus),
-      EvaluationStartTimestamp: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      ResourceEvaluationId: optionalKey(ResourceEvaluationId),
+      EvaluationMode: optionalKey(EvaluationMode),
+      EvaluationStatus: optionalKey(EvaluationStatus),
+      EvaluationStartTimestamp: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Compliance: Schema.optionalKey(ComplianceType),
-      EvaluationContext: Schema.optionalKey(EvaluationContext),
-      ResourceDetails: Schema.optionalKey(ResourceDetails),
+      Compliance: optionalKey(ComplianceType),
+      EvaluationContext: optionalKey(EvaluationContext),
+      ResourceDetails: optionalKey(ResourceDetails),
     }),
   );
 
@@ -5762,22 +5231,22 @@ export type GetResourceEvaluationSummaryResponse =
 
 export const StartResourceEvaluationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ResourceDetails: ResourceDetails,
-      EvaluationContext: Schema.optionalKey(EvaluationContext),
+      EvaluationContext: optionalKey(EvaluationContext),
       EvaluationMode: EvaluationMode,
-      EvaluationTimeout: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      EvaluationTimeout: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(3600).annotate({
+          isLessThanOrEqualTo(3600).annotate({
             expected: "a value less than or equal to 3600",
           }),
         ),
       ),
-      ClientToken: Schema.optionalKey(ClientToken),
+      ClientToken: optionalKey(ClientToken),
     }),
 );
 
@@ -5785,17 +5254,17 @@ export type StartResourceEvaluationRequest =
   typeof StartResourceEvaluationRequest.Type;
 
 export const ListStoredQueriesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    StoredQueryMetadata: Schema.optionalKey(Schema.Array(StoredQueryMetadata)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    StoredQueryMetadata: optionalKey(Schema_Array(StoredQueryMetadata)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListStoredQueriesResponse = typeof ListStoredQueriesResponse.Type;
 
 export const GetStoredQueryResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    StoredQuery: Schema.optionalKey(StoredQuery),
+  Struct({
+    StoredQuery: optionalKey(StoredQuery),
   }),
 );
 
@@ -5803,20 +5272,20 @@ export type GetStoredQueryResponse = typeof GetStoredQueryResponse.Type;
 
 export const ListConfigurationRecordersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(Schema.Array(ConfigurationRecorderFilter)),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      Filters: optionalKey(Schema_Array(ConfigurationRecorderFilter)),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5825,11 +5294,11 @@ export type ListConfigurationRecordersRequest =
 
 export const ListConfigurationRecordersResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationRecorderSummaries: Schema.Array(
+    Struct({
+      ConfigurationRecorderSummaries: Schema_Array(
         ConfigurationRecorderSummary,
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -5837,28 +5306,21 @@ export type ListConfigurationRecordersResponse =
   typeof ListConfigurationRecordersResponse.Type;
 
 export const ListConnectorsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
-    Filters: Schema.optionalKey(
-      Schema.Array(ConnectorFilter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(5).annotate({
-          expected: "a value with a length of at most 5",
-        }),
-      ),
+    NextToken: optionalKey(Schema_String),
+    Filters: optionalKey(
+      Schema_Array(ConnectorFilter).check(isMinLength(0), isMaxLength(5)),
     ),
   }),
 );
@@ -5866,16 +5328,12 @@ export const ListConnectorsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListConnectorsRequest = typeof ListConnectorsRequest.Type;
 
 export const ListConnectorsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConnectorSummaries: Schema.Array(ConnectorSummary).check(
-      Schema.isMinLength(0).annotate({
-        expected: "a value with a length of at least 0",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+  Struct({
+    ConnectorSummaries: Schema_Array(ConnectorSummary).check(
+      isMinLength(0),
+      isMaxLength(100),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
@@ -5883,20 +5341,20 @@ export type ListConnectorsResponse = typeof ListConnectorsResponse.Type;
 
 export const ListResourceEvaluationsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Filters: Schema.optionalKey(ResourceEvaluationFilters),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      Filters: optionalKey(ResourceEvaluationFilters),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -5905,18 +5363,11 @@ export type ListResourceEvaluationsRequest =
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -5925,18 +5376,11 @@ export type ListTagsForResourceResponse =
 
 export const PutAggregationAuthorizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AuthorizedAccountId: AccountId,
       AuthorizedAwsRegion: AwsRegion,
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -5946,17 +5390,10 @@ export type PutAggregationAuthorizationRequest =
 
 export const PutServiceLinkedConfigurationRecorderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ServicePrincipal: ServicePrincipal,
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -5965,34 +5402,18 @@ export type PutServiceLinkedConfigurationRecorderRequest =
   typeof PutServiceLinkedConfigurationRecorderRequest.Type;
 
 export const PutStoredQueryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     StoredQuery: StoredQuery,
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
   }),
 );
 
 export type PutStoredQueryRequest = typeof PutStoredQueryRequest.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: AmazonResourceName,
-    Tags: Schema.Array(Tag).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    Tags: Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -6000,41 +5421,23 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const PutOrganizationConformancePackRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConformancePackName: OrganizationConformancePackName,
-      TemplateS3Uri: Schema.optionalKey(TemplateS3Uri),
-      TemplateBody: Schema.optionalKey(TemplateBody),
-      DeliveryS3Bucket: Schema.optionalKey(DeliveryS3Bucket),
-      DeliveryS3KeyPrefix: Schema.optionalKey(DeliveryS3KeyPrefix),
-      ConformancePackInputParameters: Schema.optionalKey(
-        Schema.Array(ConformancePackInputParameter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(60).annotate({
-            expected: "a value with a length of at most 60",
-          }),
+      TemplateS3Uri: optionalKey(TemplateS3Uri),
+      TemplateBody: optionalKey(TemplateBody),
+      DeliveryS3Bucket: optionalKey(DeliveryS3Bucket),
+      DeliveryS3KeyPrefix: optionalKey(DeliveryS3KeyPrefix),
+      ConformancePackInputParameters: optionalKey(
+        Schema_Array(ConformancePackInputParameter).check(
+          isMinLength(0),
+          isMaxLength(330),
         ),
       ),
-      ExcludedAccounts: Schema.optionalKey(
-        Schema.Array(AccountId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
-        ),
+      ExcludedAccounts: optionalKey(
+        Schema_Array(AccountId).check(isMinLength(0), isMaxLength(1000)),
       ),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -6044,33 +5447,22 @@ export type PutOrganizationConformancePackRequest =
 
 export const OrganizationConformancePack = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       OrganizationConformancePackName: OrganizationConformancePackName,
       OrganizationConformancePackArn: StringWithCharLimit256,
-      DeliveryS3Bucket: Schema.optionalKey(DeliveryS3Bucket),
-      DeliveryS3KeyPrefix: Schema.optionalKey(DeliveryS3KeyPrefix),
-      ConformancePackInputParameters: Schema.optionalKey(
-        Schema.Array(ConformancePackInputParameter).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(60).annotate({
-            expected: "a value with a length of at most 60",
-          }),
+      DeliveryS3Bucket: optionalKey(DeliveryS3Bucket),
+      DeliveryS3KeyPrefix: optionalKey(DeliveryS3KeyPrefix),
+      ConformancePackInputParameters: optionalKey(
+        Schema_Array(ConformancePackInputParameter).check(
+          isMinLength(0),
+          isMaxLength(330),
         ),
       ),
-      ExcludedAccounts: Schema.optionalKey(
-        Schema.Array(AccountId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
-        ),
+      ExcludedAccounts: optionalKey(
+        Schema_Array(AccountId).check(isMinLength(0), isMaxLength(1000)),
       ),
-      LastUpdateTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      LastUpdateTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
     }).annotate({ identifier: "OrganizationConformancePack" }),
 );
@@ -6079,62 +5471,48 @@ export type OrganizationConformancePack =
   typeof OrganizationConformancePack.Type;
 
 export const PutConformancePackRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConformancePackName: ConformancePackName,
-    TemplateS3Uri: Schema.optionalKey(TemplateS3Uri),
-    TemplateBody: Schema.optionalKey(TemplateBody),
-    DeliveryS3Bucket: Schema.optionalKey(DeliveryS3Bucket),
-    DeliveryS3KeyPrefix: Schema.optionalKey(DeliveryS3KeyPrefix),
-    ConformancePackInputParameters: Schema.optionalKey(
-      Schema.Array(ConformancePackInputParameter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(60).annotate({
-          expected: "a value with a length of at most 60",
-        }),
+    TemplateS3Uri: optionalKey(TemplateS3Uri),
+    TemplateBody: optionalKey(TemplateBody),
+    DeliveryS3Bucket: optionalKey(DeliveryS3Bucket),
+    DeliveryS3KeyPrefix: optionalKey(DeliveryS3KeyPrefix),
+    ConformancePackInputParameters: optionalKey(
+      Schema_Array(ConformancePackInputParameter).check(
+        isMinLength(0),
+        isMaxLength(330),
       ),
     ),
-    TemplateSSMDocumentDetails: Schema.optionalKey(TemplateSSMDocumentDetails),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    TemplateSSMDocumentDetails: optionalKey(TemplateSSMDocumentDetails),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
+    Source: optionalKey(ConformancePackSource),
+    Scope: optionalKey(ConformancePackScope),
   }),
 );
 
 export type PutConformancePackRequest = typeof PutConformancePackRequest.Type;
 
 export const ConformancePackDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConformancePackName: ConformancePackName,
     ConformancePackArn: ConformancePackArn,
     ConformancePackId: ConformancePackId,
-    DeliveryS3Bucket: Schema.optionalKey(DeliveryS3Bucket),
-    DeliveryS3KeyPrefix: Schema.optionalKey(DeliveryS3KeyPrefix),
-    ConformancePackInputParameters: Schema.optionalKey(
-      Schema.Array(ConformancePackInputParameter).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(60).annotate({
-          expected: "a value with a length of at most 60",
-        }),
+    DeliveryS3Bucket: optionalKey(DeliveryS3Bucket),
+    DeliveryS3KeyPrefix: optionalKey(DeliveryS3KeyPrefix),
+    ConformancePackInputParameters: optionalKey(
+      Schema_Array(ConformancePackInputParameter).check(
+        isMinLength(0),
+        isMaxLength(330),
       ),
     ),
-    LastUpdateRequestedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdateRequestedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreatedBy: Schema.optionalKey(StringWithCharLimit256),
-    TemplateSSMDocumentDetails: Schema.optionalKey(TemplateSSMDocumentDetails),
+    CreatedBy: optionalKey(StringWithCharLimit256),
+    TemplateSSMDocumentDetails: optionalKey(TemplateSSMDocumentDetails),
+    Type: optionalKey(ConformancePackType),
+    Source: optionalKey(ConformancePackSource),
+    Scope: optionalKey(ConformancePackScope),
   }).annotate({ identifier: "ConformancePackDetail" }),
 );
 
@@ -6142,36 +5520,22 @@ export type ConformancePackDetail = typeof ConformancePackDetail.Type;
 
 export const PutOrganizationConfigRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       OrganizationConfigRuleName: OrganizationConfigRuleName,
-      OrganizationManagedRuleMetadata: Schema.optionalKey(
+      OrganizationManagedRuleMetadata: optionalKey(
         OrganizationManagedRuleMetadata,
       ),
-      OrganizationCustomRuleMetadata: Schema.optionalKey(
+      OrganizationCustomRuleMetadata: optionalKey(
         OrganizationCustomRuleMetadata,
       ),
-      ExcludedAccounts: Schema.optionalKey(
-        Schema.Array(AccountId).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1000).annotate({
-            expected: "a value with a length of at most 1000",
-          }),
-        ),
+      ExcludedAccounts: optionalKey(
+        Schema_Array(AccountId).check(isMinLength(0), isMaxLength(1000)),
       ),
-      OrganizationCustomPolicyRuleMetadata: Schema.optionalKey(
+      OrganizationCustomPolicyRuleMetadata: optionalKey(
         OrganizationCustomPolicyRuleMetadata,
       ),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -6180,31 +5544,20 @@ export type PutOrganizationConfigRuleRequest =
   typeof PutOrganizationConfigRuleRequest.Type;
 
 export const OrganizationConfigRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     OrganizationConfigRuleName: OrganizationConfigRuleName,
     OrganizationConfigRuleArn: StringWithCharLimit256,
-    OrganizationManagedRuleMetadata: Schema.optionalKey(
+    OrganizationManagedRuleMetadata: optionalKey(
       OrganizationManagedRuleMetadata,
     ),
-    OrganizationCustomRuleMetadata: Schema.optionalKey(
-      OrganizationCustomRuleMetadata,
+    OrganizationCustomRuleMetadata: optionalKey(OrganizationCustomRuleMetadata),
+    ExcludedAccounts: optionalKey(
+      Schema_Array(AccountId).check(isMinLength(0), isMaxLength(1000)),
     ),
-    ExcludedAccounts: Schema.optionalKey(
-      Schema.Array(AccountId).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(1000).annotate({
-          expected: "a value with a length of at most 1000",
-        }),
-      ),
+    LastUpdateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    OrganizationCustomPolicyRuleMetadata: Schema.optionalKey(
+    OrganizationCustomPolicyRuleMetadata: optionalKey(
       OrganizationCustomPolicyRuleMetadataNoPolicy,
     ),
   }).annotate({ identifier: "OrganizationConfigRule" }),
@@ -6214,19 +5567,12 @@ export type OrganizationConfigRule = typeof OrganizationConfigRule.Type;
 
 export const PutThirdPartyServiceLinkedConfigurationRecorderRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ServicePrincipal: ServicePrincipal,
       ConnectorArn: AmazonResourceName,
       ScopeConfiguration: ScopeConfiguration,
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
   );
@@ -6236,10 +5582,10 @@ export type PutThirdPartyServiceLinkedConfigurationRecorderRequest =
 
 export const SelectAggregateResourceConfigResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Results: Schema.optionalKey(Schema.Array(Schema.String)),
-      QueryInfo: Schema.optionalKey(QueryInfo),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      Results: optionalKey(Schema_Array(Schema_String)),
+      QueryInfo: optionalKey(QueryInfo),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6253,30 +5599,26 @@ export type SelectResourceConfigResponse =
   typeof SelectResourceConfigResponse.Type;
 
 export const DeliveryChannelStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.optionalKey(Schema.String),
-    configSnapshotDeliveryInfo: Schema.optionalKey(ConfigExportDeliveryInfo),
-    configHistoryDeliveryInfo: Schema.optionalKey(ConfigExportDeliveryInfo),
-    configStreamDeliveryInfo: Schema.optionalKey(ConfigStreamDeliveryInfo),
+  Struct({
+    name: optionalKey(Schema_String),
+    configSnapshotDeliveryInfo: optionalKey(ConfigExportDeliveryInfo),
+    configHistoryDeliveryInfo: optionalKey(ConfigExportDeliveryInfo),
+    configStreamDeliveryInfo: optionalKey(ConfigStreamDeliveryInfo),
   }).annotate({ identifier: "DeliveryChannelStatus" }),
 );
 
 export type DeliveryChannelStatus = typeof DeliveryChannelStatus.Type;
 
 export const RemediationExecutionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceKey: Schema.optionalKey(ResourceKey),
-    State: Schema.optionalKey(RemediationExecutionState),
-    StepDetails: Schema.optionalKey(Schema.Array(RemediationExecutionStep)),
-    InvocationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ResourceKey: optionalKey(ResourceKey),
+    State: optionalKey(RemediationExecutionState),
+    StepDetails: optionalKey(Schema_Array(RemediationExecutionStep)),
+    InvocationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdatedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RemediationExecutionStatus" }),
 );
@@ -6284,50 +5626,42 @@ export const RemediationExecutionStatus = /* @__PURE__ */ initializeSchema(() =>
 export type RemediationExecutionStatus = typeof RemediationExecutionStatus.Type;
 
 export const AggregatorFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(AggregatorFilterResourceType),
-    ServicePrincipal: Schema.optionalKey(AggregatorFilterServicePrincipal),
+  Struct({
+    ResourceType: optionalKey(AggregatorFilterResourceType),
+    ServicePrincipal: optionalKey(AggregatorFilterServicePrincipal),
   }).annotate({ identifier: "AggregatorFilters" }),
 );
 
 export type AggregatorFilters = typeof AggregatorFilters.Type;
 
 export const ConnectorConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    azure: Schema.optionalKey(AzureConnectorConfiguration),
+  Struct({
+    azure: optionalKey(AzureConnectorConfiguration),
+    gcp: optionalKey(GcpConnectorConfiguration),
   }).annotate({ identifier: "ConnectorConfiguration" }),
 );
 
 export type ConnectorConfiguration = typeof ConnectorConfiguration.Type;
 
 export const RecordingGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    allSupported: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+  Struct({
+    allSupported: optionalKey(Schema_Boolean.annotate({ default: false })),
+    includeGlobalResourceTypes: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    includeGlobalResourceTypes: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    resourceTypes: Schema.optionalKey(Schema.Array(ResourceType)),
-    exclusionByResourceTypes: Schema.optionalKey(ExclusionByResourceTypes),
-    recordingStrategy: Schema.optionalKey(RecordingStrategy),
+    resourceTypes: optionalKey(Schema_Array(ResourceType)),
+    exclusionByResourceTypes: optionalKey(ExclusionByResourceTypes),
+    recordingStrategy: optionalKey(RecordingStrategy),
   }).annotate({ identifier: "RecordingGroup" }),
 );
 
 export type RecordingGroup = typeof RecordingGroup.Type;
 
 export const RecordingMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     recordingFrequency: RecordingFrequency,
-    recordingModeOverrides: Schema.optionalKey(
-      Schema.Array(RecordingModeOverride).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
+    recordingModeOverrides: optionalKey(
+      Schema_Array(RecordingModeOverride).check(isMinLength(0), isMaxLength(1)),
     ),
   }).annotate({ identifier: "RecordingMode" }),
 );
@@ -6335,29 +5669,22 @@ export const RecordingMode = /* @__PURE__ */ initializeSchema(() =>
 export type RecordingMode = typeof RecordingMode.Type;
 
 export const Source = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Owner: Owner,
-    SourceIdentifier: Schema.optionalKey(StringWithCharLimit256),
-    SourceDetails: Schema.optionalKey(
-      Schema.Array(SourceDetail).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
-      ),
+    SourceIdentifier: optionalKey(StringWithCharLimit256),
+    SourceDetails: optionalKey(
+      Schema_Array(SourceDetail).check(isMinLength(0), isMaxLength(25)),
     ),
-    CustomPolicyDetails: Schema.optionalKey(CustomPolicyDetails),
+    CustomPolicyDetails: optionalKey(CustomPolicyDetails),
   }).annotate({ identifier: "Source" }),
 );
 
 export type Source = typeof Source.Type;
 
 export const RemediationParameterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceValue: Schema.optionalKey(ResourceValue),
-    StaticValue: Schema.optionalKey(StaticValue),
+  Struct({
+    ResourceValue: optionalKey(ResourceValue),
+    StaticValue: optionalKey(StaticValue),
   }).annotate({ identifier: "RemediationParameterValue" }),
 );
 
@@ -6365,8 +5692,8 @@ export type RemediationParameterValue = typeof RemediationParameterValue.Type;
 
 export const GetAggregateResourceConfigResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationItem: Schema.optionalKey(ConfigurationItem),
+    Struct({
+      ConfigurationItem: optionalKey(ConfigurationItem),
     }),
   );
 
@@ -6375,9 +5702,9 @@ export type GetAggregateResourceConfigResponse =
 
 export const GetResourceConfigHistoryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      configurationItems: Schema.optionalKey(Schema.Array(ConfigurationItem)),
-      nextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      configurationItems: optionalKey(Schema_Array(ConfigurationItem)),
+      nextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6385,43 +5712,35 @@ export type GetResourceConfigHistoryResponse =
   typeof GetResourceConfigHistoryResponse.Type;
 
 export const AggregateEvaluationResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EvaluationResultIdentifier: Schema.optionalKey(EvaluationResultIdentifier),
-    ComplianceType: Schema.optionalKey(ComplianceType),
-    ResultRecordedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    EvaluationResultIdentifier: optionalKey(EvaluationResultIdentifier),
+    ComplianceType: optionalKey(ComplianceType),
+    ResultRecordedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ConfigRuleInvokedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ConfigRuleInvokedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Annotation: Schema.optionalKey(StringWithCharLimit256),
-    AccountId: Schema.optionalKey(AccountId),
-    AwsRegion: Schema.optionalKey(AwsRegion),
+    Annotation: optionalKey(StringWithCharLimit256),
+    AccountId: optionalKey(AccountId),
+    AwsRegion: optionalKey(AwsRegion),
   }).annotate({ identifier: "AggregateEvaluationResult" }),
 );
 
 export type AggregateEvaluationResult = typeof AggregateEvaluationResult.Type;
 
 export const EvaluationResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EvaluationResultIdentifier: Schema.optionalKey(EvaluationResultIdentifier),
-    ComplianceType: Schema.optionalKey(ComplianceType),
-    ResultRecordedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    EvaluationResultIdentifier: optionalKey(EvaluationResultIdentifier),
+    ComplianceType: optionalKey(ComplianceType),
+    ResultRecordedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ConfigRuleInvokedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ConfigRuleInvokedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Annotation: Schema.optionalKey(StringWithCharLimit256),
-    ResultToken: Schema.optionalKey(Schema.String),
+    Annotation: optionalKey(StringWithCharLimit256),
+    ResultToken: optionalKey(Schema_String),
   }).annotate({ identifier: "EvaluationResult" }),
 );
 
@@ -6429,16 +5748,16 @@ export type EvaluationResult = typeof EvaluationResult.Type;
 
 export const ConformancePackEvaluationResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ComplianceType: ConformancePackComplianceType,
       EvaluationResultIdentifier: EvaluationResultIdentifier,
-      ConfigRuleInvokedTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ConfigRuleInvokedTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      ResultRecordedTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      ResultRecordedTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      Annotation: Schema.optionalKey(Annotation),
+      Annotation: optionalKey(Annotation),
     }).annotate({ identifier: "ConformancePackEvaluationResult" }),
 );
 
@@ -6447,9 +5766,9 @@ export type ConformancePackEvaluationResult =
 
 export const DeleteRemediationExceptionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FailedBatches: Schema.optionalKey(
-        Schema.Array(FailedDeleteRemediationExceptionsBatch),
+    Struct({
+      FailedBatches: optionalKey(
+        Schema_Array(FailedDeleteRemediationExceptionsBatch),
       ),
     }),
   );
@@ -6459,10 +5778,8 @@ export type DeleteRemediationExceptionsResponse =
 
 export const PutRemediationExceptionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FailedBatches: Schema.optionalKey(
-        Schema.Array(FailedRemediationExceptionBatch),
-      ),
+    Struct({
+      FailedBatches: optionalKey(Schema_Array(FailedRemediationExceptionBatch)),
     }),
   );
 
@@ -6471,11 +5788,11 @@ export type PutRemediationExceptionsResponse =
 
 export const DescribeAggregateComplianceByConformancePacksResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregateComplianceByConformancePacks: Schema.optionalKey(
-        Schema.Array(AggregateComplianceByConformancePack),
+    Struct({
+      AggregateComplianceByConformancePacks: optionalKey(
+        Schema_Array(AggregateComplianceByConformancePack),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6484,8 +5801,8 @@ export type DescribeAggregateComplianceByConformancePacksResponse =
 
 export const DescribeDeliveryChannelsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeliveryChannels: Schema.optionalKey(Schema.Array(DeliveryChannel)),
+    Struct({
+      DeliveryChannels: optionalKey(Schema_Array(DeliveryChannel)),
     }),
   );
 
@@ -6493,7 +5810,7 @@ export type DescribeDeliveryChannelsResponse =
   typeof DescribeDeliveryChannelsResponse.Type;
 
 export const PutDeliveryChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DeliveryChannel: DeliveryChannel,
   }),
 );
@@ -6502,12 +5819,12 @@ export type PutDeliveryChannelRequest = typeof PutDeliveryChannelRequest.Type;
 
 export const GetAggregateConfigRuleComplianceSummaryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GroupByKey: Schema.optionalKey(StringWithCharLimit256),
-      AggregateComplianceCounts: Schema.optionalKey(
-        Schema.Array(AggregateComplianceCount),
+    Struct({
+      GroupByKey: optionalKey(StringWithCharLimit256),
+      AggregateComplianceCounts: optionalKey(
+        Schema_Array(AggregateComplianceCount),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6516,9 +5833,9 @@ export type GetAggregateConfigRuleComplianceSummaryResponse =
 
 export const GetComplianceSummaryByResourceTypeResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ComplianceSummariesByResourceType: Schema.optionalKey(
-        Schema.Array(ComplianceSummaryByResourceType),
+    Struct({
+      ComplianceSummariesByResourceType: optionalKey(
+        Schema_Array(ComplianceSummaryByResourceType),
       ),
     }),
   );
@@ -6528,11 +5845,11 @@ export type GetComplianceSummaryByResourceTypeResponse =
 
 export const DescribeAggregateComplianceByConfigRulesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregateComplianceByConfigRules: Schema.optionalKey(
-        Schema.Array(AggregateComplianceByConfigRule),
+    Struct({
+      AggregateComplianceByConfigRules: optionalKey(
+        Schema_Array(AggregateComplianceByConfigRule),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6541,11 +5858,11 @@ export type DescribeAggregateComplianceByConfigRulesResponse =
 
 export const DescribeComplianceByConfigRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ComplianceByConfigRules: Schema.optionalKey(
-        Schema.Array(ComplianceByConfigRule),
+    Struct({
+      ComplianceByConfigRules: optionalKey(
+        Schema_Array(ComplianceByConfigRule),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6554,11 +5871,9 @@ export type DescribeComplianceByConfigRuleResponse =
 
 export const DescribeComplianceByResourceResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ComplianceByResources: Schema.optionalKey(
-        Schema.Array(ComplianceByResource),
-      ),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      ComplianceByResources: optionalKey(Schema_Array(ComplianceByResource)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6567,11 +5882,11 @@ export type DescribeComplianceByResourceResponse =
 
 export const DescribeOrganizationConformancePacksResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConformancePacks: Schema.optionalKey(
-        Schema.Array(OrganizationConformancePack),
+    Struct({
+      OrganizationConformancePacks: optionalKey(
+        Schema_Array(OrganizationConformancePack),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6580,18 +5895,14 @@ export type DescribeOrganizationConformancePacksResponse =
 
 export const DescribeConformancePacksResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConformancePackDetails: Schema.optionalKey(
-        Schema.Array(ConformancePackDetail).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
+    Struct({
+      ConformancePackDetails: optionalKey(
+        Schema_Array(ConformancePackDetail).check(
+          isMinLength(0),
+          isMaxLength(25),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6600,11 +5911,11 @@ export type DescribeConformancePacksResponse =
 
 export const DescribeOrganizationConfigRulesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationConfigRules: Schema.optionalKey(
-        Schema.Array(OrganizationConfigRule),
+    Struct({
+      OrganizationConfigRules: optionalKey(
+        Schema_Array(OrganizationConfigRule),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6613,10 +5924,8 @@ export type DescribeOrganizationConfigRulesResponse =
 
 export const DescribeDeliveryChannelStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeliveryChannelsStatus: Schema.optionalKey(
-        Schema.Array(DeliveryChannelStatus),
-      ),
+    Struct({
+      DeliveryChannelsStatus: optionalKey(Schema_Array(DeliveryChannelStatus)),
     }),
   );
 
@@ -6625,11 +5934,11 @@ export type DescribeDeliveryChannelStatusResponse =
 
 export const DescribeRemediationExecutionStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RemediationExecutionStatuses: Schema.optionalKey(
-        Schema.Array(RemediationExecutionStatus),
+    Struct({
+      RemediationExecutionStatuses: optionalKey(
+        Schema_Array(RemediationExecutionStatus),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6638,32 +5947,19 @@ export type DescribeRemediationExecutionStatusResponse =
 
 export const PutConfigurationAggregatorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConfigurationAggregatorName: ConfigurationAggregatorName,
-      AccountAggregationSources: Schema.optionalKey(
-        Schema.Array(AccountAggregationSource).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(1).annotate({
-            expected: "a value with a length of at most 1",
-          }),
+      AccountAggregationSources: optionalKey(
+        Schema_Array(AccountAggregationSource).check(
+          isMinLength(0),
+          isMaxLength(1),
         ),
       ),
-      OrganizationAggregationSource: Schema.optionalKey(
-        OrganizationAggregationSource,
+      OrganizationAggregationSource: optionalKey(OrganizationAggregationSource),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
-      ),
-      AggregatorFilters: Schema.optionalKey(AggregatorFilters),
+      AggregatorFilters: optionalKey(AggregatorFilters),
     }),
   );
 
@@ -6671,66 +5967,45 @@ export type PutConfigurationAggregatorRequest =
   typeof PutConfigurationAggregatorRequest.Type;
 
 export const ConfigurationAggregator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigurationAggregatorName: Schema.optionalKey(
-      ConfigurationAggregatorName,
-    ),
-    ConfigurationAggregatorArn: Schema.optionalKey(ConfigurationAggregatorArn),
-    AccountAggregationSources: Schema.optionalKey(
-      Schema.Array(AccountAggregationSource).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
+  Struct({
+    ConfigurationAggregatorName: optionalKey(ConfigurationAggregatorName),
+    ConfigurationAggregatorArn: optionalKey(ConfigurationAggregatorArn),
+    AccountAggregationSources: optionalKey(
+      Schema_Array(AccountAggregationSource).check(
+        isMinLength(0),
+        isMaxLength(1),
       ),
     ),
-    OrganizationAggregationSource: Schema.optionalKey(
-      OrganizationAggregationSource,
+    OrganizationAggregationSource: optionalKey(OrganizationAggregationSource),
+    CreationTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreationTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdatedTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    CreatedBy: Schema.optionalKey(StringWithCharLimit256),
-    AggregatorFilters: Schema.optionalKey(AggregatorFilters),
+    CreatedBy: optionalKey(StringWithCharLimit256),
+    AggregatorFilters: optionalKey(AggregatorFilters),
   }).annotate({ identifier: "ConfigurationAggregator" }),
 );
 
 export type ConfigurationAggregator = typeof ConfigurationAggregator.Type;
 
 export const PutConnectorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConnectorConfiguration: ConnectorConfiguration,
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
   }),
 );
 
 export type PutConnectorRequest = typeof PutConnectorRequest.Type;
 
 export const Connector = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     name: ConnectorName,
     arn: AmazonResourceName,
     connectorConfiguration: ConnectorConfiguration,
-    createdTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    createdTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "Connector" }),
 );
@@ -6738,59 +6013,50 @@ export const Connector = /* @__PURE__ */ initializeSchema(() =>
 export type Connector = typeof Connector.Type;
 
 export const ConfigurationRecorder = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(AmazonResourceName),
-    name: Schema.optionalKey(RecorderName),
-    roleARN: Schema.optionalKey(Schema.String),
-    recordingGroup: Schema.optionalKey(RecordingGroup),
-    recordingMode: Schema.optionalKey(RecordingMode),
-    recordingScope: Schema.optionalKey(RecordingScope),
-    servicePrincipal: Schema.optionalKey(ServicePrincipal),
-    connectorArn: Schema.optionalKey(AmazonResourceName),
-    scopeConfiguration: Schema.optionalKey(ScopeConfiguration),
+  Struct({
+    arn: optionalKey(AmazonResourceName),
+    name: optionalKey(RecorderName),
+    roleARN: optionalKey(Schema_String),
+    recordingGroup: optionalKey(RecordingGroup),
+    recordingMode: optionalKey(RecordingMode),
+    recordingScope: optionalKey(RecordingScope),
+    servicePrincipal: optionalKey(ServicePrincipal),
+    connectorArn: optionalKey(AmazonResourceName),
+    scopeConfiguration: optionalKey(ScopeConfiguration),
   }).annotate({ identifier: "ConfigurationRecorder" }),
 );
 
 export type ConfigurationRecorder = typeof ConfigurationRecorder.Type;
 
 export const ConfigRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConfigRuleName: Schema.optionalKey(ConfigRuleName),
-    ConfigRuleArn: Schema.optionalKey(StringWithCharLimit256),
-    ConfigRuleId: Schema.optionalKey(StringWithCharLimit64),
-    Description: Schema.optionalKey(EmptiableStringWithCharLimit256),
-    Scope: Schema.optionalKey(Scope),
+  Struct({
+    ConfigRuleName: optionalKey(ConfigRuleName),
+    ConfigRuleArn: optionalKey(StringWithCharLimit256),
+    ConfigRuleId: optionalKey(StringWithCharLimit64),
+    Description: optionalKey(EmptiableStringWithCharLimit256),
+    Scope: optionalKey(Scope),
     Source: Source,
-    InputParameters: Schema.optionalKey(StringWithCharLimit1024),
-    MaximumExecutionFrequency: Schema.optionalKey(MaximumExecutionFrequency),
-    ConfigRuleState: Schema.optionalKey(ConfigRuleState),
-    CreatedBy: Schema.optionalKey(StringWithCharLimit256),
-    EvaluationModes: Schema.optionalKey(
-      Schema.Array(EvaluationModeConfiguration),
-    ),
-    RuleEvaluationVisibility: Schema.optionalKey(RuleEvaluationVisibility),
+    InputParameters: optionalKey(StringWithCharLimit1024),
+    MaximumExecutionFrequency: optionalKey(MaximumExecutionFrequency),
+    ConfigRuleState: optionalKey(ConfigRuleState),
+    CreatedBy: optionalKey(StringWithCharLimit256),
+    EvaluationModes: optionalKey(Schema_Array(EvaluationModeConfiguration)),
+    RuleEvaluationVisibility: optionalKey(RuleEvaluationVisibility),
   }).annotate({ identifier: "ConfigRule" }),
 );
 
 export type ConfigRule = typeof ConfigRule.Type;
 
 export const RemediationParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, RemediationParameterValue).check(
-    Schema.isMinProperties(0).annotate({
+  Schema_Record(Schema_String, RemediationParameterValue).check(
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema.isMaxProperties(25).annotate({
+    isMaxProperties(25).annotate({
       expected: "a value with at most 25 entries",
     }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(256).annotate({
-          expected: "a string with at most 256 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     ).annotate({
       identifier: "RemediationParameters",
       expected: "an object with property names matching the schema",
@@ -6802,11 +6068,11 @@ export type RemediationParameters = typeof RemediationParameters.Type;
 
 export const GetAggregateComplianceDetailsByConfigRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AggregateEvaluationResults: Schema.optionalKey(
-        Schema.Array(AggregateEvaluationResult),
+    Struct({
+      AggregateEvaluationResults: optionalKey(
+        Schema_Array(AggregateEvaluationResult),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6815,9 +6081,9 @@ export type GetAggregateComplianceDetailsByConfigRuleResponse =
 
 export const GetComplianceDetailsByConfigRuleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      EvaluationResults: Schema.optionalKey(Schema.Array(EvaluationResult)),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      EvaluationResults: optionalKey(Schema_Array(EvaluationResult)),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6832,19 +6098,15 @@ export type GetComplianceDetailsByResourceResponse =
 
 export const GetConformancePackComplianceDetailsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       ConformancePackName: ConformancePackName,
-      ConformancePackRuleEvaluationResults: Schema.optionalKey(
-        Schema.Array(ConformancePackEvaluationResult).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+      ConformancePackRuleEvaluationResults: optionalKey(
+        Schema_Array(ConformancePackEvaluationResult).check(
+          isMinLength(0),
+          isMaxLength(100),
         ),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6853,11 +6115,11 @@ export type GetConformancePackComplianceDetailsResponse =
 
 export const DescribeConfigurationAggregatorsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationAggregators: Schema.optionalKey(
-        Schema.Array(ConfigurationAggregator),
+    Struct({
+      ConfigurationAggregators: optionalKey(
+        Schema_Array(ConfigurationAggregator),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
@@ -6866,8 +6128,8 @@ export type DescribeConfigurationAggregatorsResponse =
 
 export const PutConfigurationAggregatorResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationAggregator: Schema.optionalKey(ConfigurationAggregator),
+    Struct({
+      ConfigurationAggregator: optionalKey(ConfigurationAggregator),
     }),
   );
 
@@ -6875,7 +6137,7 @@ export type PutConfigurationAggregatorResponse =
   typeof PutConfigurationAggregatorResponse.Type;
 
 export const GetConnectorResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Connector: Connector,
   }),
 );
@@ -6884,7 +6146,7 @@ export type GetConnectorResponse = typeof GetConnectorResponse.Type;
 
 export const AssociateResourceTypesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConfigurationRecorder: ConfigurationRecorder,
     }),
 );
@@ -6894,10 +6156,8 @@ export type AssociateResourceTypesResponse =
 
 export const DescribeConfigurationRecordersResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ConfigurationRecorders: Schema.optionalKey(
-        Schema.Array(ConfigurationRecorder),
-      ),
+    Struct({
+      ConfigurationRecorders: optionalKey(Schema_Array(ConfigurationRecorder)),
     }),
   );
 
@@ -6911,17 +6171,10 @@ export type DisassociateResourceTypesResponse =
 
 export const PutConfigurationRecorderRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ConfigurationRecorder: ConfigurationRecorder,
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(50)),
       ),
     }),
 );
@@ -6931,9 +6184,9 @@ export type PutConfigurationRecorderRequest =
 
 export const DescribeConfigRulesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ConfigRules: Schema.optionalKey(Schema.Array(ConfigRule)),
-      NextToken: Schema.optionalKey(Schema.String),
+    Struct({
+      ConfigRules: optionalKey(Schema_Array(ConfigRule)),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
@@ -6941,57 +6194,48 @@ export type DescribeConfigRulesResponse =
   typeof DescribeConfigRulesResponse.Type;
 
 export const PutConfigRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConfigRule: ConfigRule,
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(0), isMaxLength(50))),
   }),
 );
 
 export type PutConfigRuleRequest = typeof PutConfigRuleRequest.Type;
 
 export const RemediationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConfigRuleName: ConfigRuleName,
     TargetType: RemediationTargetType,
     TargetId: StringWithCharLimit256,
-    TargetVersion: Schema.optionalKey(Schema.String),
-    Parameters: Schema.optionalKey(RemediationParameters),
-    ResourceType: Schema.optionalKey(Schema.String),
-    Automatic: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-    ExecutionControls: Schema.optionalKey(ExecutionControls),
-    MaximumAutomaticAttempts: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    TargetVersion: optionalKey(Schema_String),
+    Parameters: optionalKey(RemediationParameters),
+    ResourceType: optionalKey(Schema_String),
+    Automatic: optionalKey(Schema_Boolean.annotate({ default: false })),
+    ExecutionControls: optionalKey(ExecutionControls),
+    MaximumAutomaticAttempts: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(25).annotate({
+        isLessThanOrEqualTo(25).annotate({
           expected: "a value less than or equal to 25",
         }),
       ),
     ),
-    RetryAttemptSeconds: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    RetryAttemptSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(2678000).annotate({
+        isLessThanOrEqualTo(2678000).annotate({
           expected: "a value less than or equal to 2678000",
         }),
       ),
     ),
-    Arn: Schema.optionalKey(StringWithCharLimit1024),
-    CreatedByService: Schema.optionalKey(StringWithCharLimit1024),
+    Arn: optionalKey(StringWithCharLimit1024),
+    CreatedByService: optionalKey(StringWithCharLimit1024),
   }).annotate({ identifier: "RemediationConfiguration" }),
 );
 
@@ -6999,15 +6243,11 @@ export type RemediationConfiguration = typeof RemediationConfiguration.Type;
 
 export const DescribeRemediationConfigurationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RemediationConfigurations: Schema.optionalKey(
-        Schema.Array(RemediationConfiguration).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(25).annotate({
-            expected: "a value with a length of at most 25",
-          }),
+    Struct({
+      RemediationConfigurations: optionalKey(
+        Schema_Array(RemediationConfiguration).check(
+          isMinLength(0),
+          isMaxLength(25),
         ),
       ),
     }),
@@ -7018,14 +6258,10 @@ export type DescribeRemediationConfigurationsResponse =
 
 export const PutRemediationConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RemediationConfigurations: Schema.Array(RemediationConfiguration).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
+    Struct({
+      RemediationConfigurations: Schema_Array(RemediationConfiguration).check(
+        isMinLength(0),
+        isMaxLength(25),
       ),
     }),
   );
@@ -7034,16 +6270,12 @@ export type PutRemediationConfigurationsRequest =
   typeof PutRemediationConfigurationsRequest.Type;
 
 export const FailedRemediationBatch = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FailureMessage: Schema.optionalKey(Schema.String),
-    FailedItems: Schema.optionalKey(
-      Schema.Array(RemediationConfiguration).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(25).annotate({
-          expected: "a value with a length of at most 25",
-        }),
+  Struct({
+    FailureMessage: optionalKey(Schema_String),
+    FailedItems: optionalKey(
+      Schema_Array(RemediationConfiguration).check(
+        isMinLength(0),
+        isMaxLength(25),
       ),
     ),
   }).annotate({ identifier: "FailedRemediationBatch" }),
@@ -7053,8 +6285,8 @@ export type FailedRemediationBatch = typeof FailedRemediationBatch.Type;
 
 export const PutRemediationConfigurationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FailedBatches: Schema.optionalKey(Schema.Array(FailedRemediationBatch)),
+    Struct({
+      FailedBatches: optionalKey(Schema_Array(FailedRemediationBatch)),
     }),
   );
 

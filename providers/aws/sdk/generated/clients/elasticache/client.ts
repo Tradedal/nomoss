@@ -1,234 +1,234 @@
-import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
 import {
   awsQueryClient as AwsClient,
   awsQueryOperationClient as AwsOperationClient,
   awsQueryOperation,
 } from "@nomoss/aws-sdk/rest-xml-codecs";
-import { map as FxEffect_map } from "effect/Effect";
-import { Void as FxSchema_Void } from "effect/Schema";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
+import { map } from "effect/Effect";
+import { Void } from "effect/Schema";
 import {
-  AddTagsToResourceMessage as Schemas_AddTagsToResourceMessage,
-  AllowedNodeTypeModificationsMessage as Schemas_AllowedNodeTypeModificationsMessage,
-  APICallRateForCustomerExceededFault as Schemas_APICallRateForCustomerExceededFault,
-  AuthorizationAlreadyExistsFault as Schemas_AuthorizationAlreadyExistsFault,
-  AuthorizationNotFoundFault as Schemas_AuthorizationNotFoundFault,
-  AuthorizeCacheSecurityGroupIngressMessage as Schemas_AuthorizeCacheSecurityGroupIngressMessage,
-  AuthorizeCacheSecurityGroupIngressResult as Schemas_AuthorizeCacheSecurityGroupIngressResult,
-  BatchApplyUpdateActionMessage as Schemas_BatchApplyUpdateActionMessage,
-  BatchStopUpdateActionMessage as Schemas_BatchStopUpdateActionMessage,
-  CacheClusterAlreadyExistsFault as Schemas_CacheClusterAlreadyExistsFault,
-  CacheClusterMessage as Schemas_CacheClusterMessage,
-  CacheClusterNotFoundFault as Schemas_CacheClusterNotFoundFault,
-  CacheEngineVersionMessage as Schemas_CacheEngineVersionMessage,
-  CacheParameterGroupAlreadyExistsFault as Schemas_CacheParameterGroupAlreadyExistsFault,
-  CacheParameterGroupDetails as Schemas_CacheParameterGroupDetails,
-  CacheParameterGroupNameMessage as Schemas_CacheParameterGroupNameMessage,
-  CacheParameterGroupNotFoundFault as Schemas_CacheParameterGroupNotFoundFault,
-  CacheParameterGroupQuotaExceededFault as Schemas_CacheParameterGroupQuotaExceededFault,
-  CacheParameterGroupsMessage as Schemas_CacheParameterGroupsMessage,
-  CacheSecurityGroupAlreadyExistsFault as Schemas_CacheSecurityGroupAlreadyExistsFault,
-  CacheSecurityGroupMessage as Schemas_CacheSecurityGroupMessage,
-  CacheSecurityGroupNotFoundFault as Schemas_CacheSecurityGroupNotFoundFault,
-  CacheSecurityGroupQuotaExceededFault as Schemas_CacheSecurityGroupQuotaExceededFault,
-  CacheSubnetGroupAlreadyExistsFault as Schemas_CacheSubnetGroupAlreadyExistsFault,
-  CacheSubnetGroupInUse as Schemas_CacheSubnetGroupInUse,
-  CacheSubnetGroupMessage as Schemas_CacheSubnetGroupMessage,
-  CacheSubnetGroupNotFoundFault as Schemas_CacheSubnetGroupNotFoundFault,
-  CacheSubnetGroupQuotaExceededFault as Schemas_CacheSubnetGroupQuotaExceededFault,
-  CacheSubnetQuotaExceededFault as Schemas_CacheSubnetQuotaExceededFault,
-  ClusterQuotaForCustomerExceededFault as Schemas_ClusterQuotaForCustomerExceededFault,
-  CompleteMigrationMessage as Schemas_CompleteMigrationMessage,
-  CompleteMigrationResponse as Schemas_CompleteMigrationResponse,
-  CopyServerlessCacheSnapshotRequest as Schemas_CopyServerlessCacheSnapshotRequest,
-  CopyServerlessCacheSnapshotResponse as Schemas_CopyServerlessCacheSnapshotResponse,
-  CopySnapshotMessage as Schemas_CopySnapshotMessage,
-  CopySnapshotResult as Schemas_CopySnapshotResult,
-  CreateCacheClusterMessage as Schemas_CreateCacheClusterMessage,
-  CreateCacheClusterResult as Schemas_CreateCacheClusterResult,
-  CreateCacheParameterGroupMessage as Schemas_CreateCacheParameterGroupMessage,
-  CreateCacheParameterGroupResult as Schemas_CreateCacheParameterGroupResult,
-  CreateCacheSecurityGroupMessage as Schemas_CreateCacheSecurityGroupMessage,
-  CreateCacheSecurityGroupResult as Schemas_CreateCacheSecurityGroupResult,
-  CreateCacheSubnetGroupMessage as Schemas_CreateCacheSubnetGroupMessage,
-  CreateCacheSubnetGroupResult as Schemas_CreateCacheSubnetGroupResult,
-  CreateGlobalReplicationGroupMessage as Schemas_CreateGlobalReplicationGroupMessage,
-  CreateGlobalReplicationGroupResult as Schemas_CreateGlobalReplicationGroupResult,
-  CreateReplicationGroupMessage as Schemas_CreateReplicationGroupMessage,
-  CreateReplicationGroupResult as Schemas_CreateReplicationGroupResult,
-  CreateServerlessCacheRequest as Schemas_CreateServerlessCacheRequest,
-  CreateServerlessCacheResponse as Schemas_CreateServerlessCacheResponse,
-  CreateServerlessCacheSnapshotRequest as Schemas_CreateServerlessCacheSnapshotRequest,
-  CreateServerlessCacheSnapshotResponse as Schemas_CreateServerlessCacheSnapshotResponse,
-  CreateSnapshotMessage as Schemas_CreateSnapshotMessage,
-  CreateSnapshotResult as Schemas_CreateSnapshotResult,
-  CreateUserGroupMessage as Schemas_CreateUserGroupMessage,
-  CreateUserMessage as Schemas_CreateUserMessage,
-  DecreaseNodeGroupsInGlobalReplicationGroupMessage as Schemas_DecreaseNodeGroupsInGlobalReplicationGroupMessage,
-  DecreaseNodeGroupsInGlobalReplicationGroupResult as Schemas_DecreaseNodeGroupsInGlobalReplicationGroupResult,
-  DecreaseReplicaCountMessage as Schemas_DecreaseReplicaCountMessage,
-  DecreaseReplicaCountResult as Schemas_DecreaseReplicaCountResult,
-  DefaultUserAssociatedToUserGroupFault as Schemas_DefaultUserAssociatedToUserGroupFault,
-  DefaultUserRequired as Schemas_DefaultUserRequired,
-  DeleteCacheClusterMessage as Schemas_DeleteCacheClusterMessage,
-  DeleteCacheClusterResult as Schemas_DeleteCacheClusterResult,
-  DeleteCacheParameterGroupMessage as Schemas_DeleteCacheParameterGroupMessage,
-  DeleteCacheSecurityGroupMessage as Schemas_DeleteCacheSecurityGroupMessage,
-  DeleteCacheSubnetGroupMessage as Schemas_DeleteCacheSubnetGroupMessage,
-  DeleteGlobalReplicationGroupMessage as Schemas_DeleteGlobalReplicationGroupMessage,
-  DeleteGlobalReplicationGroupResult as Schemas_DeleteGlobalReplicationGroupResult,
-  DeleteReplicationGroupMessage as Schemas_DeleteReplicationGroupMessage,
-  DeleteReplicationGroupResult as Schemas_DeleteReplicationGroupResult,
-  DeleteServerlessCacheRequest as Schemas_DeleteServerlessCacheRequest,
-  DeleteServerlessCacheResponse as Schemas_DeleteServerlessCacheResponse,
-  DeleteServerlessCacheSnapshotRequest as Schemas_DeleteServerlessCacheSnapshotRequest,
-  DeleteServerlessCacheSnapshotResponse as Schemas_DeleteServerlessCacheSnapshotResponse,
-  DeleteSnapshotMessage as Schemas_DeleteSnapshotMessage,
-  DeleteSnapshotResult as Schemas_DeleteSnapshotResult,
-  DeleteUserGroupMessage as Schemas_DeleteUserGroupMessage,
-  DeleteUserMessage as Schemas_DeleteUserMessage,
-  DescribeCacheClustersMessage as Schemas_DescribeCacheClustersMessage,
-  DescribeCacheEngineVersionsMessage as Schemas_DescribeCacheEngineVersionsMessage,
-  DescribeCacheParameterGroupsMessage as Schemas_DescribeCacheParameterGroupsMessage,
-  DescribeCacheParametersMessage as Schemas_DescribeCacheParametersMessage,
-  DescribeCacheSecurityGroupsMessage as Schemas_DescribeCacheSecurityGroupsMessage,
-  DescribeCacheSubnetGroupsMessage as Schemas_DescribeCacheSubnetGroupsMessage,
-  DescribeEngineDefaultParametersMessage as Schemas_DescribeEngineDefaultParametersMessage,
-  DescribeEngineDefaultParametersResult as Schemas_DescribeEngineDefaultParametersResult,
-  DescribeEventsMessage as Schemas_DescribeEventsMessage,
-  DescribeGlobalReplicationGroupsMessage as Schemas_DescribeGlobalReplicationGroupsMessage,
-  DescribeGlobalReplicationGroupsResult as Schemas_DescribeGlobalReplicationGroupsResult,
-  DescribeReplicationGroupsMessage as Schemas_DescribeReplicationGroupsMessage,
-  DescribeReservedCacheNodesMessage as Schemas_DescribeReservedCacheNodesMessage,
-  DescribeReservedCacheNodesOfferingsMessage as Schemas_DescribeReservedCacheNodesOfferingsMessage,
-  DescribeServerlessCacheSnapshotsRequest as Schemas_DescribeServerlessCacheSnapshotsRequest,
-  DescribeServerlessCacheSnapshotsResponse as Schemas_DescribeServerlessCacheSnapshotsResponse,
-  DescribeServerlessCachesRequest as Schemas_DescribeServerlessCachesRequest,
-  DescribeServerlessCachesResponse as Schemas_DescribeServerlessCachesResponse,
-  DescribeServiceUpdatesMessage as Schemas_DescribeServiceUpdatesMessage,
-  DescribeSnapshotsListMessage as Schemas_DescribeSnapshotsListMessage,
-  DescribeSnapshotsMessage as Schemas_DescribeSnapshotsMessage,
-  DescribeUpdateActionsMessage as Schemas_DescribeUpdateActionsMessage,
-  DescribeUserGroupsMessage as Schemas_DescribeUserGroupsMessage,
-  DescribeUserGroupsResult as Schemas_DescribeUserGroupsResult,
-  DescribeUsersMessage as Schemas_DescribeUsersMessage,
-  DescribeUsersResult as Schemas_DescribeUsersResult,
-  DisassociateGlobalReplicationGroupMessage as Schemas_DisassociateGlobalReplicationGroupMessage,
-  DisassociateGlobalReplicationGroupResult as Schemas_DisassociateGlobalReplicationGroupResult,
-  DuplicateUserNameFault as Schemas_DuplicateUserNameFault,
-  EventsMessage as Schemas_EventsMessage,
-  ExportServerlessCacheSnapshotRequest as Schemas_ExportServerlessCacheSnapshotRequest,
-  ExportServerlessCacheSnapshotResponse as Schemas_ExportServerlessCacheSnapshotResponse,
-  FailoverGlobalReplicationGroupMessage as Schemas_FailoverGlobalReplicationGroupMessage,
-  FailoverGlobalReplicationGroupResult as Schemas_FailoverGlobalReplicationGroupResult,
-  GlobalReplicationGroupAlreadyExistsFault as Schemas_GlobalReplicationGroupAlreadyExistsFault,
-  GlobalReplicationGroupNotFoundFault as Schemas_GlobalReplicationGroupNotFoundFault,
-  IncreaseNodeGroupsInGlobalReplicationGroupMessage as Schemas_IncreaseNodeGroupsInGlobalReplicationGroupMessage,
-  IncreaseNodeGroupsInGlobalReplicationGroupResult as Schemas_IncreaseNodeGroupsInGlobalReplicationGroupResult,
-  IncreaseReplicaCountMessage as Schemas_IncreaseReplicaCountMessage,
-  IncreaseReplicaCountResult as Schemas_IncreaseReplicaCountResult,
-  InsufficientCacheClusterCapacityFault as Schemas_InsufficientCacheClusterCapacityFault,
-  InvalidARNFault as Schemas_InvalidARNFault,
-  InvalidCacheClusterStateFault as Schemas_InvalidCacheClusterStateFault,
-  InvalidCacheParameterGroupStateFault as Schemas_InvalidCacheParameterGroupStateFault,
-  InvalidCacheSecurityGroupStateFault as Schemas_InvalidCacheSecurityGroupStateFault,
-  InvalidCredentialsException as Schemas_InvalidCredentialsException,
-  InvalidGlobalReplicationGroupStateFault as Schemas_InvalidGlobalReplicationGroupStateFault,
-  InvalidKMSKeyFault as Schemas_InvalidKMSKeyFault,
-  InvalidParameterCombinationException as Schemas_InvalidParameterCombinationException,
-  InvalidParameterValueException as Schemas_InvalidParameterValueException,
-  InvalidReplicationGroupStateFault as Schemas_InvalidReplicationGroupStateFault,
-  InvalidServerlessCacheSnapshotStateFault as Schemas_InvalidServerlessCacheSnapshotStateFault,
-  InvalidServerlessCacheStateFault as Schemas_InvalidServerlessCacheStateFault,
-  InvalidSnapshotStateFault as Schemas_InvalidSnapshotStateFault,
-  InvalidSubnet as Schemas_InvalidSubnet,
-  InvalidUserGroupStateFault as Schemas_InvalidUserGroupStateFault,
-  InvalidUserStateFault as Schemas_InvalidUserStateFault,
-  InvalidVPCNetworkStateFault as Schemas_InvalidVPCNetworkStateFault,
-  ListAllowedNodeTypeModificationsMessage as Schemas_ListAllowedNodeTypeModificationsMessage,
-  ListTagsForResourceMessage as Schemas_ListTagsForResourceMessage,
-  MigrationHealthFault as Schemas_MigrationHealthFault,
-  ModifyCacheClusterMessage as Schemas_ModifyCacheClusterMessage,
-  ModifyCacheClusterResult as Schemas_ModifyCacheClusterResult,
-  ModifyCacheParameterGroupMessage as Schemas_ModifyCacheParameterGroupMessage,
-  ModifyCacheSubnetGroupMessage as Schemas_ModifyCacheSubnetGroupMessage,
-  ModifyCacheSubnetGroupResult as Schemas_ModifyCacheSubnetGroupResult,
-  ModifyGlobalReplicationGroupMessage as Schemas_ModifyGlobalReplicationGroupMessage,
-  ModifyGlobalReplicationGroupResult as Schemas_ModifyGlobalReplicationGroupResult,
-  ModifyReplicationGroupMessage as Schemas_ModifyReplicationGroupMessage,
-  ModifyReplicationGroupResult as Schemas_ModifyReplicationGroupResult,
-  ModifyReplicationGroupShardConfigurationMessage as Schemas_ModifyReplicationGroupShardConfigurationMessage,
-  ModifyReplicationGroupShardConfigurationResult as Schemas_ModifyReplicationGroupShardConfigurationResult,
-  ModifyServerlessCacheRequest as Schemas_ModifyServerlessCacheRequest,
-  ModifyServerlessCacheResponse as Schemas_ModifyServerlessCacheResponse,
-  ModifyUserGroupMessage as Schemas_ModifyUserGroupMessage,
-  ModifyUserMessage as Schemas_ModifyUserMessage,
-  NodeGroupNotFoundFault as Schemas_NodeGroupNotFoundFault,
-  NodeGroupsPerReplicationGroupQuotaExceededFault as Schemas_NodeGroupsPerReplicationGroupQuotaExceededFault,
-  NodeQuotaForClusterExceededFault as Schemas_NodeQuotaForClusterExceededFault,
-  NodeQuotaForCustomerExceededFault as Schemas_NodeQuotaForCustomerExceededFault,
-  NoOperationFault as Schemas_NoOperationFault,
-  PrepareMigrationRequest as Schemas_PrepareMigrationRequest,
-  PrepareMigrationResponse as Schemas_PrepareMigrationResponse,
-  PurchaseReservedCacheNodesOfferingMessage as Schemas_PurchaseReservedCacheNodesOfferingMessage,
-  PurchaseReservedCacheNodesOfferingResult as Schemas_PurchaseReservedCacheNodesOfferingResult,
-  RebalanceSlotsInGlobalReplicationGroupMessage as Schemas_RebalanceSlotsInGlobalReplicationGroupMessage,
-  RebalanceSlotsInGlobalReplicationGroupResult as Schemas_RebalanceSlotsInGlobalReplicationGroupResult,
-  RebootCacheClusterMessage as Schemas_RebootCacheClusterMessage,
-  RebootCacheClusterResult as Schemas_RebootCacheClusterResult,
-  RemoveTagsFromResourceMessage as Schemas_RemoveTagsFromResourceMessage,
-  ReplicationGroupAlreadyExistsFault as Schemas_ReplicationGroupAlreadyExistsFault,
-  ReplicationGroupAlreadyUnderMigrationFault as Schemas_ReplicationGroupAlreadyUnderMigrationFault,
-  ReplicationGroupMessage as Schemas_ReplicationGroupMessage,
-  ReplicationGroupNotFoundFault as Schemas_ReplicationGroupNotFoundFault,
-  ReplicationGroupNotUnderMigrationFault as Schemas_ReplicationGroupNotUnderMigrationFault,
-  ReservedCacheNodeAlreadyExistsFault as Schemas_ReservedCacheNodeAlreadyExistsFault,
-  ReservedCacheNodeMessage as Schemas_ReservedCacheNodeMessage,
-  ReservedCacheNodeNotFoundFault as Schemas_ReservedCacheNodeNotFoundFault,
-  ReservedCacheNodeQuotaExceededFault as Schemas_ReservedCacheNodeQuotaExceededFault,
-  ReservedCacheNodesOfferingMessage as Schemas_ReservedCacheNodesOfferingMessage,
-  ReservedCacheNodesOfferingNotFoundFault as Schemas_ReservedCacheNodesOfferingNotFoundFault,
-  ResetCacheParameterGroupMessage as Schemas_ResetCacheParameterGroupMessage,
-  RevokeCacheSecurityGroupIngressMessage as Schemas_RevokeCacheSecurityGroupIngressMessage,
-  RevokeCacheSecurityGroupIngressResult as Schemas_RevokeCacheSecurityGroupIngressResult,
-  ServerlessCacheAlreadyExistsFault as Schemas_ServerlessCacheAlreadyExistsFault,
-  ServerlessCacheAlreadyUnderMigrationFault as Schemas_ServerlessCacheAlreadyUnderMigrationFault,
-  ServerlessCacheNotFoundFault as Schemas_ServerlessCacheNotFoundFault,
-  ServerlessCacheNotUnderMigrationFault as Schemas_ServerlessCacheNotUnderMigrationFault,
-  ServerlessCacheQuotaForCustomerExceededFault as Schemas_ServerlessCacheQuotaForCustomerExceededFault,
-  ServerlessCacheSnapshotAlreadyExistsFault as Schemas_ServerlessCacheSnapshotAlreadyExistsFault,
-  ServerlessCacheSnapshotNotFoundFault as Schemas_ServerlessCacheSnapshotNotFoundFault,
-  ServerlessCacheSnapshotQuotaExceededFault as Schemas_ServerlessCacheSnapshotQuotaExceededFault,
-  ServiceLinkedRoleNotFoundFault as Schemas_ServiceLinkedRoleNotFoundFault,
-  ServiceUpdateNotFoundFault as Schemas_ServiceUpdateNotFoundFault,
-  ServiceUpdatesMessage as Schemas_ServiceUpdatesMessage,
-  SnapshotAlreadyExistsFault as Schemas_SnapshotAlreadyExistsFault,
-  SnapshotFeatureNotSupportedFault as Schemas_SnapshotFeatureNotSupportedFault,
-  SnapshotNotFoundFault as Schemas_SnapshotNotFoundFault,
-  SnapshotQuotaExceededFault as Schemas_SnapshotQuotaExceededFault,
-  StartMigrationMessage as Schemas_StartMigrationMessage,
-  StartMigrationResponse as Schemas_StartMigrationResponse,
-  StopMigrationRequest as Schemas_StopMigrationRequest,
-  StopMigrationResponse as Schemas_StopMigrationResponse,
-  SubnetInUse as Schemas_SubnetInUse,
-  SubnetNotAllowedFault as Schemas_SubnetNotAllowedFault,
-  TagListMessage as Schemas_TagListMessage,
-  TagNotFoundFault as Schemas_TagNotFoundFault,
-  TagQuotaPerResourceExceeded as Schemas_TagQuotaPerResourceExceeded,
-  TestFailoverMessage as Schemas_TestFailoverMessage,
-  TestFailoverNotAvailableFault as Schemas_TestFailoverNotAvailableFault,
-  TestFailoverResult as Schemas_TestFailoverResult,
-  TestMigrationMessage as Schemas_TestMigrationMessage,
-  TestMigrationResponse as Schemas_TestMigrationResponse,
-  UpdateActionResultsMessage as Schemas_UpdateActionResultsMessage,
-  UpdateActionsMessage as Schemas_UpdateActionsMessage,
-  User1 as Schemas_User1,
-  UserAlreadyExistsFault as Schemas_UserAlreadyExistsFault,
-  UserGroup1 as Schemas_UserGroup1,
-  UserGroupAlreadyExistsFault as Schemas_UserGroupAlreadyExistsFault,
-  UserGroupNotFoundFault as Schemas_UserGroupNotFoundFault,
-  UserGroupQuotaExceededFault as Schemas_UserGroupQuotaExceededFault,
-  UserNotFoundFault as Schemas_UserNotFoundFault,
-  UserQuotaExceededFault as Schemas_UserQuotaExceededFault,
+  AddTagsToResourceMessage,
+  AllowedNodeTypeModificationsMessage,
+  APICallRateForCustomerExceededFault,
+  AuthorizationAlreadyExistsFault,
+  AuthorizationNotFoundFault,
+  AuthorizeCacheSecurityGroupIngressMessage,
+  AuthorizeCacheSecurityGroupIngressResult,
+  BatchApplyUpdateActionMessage,
+  BatchStopUpdateActionMessage,
+  CacheClusterAlreadyExistsFault,
+  CacheClusterMessage,
+  CacheClusterNotFoundFault,
+  CacheEngineVersionMessage,
+  CacheParameterGroupAlreadyExistsFault,
+  CacheParameterGroupDetails,
+  CacheParameterGroupNameMessage,
+  CacheParameterGroupNotFoundFault,
+  CacheParameterGroupQuotaExceededFault,
+  CacheParameterGroupsMessage,
+  CacheSecurityGroupAlreadyExistsFault,
+  CacheSecurityGroupMessage,
+  CacheSecurityGroupNotFoundFault,
+  CacheSecurityGroupQuotaExceededFault,
+  CacheSubnetGroupAlreadyExistsFault,
+  CacheSubnetGroupInUse,
+  CacheSubnetGroupMessage,
+  CacheSubnetGroupNotFoundFault,
+  CacheSubnetGroupQuotaExceededFault,
+  CacheSubnetQuotaExceededFault,
+  ClusterQuotaForCustomerExceededFault,
+  CompleteMigrationMessage,
+  CompleteMigrationResponse,
+  CopyServerlessCacheSnapshotRequest,
+  CopyServerlessCacheSnapshotResponse,
+  CopySnapshotMessage,
+  CopySnapshotResult,
+  CreateCacheClusterMessage,
+  CreateCacheClusterResult,
+  CreateCacheParameterGroupMessage,
+  CreateCacheParameterGroupResult,
+  CreateCacheSecurityGroupMessage,
+  CreateCacheSecurityGroupResult,
+  CreateCacheSubnetGroupMessage,
+  CreateCacheSubnetGroupResult,
+  CreateGlobalReplicationGroupMessage,
+  CreateGlobalReplicationGroupResult,
+  CreateReplicationGroupMessage,
+  CreateReplicationGroupResult,
+  CreateServerlessCacheRequest,
+  CreateServerlessCacheResponse,
+  CreateServerlessCacheSnapshotRequest,
+  CreateServerlessCacheSnapshotResponse,
+  CreateSnapshotMessage,
+  CreateSnapshotResult,
+  CreateUserGroupMessage,
+  CreateUserMessage,
+  DecreaseNodeGroupsInGlobalReplicationGroupMessage,
+  DecreaseNodeGroupsInGlobalReplicationGroupResult,
+  DecreaseReplicaCountMessage,
+  DecreaseReplicaCountResult,
+  DefaultUserAssociatedToUserGroupFault,
+  DefaultUserRequired,
+  DeleteCacheClusterMessage,
+  DeleteCacheClusterResult,
+  DeleteCacheParameterGroupMessage,
+  DeleteCacheSecurityGroupMessage,
+  DeleteCacheSubnetGroupMessage,
+  DeleteGlobalReplicationGroupMessage,
+  DeleteGlobalReplicationGroupResult,
+  DeleteReplicationGroupMessage,
+  DeleteReplicationGroupResult,
+  DeleteServerlessCacheRequest,
+  DeleteServerlessCacheResponse,
+  DeleteServerlessCacheSnapshotRequest,
+  DeleteServerlessCacheSnapshotResponse,
+  DeleteSnapshotMessage,
+  DeleteSnapshotResult,
+  DeleteUserGroupMessage,
+  DeleteUserMessage,
+  DescribeCacheClustersMessage,
+  DescribeCacheEngineVersionsMessage,
+  DescribeCacheParameterGroupsMessage,
+  DescribeCacheParametersMessage,
+  DescribeCacheSecurityGroupsMessage,
+  DescribeCacheSubnetGroupsMessage,
+  DescribeEngineDefaultParametersMessage,
+  DescribeEngineDefaultParametersResult,
+  DescribeEventsMessage,
+  DescribeGlobalReplicationGroupsMessage,
+  DescribeGlobalReplicationGroupsResult,
+  DescribeReplicationGroupsMessage,
+  DescribeReservedCacheNodesMessage,
+  DescribeReservedCacheNodesOfferingsMessage,
+  DescribeServerlessCacheSnapshotsRequest,
+  DescribeServerlessCacheSnapshotsResponse,
+  DescribeServerlessCachesRequest,
+  DescribeServerlessCachesResponse,
+  DescribeServiceUpdatesMessage,
+  DescribeSnapshotsListMessage,
+  DescribeSnapshotsMessage,
+  DescribeUpdateActionsMessage,
+  DescribeUserGroupsMessage,
+  DescribeUserGroupsResult,
+  DescribeUsersMessage,
+  DescribeUsersResult,
+  DisassociateGlobalReplicationGroupMessage,
+  DisassociateGlobalReplicationGroupResult,
+  DuplicateUserNameFault,
+  EventsMessage,
+  ExportServerlessCacheSnapshotRequest,
+  ExportServerlessCacheSnapshotResponse,
+  FailoverGlobalReplicationGroupMessage,
+  FailoverGlobalReplicationGroupResult,
+  GlobalReplicationGroupAlreadyExistsFault,
+  GlobalReplicationGroupNotFoundFault,
+  IncreaseNodeGroupsInGlobalReplicationGroupMessage,
+  IncreaseNodeGroupsInGlobalReplicationGroupResult,
+  IncreaseReplicaCountMessage,
+  IncreaseReplicaCountResult,
+  InsufficientCacheClusterCapacityFault,
+  InvalidARNFault,
+  InvalidCacheClusterStateFault,
+  InvalidCacheParameterGroupStateFault,
+  InvalidCacheSecurityGroupStateFault,
+  InvalidCredentialsException,
+  InvalidGlobalReplicationGroupStateFault,
+  InvalidKMSKeyFault,
+  InvalidParameterCombinationException,
+  InvalidParameterValueException,
+  InvalidReplicationGroupStateFault,
+  InvalidServerlessCacheSnapshotStateFault,
+  InvalidServerlessCacheStateFault,
+  InvalidSnapshotStateFault,
+  InvalidSubnet,
+  InvalidUserGroupStateFault,
+  InvalidUserStateFault,
+  InvalidVPCNetworkStateFault,
+  ListAllowedNodeTypeModificationsMessage,
+  ListTagsForResourceMessage,
+  MigrationHealthFault,
+  ModifyCacheClusterMessage,
+  ModifyCacheClusterResult,
+  ModifyCacheParameterGroupMessage,
+  ModifyCacheSubnetGroupMessage,
+  ModifyCacheSubnetGroupResult,
+  ModifyGlobalReplicationGroupMessage,
+  ModifyGlobalReplicationGroupResult,
+  ModifyReplicationGroupMessage,
+  ModifyReplicationGroupResult,
+  ModifyReplicationGroupShardConfigurationMessage,
+  ModifyReplicationGroupShardConfigurationResult,
+  ModifyServerlessCacheRequest,
+  ModifyServerlessCacheResponse,
+  ModifyUserGroupMessage,
+  ModifyUserMessage,
+  NodeGroupNotFoundFault,
+  NodeGroupsPerReplicationGroupQuotaExceededFault,
+  NodeQuotaForClusterExceededFault,
+  NodeQuotaForCustomerExceededFault,
+  NoOperationFault,
+  PrepareMigrationRequest,
+  PrepareMigrationResponse,
+  PurchaseReservedCacheNodesOfferingMessage,
+  PurchaseReservedCacheNodesOfferingResult,
+  RebalanceSlotsInGlobalReplicationGroupMessage,
+  RebalanceSlotsInGlobalReplicationGroupResult,
+  RebootCacheClusterMessage,
+  RebootCacheClusterResult,
+  RemoveTagsFromResourceMessage,
+  ReplicationGroupAlreadyExistsFault,
+  ReplicationGroupAlreadyUnderMigrationFault,
+  ReplicationGroupMessage,
+  ReplicationGroupNotFoundFault,
+  ReplicationGroupNotUnderMigrationFault,
+  ReservedCacheNodeAlreadyExistsFault,
+  ReservedCacheNodeMessage,
+  ReservedCacheNodeNotFoundFault,
+  ReservedCacheNodeQuotaExceededFault,
+  ReservedCacheNodesOfferingMessage,
+  ReservedCacheNodesOfferingNotFoundFault,
+  ResetCacheParameterGroupMessage,
+  RevokeCacheSecurityGroupIngressMessage,
+  RevokeCacheSecurityGroupIngressResult,
+  ServerlessCacheAlreadyExistsFault,
+  ServerlessCacheAlreadyUnderMigrationFault,
+  ServerlessCacheNotFoundFault,
+  ServerlessCacheNotUnderMigrationFault,
+  ServerlessCacheQuotaForCustomerExceededFault,
+  ServerlessCacheSnapshotAlreadyExistsFault,
+  ServerlessCacheSnapshotNotFoundFault,
+  ServerlessCacheSnapshotQuotaExceededFault,
+  ServiceLinkedRoleNotFoundFault,
+  ServiceUpdateNotFoundFault,
+  ServiceUpdatesMessage,
+  SnapshotAlreadyExistsFault,
+  SnapshotFeatureNotSupportedFault,
+  SnapshotNotFoundFault,
+  SnapshotQuotaExceededFault,
+  StartMigrationMessage,
+  StartMigrationResponse,
+  StopMigrationRequest,
+  StopMigrationResponse,
+  SubnetInUse,
+  SubnetNotAllowedFault,
+  TagListMessage,
+  TagNotFoundFault,
+  TagQuotaPerResourceExceeded,
+  TestFailoverMessage,
+  TestFailoverNotAvailableFault,
+  TestFailoverResult,
+  TestMigrationMessage,
+  TestMigrationResponse,
+  UpdateActionResultsMessage,
+  UpdateActionsMessage,
+  User1,
+  UserAlreadyExistsFault,
+  UserGroup1,
+  UserGroupAlreadyExistsFault,
+  UserGroupNotFoundFault,
+  UserGroupQuotaExceededFault,
+  UserNotFoundFault,
+  UserQuotaExceededFault,
 } from "./schemas.js";
 
 export const elastiCacheService: AwsServiceDefinition = {
@@ -367,560 +367,560 @@ const elastiCacheErrorCacheClusterNotFoundFault = {
   name: "CacheClusterNotFoundFault",
   code: "CacheClusterNotFound",
   retryable: null,
-  schema: Schemas_CacheClusterNotFoundFault,
+  schema: CacheClusterNotFoundFault,
 };
 
 const elastiCacheErrorCacheParameterGroupNotFoundFault = {
   name: "CacheParameterGroupNotFoundFault",
   code: "CacheParameterGroupNotFound",
   retryable: null,
-  schema: Schemas_CacheParameterGroupNotFoundFault,
+  schema: CacheParameterGroupNotFoundFault,
 };
 
 const elastiCacheErrorCacheSecurityGroupNotFoundFault = {
   name: "CacheSecurityGroupNotFoundFault",
   code: "CacheSecurityGroupNotFound",
   retryable: null,
-  schema: Schemas_CacheSecurityGroupNotFoundFault,
+  schema: CacheSecurityGroupNotFoundFault,
 };
 
 const elastiCacheErrorCacheSubnetGroupNotFoundFault = {
   name: "CacheSubnetGroupNotFoundFault",
   code: "CacheSubnetGroupNotFoundFault",
   retryable: null,
-  schema: Schemas_CacheSubnetGroupNotFoundFault,
+  schema: CacheSubnetGroupNotFoundFault,
 };
 
 const elastiCacheErrorGlobalReplicationGroupNotFoundFault = {
   name: "GlobalReplicationGroupNotFoundFault",
   code: "GlobalReplicationGroupNotFoundFault",
   retryable: null,
-  schema: Schemas_GlobalReplicationGroupNotFoundFault,
+  schema: GlobalReplicationGroupNotFoundFault,
 };
 
 const elastiCacheErrorInvalidARNFault = {
   name: "InvalidARNFault",
   code: "InvalidARN",
   retryable: null,
-  schema: Schemas_InvalidARNFault,
+  schema: InvalidARNFault,
 };
 
 const elastiCacheErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   code: "InvalidParameterValue",
   retryable: null,
-  schema: Schemas_InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const elastiCacheErrorInvalidReplicationGroupStateFault = {
   name: "InvalidReplicationGroupStateFault",
   code: "InvalidReplicationGroupState",
   retryable: null,
-  schema: Schemas_InvalidReplicationGroupStateFault,
+  schema: InvalidReplicationGroupStateFault,
 };
 
 const elastiCacheErrorInvalidServerlessCacheSnapshotStateFault = {
   name: "InvalidServerlessCacheSnapshotStateFault",
   code: "InvalidServerlessCacheSnapshotStateFault",
   retryable: null,
-  schema: Schemas_InvalidServerlessCacheSnapshotStateFault,
+  schema: InvalidServerlessCacheSnapshotStateFault,
 };
 
 const elastiCacheErrorInvalidServerlessCacheStateFault = {
   name: "InvalidServerlessCacheStateFault",
   code: "InvalidServerlessCacheStateFault",
   retryable: null,
-  schema: Schemas_InvalidServerlessCacheStateFault,
+  schema: InvalidServerlessCacheStateFault,
 };
 
 const elastiCacheErrorReplicationGroupNotFoundFault = {
   name: "ReplicationGroupNotFoundFault",
   code: "ReplicationGroupNotFoundFault",
   retryable: null,
-  schema: Schemas_ReplicationGroupNotFoundFault,
+  schema: ReplicationGroupNotFoundFault,
 };
 
 const elastiCacheErrorReservedCacheNodeNotFoundFault = {
   name: "ReservedCacheNodeNotFoundFault",
   code: "ReservedCacheNodeNotFound",
   retryable: null,
-  schema: Schemas_ReservedCacheNodeNotFoundFault,
+  schema: ReservedCacheNodeNotFoundFault,
 };
 
 const elastiCacheErrorServerlessCacheNotFoundFault = {
   name: "ServerlessCacheNotFoundFault",
   code: "ServerlessCacheNotFoundFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheNotFoundFault,
+  schema: ServerlessCacheNotFoundFault,
 };
 
 const elastiCacheErrorServerlessCacheSnapshotNotFoundFault = {
   name: "ServerlessCacheSnapshotNotFoundFault",
   code: "ServerlessCacheSnapshotNotFoundFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheSnapshotNotFoundFault,
+  schema: ServerlessCacheSnapshotNotFoundFault,
 };
 
 const elastiCacheErrorSnapshotNotFoundFault = {
   name: "SnapshotNotFoundFault",
   code: "SnapshotNotFoundFault",
   retryable: null,
-  schema: Schemas_SnapshotNotFoundFault,
+  schema: SnapshotNotFoundFault,
 };
 
 const elastiCacheErrorTagQuotaPerResourceExceeded = {
   name: "TagQuotaPerResourceExceeded",
   code: "TagQuotaPerResourceExceeded",
   retryable: null,
-  schema: Schemas_TagQuotaPerResourceExceeded,
+  schema: TagQuotaPerResourceExceeded,
 };
 
 const elastiCacheErrorUserGroupNotFoundFault = {
   name: "UserGroupNotFoundFault",
   code: "UserGroupNotFound",
   retryable: null,
-  schema: Schemas_UserGroupNotFoundFault,
+  schema: UserGroupNotFoundFault,
 };
 
 const elastiCacheErrorUserNotFoundFault = {
   name: "UserNotFoundFault",
   code: "UserNotFound",
   retryable: null,
-  schema: Schemas_UserNotFoundFault,
+  schema: UserNotFoundFault,
 };
 
 const elastiCacheErrorAuthorizationAlreadyExistsFault = {
   name: "AuthorizationAlreadyExistsFault",
   code: "AuthorizationAlreadyExists",
   retryable: null,
-  schema: Schemas_AuthorizationAlreadyExistsFault,
+  schema: AuthorizationAlreadyExistsFault,
 };
 
 const elastiCacheErrorInvalidCacheSecurityGroupStateFault = {
   name: "InvalidCacheSecurityGroupStateFault",
   code: "InvalidCacheSecurityGroupState",
   retryable: null,
-  schema: Schemas_InvalidCacheSecurityGroupStateFault,
+  schema: InvalidCacheSecurityGroupStateFault,
 };
 
 const elastiCacheErrorInvalidParameterCombinationException = {
   name: "InvalidParameterCombinationException",
   code: "InvalidParameterCombination",
   retryable: null,
-  schema: Schemas_InvalidParameterCombinationException,
+  schema: InvalidParameterCombinationException,
 };
 
 const elastiCacheErrorServiceUpdateNotFoundFault = {
   name: "ServiceUpdateNotFoundFault",
   code: "ServiceUpdateNotFoundFault",
   retryable: null,
-  schema: Schemas_ServiceUpdateNotFoundFault,
+  schema: ServiceUpdateNotFoundFault,
 };
 
 const elastiCacheErrorInvalidCacheClusterStateFault = {
   name: "InvalidCacheClusterStateFault",
   code: "InvalidCacheClusterState",
   retryable: null,
-  schema: Schemas_InvalidCacheClusterStateFault,
+  schema: InvalidCacheClusterStateFault,
 };
 
 const elastiCacheErrorMigrationHealthFault = {
   name: "MigrationHealthFault",
   code: "MigrationHealthFault",
   retryable: null,
-  schema: Schemas_MigrationHealthFault,
+  schema: MigrationHealthFault,
 };
 
 const elastiCacheErrorReplicationGroupNotUnderMigrationFault = {
   name: "ReplicationGroupNotUnderMigrationFault",
   code: "ReplicationGroupNotUnderMigrationFault",
   retryable: null,
-  schema: Schemas_ReplicationGroupNotUnderMigrationFault,
+  schema: ReplicationGroupNotUnderMigrationFault,
 };
 
 const elastiCacheErrorServerlessCacheNotUnderMigrationFault = {
   name: "ServerlessCacheNotUnderMigrationFault",
   code: "ServerlessCacheNotUnderMigrationFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheNotUnderMigrationFault,
+  schema: ServerlessCacheNotUnderMigrationFault,
 };
 
 const elastiCacheErrorServerlessCacheSnapshotAlreadyExistsFault = {
   name: "ServerlessCacheSnapshotAlreadyExistsFault",
   code: "ServerlessCacheSnapshotAlreadyExistsFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheSnapshotAlreadyExistsFault,
+  schema: ServerlessCacheSnapshotAlreadyExistsFault,
 };
 
 const elastiCacheErrorServerlessCacheSnapshotQuotaExceededFault = {
   name: "ServerlessCacheSnapshotQuotaExceededFault",
   code: "ServerlessCacheSnapshotQuotaExceededFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheSnapshotQuotaExceededFault,
+  schema: ServerlessCacheSnapshotQuotaExceededFault,
 };
 
 const elastiCacheErrorServiceLinkedRoleNotFoundFault = {
   name: "ServiceLinkedRoleNotFoundFault",
   code: "ServiceLinkedRoleNotFoundFault",
   retryable: null,
-  schema: Schemas_ServiceLinkedRoleNotFoundFault,
+  schema: ServiceLinkedRoleNotFoundFault,
 };
 
 const elastiCacheErrorInvalidSnapshotStateFault = {
   name: "InvalidSnapshotStateFault",
   code: "InvalidSnapshotState",
   retryable: null,
-  schema: Schemas_InvalidSnapshotStateFault,
+  schema: InvalidSnapshotStateFault,
 };
 
 const elastiCacheErrorSnapshotAlreadyExistsFault = {
   name: "SnapshotAlreadyExistsFault",
   code: "SnapshotAlreadyExistsFault",
   retryable: null,
-  schema: Schemas_SnapshotAlreadyExistsFault,
+  schema: SnapshotAlreadyExistsFault,
 };
 
 const elastiCacheErrorSnapshotQuotaExceededFault = {
   name: "SnapshotQuotaExceededFault",
   code: "SnapshotQuotaExceededFault",
   retryable: null,
-  schema: Schemas_SnapshotQuotaExceededFault,
+  schema: SnapshotQuotaExceededFault,
 };
 
 const elastiCacheErrorCacheClusterAlreadyExistsFault = {
   name: "CacheClusterAlreadyExistsFault",
   code: "CacheClusterAlreadyExists",
   retryable: null,
-  schema: Schemas_CacheClusterAlreadyExistsFault,
+  schema: CacheClusterAlreadyExistsFault,
 };
 
 const elastiCacheErrorClusterQuotaForCustomerExceededFault = {
   name: "ClusterQuotaForCustomerExceededFault",
   code: "ClusterQuotaForCustomerExceeded",
   retryable: null,
-  schema: Schemas_ClusterQuotaForCustomerExceededFault,
+  schema: ClusterQuotaForCustomerExceededFault,
 };
 
 const elastiCacheErrorInsufficientCacheClusterCapacityFault = {
   name: "InsufficientCacheClusterCapacityFault",
   code: "InsufficientCacheClusterCapacity",
   retryable: null,
-  schema: Schemas_InsufficientCacheClusterCapacityFault,
+  schema: InsufficientCacheClusterCapacityFault,
 };
 
 const elastiCacheErrorInvalidVPCNetworkStateFault = {
   name: "InvalidVPCNetworkStateFault",
   code: "InvalidVPCNetworkStateFault",
   retryable: null,
-  schema: Schemas_InvalidVPCNetworkStateFault,
+  schema: InvalidVPCNetworkStateFault,
 };
 
 const elastiCacheErrorNodeQuotaForClusterExceededFault = {
   name: "NodeQuotaForClusterExceededFault",
   code: "NodeQuotaForClusterExceeded",
   retryable: null,
-  schema: Schemas_NodeQuotaForClusterExceededFault,
+  schema: NodeQuotaForClusterExceededFault,
 };
 
 const elastiCacheErrorNodeQuotaForCustomerExceededFault = {
   name: "NodeQuotaForCustomerExceededFault",
   code: "NodeQuotaForCustomerExceeded",
   retryable: null,
-  schema: Schemas_NodeQuotaForCustomerExceededFault,
+  schema: NodeQuotaForCustomerExceededFault,
 };
 
 const elastiCacheErrorCacheParameterGroupAlreadyExistsFault = {
   name: "CacheParameterGroupAlreadyExistsFault",
   code: "CacheParameterGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_CacheParameterGroupAlreadyExistsFault,
+  schema: CacheParameterGroupAlreadyExistsFault,
 };
 
 const elastiCacheErrorCacheParameterGroupQuotaExceededFault = {
   name: "CacheParameterGroupQuotaExceededFault",
   code: "CacheParameterGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas_CacheParameterGroupQuotaExceededFault,
+  schema: CacheParameterGroupQuotaExceededFault,
 };
 
 const elastiCacheErrorInvalidCacheParameterGroupStateFault = {
   name: "InvalidCacheParameterGroupStateFault",
   code: "InvalidCacheParameterGroupState",
   retryable: null,
-  schema: Schemas_InvalidCacheParameterGroupStateFault,
+  schema: InvalidCacheParameterGroupStateFault,
 };
 
 const elastiCacheErrorCacheSecurityGroupAlreadyExistsFault = {
   name: "CacheSecurityGroupAlreadyExistsFault",
   code: "CacheSecurityGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_CacheSecurityGroupAlreadyExistsFault,
+  schema: CacheSecurityGroupAlreadyExistsFault,
 };
 
 const elastiCacheErrorCacheSecurityGroupQuotaExceededFault = {
   name: "CacheSecurityGroupQuotaExceededFault",
   code: "QuotaExceeded.CacheSecurityGroup",
   retryable: null,
-  schema: Schemas_CacheSecurityGroupQuotaExceededFault,
+  schema: CacheSecurityGroupQuotaExceededFault,
 };
 
 const elastiCacheErrorCacheSubnetGroupAlreadyExistsFault = {
   name: "CacheSubnetGroupAlreadyExistsFault",
   code: "CacheSubnetGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_CacheSubnetGroupAlreadyExistsFault,
+  schema: CacheSubnetGroupAlreadyExistsFault,
 };
 
 const elastiCacheErrorCacheSubnetGroupQuotaExceededFault = {
   name: "CacheSubnetGroupQuotaExceededFault",
   code: "CacheSubnetGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas_CacheSubnetGroupQuotaExceededFault,
+  schema: CacheSubnetGroupQuotaExceededFault,
 };
 
 const elastiCacheErrorCacheSubnetQuotaExceededFault = {
   name: "CacheSubnetQuotaExceededFault",
   code: "CacheSubnetQuotaExceededFault",
   retryable: null,
-  schema: Schemas_CacheSubnetQuotaExceededFault,
+  schema: CacheSubnetQuotaExceededFault,
 };
 
 const elastiCacheErrorInvalidSubnet = {
   name: "InvalidSubnet",
   code: "InvalidSubnet",
   retryable: null,
-  schema: Schemas_InvalidSubnet,
+  schema: InvalidSubnet,
 };
 
 const elastiCacheErrorSubnetNotAllowedFault = {
   name: "SubnetNotAllowedFault",
   code: "SubnetNotAllowedFault",
   retryable: null,
-  schema: Schemas_SubnetNotAllowedFault,
+  schema: SubnetNotAllowedFault,
 };
 
 const elastiCacheErrorGlobalReplicationGroupAlreadyExistsFault = {
   name: "GlobalReplicationGroupAlreadyExistsFault",
   code: "GlobalReplicationGroupAlreadyExistsFault",
   retryable: null,
-  schema: Schemas_GlobalReplicationGroupAlreadyExistsFault,
+  schema: GlobalReplicationGroupAlreadyExistsFault,
 };
 
 const elastiCacheErrorInvalidGlobalReplicationGroupStateFault = {
   name: "InvalidGlobalReplicationGroupStateFault",
   code: "InvalidGlobalReplicationGroupState",
   retryable: null,
-  schema: Schemas_InvalidGlobalReplicationGroupStateFault,
+  schema: InvalidGlobalReplicationGroupStateFault,
 };
 
 const elastiCacheErrorInvalidUserGroupStateFault = {
   name: "InvalidUserGroupStateFault",
   code: "InvalidUserGroupState",
   retryable: null,
-  schema: Schemas_InvalidUserGroupStateFault,
+  schema: InvalidUserGroupStateFault,
 };
 
 const elastiCacheErrorNodeGroupsPerReplicationGroupQuotaExceededFault = {
   name: "NodeGroupsPerReplicationGroupQuotaExceededFault",
   code: "NodeGroupsPerReplicationGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas_NodeGroupsPerReplicationGroupQuotaExceededFault,
+  schema: NodeGroupsPerReplicationGroupQuotaExceededFault,
 };
 
 const elastiCacheErrorReplicationGroupAlreadyExistsFault = {
   name: "ReplicationGroupAlreadyExistsFault",
   code: "ReplicationGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_ReplicationGroupAlreadyExistsFault,
+  schema: ReplicationGroupAlreadyExistsFault,
 };
 
 const elastiCacheErrorInvalidCredentialsException = {
   name: "InvalidCredentialsException",
   code: "InvalidCredentialsException",
   retryable: null,
-  schema: Schemas_InvalidCredentialsException,
+  schema: InvalidCredentialsException,
 };
 
 const elastiCacheErrorServerlessCacheAlreadyExistsFault = {
   name: "ServerlessCacheAlreadyExistsFault",
   code: "ServerlessCacheAlreadyExistsFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheAlreadyExistsFault,
+  schema: ServerlessCacheAlreadyExistsFault,
 };
 
 const elastiCacheErrorServerlessCacheQuotaForCustomerExceededFault = {
   name: "ServerlessCacheQuotaForCustomerExceededFault",
   code: "ServerlessCacheQuotaForCustomerExceededFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheQuotaForCustomerExceededFault,
+  schema: ServerlessCacheQuotaForCustomerExceededFault,
 };
 
 const elastiCacheErrorSnapshotFeatureNotSupportedFault = {
   name: "SnapshotFeatureNotSupportedFault",
   code: "SnapshotFeatureNotSupportedFault",
   retryable: null,
-  schema: Schemas_SnapshotFeatureNotSupportedFault,
+  schema: SnapshotFeatureNotSupportedFault,
 };
 
 const elastiCacheErrorDuplicateUserNameFault = {
   name: "DuplicateUserNameFault",
   code: "DuplicateUserName",
   retryable: null,
-  schema: Schemas_DuplicateUserNameFault,
+  schema: DuplicateUserNameFault,
 };
 
 const elastiCacheErrorUserAlreadyExistsFault = {
   name: "UserAlreadyExistsFault",
   code: "UserAlreadyExists",
   retryable: null,
-  schema: Schemas_UserAlreadyExistsFault,
+  schema: UserAlreadyExistsFault,
 };
 
 const elastiCacheErrorUserQuotaExceededFault = {
   name: "UserQuotaExceededFault",
   code: "UserQuotaExceeded",
   retryable: null,
-  schema: Schemas_UserQuotaExceededFault,
+  schema: UserQuotaExceededFault,
 };
 
 const elastiCacheErrorDefaultUserRequired = {
   name: "DefaultUserRequired",
   code: "DefaultUserRequired",
   retryable: null,
-  schema: Schemas_DefaultUserRequired,
+  schema: DefaultUserRequired,
 };
 
 const elastiCacheErrorUserGroupAlreadyExistsFault = {
   name: "UserGroupAlreadyExistsFault",
   code: "UserGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_UserGroupAlreadyExistsFault,
+  schema: UserGroupAlreadyExistsFault,
 };
 
 const elastiCacheErrorUserGroupQuotaExceededFault = {
   name: "UserGroupQuotaExceededFault",
   code: "UserGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas_UserGroupQuotaExceededFault,
+  schema: UserGroupQuotaExceededFault,
 };
 
 const elastiCacheErrorNoOperationFault = {
   name: "NoOperationFault",
   code: "NoOperationFault",
   retryable: null,
-  schema: Schemas_NoOperationFault,
+  schema: NoOperationFault,
 };
 
 const elastiCacheErrorCacheSubnetGroupInUse = {
   name: "CacheSubnetGroupInUse",
   code: "CacheSubnetGroupInUse",
   retryable: null,
-  schema: Schemas_CacheSubnetGroupInUse,
+  schema: CacheSubnetGroupInUse,
 };
 
 const elastiCacheErrorDefaultUserAssociatedToUserGroupFault = {
   name: "DefaultUserAssociatedToUserGroupFault",
   code: "DefaultUserAssociatedToUserGroup",
   retryable: null,
-  schema: Schemas_DefaultUserAssociatedToUserGroupFault,
+  schema: DefaultUserAssociatedToUserGroupFault,
 };
 
 const elastiCacheErrorInvalidUserStateFault = {
   name: "InvalidUserStateFault",
   code: "InvalidUserState",
   retryable: null,
-  schema: Schemas_InvalidUserStateFault,
+  schema: InvalidUserStateFault,
 };
 
 const elastiCacheErrorReservedCacheNodesOfferingNotFoundFault = {
   name: "ReservedCacheNodesOfferingNotFoundFault",
   code: "ReservedCacheNodesOfferingNotFound",
   retryable: null,
-  schema: Schemas_ReservedCacheNodesOfferingNotFoundFault,
+  schema: ReservedCacheNodesOfferingNotFoundFault,
 };
 
 const elastiCacheErrorInvalidKMSKeyFault = {
   name: "InvalidKMSKeyFault",
   code: "InvalidKMSKeyFault",
   retryable: null,
-  schema: Schemas_InvalidKMSKeyFault,
+  schema: InvalidKMSKeyFault,
 };
 
 const elastiCacheErrorSubnetInUse = {
   name: "SubnetInUse",
   code: "SubnetInUse",
   retryable: null,
-  schema: Schemas_SubnetInUse,
+  schema: SubnetInUse,
 };
 
 const elastiCacheErrorServerlessCacheAlreadyUnderMigrationFault = {
   name: "ServerlessCacheAlreadyUnderMigrationFault",
   code: "ServerlessCacheAlreadyUnderMigrationFault",
   retryable: null,
-  schema: Schemas_ServerlessCacheAlreadyUnderMigrationFault,
+  schema: ServerlessCacheAlreadyUnderMigrationFault,
 };
 
 const elastiCacheErrorReservedCacheNodeAlreadyExistsFault = {
   name: "ReservedCacheNodeAlreadyExistsFault",
   code: "ReservedCacheNodeAlreadyExists",
   retryable: null,
-  schema: Schemas_ReservedCacheNodeAlreadyExistsFault,
+  schema: ReservedCacheNodeAlreadyExistsFault,
 };
 
 const elastiCacheErrorReservedCacheNodeQuotaExceededFault = {
   name: "ReservedCacheNodeQuotaExceededFault",
   code: "ReservedCacheNodeQuotaExceeded",
   retryable: null,
-  schema: Schemas_ReservedCacheNodeQuotaExceededFault,
+  schema: ReservedCacheNodeQuotaExceededFault,
 };
 
 const elastiCacheErrorTagNotFoundFault = {
   name: "TagNotFoundFault",
   code: "TagNotFound",
   retryable: null,
-  schema: Schemas_TagNotFoundFault,
+  schema: TagNotFoundFault,
 };
 
 const elastiCacheErrorAuthorizationNotFoundFault = {
   name: "AuthorizationNotFoundFault",
   code: "AuthorizationNotFound",
   retryable: null,
-  schema: Schemas_AuthorizationNotFoundFault,
+  schema: AuthorizationNotFoundFault,
 };
 
 const elastiCacheErrorReplicationGroupAlreadyUnderMigrationFault = {
   name: "ReplicationGroupAlreadyUnderMigrationFault",
   code: "ReplicationGroupAlreadyUnderMigrationFault",
   retryable: null,
-  schema: Schemas_ReplicationGroupAlreadyUnderMigrationFault,
+  schema: ReplicationGroupAlreadyUnderMigrationFault,
 };
 
 const elastiCacheErrorAPICallRateForCustomerExceededFault = {
   name: "APICallRateForCustomerExceededFault",
   code: "APICallRateForCustomerExceeded",
   retryable: null,
-  schema: Schemas_APICallRateForCustomerExceededFault,
+  schema: APICallRateForCustomerExceededFault,
 };
 
 const elastiCacheErrorNodeGroupNotFoundFault = {
   name: "NodeGroupNotFoundFault",
   code: "NodeGroupNotFoundFault",
   retryable: null,
-  schema: Schemas_NodeGroupNotFoundFault,
+  schema: NodeGroupNotFoundFault,
 };
 
 const elastiCacheErrorTestFailoverNotAvailableFault = {
   name: "TestFailoverNotAvailableFault",
   code: "TestFailoverNotAvailableFault",
   retryable: null,
-  schema: Schemas_TestFailoverNotAvailableFault,
+  schema: TestFailoverNotAvailableFault,
 };
 
 const addTagsToResourceOperation = () =>
   queryOperation({
     name: "AddTagsToResource",
-    input: Schemas_AddTagsToResourceMessage,
-    output: Schemas_TagListMessage,
+    input: AddTagsToResourceMessage,
+    output: TagListMessage,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -946,8 +946,8 @@ const addTagsToResourceOperation = () =>
 const authorizeCacheSecurityGroupIngressOperation = () =>
   queryOperation({
     name: "AuthorizeCacheSecurityGroupIngress",
-    input: Schemas_AuthorizeCacheSecurityGroupIngressMessage,
-    output: Schemas_AuthorizeCacheSecurityGroupIngressResult,
+    input: AuthorizeCacheSecurityGroupIngressMessage,
+    output: AuthorizeCacheSecurityGroupIngressResult,
     errors: [
       elastiCacheErrorAuthorizationAlreadyExistsFault,
       elastiCacheErrorCacheSecurityGroupNotFoundFault,
@@ -960,8 +960,8 @@ const authorizeCacheSecurityGroupIngressOperation = () =>
 const batchApplyUpdateActionOperation = () =>
   queryOperation({
     name: "BatchApplyUpdateAction",
-    input: Schemas_BatchApplyUpdateActionMessage,
-    output: Schemas_UpdateActionResultsMessage,
+    input: BatchApplyUpdateActionMessage,
+    output: UpdateActionResultsMessage,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorServiceUpdateNotFoundFault,
@@ -971,8 +971,8 @@ const batchApplyUpdateActionOperation = () =>
 const batchStopUpdateActionOperation = () =>
   queryOperation({
     name: "BatchStopUpdateAction",
-    input: Schemas_BatchStopUpdateActionMessage,
-    output: Schemas_UpdateActionResultsMessage,
+    input: BatchStopUpdateActionMessage,
+    output: UpdateActionResultsMessage,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorServiceUpdateNotFoundFault,
@@ -982,8 +982,8 @@ const batchStopUpdateActionOperation = () =>
 const completeMigrationOperation = () =>
   queryOperation({
     name: "CompleteMigration",
-    input: Schemas_CompleteMigrationMessage,
-    output: Schemas_CompleteMigrationResponse,
+    input: CompleteMigrationMessage,
+    output: CompleteMigrationResponse,
     errors: [
       elastiCacheErrorInvalidCacheClusterStateFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1001,8 +1001,8 @@ const completeMigrationOperation = () =>
 const copyServerlessCacheSnapshotOperation = () =>
   queryOperation({
     name: "CopyServerlessCacheSnapshot",
-    input: Schemas_CopyServerlessCacheSnapshotRequest,
-    output: Schemas_CopyServerlessCacheSnapshotResponse,
+    input: CopyServerlessCacheSnapshotRequest,
+    output: CopyServerlessCacheSnapshotResponse,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1018,8 +1018,8 @@ const copyServerlessCacheSnapshotOperation = () =>
 const copySnapshotOperation = () =>
   queryOperation({
     name: "CopySnapshot",
-    input: Schemas_CopySnapshotMessage,
-    output: Schemas_CopySnapshotResult,
+    input: CopySnapshotMessage,
+    output: CopySnapshotResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1034,8 +1034,8 @@ const copySnapshotOperation = () =>
 const createCacheClusterOperation = () =>
   queryOperation({
     name: "CreateCacheCluster",
-    input: Schemas_CreateCacheClusterMessage,
-    output: Schemas_CreateCacheClusterResult,
+    input: CreateCacheClusterMessage,
+    output: CreateCacheClusterResult,
     errors: [
       elastiCacheErrorCacheClusterAlreadyExistsFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -1057,8 +1057,8 @@ const createCacheClusterOperation = () =>
 const createCacheParameterGroupOperation = () =>
   queryOperation({
     name: "CreateCacheParameterGroup",
-    input: Schemas_CreateCacheParameterGroupMessage,
-    output: Schemas_CreateCacheParameterGroupResult,
+    input: CreateCacheParameterGroupMessage,
+    output: CreateCacheParameterGroupResult,
     errors: [
       elastiCacheErrorCacheParameterGroupAlreadyExistsFault,
       elastiCacheErrorCacheParameterGroupQuotaExceededFault,
@@ -1072,8 +1072,8 @@ const createCacheParameterGroupOperation = () =>
 const createCacheSecurityGroupOperation = () =>
   queryOperation({
     name: "CreateCacheSecurityGroup",
-    input: Schemas_CreateCacheSecurityGroupMessage,
-    output: Schemas_CreateCacheSecurityGroupResult,
+    input: CreateCacheSecurityGroupMessage,
+    output: CreateCacheSecurityGroupResult,
     errors: [
       elastiCacheErrorCacheSecurityGroupAlreadyExistsFault,
       elastiCacheErrorCacheSecurityGroupQuotaExceededFault,
@@ -1086,8 +1086,8 @@ const createCacheSecurityGroupOperation = () =>
 const createCacheSubnetGroupOperation = () =>
   queryOperation({
     name: "CreateCacheSubnetGroup",
-    input: Schemas_CreateCacheSubnetGroupMessage,
-    output: Schemas_CreateCacheSubnetGroupResult,
+    input: CreateCacheSubnetGroupMessage,
+    output: CreateCacheSubnetGroupResult,
     errors: [
       elastiCacheErrorCacheSubnetGroupAlreadyExistsFault,
       elastiCacheErrorCacheSubnetGroupQuotaExceededFault,
@@ -1101,8 +1101,8 @@ const createCacheSubnetGroupOperation = () =>
 const createGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "CreateGlobalReplicationGroup",
-    input: Schemas_CreateGlobalReplicationGroupMessage,
-    output: Schemas_CreateGlobalReplicationGroupResult,
+    input: CreateGlobalReplicationGroupMessage,
+    output: CreateGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupAlreadyExistsFault,
       elastiCacheErrorInvalidParameterValueException,
@@ -1116,8 +1116,8 @@ const createGlobalReplicationGroupOperation = () =>
 const createReplicationGroupOperation = () =>
   queryOperation({
     name: "CreateReplicationGroup",
-    input: Schemas_CreateReplicationGroupMessage,
-    output: Schemas_CreateReplicationGroupResult,
+    input: CreateReplicationGroupMessage,
+    output: CreateReplicationGroupResult,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -1144,8 +1144,8 @@ const createReplicationGroupOperation = () =>
 const createServerlessCacheOperation = () =>
   queryOperation({
     name: "CreateServerlessCache",
-    input: Schemas_CreateServerlessCacheRequest,
-    output: Schemas_CreateServerlessCacheResponse,
+    input: CreateServerlessCacheRequest,
+    output: CreateServerlessCacheResponse,
     errors: [
       elastiCacheErrorInvalidCredentialsException,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1164,8 +1164,8 @@ const createServerlessCacheOperation = () =>
 const createServerlessCacheSnapshotOperation = () =>
   queryOperation({
     name: "CreateServerlessCacheSnapshot",
-    input: Schemas_CreateServerlessCacheSnapshotRequest,
-    output: Schemas_CreateServerlessCacheSnapshotResponse,
+    input: CreateServerlessCacheSnapshotRequest,
+    output: CreateServerlessCacheSnapshotResponse,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1181,8 +1181,8 @@ const createServerlessCacheSnapshotOperation = () =>
 const createSnapshotOperation = () =>
   queryOperation({
     name: "CreateSnapshot",
-    input: Schemas_CreateSnapshotMessage,
-    output: Schemas_CreateSnapshotResult,
+    input: CreateSnapshotMessage,
+    output: CreateSnapshotResult,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorInvalidCacheClusterStateFault,
@@ -1200,8 +1200,8 @@ const createSnapshotOperation = () =>
 const createUserOperation = () =>
   queryOperation({
     name: "CreateUser",
-    input: Schemas_CreateUserMessage,
-    output: Schemas_User1,
+    input: CreateUserMessage,
+    output: User1,
     errors: [
       elastiCacheErrorDuplicateUserNameFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1216,8 +1216,8 @@ const createUserOperation = () =>
 const createUserGroupOperation = () =>
   queryOperation({
     name: "CreateUserGroup",
-    input: Schemas_CreateUserGroupMessage,
-    output: Schemas_UserGroup1,
+    input: CreateUserGroupMessage,
+    output: UserGroup1,
     errors: [
       elastiCacheErrorDefaultUserRequired,
       elastiCacheErrorDuplicateUserNameFault,
@@ -1233,8 +1233,8 @@ const createUserGroupOperation = () =>
 const decreaseNodeGroupsInGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "DecreaseNodeGroupsInGlobalReplicationGroup",
-    input: Schemas_DecreaseNodeGroupsInGlobalReplicationGroupMessage,
-    output: Schemas_DecreaseNodeGroupsInGlobalReplicationGroupResult,
+    input: DecreaseNodeGroupsInGlobalReplicationGroupMessage,
+    output: DecreaseNodeGroupsInGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -1246,8 +1246,8 @@ const decreaseNodeGroupsInGlobalReplicationGroupOperation = () =>
 const decreaseReplicaCountOperation = () =>
   queryOperation({
     name: "DecreaseReplicaCount",
-    input: Schemas_DecreaseReplicaCountMessage,
-    output: Schemas_DecreaseReplicaCountResult,
+    input: DecreaseReplicaCountMessage,
+    output: DecreaseReplicaCountResult,
     errors: [
       elastiCacheErrorClusterQuotaForCustomerExceededFault,
       elastiCacheErrorInsufficientCacheClusterCapacityFault,
@@ -1267,8 +1267,8 @@ const decreaseReplicaCountOperation = () =>
 const deleteCacheClusterOperation = () =>
   queryOperation({
     name: "DeleteCacheCluster",
-    input: Schemas_DeleteCacheClusterMessage,
-    output: Schemas_DeleteCacheClusterResult,
+    input: DeleteCacheClusterMessage,
+    output: DeleteCacheClusterResult,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorInvalidCacheClusterStateFault,
@@ -1283,8 +1283,8 @@ const deleteCacheClusterOperation = () =>
 const deleteCacheParameterGroupOperation = () =>
   queryOperation({
     name: "DeleteCacheParameterGroup",
-    input: Schemas_DeleteCacheParameterGroupMessage,
-    output: FxSchema_Void,
+    input: DeleteCacheParameterGroupMessage,
+    output: Void,
     errors: [
       elastiCacheErrorCacheParameterGroupNotFoundFault,
       elastiCacheErrorInvalidCacheParameterGroupStateFault,
@@ -1296,8 +1296,8 @@ const deleteCacheParameterGroupOperation = () =>
 const deleteCacheSecurityGroupOperation = () =>
   queryOperation({
     name: "DeleteCacheSecurityGroup",
-    input: Schemas_DeleteCacheSecurityGroupMessage,
-    output: FxSchema_Void,
+    input: DeleteCacheSecurityGroupMessage,
+    output: Void,
     errors: [
       elastiCacheErrorCacheSecurityGroupNotFoundFault,
       elastiCacheErrorInvalidCacheSecurityGroupStateFault,
@@ -1309,8 +1309,8 @@ const deleteCacheSecurityGroupOperation = () =>
 const deleteCacheSubnetGroupOperation = () =>
   queryOperation({
     name: "DeleteCacheSubnetGroup",
-    input: Schemas_DeleteCacheSubnetGroupMessage,
-    output: FxSchema_Void,
+    input: DeleteCacheSubnetGroupMessage,
+    output: Void,
     errors: [
       elastiCacheErrorCacheSubnetGroupInUse,
       elastiCacheErrorCacheSubnetGroupNotFoundFault,
@@ -1320,8 +1320,8 @@ const deleteCacheSubnetGroupOperation = () =>
 const deleteGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "DeleteGlobalReplicationGroup",
-    input: Schemas_DeleteGlobalReplicationGroupMessage,
-    output: Schemas_DeleteGlobalReplicationGroupResult,
+    input: DeleteGlobalReplicationGroupMessage,
+    output: DeleteGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -1332,8 +1332,8 @@ const deleteGlobalReplicationGroupOperation = () =>
 const deleteReplicationGroupOperation = () =>
   queryOperation({
     name: "DeleteReplicationGroup",
-    input: Schemas_DeleteReplicationGroupMessage,
-    output: Schemas_DeleteReplicationGroupResult,
+    input: DeleteReplicationGroupMessage,
+    output: DeleteReplicationGroupResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1348,8 +1348,8 @@ const deleteReplicationGroupOperation = () =>
 const deleteServerlessCacheOperation = () =>
   queryOperation({
     name: "DeleteServerlessCache",
-    input: Schemas_DeleteServerlessCacheRequest,
-    output: Schemas_DeleteServerlessCacheResponse,
+    input: DeleteServerlessCacheRequest,
+    output: DeleteServerlessCacheResponse,
     errors: [
       elastiCacheErrorInvalidCredentialsException,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1364,8 +1364,8 @@ const deleteServerlessCacheOperation = () =>
 const deleteServerlessCacheSnapshotOperation = () =>
   queryOperation({
     name: "DeleteServerlessCacheSnapshot",
-    input: Schemas_DeleteServerlessCacheSnapshotRequest,
-    output: Schemas_DeleteServerlessCacheSnapshotResponse,
+    input: DeleteServerlessCacheSnapshotRequest,
+    output: DeleteServerlessCacheSnapshotResponse,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorInvalidServerlessCacheSnapshotStateFault,
@@ -1377,8 +1377,8 @@ const deleteServerlessCacheSnapshotOperation = () =>
 const deleteSnapshotOperation = () =>
   queryOperation({
     name: "DeleteSnapshot",
-    input: Schemas_DeleteSnapshotMessage,
-    output: Schemas_DeleteSnapshotResult,
+    input: DeleteSnapshotMessage,
+    output: DeleteSnapshotResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1390,8 +1390,8 @@ const deleteSnapshotOperation = () =>
 const deleteUserOperation = () =>
   queryOperation({
     name: "DeleteUser",
-    input: Schemas_DeleteUserMessage,
-    output: Schemas_User1,
+    input: DeleteUserMessage,
+    output: User1,
     errors: [
       elastiCacheErrorDefaultUserAssociatedToUserGroupFault,
       elastiCacheErrorInvalidParameterValueException,
@@ -1404,8 +1404,8 @@ const deleteUserOperation = () =>
 const deleteUserGroupOperation = () =>
   queryOperation({
     name: "DeleteUserGroup",
-    input: Schemas_DeleteUserGroupMessage,
-    output: Schemas_UserGroup1,
+    input: DeleteUserGroupMessage,
+    output: UserGroup1,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorInvalidUserGroupStateFault,
@@ -1421,8 +1421,8 @@ const describeCacheClustersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeCacheClustersMessage,
-    output: Schemas_CacheClusterMessage,
+    input: DescribeCacheClustersMessage,
+    output: CacheClusterMessage,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1437,8 +1437,8 @@ const describeCacheEngineVersionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeCacheEngineVersionsMessage,
-    output: Schemas_CacheEngineVersionMessage,
+    input: DescribeCacheEngineVersionsMessage,
+    output: CacheEngineVersionMessage,
     errors: [],
   } as const);
 
@@ -1449,8 +1449,8 @@ const describeCacheParameterGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeCacheParameterGroupsMessage,
-    output: Schemas_CacheParameterGroupsMessage,
+    input: DescribeCacheParameterGroupsMessage,
+    output: CacheParameterGroupsMessage,
     errors: [
       elastiCacheErrorCacheParameterGroupNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1465,8 +1465,8 @@ const describeCacheParametersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeCacheParametersMessage,
-    output: Schemas_CacheParameterGroupDetails,
+    input: DescribeCacheParametersMessage,
+    output: CacheParameterGroupDetails,
     errors: [
       elastiCacheErrorCacheParameterGroupNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1481,8 +1481,8 @@ const describeCacheSecurityGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeCacheSecurityGroupsMessage,
-    output: Schemas_CacheSecurityGroupMessage,
+    input: DescribeCacheSecurityGroupsMessage,
+    output: CacheSecurityGroupMessage,
     errors: [
       elastiCacheErrorCacheSecurityGroupNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1497,8 +1497,8 @@ const describeCacheSubnetGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeCacheSubnetGroupsMessage,
-    output: Schemas_CacheSubnetGroupMessage,
+    input: DescribeCacheSubnetGroupsMessage,
+    output: CacheSubnetGroupMessage,
     errors: [elastiCacheErrorCacheSubnetGroupNotFoundFault],
   } as const);
 
@@ -1509,8 +1509,8 @@ const describeEngineDefaultParametersOperation = () =>
       inputToken: "Marker",
       outputToken: "EngineDefaults.Marker",
     },
-    input: Schemas_DescribeEngineDefaultParametersMessage,
-    output: Schemas_DescribeEngineDefaultParametersResult,
+    input: DescribeEngineDefaultParametersMessage,
+    output: DescribeEngineDefaultParametersResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1524,8 +1524,8 @@ const describeEventsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeEventsMessage,
-    output: Schemas_EventsMessage,
+    input: DescribeEventsMessage,
+    output: EventsMessage,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1539,8 +1539,8 @@ const describeGlobalReplicationGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeGlobalReplicationGroupsMessage,
-    output: Schemas_DescribeGlobalReplicationGroupsResult,
+    input: DescribeGlobalReplicationGroupsMessage,
+    output: DescribeGlobalReplicationGroupsResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1555,8 +1555,8 @@ const describeReplicationGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeReplicationGroupsMessage,
-    output: Schemas_ReplicationGroupMessage,
+    input: DescribeReplicationGroupsMessage,
+    output: ReplicationGroupMessage,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1571,8 +1571,8 @@ const describeReservedCacheNodesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeReservedCacheNodesMessage,
-    output: Schemas_ReservedCacheNodeMessage,
+    input: DescribeReservedCacheNodesMessage,
+    output: ReservedCacheNodeMessage,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1587,8 +1587,8 @@ const describeReservedCacheNodesOfferingsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeReservedCacheNodesOfferingsMessage,
-    output: Schemas_ReservedCacheNodesOfferingMessage,
+    input: DescribeReservedCacheNodesOfferingsMessage,
+    output: ReservedCacheNodesOfferingMessage,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1603,8 +1603,8 @@ const describeServerlessCacheSnapshotsOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    input: Schemas_DescribeServerlessCacheSnapshotsRequest,
-    output: Schemas_DescribeServerlessCacheSnapshotsResponse,
+    input: DescribeServerlessCacheSnapshotsRequest,
+    output: DescribeServerlessCacheSnapshotsResponse,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1620,8 +1620,8 @@ const describeServerlessCachesOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    input: Schemas_DescribeServerlessCachesRequest,
-    output: Schemas_DescribeServerlessCachesResponse,
+    input: DescribeServerlessCachesRequest,
+    output: DescribeServerlessCachesResponse,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1636,8 +1636,8 @@ const describeServiceUpdatesOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeServiceUpdatesMessage,
-    output: Schemas_ServiceUpdatesMessage,
+    input: DescribeServiceUpdatesMessage,
+    output: ServiceUpdatesMessage,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1652,8 +1652,8 @@ const describeSnapshotsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeSnapshotsMessage,
-    output: Schemas_DescribeSnapshotsListMessage,
+    input: DescribeSnapshotsMessage,
+    output: DescribeSnapshotsListMessage,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1669,8 +1669,8 @@ const describeUpdateActionsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeUpdateActionsMessage,
-    output: Schemas_UpdateActionsMessage,
+    input: DescribeUpdateActionsMessage,
+    output: UpdateActionsMessage,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1684,8 +1684,8 @@ const describeUserGroupsOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeUserGroupsMessage,
-    output: Schemas_DescribeUserGroupsResult,
+    input: DescribeUserGroupsMessage,
+    output: DescribeUserGroupsResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorServiceLinkedRoleNotFoundFault,
@@ -1700,8 +1700,8 @@ const describeUsersOperation = () =>
       inputToken: "Marker",
       outputToken: "Marker",
     },
-    input: Schemas_DescribeUsersMessage,
-    output: Schemas_DescribeUsersResult,
+    input: DescribeUsersMessage,
+    output: DescribeUsersResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorServiceLinkedRoleNotFoundFault,
@@ -1712,8 +1712,8 @@ const describeUsersOperation = () =>
 const disassociateGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "DisassociateGlobalReplicationGroup",
-    input: Schemas_DisassociateGlobalReplicationGroupMessage,
-    output: Schemas_DisassociateGlobalReplicationGroupResult,
+    input: DisassociateGlobalReplicationGroupMessage,
+    output: DisassociateGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -1725,8 +1725,8 @@ const disassociateGlobalReplicationGroupOperation = () =>
 const exportServerlessCacheSnapshotOperation = () =>
   queryOperation({
     name: "ExportServerlessCacheSnapshot",
-    input: Schemas_ExportServerlessCacheSnapshotRequest,
-    output: Schemas_ExportServerlessCacheSnapshotResponse,
+    input: ExportServerlessCacheSnapshotRequest,
+    output: ExportServerlessCacheSnapshotResponse,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorInvalidServerlessCacheSnapshotStateFault,
@@ -1738,8 +1738,8 @@ const exportServerlessCacheSnapshotOperation = () =>
 const failoverGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "FailoverGlobalReplicationGroup",
-    input: Schemas_FailoverGlobalReplicationGroupMessage,
-    output: Schemas_FailoverGlobalReplicationGroupResult,
+    input: FailoverGlobalReplicationGroupMessage,
+    output: FailoverGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -1751,8 +1751,8 @@ const failoverGlobalReplicationGroupOperation = () =>
 const increaseNodeGroupsInGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "IncreaseNodeGroupsInGlobalReplicationGroup",
-    input: Schemas_IncreaseNodeGroupsInGlobalReplicationGroupMessage,
-    output: Schemas_IncreaseNodeGroupsInGlobalReplicationGroupResult,
+    input: IncreaseNodeGroupsInGlobalReplicationGroupMessage,
+    output: IncreaseNodeGroupsInGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -1763,8 +1763,8 @@ const increaseNodeGroupsInGlobalReplicationGroupOperation = () =>
 const increaseReplicaCountOperation = () =>
   queryOperation({
     name: "IncreaseReplicaCount",
-    input: Schemas_IncreaseReplicaCountMessage,
-    output: Schemas_IncreaseReplicaCountResult,
+    input: IncreaseReplicaCountMessage,
+    output: IncreaseReplicaCountResult,
     errors: [
       elastiCacheErrorClusterQuotaForCustomerExceededFault,
       elastiCacheErrorInsufficientCacheClusterCapacityFault,
@@ -1784,8 +1784,8 @@ const increaseReplicaCountOperation = () =>
 const listAllowedNodeTypeModificationsOperation = () =>
   queryOperation({
     name: "ListAllowedNodeTypeModifications",
-    input: Schemas_ListAllowedNodeTypeModificationsMessage,
-    output: Schemas_AllowedNodeTypeModificationsMessage,
+    input: ListAllowedNodeTypeModificationsMessage,
+    output: AllowedNodeTypeModificationsMessage,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1797,8 +1797,8 @@ const listAllowedNodeTypeModificationsOperation = () =>
 const listTagsForResourceOperation = () =>
   queryOperation({
     name: "ListTagsForResource",
-    input: Schemas_ListTagsForResourceMessage,
-    output: Schemas_TagListMessage,
+    input: ListTagsForResourceMessage,
+    output: TagListMessage,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -1823,8 +1823,8 @@ const listTagsForResourceOperation = () =>
 const modifyCacheClusterOperation = () =>
   queryOperation({
     name: "ModifyCacheCluster",
-    input: Schemas_ModifyCacheClusterMessage,
-    output: Schemas_ModifyCacheClusterResult,
+    input: ModifyCacheClusterMessage,
+    output: ModifyCacheClusterResult,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -1843,8 +1843,8 @@ const modifyCacheClusterOperation = () =>
 const modifyCacheParameterGroupOperation = () =>
   queryOperation({
     name: "ModifyCacheParameterGroup",
-    input: Schemas_ModifyCacheParameterGroupMessage,
-    output: Schemas_CacheParameterGroupNameMessage,
+    input: ModifyCacheParameterGroupMessage,
+    output: CacheParameterGroupNameMessage,
     errors: [
       elastiCacheErrorCacheParameterGroupNotFoundFault,
       elastiCacheErrorInvalidCacheParameterGroupStateFault,
@@ -1857,8 +1857,8 @@ const modifyCacheParameterGroupOperation = () =>
 const modifyCacheSubnetGroupOperation = () =>
   queryOperation({
     name: "ModifyCacheSubnetGroup",
-    input: Schemas_ModifyCacheSubnetGroupMessage,
-    output: Schemas_ModifyCacheSubnetGroupResult,
+    input: ModifyCacheSubnetGroupMessage,
+    output: ModifyCacheSubnetGroupResult,
     errors: [
       elastiCacheErrorCacheSubnetGroupNotFoundFault,
       elastiCacheErrorCacheSubnetQuotaExceededFault,
@@ -1871,8 +1871,8 @@ const modifyCacheSubnetGroupOperation = () =>
 const modifyGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "ModifyGlobalReplicationGroup",
-    input: Schemas_ModifyGlobalReplicationGroupMessage,
-    output: Schemas_ModifyGlobalReplicationGroupResult,
+    input: ModifyGlobalReplicationGroupMessage,
+    output: ModifyGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -1883,8 +1883,8 @@ const modifyGlobalReplicationGroupOperation = () =>
 const modifyReplicationGroupOperation = () =>
   queryOperation({
     name: "ModifyReplicationGroup",
-    input: Schemas_ModifyReplicationGroupMessage,
-    output: Schemas_ModifyReplicationGroupResult,
+    input: ModifyReplicationGroupMessage,
+    output: ModifyReplicationGroupResult,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -1908,8 +1908,8 @@ const modifyReplicationGroupOperation = () =>
 const modifyReplicationGroupShardConfigurationOperation = () =>
   queryOperation({
     name: "ModifyReplicationGroupShardConfiguration",
-    input: Schemas_ModifyReplicationGroupShardConfigurationMessage,
-    output: Schemas_ModifyReplicationGroupShardConfigurationResult,
+    input: ModifyReplicationGroupShardConfigurationMessage,
+    output: ModifyReplicationGroupShardConfigurationResult,
     errors: [
       elastiCacheErrorInsufficientCacheClusterCapacityFault,
       elastiCacheErrorInvalidCacheClusterStateFault,
@@ -1927,8 +1927,8 @@ const modifyReplicationGroupShardConfigurationOperation = () =>
 const modifyServerlessCacheOperation = () =>
   queryOperation({
     name: "ModifyServerlessCache",
-    input: Schemas_ModifyServerlessCacheRequest,
-    output: Schemas_ModifyServerlessCacheResponse,
+    input: ModifyServerlessCacheRequest,
+    output: ModifyServerlessCacheResponse,
     errors: [
       elastiCacheErrorInvalidCredentialsException,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -1944,8 +1944,8 @@ const modifyServerlessCacheOperation = () =>
 const modifyUserOperation = () =>
   queryOperation({
     name: "ModifyUser",
-    input: Schemas_ModifyUserMessage,
-    output: Schemas_User1,
+    input: ModifyUserMessage,
+    output: User1,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -1958,8 +1958,8 @@ const modifyUserOperation = () =>
 const modifyUserGroupOperation = () =>
   queryOperation({
     name: "ModifyUserGroup",
-    input: Schemas_ModifyUserGroupMessage,
-    output: Schemas_UserGroup1,
+    input: ModifyUserGroupMessage,
+    output: UserGroup1,
     errors: [
       elastiCacheErrorDefaultUserRequired,
       elastiCacheErrorDuplicateUserNameFault,
@@ -1975,8 +1975,8 @@ const modifyUserGroupOperation = () =>
 const prepareMigrationOperation = () =>
   queryOperation({
     name: "PrepareMigration",
-    input: Schemas_PrepareMigrationRequest,
-    output: Schemas_PrepareMigrationResponse,
+    input: PrepareMigrationRequest,
+    output: PrepareMigrationResponse,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorInvalidServerlessCacheStateFault,
@@ -1988,8 +1988,8 @@ const prepareMigrationOperation = () =>
 const purchaseReservedCacheNodesOfferingOperation = () =>
   queryOperation({
     name: "PurchaseReservedCacheNodesOffering",
-    input: Schemas_PurchaseReservedCacheNodesOfferingMessage,
-    output: Schemas_PurchaseReservedCacheNodesOfferingResult,
+    input: PurchaseReservedCacheNodesOfferingMessage,
+    output: PurchaseReservedCacheNodesOfferingResult,
     errors: [
       elastiCacheErrorInvalidParameterCombinationException,
       elastiCacheErrorInvalidParameterValueException,
@@ -2003,8 +2003,8 @@ const purchaseReservedCacheNodesOfferingOperation = () =>
 const rebalanceSlotsInGlobalReplicationGroupOperation = () =>
   queryOperation({
     name: "RebalanceSlotsInGlobalReplicationGroup",
-    input: Schemas_RebalanceSlotsInGlobalReplicationGroupMessage,
-    output: Schemas_RebalanceSlotsInGlobalReplicationGroupResult,
+    input: RebalanceSlotsInGlobalReplicationGroupMessage,
+    output: RebalanceSlotsInGlobalReplicationGroupResult,
     errors: [
       elastiCacheErrorGlobalReplicationGroupNotFoundFault,
       elastiCacheErrorInvalidGlobalReplicationGroupStateFault,
@@ -2015,8 +2015,8 @@ const rebalanceSlotsInGlobalReplicationGroupOperation = () =>
 const rebootCacheClusterOperation = () =>
   queryOperation({
     name: "RebootCacheCluster",
-    input: Schemas_RebootCacheClusterMessage,
-    output: Schemas_RebootCacheClusterResult,
+    input: RebootCacheClusterMessage,
+    output: RebootCacheClusterResult,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorInvalidCacheClusterStateFault,
@@ -2026,8 +2026,8 @@ const rebootCacheClusterOperation = () =>
 const removeTagsFromResourceOperation = () =>
   queryOperation({
     name: "RemoveTagsFromResource",
-    input: Schemas_RemoveTagsFromResourceMessage,
-    output: Schemas_TagListMessage,
+    input: RemoveTagsFromResourceMessage,
+    output: TagListMessage,
     errors: [
       elastiCacheErrorCacheClusterNotFoundFault,
       elastiCacheErrorCacheParameterGroupNotFoundFault,
@@ -2053,8 +2053,8 @@ const removeTagsFromResourceOperation = () =>
 const resetCacheParameterGroupOperation = () =>
   queryOperation({
     name: "ResetCacheParameterGroup",
-    input: Schemas_ResetCacheParameterGroupMessage,
-    output: Schemas_CacheParameterGroupNameMessage,
+    input: ResetCacheParameterGroupMessage,
+    output: CacheParameterGroupNameMessage,
     errors: [
       elastiCacheErrorCacheParameterGroupNotFoundFault,
       elastiCacheErrorInvalidCacheParameterGroupStateFault,
@@ -2067,8 +2067,8 @@ const resetCacheParameterGroupOperation = () =>
 const revokeCacheSecurityGroupIngressOperation = () =>
   queryOperation({
     name: "RevokeCacheSecurityGroupIngress",
-    input: Schemas_RevokeCacheSecurityGroupIngressMessage,
-    output: Schemas_RevokeCacheSecurityGroupIngressResult,
+    input: RevokeCacheSecurityGroupIngressMessage,
+    output: RevokeCacheSecurityGroupIngressResult,
     errors: [
       elastiCacheErrorAuthorizationNotFoundFault,
       elastiCacheErrorCacheSecurityGroupNotFoundFault,
@@ -2081,8 +2081,8 @@ const revokeCacheSecurityGroupIngressOperation = () =>
 const startMigrationOperation = () =>
   queryOperation({
     name: "StartMigration",
-    input: Schemas_StartMigrationMessage,
-    output: Schemas_StartMigrationResponse,
+    input: StartMigrationMessage,
+    output: StartMigrationResponse,
     errors: [
       elastiCacheErrorInvalidCacheClusterStateFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -2100,8 +2100,8 @@ const startMigrationOperation = () =>
 const stopMigrationOperation = () =>
   queryOperation({
     name: "StopMigration",
-    input: Schemas_StopMigrationRequest,
-    output: Schemas_StopMigrationResponse,
+    input: StopMigrationRequest,
+    output: StopMigrationResponse,
     errors: [
       elastiCacheErrorInvalidParameterValueException,
       elastiCacheErrorInvalidServerlessCacheStateFault,
@@ -2113,8 +2113,8 @@ const stopMigrationOperation = () =>
 const testFailoverOperation = () =>
   queryOperation({
     name: "TestFailover",
-    input: Schemas_TestFailoverMessage,
-    output: Schemas_TestFailoverResult,
+    input: TestFailoverMessage,
+    output: TestFailoverResult,
     errors: [
       elastiCacheErrorAPICallRateForCustomerExceededFault,
       elastiCacheErrorInvalidCacheClusterStateFault,
@@ -2131,8 +2131,8 @@ const testFailoverOperation = () =>
 const testMigrationOperation = () =>
   queryOperation({
     name: "TestMigration",
-    input: Schemas_TestMigrationMessage,
-    output: Schemas_TestMigrationResponse,
+    input: TestMigrationMessage,
+    output: TestMigrationResponse,
     errors: [
       elastiCacheErrorInvalidCacheClusterStateFault,
       elastiCacheErrorInvalidParameterCombinationException,
@@ -2149,13 +2149,13 @@ const queryOperation = /* @__PURE__ */ awsQueryOperation(
 
 /** A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. */
 export const makeAddTagsToResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(addTagsToResourceOperation()),
   );
 
 /** Allows network ingress to a cache security group. Applications using ElastiCache must be running on Amazon EC2, and Amazon EC2 security groups are used as the authorization mechanism. */
 export const makeAuthorizeCacheSecurityGroupIngress = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       authorizeCacheSecurityGroupIngressOperation(),
     ),
@@ -2163,25 +2163,25 @@ export const makeAuthorizeCacheSecurityGroupIngress = () =>
 
 /** Apply the service update. For more information on service updates and applying them, see Applying Service Updates. */
 export const makeBatchApplyUpdateAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(batchApplyUpdateActionOperation()),
   );
 
 /** Stop the service update. For more information on service updates and stopping them, see Stopping Service Updates. */
 export const makeBatchStopUpdateAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(batchStopUpdateActionOperation()),
   );
 
 /** Completes the migration of data. */
 export const makeCompleteMigration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(completeMigrationOperation()),
   );
 
 /** Creates a copy of an existing serverless cache’s snapshot. Available for Valkey, Redis OSS and Serverless Memcached only. */
 export const makeCopyServerlessCacheSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       copyServerlessCacheSnapshotOperation(),
     ),
@@ -2189,37 +2189,37 @@ export const makeCopyServerlessCacheSnapshot = () =>
 
 /** Makes a copy of an existing snapshot. */
 export const makeCopySnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(copySnapshotOperation()),
   );
 
 /** Creates a cluster. All nodes in the cluster run the same protocol-compliant cache engine software, either Memcached, Valkey or Redis OSS. */
 export const makeCreateCacheCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createCacheClusterOperation()),
   );
 
 /** Creates a new Amazon ElastiCache cache parameter group. An ElastiCache cache parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster or replication group using the CacheParameterGroup. */
 export const makeCreateCacheParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createCacheParameterGroupOperation()),
   );
 
 /** Creates a new cache security group. Use a cache security group to control access to one or more clusters. */
 export const makeCreateCacheSecurityGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createCacheSecurityGroupOperation()),
   );
 
 /** Creates a new cache subnet group. */
 export const makeCreateCacheSubnetGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createCacheSubnetGroupOperation()),
   );
 
 /** Global Datastore offers fully managed, fast, reliable and secure cross-region replication. Using Global Datastore with Valkey or Redis OSS, you can create cross-region read replica clusters for ElastiCache to enable low-latency reads and disaster recovery across regions. For more information, see Replication Across Regions Using Global Datastore. */
 export const makeCreateGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       createGlobalReplicationGroupOperation(),
     ),
@@ -2227,19 +2227,19 @@ export const makeCreateGlobalReplicationGroup = () =>
 
 /** Creates a Valkey or Redis OSS (cluster mode disabled) or a Valkey or Redis OSS (cluster mode enabled) replication group. */
 export const makeCreateReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createReplicationGroupOperation()),
   );
 
 /** Creates a serverless cache. */
 export const makeCreateServerlessCache = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createServerlessCacheOperation()),
   );
 
 /** This API creates a copy of an entire ServerlessCache at a specific moment in time. Available for Valkey, Redis OSS and Serverless Memcached only. */
 export const makeCreateServerlessCacheSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       createServerlessCacheSnapshotOperation(),
     ),
@@ -2247,25 +2247,25 @@ export const makeCreateServerlessCacheSnapshot = () =>
 
 /** Creates a copy of an entire cluster or replication group at a specific moment in time. */
 export const makeCreateSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createSnapshotOperation()),
   );
 
 /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user. For more information, see Using Role Based Access Control (RBAC). */
 export const makeCreateUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createUserOperation()),
   );
 
 /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user group. For more information, see Using Role Based Access Control (RBAC) */
 export const makeCreateUserGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(createUserGroupOperation()),
   );
 
 /** Decreases the number of node groups in a Global datastore */
 export const makeDecreaseNodeGroupsInGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       decreaseNodeGroupsInGlobalReplicationGroupOperation(),
     ),
@@ -2273,37 +2273,37 @@ export const makeDecreaseNodeGroupsInGlobalReplicationGroup = () =>
 
 /** Dynamically decreases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time. */
 export const makeDecreaseReplicaCount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(decreaseReplicaCountOperation()),
   );
 
 /** Deletes a previously provisioned cluster. DeleteCacheCluster deletes all associated cache nodes, node endpoints and the cluster itself. When you receive a successful response from this operation, Amazon ElastiCache immediately begins deleting the cluster; you cannot cancel or revert this operation. */
 export const makeDeleteCacheCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteCacheClusterOperation()),
   );
 
 /** Deletes the specified cache parameter group. You cannot delete a cache parameter group if it is associated with any cache clusters. You cannot delete the default cache parameter groups in your account. Success means AWS accepted the request. */
 export const makeDeleteCacheParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteCacheParameterGroupOperation()),
   );
 
 /** Deletes a cache security group. Success means AWS accepted the request. */
 export const makeDeleteCacheSecurityGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteCacheSecurityGroupOperation()),
   );
 
 /** Deletes a cache subnet group. Success means AWS accepted the request. */
 export const makeDeleteCacheSubnetGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteCacheSubnetGroupOperation()),
   );
 
 /** Deleting a Global datastore is a two-step process: */
 export const makeDeleteGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       deleteGlobalReplicationGroupOperation(),
     ),
@@ -2311,19 +2311,19 @@ export const makeDeleteGlobalReplicationGroup = () =>
 
 /** Deletes an existing replication group. By default, this operation deletes the entire replication group, including the primary/primaries and all of the read replicas. If the replication group has only one primary, you can optionally delete only the read replicas, while retaining the primary by setting RetainPrimaryCluster=true. */
 export const makeDeleteReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteReplicationGroupOperation()),
   );
 
 /** Deletes a specified existing serverless cache. */
 export const makeDeleteServerlessCache = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteServerlessCacheOperation()),
   );
 
 /** Deletes an existing serverless cache snapshot. Available for Valkey, Redis OSS and Serverless Memcached only. */
 export const makeDeleteServerlessCacheSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       deleteServerlessCacheSnapshotOperation(),
     ),
@@ -2331,31 +2331,31 @@ export const makeDeleteServerlessCacheSnapshot = () =>
 
 /** Deletes an existing snapshot. When you receive a successful response from this operation, ElastiCache immediately begins deleting the snapshot; you cannot cancel or revert this operation. */
 export const makeDeleteSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteSnapshotOperation()),
   );
 
 /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user. The user will be removed from all user groups and in turn removed from all replication groups. For more information, see Using Role Based Access Control (RBAC). */
 export const makeDeleteUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteUserOperation()),
   );
 
 /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user group. The user group must first be disassociated from the replication group before it can be deleted. For more information, see Using Role Based Access Control (RBAC). */
 export const makeDeleteUserGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(deleteUserGroupOperation()),
   );
 
 /** Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cache cluster if a cluster identifier is supplied. This call returns one page. Use describeCacheClustersPages to read subsequent pages. */
 export const makeDescribeCacheClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeCacheClustersOperation()),
   );
 
 /** Returns a list of the available cache engines and their versions. This call returns one page. Use describeCacheEngineVersionsPages to read subsequent pages. */
 export const makeDescribeCacheEngineVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeCacheEngineVersionsOperation(),
     ),
@@ -2363,7 +2363,7 @@ export const makeDescribeCacheEngineVersions = () =>
 
 /** Returns a list of cache parameter group descriptions. If a cache parameter group name is specified, the list contains only the descriptions for that group. This call returns one page. Use describeCacheParameterGroupsPages to read subsequent pages. */
 export const makeDescribeCacheParameterGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeCacheParameterGroupsOperation(),
     ),
@@ -2371,13 +2371,13 @@ export const makeDescribeCacheParameterGroups = () =>
 
 /** Returns the detailed parameter list for a particular cache parameter group. This call returns one page. Use describeCacheParametersPages to read subsequent pages. */
 export const makeDescribeCacheParameters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeCacheParametersOperation()),
   );
 
 /** Returns a list of cache security group descriptions. If a cache security group name is specified, the list contains only the description of that group. This applicable only when you have ElastiCache in Classic setup This call returns one page. Use describeCacheSecurityGroupsPages to read subsequent pages. */
 export const makeDescribeCacheSecurityGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeCacheSecurityGroupsOperation(),
     ),
@@ -2385,13 +2385,13 @@ export const makeDescribeCacheSecurityGroups = () =>
 
 /** Returns a list of cache subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This is applicable only when you have ElastiCache in VPC setup. All ElastiCache clusters now launch in VPC by default. This call returns one page. Use describeCacheSubnetGroupsPages to read subsequent pages. */
 export const makeDescribeCacheSubnetGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeCacheSubnetGroupsOperation()),
   );
 
 /** Returns the default engine and system parameter information for the specified cache engine. This call returns one page. Use describeEngineDefaultParametersPages to read subsequent pages. */
 export const makeDescribeEngineDefaultParameters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeEngineDefaultParametersOperation(),
     ),
@@ -2399,13 +2399,13 @@ export const makeDescribeEngineDefaultParameters = () =>
 
 /** Returns events related to clusters, cache security groups, and cache parameter groups. You can obtain events specific to a particular cluster, cache security group, or cache parameter group by providing the name as a parameter. This call returns one page. Use describeEventsPages to read subsequent pages. */
 export const makeDescribeEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeEventsOperation()),
   );
 
 /** Returns information about a particular global replication group. If no identifier is specified, returns information about all Global datastores. This call returns one page. Use describeGlobalReplicationGroupsPages to read subsequent pages. */
 export const makeDescribeGlobalReplicationGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeGlobalReplicationGroupsOperation(),
     ),
@@ -2413,13 +2413,13 @@ export const makeDescribeGlobalReplicationGroups = () =>
 
 /** Returns information about a particular replication group. If no identifier is specified, DescribeReplicationGroups returns information about all replication groups. This call returns one page. Use describeReplicationGroupsPages to read subsequent pages. */
 export const makeDescribeReplicationGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeReplicationGroupsOperation()),
   );
 
 /** Returns information about reserved cache nodes for this account, or about a specified reserved cache node. This call returns one page. Use describeReservedCacheNodesPages to read subsequent pages. */
 export const makeDescribeReservedCacheNodes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeReservedCacheNodesOperation(),
     ),
@@ -2427,7 +2427,7 @@ export const makeDescribeReservedCacheNodes = () =>
 
 /** Lists available reserved cache node offerings. This call returns one page. Use describeReservedCacheNodesOfferingsPages to read subsequent pages. */
 export const makeDescribeReservedCacheNodesOfferings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeReservedCacheNodesOfferingsOperation(),
     ),
@@ -2435,7 +2435,7 @@ export const makeDescribeReservedCacheNodesOfferings = () =>
 
 /** Returns information about serverless cache snapshots. By default, this API lists all of the customer’s serverless cache snapshots. It can also describe a single serverless cache snapshot, or the snapshots associated with a particular serverless cache. Available for Valkey, Redis OSS and Serverless Memcached only. This call returns one page. Use describeServerlessCacheSnapshotsPages to read subsequent pages. */
 export const makeDescribeServerlessCacheSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       describeServerlessCacheSnapshotsOperation(),
     ),
@@ -2443,43 +2443,43 @@ export const makeDescribeServerlessCacheSnapshots = () =>
 
 /** Returns information about a specific serverless cache. If no identifier is specified, then the API returns information on all the serverless caches belonging to this Amazon Web Services account. This call returns one page. Use describeServerlessCachesPages to read subsequent pages. */
 export const makeDescribeServerlessCaches = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeServerlessCachesOperation()),
   );
 
 /** Returns details of the service updates This call returns one page. Use describeServiceUpdatesPages to read subsequent pages. */
 export const makeDescribeServiceUpdates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeServiceUpdatesOperation()),
   );
 
 /** Returns information about cluster or replication group snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cache cluster. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
 export const makeDescribeSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeSnapshotsOperation()),
   );
 
 /** Returns details of the update actions This call returns one page. Use describeUpdateActionsPages to read subsequent pages. */
 export const makeDescribeUpdateActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeUpdateActionsOperation()),
   );
 
 /** Returns a list of user groups. This call returns one page. Use describeUserGroupsPages to read subsequent pages. */
 export const makeDescribeUserGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeUserGroupsOperation()),
   );
 
 /** Returns a list of users. This call returns one page. Use describeUsersPages to read subsequent pages. */
 export const makeDescribeUsers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(describeUsersOperation()),
   );
 
 /** Remove a secondary cluster from the Global datastore using the Global datastore name. The secondary cluster will no longer receive updates from the primary cluster, but will remain as a standalone cluster in that Amazon region. */
 export const makeDisassociateGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       disassociateGlobalReplicationGroupOperation(),
     ),
@@ -2487,7 +2487,7 @@ export const makeDisassociateGlobalReplicationGroup = () =>
 
 /** Provides the functionality to export the serverless cache snapshot data to Amazon S3. Available for Valkey and Redis OSS only. */
 export const makeExportServerlessCacheSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       exportServerlessCacheSnapshotOperation(),
     ),
@@ -2495,7 +2495,7 @@ export const makeExportServerlessCacheSnapshot = () =>
 
 /** Used to failover the primary region to a secondary region. The secondary region will become primary, and all other clusters will become secondary. */
 export const makeFailoverGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       failoverGlobalReplicationGroupOperation(),
     ),
@@ -2503,7 +2503,7 @@ export const makeFailoverGlobalReplicationGroup = () =>
 
 /** Increase the number of node groups in the Global datastore */
 export const makeIncreaseNodeGroupsInGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       increaseNodeGroupsInGlobalReplicationGroupOperation(),
     ),
@@ -2511,13 +2511,13 @@ export const makeIncreaseNodeGroupsInGlobalReplicationGroup = () =>
 
 /** Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time. */
 export const makeIncreaseReplicaCount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(increaseReplicaCountOperation()),
   );
 
 /** Lists all available node types that you can scale with your cluster's replication group's current node type. */
 export const makeListAllowedNodeTypeModifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       listAllowedNodeTypeModificationsOperation(),
     ),
@@ -2525,31 +2525,31 @@ export const makeListAllowedNodeTypeModifications = () =>
 
 /** Lists all tags currently on a named resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(listTagsForResourceOperation()),
   );
 
 /** Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration parameters by specifying the parameters and the new values. */
 export const makeModifyCacheCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyCacheClusterOperation()),
   );
 
 /** Modifies the parameters of a cache parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs. */
 export const makeModifyCacheParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyCacheParameterGroupOperation()),
   );
 
 /** Modifies an existing cache subnet group. */
 export const makeModifyCacheSubnetGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyCacheSubnetGroupOperation()),
   );
 
 /** Modifies the settings for a Global datastore. */
 export const makeModifyGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       modifyGlobalReplicationGroupOperation(),
     ),
@@ -2557,13 +2557,13 @@ export const makeModifyGlobalReplicationGroup = () =>
 
 /** Modifies the settings for a replication group. This is limited to Valkey and Redis OSS 7 and above. */
 export const makeModifyReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyReplicationGroupOperation()),
   );
 
 /** Modifies a replication group's shards (node groups) by allowing you to add shards, remove shards, or rebalance the keyspaces among existing shards. */
 export const makeModifyReplicationGroupShardConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       modifyReplicationGroupShardConfigurationOperation(),
     ),
@@ -2571,31 +2571,31 @@ export const makeModifyReplicationGroupShardConfiguration = () =>
 
 /** This API modifies the attributes of a serverless cache. */
 export const makeModifyServerlessCache = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyServerlessCacheOperation()),
   );
 
 /** Changes user password(s) and/or access string. */
 export const makeModifyUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyUserOperation()),
   );
 
 /** Changes the list of users that belong to the user group. */
 export const makeModifyUserGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(modifyUserGroupOperation()),
   );
 
 /** Prepares the serverless cache for data migration by validating the configuration and setting up the migration resources. */
 export const makePrepareMigration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(prepareMigrationOperation()),
   );
 
 /** Allows you to purchase a reserved cache node offering. Reserved nodes are not eligible for cancellation and are non-refundable. For more information, see Managing Costs with Reserved Nodes. */
 export const makePurchaseReservedCacheNodesOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       purchaseReservedCacheNodesOfferingOperation(),
     ),
@@ -2603,7 +2603,7 @@ export const makePurchaseReservedCacheNodesOffering = () =>
 
 /** Redistribute slots to ensure uniform distribution across existing shards in the cluster. */
 export const makeRebalanceSlotsInGlobalReplicationGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       rebalanceSlotsInGlobalReplicationGroupOperation(),
     ),
@@ -2611,25 +2611,25 @@ export const makeRebalanceSlotsInGlobalReplicationGroup = () =>
 
 /** Reboots some, or all, of the cache nodes within a provisioned cluster. This operation applies any modified cache parameter groups to the cluster. The reboot operation takes place as soon as possible, and results in a momentary outage to the cluster. During the reboot, the cluster status is set to REBOOTING. */
 export const makeRebootCacheCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(rebootCacheClusterOperation()),
   );
 
 /** Removes the tags identified by the TagKeys list from the named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. */
 export const makeRemoveTagsFromResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(removeTagsFromResourceOperation()),
   );
 
 /** Modifies the parameters of a cache parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire cache parameter group, specify the ResetAllParameters and CacheParameterGroupName parameters. */
 export const makeResetCacheParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(resetCacheParameterGroupOperation()),
   );
 
 /** Revokes ingress from a cache security group. Use this operation to disallow access from an Amazon EC2 security group that had been previously authorized. */
 export const makeRevokeCacheSecurityGroupIngress = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(
       revokeCacheSecurityGroupIngressOperation(),
     ),
@@ -2637,373 +2637,368 @@ export const makeRevokeCacheSecurityGroupIngress = () =>
 
 /** Starts the migration of data. */
 export const makeStartMigration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(startMigrationOperation()),
   );
 
 /** Stops an ongoing data sync between the source and the serverless cache. The migration remains open and the data sync can be restarted. This operation is valid only while the migration is syncing; during cutover it returns InvalidServerlessCacheStateFault. */
 export const makeStopMigration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(stopMigrationOperation()),
   );
 
 /** Represents the input of a TestFailover operation which tests automatic failover on a specified node group (called shard in the console) in a replication group (called cluster in the console). */
 export const makeTestFailover = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(testFailoverOperation()),
   );
 
 /** Async API to test connection between source and target replication group. */
 export const makeTestMigration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elastiCacheService)(testMigrationOperation()),
   );
 
 /** The makeElastiCacheClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeElastiCacheClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(elastiCacheService);
-    const bindOperationPages = aws.bindOperationPages(elastiCacheService);
-    const describeCacheClustersOperationDefinition =
-      describeCacheClustersOperation();
-    const describeCacheEngineVersionsOperationDefinition =
-      describeCacheEngineVersionsOperation();
-    const describeCacheParameterGroupsOperationDefinition =
-      describeCacheParameterGroupsOperation();
-    const describeCacheParametersOperationDefinition =
-      describeCacheParametersOperation();
-    const describeCacheSecurityGroupsOperationDefinition =
-      describeCacheSecurityGroupsOperation();
-    const describeCacheSubnetGroupsOperationDefinition =
-      describeCacheSubnetGroupsOperation();
-    const describeEngineDefaultParametersOperationDefinition =
-      describeEngineDefaultParametersOperation();
-    const describeEventsOperationDefinition = describeEventsOperation();
-    const describeGlobalReplicationGroupsOperationDefinition =
-      describeGlobalReplicationGroupsOperation();
-    const describeReplicationGroupsOperationDefinition =
-      describeReplicationGroupsOperation();
-    const describeReservedCacheNodesOperationDefinition =
-      describeReservedCacheNodesOperation();
-    const describeReservedCacheNodesOfferingsOperationDefinition =
-      describeReservedCacheNodesOfferingsOperation();
-    const describeServerlessCacheSnapshotsOperationDefinition =
-      describeServerlessCacheSnapshotsOperation();
-    const describeServerlessCachesOperationDefinition =
-      describeServerlessCachesOperation();
-    const describeServiceUpdatesOperationDefinition =
-      describeServiceUpdatesOperation();
-    const describeSnapshotsOperationDefinition = describeSnapshotsOperation();
-    const describeUpdateActionsOperationDefinition =
-      describeUpdateActionsOperation();
-    const describeUserGroupsOperationDefinition = describeUserGroupsOperation();
-    const describeUsersOperationDefinition = describeUsersOperation();
-    return {
-      /** A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. */
-      addTagsToResource: bindOperation(addTagsToResourceOperation()),
-      /** Allows network ingress to a cache security group. Applications using ElastiCache must be running on Amazon EC2, and Amazon EC2 security groups are used as the authorization mechanism. */
-      authorizeCacheSecurityGroupIngress: bindOperation(
-        authorizeCacheSecurityGroupIngressOperation(),
-      ),
-      /** Apply the service update. For more information on service updates and applying them, see Applying Service Updates. */
-      batchApplyUpdateAction: bindOperation(batchApplyUpdateActionOperation()),
-      /** Stop the service update. For more information on service updates and stopping them, see Stopping Service Updates. */
-      batchStopUpdateAction: bindOperation(batchStopUpdateActionOperation()),
-      /** Completes the migration of data. */
-      completeMigration: bindOperation(completeMigrationOperation()),
-      /** Creates a copy of an existing serverless cache’s snapshot. Available for Valkey, Redis OSS and Serverless Memcached only. */
-      copyServerlessCacheSnapshot: bindOperation(
-        copyServerlessCacheSnapshotOperation(),
-      ),
-      /** Makes a copy of an existing snapshot. */
-      copySnapshot: bindOperation(copySnapshotOperation()),
-      /** Creates a cluster. All nodes in the cluster run the same protocol-compliant cache engine software, either Memcached, Valkey or Redis OSS. */
-      createCacheCluster: bindOperation(createCacheClusterOperation()),
-      /** Creates a new Amazon ElastiCache cache parameter group. An ElastiCache cache parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster or replication group using the CacheParameterGroup. */
-      createCacheParameterGroup: bindOperation(
-        createCacheParameterGroupOperation(),
-      ),
-      /** Creates a new cache security group. Use a cache security group to control access to one or more clusters. */
-      createCacheSecurityGroup: bindOperation(
-        createCacheSecurityGroupOperation(),
-      ),
-      /** Creates a new cache subnet group. */
-      createCacheSubnetGroup: bindOperation(createCacheSubnetGroupOperation()),
-      /** Global Datastore offers fully managed, fast, reliable and secure cross-region replication. Using Global Datastore with Valkey or Redis OSS, you can create cross-region read replica clusters for ElastiCache to enable low-latency reads and disaster recovery across regions. For more information, see Replication Across Regions Using Global Datastore. */
-      createGlobalReplicationGroup: bindOperation(
-        createGlobalReplicationGroupOperation(),
-      ),
-      /** Creates a Valkey or Redis OSS (cluster mode disabled) or a Valkey or Redis OSS (cluster mode enabled) replication group. */
-      createReplicationGroup: bindOperation(createReplicationGroupOperation()),
-      /** Creates a serverless cache. */
-      createServerlessCache: bindOperation(createServerlessCacheOperation()),
-      /** This API creates a copy of an entire ServerlessCache at a specific moment in time. Available for Valkey, Redis OSS and Serverless Memcached only. */
-      createServerlessCacheSnapshot: bindOperation(
-        createServerlessCacheSnapshotOperation(),
-      ),
-      /** Creates a copy of an entire cluster or replication group at a specific moment in time. */
-      createSnapshot: bindOperation(createSnapshotOperation()),
-      /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user. For more information, see Using Role Based Access Control (RBAC). */
-      createUser: bindOperation(createUserOperation()),
-      /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user group. For more information, see Using Role Based Access Control (RBAC) */
-      createUserGroup: bindOperation(createUserGroupOperation()),
-      /** Decreases the number of node groups in a Global datastore */
-      decreaseNodeGroupsInGlobalReplicationGroup: bindOperation(
-        decreaseNodeGroupsInGlobalReplicationGroupOperation(),
-      ),
-      /** Dynamically decreases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time. */
-      decreaseReplicaCount: bindOperation(decreaseReplicaCountOperation()),
-      /** Deletes a previously provisioned cluster. DeleteCacheCluster deletes all associated cache nodes, node endpoints and the cluster itself. When you receive a successful response from this operation, Amazon ElastiCache immediately begins deleting the cluster; you cannot cancel or revert this operation. */
-      deleteCacheCluster: bindOperation(deleteCacheClusterOperation()),
-      /** Deletes the specified cache parameter group. You cannot delete a cache parameter group if it is associated with any cache clusters. You cannot delete the default cache parameter groups in your account. Success means AWS accepted the request. */
-      deleteCacheParameterGroup: bindOperation(
-        deleteCacheParameterGroupOperation(),
-      ),
-      /** Deletes a cache security group. Success means AWS accepted the request. */
-      deleteCacheSecurityGroup: bindOperation(
-        deleteCacheSecurityGroupOperation(),
-      ),
-      /** Deletes a cache subnet group. Success means AWS accepted the request. */
-      deleteCacheSubnetGroup: bindOperation(deleteCacheSubnetGroupOperation()),
-      /** Deleting a Global datastore is a two-step process: */
-      deleteGlobalReplicationGroup: bindOperation(
-        deleteGlobalReplicationGroupOperation(),
-      ),
-      /** Deletes an existing replication group. By default, this operation deletes the entire replication group, including the primary/primaries and all of the read replicas. If the replication group has only one primary, you can optionally delete only the read replicas, while retaining the primary by setting RetainPrimaryCluster=true. */
-      deleteReplicationGroup: bindOperation(deleteReplicationGroupOperation()),
-      /** Deletes a specified existing serverless cache. */
-      deleteServerlessCache: bindOperation(deleteServerlessCacheOperation()),
-      /** Deletes an existing serverless cache snapshot. Available for Valkey, Redis OSS and Serverless Memcached only. */
-      deleteServerlessCacheSnapshot: bindOperation(
-        deleteServerlessCacheSnapshotOperation(),
-      ),
-      /** Deletes an existing snapshot. When you receive a successful response from this operation, ElastiCache immediately begins deleting the snapshot; you cannot cancel or revert this operation. */
-      deleteSnapshot: bindOperation(deleteSnapshotOperation()),
-      /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user. The user will be removed from all user groups and in turn removed from all replication groups. For more information, see Using Role Based Access Control (RBAC). */
-      deleteUser: bindOperation(deleteUserOperation()),
-      /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user group. The user group must first be disassociated from the replication group before it can be deleted. For more information, see Using Role Based Access Control (RBAC). */
-      deleteUserGroup: bindOperation(deleteUserGroupOperation()),
-      /** Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cache cluster if a cluster identifier is supplied. This call returns one page. Use describeCacheClustersPages to read subsequent pages. */
-      describeCacheClusters: bindOperation(
-        describeCacheClustersOperationDefinition,
-      ),
-      /** Returns a list of the available cache engines and their versions. This call returns one page. Use describeCacheEngineVersionsPages to read subsequent pages. */
-      describeCacheEngineVersions: bindOperation(
-        describeCacheEngineVersionsOperationDefinition,
-      ),
-      /** Returns a list of cache parameter group descriptions. If a cache parameter group name is specified, the list contains only the descriptions for that group. This call returns one page. Use describeCacheParameterGroupsPages to read subsequent pages. */
-      describeCacheParameterGroups: bindOperation(
-        describeCacheParameterGroupsOperationDefinition,
-      ),
-      /** Returns the detailed parameter list for a particular cache parameter group. This call returns one page. Use describeCacheParametersPages to read subsequent pages. */
-      describeCacheParameters: bindOperation(
-        describeCacheParametersOperationDefinition,
-      ),
-      /** Returns a list of cache security group descriptions. If a cache security group name is specified, the list contains only the description of that group. This applicable only when you have ElastiCache in Classic setup This call returns one page. Use describeCacheSecurityGroupsPages to read subsequent pages. */
-      describeCacheSecurityGroups: bindOperation(
-        describeCacheSecurityGroupsOperationDefinition,
-      ),
-      /** Returns a list of cache subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This is applicable only when you have ElastiCache in VPC setup. All ElastiCache clusters now launch in VPC by default. This call returns one page. Use describeCacheSubnetGroupsPages to read subsequent pages. */
-      describeCacheSubnetGroups: bindOperation(
-        describeCacheSubnetGroupsOperationDefinition,
-      ),
-      /** Returns the default engine and system parameter information for the specified cache engine. This call returns one page. Use describeEngineDefaultParametersPages to read subsequent pages. */
-      describeEngineDefaultParameters: bindOperation(
-        describeEngineDefaultParametersOperationDefinition,
-      ),
-      /** Returns events related to clusters, cache security groups, and cache parameter groups. You can obtain events specific to a particular cluster, cache security group, or cache parameter group by providing the name as a parameter. This call returns one page. Use describeEventsPages to read subsequent pages. */
-      describeEvents: bindOperation(describeEventsOperationDefinition),
-      /** Returns information about a particular global replication group. If no identifier is specified, returns information about all Global datastores. This call returns one page. Use describeGlobalReplicationGroupsPages to read subsequent pages. */
-      describeGlobalReplicationGroups: bindOperation(
-        describeGlobalReplicationGroupsOperationDefinition,
-      ),
-      /** Returns information about a particular replication group. If no identifier is specified, DescribeReplicationGroups returns information about all replication groups. This call returns one page. Use describeReplicationGroupsPages to read subsequent pages. */
-      describeReplicationGroups: bindOperation(
-        describeReplicationGroupsOperationDefinition,
-      ),
-      /** Returns information about reserved cache nodes for this account, or about a specified reserved cache node. This call returns one page. Use describeReservedCacheNodesPages to read subsequent pages. */
-      describeReservedCacheNodes: bindOperation(
-        describeReservedCacheNodesOperationDefinition,
-      ),
-      /** Lists available reserved cache node offerings. This call returns one page. Use describeReservedCacheNodesOfferingsPages to read subsequent pages. */
-      describeReservedCacheNodesOfferings: bindOperation(
-        describeReservedCacheNodesOfferingsOperationDefinition,
-      ),
-      /** Returns information about serverless cache snapshots. By default, this API lists all of the customer’s serverless cache snapshots. It can also describe a single serverless cache snapshot, or the snapshots associated with a particular serverless cache. Available for Valkey, Redis OSS and Serverless Memcached only. This call returns one page. Use describeServerlessCacheSnapshotsPages to read subsequent pages. */
-      describeServerlessCacheSnapshots: bindOperation(
-        describeServerlessCacheSnapshotsOperationDefinition,
-      ),
-      /** Returns information about a specific serverless cache. If no identifier is specified, then the API returns information on all the serverless caches belonging to this Amazon Web Services account. This call returns one page. Use describeServerlessCachesPages to read subsequent pages. */
-      describeServerlessCaches: bindOperation(
-        describeServerlessCachesOperationDefinition,
-      ),
-      /** Returns details of the service updates This call returns one page. Use describeServiceUpdatesPages to read subsequent pages. */
-      describeServiceUpdates: bindOperation(
-        describeServiceUpdatesOperationDefinition,
-      ),
-      /** Returns information about cluster or replication group snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cache cluster. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
-      describeSnapshots: bindOperation(describeSnapshotsOperationDefinition),
-      /** Returns details of the update actions This call returns one page. Use describeUpdateActionsPages to read subsequent pages. */
-      describeUpdateActions: bindOperation(
-        describeUpdateActionsOperationDefinition,
-      ),
-      /** Returns a list of user groups. This call returns one page. Use describeUserGroupsPages to read subsequent pages. */
-      describeUserGroups: bindOperation(describeUserGroupsOperationDefinition),
-      /** Returns a list of users. This call returns one page. Use describeUsersPages to read subsequent pages. */
-      describeUsers: bindOperation(describeUsersOperationDefinition),
-      /** Remove a secondary cluster from the Global datastore using the Global datastore name. The secondary cluster will no longer receive updates from the primary cluster, but will remain as a standalone cluster in that Amazon region. */
-      disassociateGlobalReplicationGroup: bindOperation(
-        disassociateGlobalReplicationGroupOperation(),
-      ),
-      /** Provides the functionality to export the serverless cache snapshot data to Amazon S3. Available for Valkey and Redis OSS only. */
-      exportServerlessCacheSnapshot: bindOperation(
-        exportServerlessCacheSnapshotOperation(),
-      ),
-      /** Used to failover the primary region to a secondary region. The secondary region will become primary, and all other clusters will become secondary. */
-      failoverGlobalReplicationGroup: bindOperation(
-        failoverGlobalReplicationGroupOperation(),
-      ),
-      /** Increase the number of node groups in the Global datastore */
-      increaseNodeGroupsInGlobalReplicationGroup: bindOperation(
-        increaseNodeGroupsInGlobalReplicationGroupOperation(),
-      ),
-      /** Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time. */
-      increaseReplicaCount: bindOperation(increaseReplicaCountOperation()),
-      /** Lists all available node types that you can scale with your cluster's replication group's current node type. */
-      listAllowedNodeTypeModifications: bindOperation(
-        listAllowedNodeTypeModificationsOperation(),
-      ),
-      /** Lists all tags currently on a named resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration parameters by specifying the parameters and the new values. */
-      modifyCacheCluster: bindOperation(modifyCacheClusterOperation()),
-      /** Modifies the parameters of a cache parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs. */
-      modifyCacheParameterGroup: bindOperation(
-        modifyCacheParameterGroupOperation(),
-      ),
-      /** Modifies an existing cache subnet group. */
-      modifyCacheSubnetGroup: bindOperation(modifyCacheSubnetGroupOperation()),
-      /** Modifies the settings for a Global datastore. */
-      modifyGlobalReplicationGroup: bindOperation(
-        modifyGlobalReplicationGroupOperation(),
-      ),
-      /** Modifies the settings for a replication group. This is limited to Valkey and Redis OSS 7 and above. */
-      modifyReplicationGroup: bindOperation(modifyReplicationGroupOperation()),
-      /** Modifies a replication group's shards (node groups) by allowing you to add shards, remove shards, or rebalance the keyspaces among existing shards. */
-      modifyReplicationGroupShardConfiguration: bindOperation(
-        modifyReplicationGroupShardConfigurationOperation(),
-      ),
-      /** This API modifies the attributes of a serverless cache. */
-      modifyServerlessCache: bindOperation(modifyServerlessCacheOperation()),
-      /** Changes user password(s) and/or access string. */
-      modifyUser: bindOperation(modifyUserOperation()),
-      /** Changes the list of users that belong to the user group. */
-      modifyUserGroup: bindOperation(modifyUserGroupOperation()),
-      /** Prepares the serverless cache for data migration by validating the configuration and setting up the migration resources. */
-      prepareMigration: bindOperation(prepareMigrationOperation()),
-      /** Allows you to purchase a reserved cache node offering. Reserved nodes are not eligible for cancellation and are non-refundable. For more information, see Managing Costs with Reserved Nodes. */
-      purchaseReservedCacheNodesOffering: bindOperation(
-        purchaseReservedCacheNodesOfferingOperation(),
-      ),
-      /** Redistribute slots to ensure uniform distribution across existing shards in the cluster. */
-      rebalanceSlotsInGlobalReplicationGroup: bindOperation(
-        rebalanceSlotsInGlobalReplicationGroupOperation(),
-      ),
-      /** Reboots some, or all, of the cache nodes within a provisioned cluster. This operation applies any modified cache parameter groups to the cluster. The reboot operation takes place as soon as possible, and results in a momentary outage to the cluster. During the reboot, the cluster status is set to REBOOTING. */
-      rebootCacheCluster: bindOperation(rebootCacheClusterOperation()),
-      /** Removes the tags identified by the TagKeys list from the named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. */
-      removeTagsFromResource: bindOperation(removeTagsFromResourceOperation()),
-      /** Modifies the parameters of a cache parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire cache parameter group, specify the ResetAllParameters and CacheParameterGroupName parameters. */
-      resetCacheParameterGroup: bindOperation(
-        resetCacheParameterGroupOperation(),
-      ),
-      /** Revokes ingress from a cache security group. Use this operation to disallow access from an Amazon EC2 security group that had been previously authorized. */
-      revokeCacheSecurityGroupIngress: bindOperation(
-        revokeCacheSecurityGroupIngressOperation(),
-      ),
-      /** Starts the migration of data. */
-      startMigration: bindOperation(startMigrationOperation()),
-      /** Stops an ongoing data sync between the source and the serverless cache. The migration remains open and the data sync can be restarted. This operation is valid only while the migration is syncing; during cutover it returns InvalidServerlessCacheStateFault. */
-      stopMigration: bindOperation(stopMigrationOperation()),
-      /** Represents the input of a TestFailover operation which tests automatic failover on a specified node group (called shard in the console) in a replication group (called cluster in the console). */
-      testFailover: bindOperation(testFailoverOperation()),
-      /** Async API to test connection between source and target replication group. */
-      testMigration: bindOperation(testMigrationOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCacheClustersPages: bindOperationPages(
-        describeCacheClustersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCacheEngineVersionsPages: bindOperationPages(
-        describeCacheEngineVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCacheParameterGroupsPages: bindOperationPages(
-        describeCacheParameterGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCacheParametersPages: bindOperationPages(
-        describeCacheParametersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCacheSecurityGroupsPages: bindOperationPages(
-        describeCacheSecurityGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCacheSubnetGroupsPages: bindOperationPages(
-        describeCacheSubnetGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeEngineDefaultParametersPages: bindOperationPages(
-        describeEngineDefaultParametersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeEventsPages: bindOperationPages(
-        describeEventsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeGlobalReplicationGroupsPages: bindOperationPages(
-        describeGlobalReplicationGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeReplicationGroupsPages: bindOperationPages(
-        describeReplicationGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeReservedCacheNodesPages: bindOperationPages(
-        describeReservedCacheNodesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeReservedCacheNodesOfferingsPages: bindOperationPages(
-        describeReservedCacheNodesOfferingsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeServerlessCacheSnapshotsPages: bindOperationPages(
-        describeServerlessCacheSnapshotsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeServerlessCachesPages: bindOperationPages(
-        describeServerlessCachesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeServiceUpdatesPages: bindOperationPages(
-        describeServiceUpdatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeSnapshotsPages: bindOperationPages(
-        describeSnapshotsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeUpdateActionsPages: bindOperationPages(
-        describeUpdateActionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeUserGroupsPages: bindOperationPages(
-        describeUserGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeUsersPages: bindOperationPages(describeUsersOperationDefinition),
-    };
-  },
-);
+export const makeElastiCacheClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(elastiCacheService);
+  const bindOperationPages = aws.bindOperationPages(elastiCacheService);
+  const describeCacheClustersOperationDefinition =
+    describeCacheClustersOperation();
+  const describeCacheEngineVersionsOperationDefinition =
+    describeCacheEngineVersionsOperation();
+  const describeCacheParameterGroupsOperationDefinition =
+    describeCacheParameterGroupsOperation();
+  const describeCacheParametersOperationDefinition =
+    describeCacheParametersOperation();
+  const describeCacheSecurityGroupsOperationDefinition =
+    describeCacheSecurityGroupsOperation();
+  const describeCacheSubnetGroupsOperationDefinition =
+    describeCacheSubnetGroupsOperation();
+  const describeEngineDefaultParametersOperationDefinition =
+    describeEngineDefaultParametersOperation();
+  const describeEventsOperationDefinition = describeEventsOperation();
+  const describeGlobalReplicationGroupsOperationDefinition =
+    describeGlobalReplicationGroupsOperation();
+  const describeReplicationGroupsOperationDefinition =
+    describeReplicationGroupsOperation();
+  const describeReservedCacheNodesOperationDefinition =
+    describeReservedCacheNodesOperation();
+  const describeReservedCacheNodesOfferingsOperationDefinition =
+    describeReservedCacheNodesOfferingsOperation();
+  const describeServerlessCacheSnapshotsOperationDefinition =
+    describeServerlessCacheSnapshotsOperation();
+  const describeServerlessCachesOperationDefinition =
+    describeServerlessCachesOperation();
+  const describeServiceUpdatesOperationDefinition =
+    describeServiceUpdatesOperation();
+  const describeSnapshotsOperationDefinition = describeSnapshotsOperation();
+  const describeUpdateActionsOperationDefinition =
+    describeUpdateActionsOperation();
+  const describeUserGroupsOperationDefinition = describeUserGroupsOperation();
+  const describeUsersOperationDefinition = describeUsersOperation();
+  return {
+    /** A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. */
+    addTagsToResource: bindOperation(addTagsToResourceOperation()),
+    /** Allows network ingress to a cache security group. Applications using ElastiCache must be running on Amazon EC2, and Amazon EC2 security groups are used as the authorization mechanism. */
+    authorizeCacheSecurityGroupIngress: bindOperation(
+      authorizeCacheSecurityGroupIngressOperation(),
+    ),
+    /** Apply the service update. For more information on service updates and applying them, see Applying Service Updates. */
+    batchApplyUpdateAction: bindOperation(batchApplyUpdateActionOperation()),
+    /** Stop the service update. For more information on service updates and stopping them, see Stopping Service Updates. */
+    batchStopUpdateAction: bindOperation(batchStopUpdateActionOperation()),
+    /** Completes the migration of data. */
+    completeMigration: bindOperation(completeMigrationOperation()),
+    /** Creates a copy of an existing serverless cache’s snapshot. Available for Valkey, Redis OSS and Serverless Memcached only. */
+    copyServerlessCacheSnapshot: bindOperation(
+      copyServerlessCacheSnapshotOperation(),
+    ),
+    /** Makes a copy of an existing snapshot. */
+    copySnapshot: bindOperation(copySnapshotOperation()),
+    /** Creates a cluster. All nodes in the cluster run the same protocol-compliant cache engine software, either Memcached, Valkey or Redis OSS. */
+    createCacheCluster: bindOperation(createCacheClusterOperation()),
+    /** Creates a new Amazon ElastiCache cache parameter group. An ElastiCache cache parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster or replication group using the CacheParameterGroup. */
+    createCacheParameterGroup: bindOperation(
+      createCacheParameterGroupOperation(),
+    ),
+    /** Creates a new cache security group. Use a cache security group to control access to one or more clusters. */
+    createCacheSecurityGroup: bindOperation(
+      createCacheSecurityGroupOperation(),
+    ),
+    /** Creates a new cache subnet group. */
+    createCacheSubnetGroup: bindOperation(createCacheSubnetGroupOperation()),
+    /** Global Datastore offers fully managed, fast, reliable and secure cross-region replication. Using Global Datastore with Valkey or Redis OSS, you can create cross-region read replica clusters for ElastiCache to enable low-latency reads and disaster recovery across regions. For more information, see Replication Across Regions Using Global Datastore. */
+    createGlobalReplicationGroup: bindOperation(
+      createGlobalReplicationGroupOperation(),
+    ),
+    /** Creates a Valkey or Redis OSS (cluster mode disabled) or a Valkey or Redis OSS (cluster mode enabled) replication group. */
+    createReplicationGroup: bindOperation(createReplicationGroupOperation()),
+    /** Creates a serverless cache. */
+    createServerlessCache: bindOperation(createServerlessCacheOperation()),
+    /** This API creates a copy of an entire ServerlessCache at a specific moment in time. Available for Valkey, Redis OSS and Serverless Memcached only. */
+    createServerlessCacheSnapshot: bindOperation(
+      createServerlessCacheSnapshotOperation(),
+    ),
+    /** Creates a copy of an entire cluster or replication group at a specific moment in time. */
+    createSnapshot: bindOperation(createSnapshotOperation()),
+    /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user. For more information, see Using Role Based Access Control (RBAC). */
+    createUser: bindOperation(createUserOperation()),
+    /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user group. For more information, see Using Role Based Access Control (RBAC) */
+    createUserGroup: bindOperation(createUserGroupOperation()),
+    /** Decreases the number of node groups in a Global datastore */
+    decreaseNodeGroupsInGlobalReplicationGroup: bindOperation(
+      decreaseNodeGroupsInGlobalReplicationGroupOperation(),
+    ),
+    /** Dynamically decreases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time. */
+    decreaseReplicaCount: bindOperation(decreaseReplicaCountOperation()),
+    /** Deletes a previously provisioned cluster. DeleteCacheCluster deletes all associated cache nodes, node endpoints and the cluster itself. When you receive a successful response from this operation, Amazon ElastiCache immediately begins deleting the cluster; you cannot cancel or revert this operation. */
+    deleteCacheCluster: bindOperation(deleteCacheClusterOperation()),
+    /** Deletes the specified cache parameter group. You cannot delete a cache parameter group if it is associated with any cache clusters. You cannot delete the default cache parameter groups in your account. Success means AWS accepted the request. */
+    deleteCacheParameterGroup: bindOperation(
+      deleteCacheParameterGroupOperation(),
+    ),
+    /** Deletes a cache security group. Success means AWS accepted the request. */
+    deleteCacheSecurityGroup: bindOperation(
+      deleteCacheSecurityGroupOperation(),
+    ),
+    /** Deletes a cache subnet group. Success means AWS accepted the request. */
+    deleteCacheSubnetGroup: bindOperation(deleteCacheSubnetGroupOperation()),
+    /** Deleting a Global datastore is a two-step process: */
+    deleteGlobalReplicationGroup: bindOperation(
+      deleteGlobalReplicationGroupOperation(),
+    ),
+    /** Deletes an existing replication group. By default, this operation deletes the entire replication group, including the primary/primaries and all of the read replicas. If the replication group has only one primary, you can optionally delete only the read replicas, while retaining the primary by setting RetainPrimaryCluster=true. */
+    deleteReplicationGroup: bindOperation(deleteReplicationGroupOperation()),
+    /** Deletes a specified existing serverless cache. */
+    deleteServerlessCache: bindOperation(deleteServerlessCacheOperation()),
+    /** Deletes an existing serverless cache snapshot. Available for Valkey, Redis OSS and Serverless Memcached only. */
+    deleteServerlessCacheSnapshot: bindOperation(
+      deleteServerlessCacheSnapshotOperation(),
+    ),
+    /** Deletes an existing snapshot. When you receive a successful response from this operation, ElastiCache immediately begins deleting the snapshot; you cannot cancel or revert this operation. */
+    deleteSnapshot: bindOperation(deleteSnapshotOperation()),
+    /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user. The user will be removed from all user groups and in turn removed from all replication groups. For more information, see Using Role Based Access Control (RBAC). */
+    deleteUser: bindOperation(deleteUserOperation()),
+    /** For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user group. The user group must first be disassociated from the replication group before it can be deleted. For more information, see Using Role Based Access Control (RBAC). */
+    deleteUserGroup: bindOperation(deleteUserGroupOperation()),
+    /** Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cache cluster if a cluster identifier is supplied. This call returns one page. Use describeCacheClustersPages to read subsequent pages. */
+    describeCacheClusters: bindOperation(
+      describeCacheClustersOperationDefinition,
+    ),
+    /** Returns a list of the available cache engines and their versions. This call returns one page. Use describeCacheEngineVersionsPages to read subsequent pages. */
+    describeCacheEngineVersions: bindOperation(
+      describeCacheEngineVersionsOperationDefinition,
+    ),
+    /** Returns a list of cache parameter group descriptions. If a cache parameter group name is specified, the list contains only the descriptions for that group. This call returns one page. Use describeCacheParameterGroupsPages to read subsequent pages. */
+    describeCacheParameterGroups: bindOperation(
+      describeCacheParameterGroupsOperationDefinition,
+    ),
+    /** Returns the detailed parameter list for a particular cache parameter group. This call returns one page. Use describeCacheParametersPages to read subsequent pages. */
+    describeCacheParameters: bindOperation(
+      describeCacheParametersOperationDefinition,
+    ),
+    /** Returns a list of cache security group descriptions. If a cache security group name is specified, the list contains only the description of that group. This applicable only when you have ElastiCache in Classic setup This call returns one page. Use describeCacheSecurityGroupsPages to read subsequent pages. */
+    describeCacheSecurityGroups: bindOperation(
+      describeCacheSecurityGroupsOperationDefinition,
+    ),
+    /** Returns a list of cache subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This is applicable only when you have ElastiCache in VPC setup. All ElastiCache clusters now launch in VPC by default. This call returns one page. Use describeCacheSubnetGroupsPages to read subsequent pages. */
+    describeCacheSubnetGroups: bindOperation(
+      describeCacheSubnetGroupsOperationDefinition,
+    ),
+    /** Returns the default engine and system parameter information for the specified cache engine. This call returns one page. Use describeEngineDefaultParametersPages to read subsequent pages. */
+    describeEngineDefaultParameters: bindOperation(
+      describeEngineDefaultParametersOperationDefinition,
+    ),
+    /** Returns events related to clusters, cache security groups, and cache parameter groups. You can obtain events specific to a particular cluster, cache security group, or cache parameter group by providing the name as a parameter. This call returns one page. Use describeEventsPages to read subsequent pages. */
+    describeEvents: bindOperation(describeEventsOperationDefinition),
+    /** Returns information about a particular global replication group. If no identifier is specified, returns information about all Global datastores. This call returns one page. Use describeGlobalReplicationGroupsPages to read subsequent pages. */
+    describeGlobalReplicationGroups: bindOperation(
+      describeGlobalReplicationGroupsOperationDefinition,
+    ),
+    /** Returns information about a particular replication group. If no identifier is specified, DescribeReplicationGroups returns information about all replication groups. This call returns one page. Use describeReplicationGroupsPages to read subsequent pages. */
+    describeReplicationGroups: bindOperation(
+      describeReplicationGroupsOperationDefinition,
+    ),
+    /** Returns information about reserved cache nodes for this account, or about a specified reserved cache node. This call returns one page. Use describeReservedCacheNodesPages to read subsequent pages. */
+    describeReservedCacheNodes: bindOperation(
+      describeReservedCacheNodesOperationDefinition,
+    ),
+    /** Lists available reserved cache node offerings. This call returns one page. Use describeReservedCacheNodesOfferingsPages to read subsequent pages. */
+    describeReservedCacheNodesOfferings: bindOperation(
+      describeReservedCacheNodesOfferingsOperationDefinition,
+    ),
+    /** Returns information about serverless cache snapshots. By default, this API lists all of the customer’s serverless cache snapshots. It can also describe a single serverless cache snapshot, or the snapshots associated with a particular serverless cache. Available for Valkey, Redis OSS and Serverless Memcached only. This call returns one page. Use describeServerlessCacheSnapshotsPages to read subsequent pages. */
+    describeServerlessCacheSnapshots: bindOperation(
+      describeServerlessCacheSnapshotsOperationDefinition,
+    ),
+    /** Returns information about a specific serverless cache. If no identifier is specified, then the API returns information on all the serverless caches belonging to this Amazon Web Services account. This call returns one page. Use describeServerlessCachesPages to read subsequent pages. */
+    describeServerlessCaches: bindOperation(
+      describeServerlessCachesOperationDefinition,
+    ),
+    /** Returns details of the service updates This call returns one page. Use describeServiceUpdatesPages to read subsequent pages. */
+    describeServiceUpdates: bindOperation(
+      describeServiceUpdatesOperationDefinition,
+    ),
+    /** Returns information about cluster or replication group snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cache cluster. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
+    describeSnapshots: bindOperation(describeSnapshotsOperationDefinition),
+    /** Returns details of the update actions This call returns one page. Use describeUpdateActionsPages to read subsequent pages. */
+    describeUpdateActions: bindOperation(
+      describeUpdateActionsOperationDefinition,
+    ),
+    /** Returns a list of user groups. This call returns one page. Use describeUserGroupsPages to read subsequent pages. */
+    describeUserGroups: bindOperation(describeUserGroupsOperationDefinition),
+    /** Returns a list of users. This call returns one page. Use describeUsersPages to read subsequent pages. */
+    describeUsers: bindOperation(describeUsersOperationDefinition),
+    /** Remove a secondary cluster from the Global datastore using the Global datastore name. The secondary cluster will no longer receive updates from the primary cluster, but will remain as a standalone cluster in that Amazon region. */
+    disassociateGlobalReplicationGroup: bindOperation(
+      disassociateGlobalReplicationGroupOperation(),
+    ),
+    /** Provides the functionality to export the serverless cache snapshot data to Amazon S3. Available for Valkey and Redis OSS only. */
+    exportServerlessCacheSnapshot: bindOperation(
+      exportServerlessCacheSnapshotOperation(),
+    ),
+    /** Used to failover the primary region to a secondary region. The secondary region will become primary, and all other clusters will become secondary. */
+    failoverGlobalReplicationGroup: bindOperation(
+      failoverGlobalReplicationGroupOperation(),
+    ),
+    /** Increase the number of node groups in the Global datastore */
+    increaseNodeGroupsInGlobalReplicationGroup: bindOperation(
+      increaseNodeGroupsInGlobalReplicationGroupOperation(),
+    ),
+    /** Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) replication group or the number of replica nodes in one or more node groups (shards) of a Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with no cluster down time. */
+    increaseReplicaCount: bindOperation(increaseReplicaCountOperation()),
+    /** Lists all available node types that you can scale with your cluster's replication group's current node type. */
+    listAllowedNodeTypeModifications: bindOperation(
+      listAllowedNodeTypeModificationsOperation(),
+    ),
+    /** Lists all tags currently on a named resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration parameters by specifying the parameters and the new values. */
+    modifyCacheCluster: bindOperation(modifyCacheClusterOperation()),
+    /** Modifies the parameters of a cache parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs. */
+    modifyCacheParameterGroup: bindOperation(
+      modifyCacheParameterGroupOperation(),
+    ),
+    /** Modifies an existing cache subnet group. */
+    modifyCacheSubnetGroup: bindOperation(modifyCacheSubnetGroupOperation()),
+    /** Modifies the settings for a Global datastore. */
+    modifyGlobalReplicationGroup: bindOperation(
+      modifyGlobalReplicationGroupOperation(),
+    ),
+    /** Modifies the settings for a replication group. This is limited to Valkey and Redis OSS 7 and above. */
+    modifyReplicationGroup: bindOperation(modifyReplicationGroupOperation()),
+    /** Modifies a replication group's shards (node groups) by allowing you to add shards, remove shards, or rebalance the keyspaces among existing shards. */
+    modifyReplicationGroupShardConfiguration: bindOperation(
+      modifyReplicationGroupShardConfigurationOperation(),
+    ),
+    /** This API modifies the attributes of a serverless cache. */
+    modifyServerlessCache: bindOperation(modifyServerlessCacheOperation()),
+    /** Changes user password(s) and/or access string. */
+    modifyUser: bindOperation(modifyUserOperation()),
+    /** Changes the list of users that belong to the user group. */
+    modifyUserGroup: bindOperation(modifyUserGroupOperation()),
+    /** Prepares the serverless cache for data migration by validating the configuration and setting up the migration resources. */
+    prepareMigration: bindOperation(prepareMigrationOperation()),
+    /** Allows you to purchase a reserved cache node offering. Reserved nodes are not eligible for cancellation and are non-refundable. For more information, see Managing Costs with Reserved Nodes. */
+    purchaseReservedCacheNodesOffering: bindOperation(
+      purchaseReservedCacheNodesOfferingOperation(),
+    ),
+    /** Redistribute slots to ensure uniform distribution across existing shards in the cluster. */
+    rebalanceSlotsInGlobalReplicationGroup: bindOperation(
+      rebalanceSlotsInGlobalReplicationGroupOperation(),
+    ),
+    /** Reboots some, or all, of the cache nodes within a provisioned cluster. This operation applies any modified cache parameter groups to the cluster. The reboot operation takes place as soon as possible, and results in a momentary outage to the cluster. During the reboot, the cluster status is set to REBOOTING. */
+    rebootCacheCluster: bindOperation(rebootCacheClusterOperation()),
+    /** Removes the tags identified by the TagKeys list from the named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your ElastiCache resources. When you add or remove tags on replication groups, those actions will be replicated to all nodes in the replication group. For more information, see Resource-level permissions. */
+    removeTagsFromResource: bindOperation(removeTagsFromResourceOperation()),
+    /** Modifies the parameters of a cache parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire cache parameter group, specify the ResetAllParameters and CacheParameterGroupName parameters. */
+    resetCacheParameterGroup: bindOperation(
+      resetCacheParameterGroupOperation(),
+    ),
+    /** Revokes ingress from a cache security group. Use this operation to disallow access from an Amazon EC2 security group that had been previously authorized. */
+    revokeCacheSecurityGroupIngress: bindOperation(
+      revokeCacheSecurityGroupIngressOperation(),
+    ),
+    /** Starts the migration of data. */
+    startMigration: bindOperation(startMigrationOperation()),
+    /** Stops an ongoing data sync between the source and the serverless cache. The migration remains open and the data sync can be restarted. This operation is valid only while the migration is syncing; during cutover it returns InvalidServerlessCacheStateFault. */
+    stopMigration: bindOperation(stopMigrationOperation()),
+    /** Represents the input of a TestFailover operation which tests automatic failover on a specified node group (called shard in the console) in a replication group (called cluster in the console). */
+    testFailover: bindOperation(testFailoverOperation()),
+    /** Async API to test connection between source and target replication group. */
+    testMigration: bindOperation(testMigrationOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCacheClustersPages: bindOperationPages(
+      describeCacheClustersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCacheEngineVersionsPages: bindOperationPages(
+      describeCacheEngineVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCacheParameterGroupsPages: bindOperationPages(
+      describeCacheParameterGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCacheParametersPages: bindOperationPages(
+      describeCacheParametersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCacheSecurityGroupsPages: bindOperationPages(
+      describeCacheSecurityGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCacheSubnetGroupsPages: bindOperationPages(
+      describeCacheSubnetGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeEngineDefaultParametersPages: bindOperationPages(
+      describeEngineDefaultParametersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeEventsPages: bindOperationPages(describeEventsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeGlobalReplicationGroupsPages: bindOperationPages(
+      describeGlobalReplicationGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeReplicationGroupsPages: bindOperationPages(
+      describeReplicationGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeReservedCacheNodesPages: bindOperationPages(
+      describeReservedCacheNodesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeReservedCacheNodesOfferingsPages: bindOperationPages(
+      describeReservedCacheNodesOfferingsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeServerlessCacheSnapshotsPages: bindOperationPages(
+      describeServerlessCacheSnapshotsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeServerlessCachesPages: bindOperationPages(
+      describeServerlessCachesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeServiceUpdatesPages: bindOperationPages(
+      describeServiceUpdatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeSnapshotsPages: bindOperationPages(
+      describeSnapshotsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeUpdateActionsPages: bindOperationPages(
+      describeUpdateActionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeUserGroupsPages: bindOperationPages(
+      describeUserGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeUsersPages: bindOperationPages(describeUsersOperationDefinition),
+  };
+});

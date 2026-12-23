@@ -4,114 +4,114 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateAddonInstanceRequest as Schemas_CreateAddonInstanceRequest,
-  CreateAddonInstanceResponse as Schemas_CreateAddonInstanceResponse,
-  CreateAddonSubscriptionRequest as Schemas_CreateAddonSubscriptionRequest,
-  CreateAddonSubscriptionResponse as Schemas_CreateAddonSubscriptionResponse,
-  CreateAddressListImportJobRequest as Schemas_CreateAddressListImportJobRequest,
-  CreateAddressListImportJobResponse as Schemas_CreateAddressListImportJobResponse,
-  CreateAddressListRequest as Schemas_CreateAddressListRequest,
-  CreateAddressListResponse as Schemas_CreateAddressListResponse,
-  CreateArchiveRequest as Schemas_CreateArchiveRequest,
-  CreateArchiveResponse as Schemas_CreateArchiveResponse,
-  CreateIngressPointRequest as Schemas_CreateIngressPointRequest,
-  CreateIngressPointResponse as Schemas_CreateIngressPointResponse,
-  CreateRelayRequest as Schemas_CreateRelayRequest,
-  CreateRelayResponse as Schemas_CreateRelayResponse,
-  CreateRuleSetRequest as Schemas_CreateRuleSetRequest,
-  CreateRuleSetResponse as Schemas_CreateRuleSetResponse,
-  CreateTrafficPolicyRequest as Schemas_CreateTrafficPolicyRequest,
-  CreateTrafficPolicyResponse as Schemas_CreateTrafficPolicyResponse,
-  DeleteAddonInstanceRequest as Schemas_DeleteAddonInstanceRequest,
-  DeleteAddonSubscriptionRequest as Schemas_DeleteAddonSubscriptionRequest,
-  DeleteAddressListRequest as Schemas_DeleteAddressListRequest,
-  DeleteArchiveRequest as Schemas_DeleteArchiveRequest,
-  DeleteIngressPointRequest as Schemas_DeleteIngressPointRequest,
-  DeleteRelayRequest as Schemas_DeleteRelayRequest,
-  DeleteRuleSetRequest as Schemas_DeleteRuleSetRequest,
-  DeleteTrafficPolicyRequest as Schemas_DeleteTrafficPolicyRequest,
-  DeregisterMemberFromAddressListRequest as Schemas_DeregisterMemberFromAddressListRequest,
-  GetAddonInstanceRequest as Schemas_GetAddonInstanceRequest,
-  GetAddonInstanceResponse as Schemas_GetAddonInstanceResponse,
-  GetAddonSubscriptionRequest as Schemas_GetAddonSubscriptionRequest,
-  GetAddonSubscriptionResponse as Schemas_GetAddonSubscriptionResponse,
-  GetAddressListImportJobRequest as Schemas_GetAddressListImportJobRequest,
-  GetAddressListImportJobResponse as Schemas_GetAddressListImportJobResponse,
-  GetAddressListRequest as Schemas_GetAddressListRequest,
-  GetAddressListResponse as Schemas_GetAddressListResponse,
-  GetArchiveExportRequest as Schemas_GetArchiveExportRequest,
-  GetArchiveExportResponse as Schemas_GetArchiveExportResponse,
-  GetArchiveMessageContentRequest as Schemas_GetArchiveMessageContentRequest,
-  GetArchiveMessageContentResponse as Schemas_GetArchiveMessageContentResponse,
-  GetArchiveMessageRequest as Schemas_GetArchiveMessageRequest,
-  GetArchiveMessageResponse as Schemas_GetArchiveMessageResponse,
-  GetArchiveRequest as Schemas_GetArchiveRequest,
-  GetArchiveResponse as Schemas_GetArchiveResponse,
-  GetArchiveSearchRequest as Schemas_GetArchiveSearchRequest,
-  GetArchiveSearchResponse as Schemas_GetArchiveSearchResponse,
-  GetArchiveSearchResultsRequest as Schemas_GetArchiveSearchResultsRequest,
-  GetArchiveSearchResultsResponse as Schemas_GetArchiveSearchResultsResponse,
-  GetIngressPointRequest as Schemas_GetIngressPointRequest,
-  GetIngressPointResponse as Schemas_GetIngressPointResponse,
-  GetMemberOfAddressListRequest as Schemas_GetMemberOfAddressListRequest,
-  GetMemberOfAddressListResponse as Schemas_GetMemberOfAddressListResponse,
-  GetRelayRequest as Schemas_GetRelayRequest,
-  GetRelayResponse as Schemas_GetRelayResponse,
-  GetRuleSetRequest as Schemas_GetRuleSetRequest,
-  GetRuleSetResponse as Schemas_GetRuleSetResponse,
-  GetTrafficPolicyRequest as Schemas_GetTrafficPolicyRequest,
-  GetTrafficPolicyResponse as Schemas_GetTrafficPolicyResponse,
-  ListAddonInstancesRequest as Schemas_ListAddonInstancesRequest,
-  ListAddonInstancesResponse as Schemas_ListAddonInstancesResponse,
-  ListAddonSubscriptionsRequest as Schemas_ListAddonSubscriptionsRequest,
-  ListAddonSubscriptionsResponse as Schemas_ListAddonSubscriptionsResponse,
-  ListAddressListImportJobsRequest as Schemas_ListAddressListImportJobsRequest,
-  ListAddressListImportJobsResponse as Schemas_ListAddressListImportJobsResponse,
-  ListAddressListsRequest as Schemas_ListAddressListsRequest,
-  ListAddressListsResponse as Schemas_ListAddressListsResponse,
-  ListArchiveExportsRequest as Schemas_ListArchiveExportsRequest,
-  ListArchiveExportsResponse as Schemas_ListArchiveExportsResponse,
-  ListArchiveSearchesRequest as Schemas_ListArchiveSearchesRequest,
-  ListArchiveSearchesResponse as Schemas_ListArchiveSearchesResponse,
-  ListArchivesRequest as Schemas_ListArchivesRequest,
-  ListArchivesResponse as Schemas_ListArchivesResponse,
-  ListIngressPointsRequest as Schemas_ListIngressPointsRequest,
-  ListIngressPointsResponse as Schemas_ListIngressPointsResponse,
-  ListMembersOfAddressListRequest as Schemas_ListMembersOfAddressListRequest,
-  ListMembersOfAddressListResponse as Schemas_ListMembersOfAddressListResponse,
-  ListRelaysRequest as Schemas_ListRelaysRequest,
-  ListRelaysResponse as Schemas_ListRelaysResponse,
-  ListRuleSetsRequest as Schemas_ListRuleSetsRequest,
-  ListRuleSetsResponse as Schemas_ListRuleSetsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ListTrafficPoliciesRequest as Schemas_ListTrafficPoliciesRequest,
-  ListTrafficPoliciesResponse as Schemas_ListTrafficPoliciesResponse,
-  RegisterMemberToAddressListRequest as Schemas_RegisterMemberToAddressListRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartAddressListImportJobRequest as Schemas_StartAddressListImportJobRequest,
-  StartArchiveExportRequest as Schemas_StartArchiveExportRequest,
-  StartArchiveExportResponse as Schemas_StartArchiveExportResponse,
-  StartArchiveSearchRequest as Schemas_StartArchiveSearchRequest,
-  StartArchiveSearchResponse as Schemas_StartArchiveSearchResponse,
-  StopAddressListImportJobRequest as Schemas_StopAddressListImportJobRequest,
-  StopArchiveExportRequest as Schemas_StopArchiveExportRequest,
-  StopArchiveSearchRequest as Schemas_StopArchiveSearchRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateArchiveRequest as Schemas_UpdateArchiveRequest,
-  UpdateIngressPointRequest as Schemas_UpdateIngressPointRequest,
-  UpdateRelayRequest as Schemas_UpdateRelayRequest,
-  UpdateRuleSetRequest as Schemas_UpdateRuleSetRequest,
-  UpdateTrafficPolicyRequest as Schemas_UpdateTrafficPolicyRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateAddonInstanceRequest,
+  CreateAddonInstanceResponse,
+  CreateAddonSubscriptionRequest,
+  CreateAddonSubscriptionResponse,
+  CreateAddressListImportJobRequest,
+  CreateAddressListImportJobResponse,
+  CreateAddressListRequest,
+  CreateAddressListResponse,
+  CreateArchiveRequest,
+  CreateArchiveResponse,
+  CreateIngressPointRequest,
+  CreateIngressPointResponse,
+  CreateRelayRequest,
+  CreateRelayResponse,
+  CreateRuleSetRequest,
+  CreateRuleSetResponse,
+  CreateTrafficPolicyRequest,
+  CreateTrafficPolicyResponse,
+  DeleteAddonInstanceRequest,
+  DeleteAddonSubscriptionRequest,
+  DeleteAddressListRequest,
+  DeleteArchiveRequest,
+  DeleteIngressPointRequest,
+  DeleteRelayRequest,
+  DeleteRuleSetRequest,
+  DeleteTrafficPolicyRequest,
+  DeregisterMemberFromAddressListRequest,
+  GetAddonInstanceRequest,
+  GetAddonInstanceResponse,
+  GetAddonSubscriptionRequest,
+  GetAddonSubscriptionResponse,
+  GetAddressListImportJobRequest,
+  GetAddressListImportJobResponse,
+  GetAddressListRequest,
+  GetAddressListResponse,
+  GetArchiveExportRequest,
+  GetArchiveExportResponse,
+  GetArchiveMessageContentRequest,
+  GetArchiveMessageContentResponse,
+  GetArchiveMessageRequest,
+  GetArchiveMessageResponse,
+  GetArchiveRequest,
+  GetArchiveResponse,
+  GetArchiveSearchRequest,
+  GetArchiveSearchResponse,
+  GetArchiveSearchResultsRequest,
+  GetArchiveSearchResultsResponse,
+  GetIngressPointRequest,
+  GetIngressPointResponse,
+  GetMemberOfAddressListRequest,
+  GetMemberOfAddressListResponse,
+  GetRelayRequest,
+  GetRelayResponse,
+  GetRuleSetRequest,
+  GetRuleSetResponse,
+  GetTrafficPolicyRequest,
+  GetTrafficPolicyResponse,
+  ListAddonInstancesRequest,
+  ListAddonInstancesResponse,
+  ListAddonSubscriptionsRequest,
+  ListAddonSubscriptionsResponse,
+  ListAddressListImportJobsRequest,
+  ListAddressListImportJobsResponse,
+  ListAddressListsRequest,
+  ListAddressListsResponse,
+  ListArchiveExportsRequest,
+  ListArchiveExportsResponse,
+  ListArchiveSearchesRequest,
+  ListArchiveSearchesResponse,
+  ListArchivesRequest,
+  ListArchivesResponse,
+  ListIngressPointsRequest,
+  ListIngressPointsResponse,
+  ListMembersOfAddressListRequest,
+  ListMembersOfAddressListResponse,
+  ListRelaysRequest,
+  ListRelaysResponse,
+  ListRuleSetsRequest,
+  ListRuleSetsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTrafficPoliciesRequest,
+  ListTrafficPoliciesResponse,
+  RegisterMemberToAddressListRequest,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartAddressListImportJobRequest,
+  StartArchiveExportRequest,
+  StartArchiveExportResponse,
+  StartArchiveSearchRequest,
+  StartArchiveSearchResponse,
+  StopAddressListImportJobRequest,
+  StopArchiveExportRequest,
+  StopArchiveSearchRequest,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateArchiveRequest,
+  UpdateIngressPointRequest,
+  UpdateRelayRequest,
+  UpdateRuleSetRequest,
+  UpdateTrafficPolicyRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const mailManagerService: AwsServiceDefinition = {
@@ -244,37 +244,37 @@ export const mailManagerService: AwsServiceDefinition = {
 const mailManagerErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const mailManagerErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const mailManagerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const mailManagerErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const mailManagerErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const mailManagerErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const createAddonInstanceOperation = () =>
@@ -288,14 +288,14 @@ const createAddonInstanceOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateAddonInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAddonInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAddonInstanceRequest,
-    output: Schemas_CreateAddonInstanceResponse,
+    input: CreateAddonInstanceRequest,
+    output: CreateAddonInstanceResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -315,14 +315,14 @@ const createAddonSubscriptionOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateAddonSubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAddonSubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAddonSubscriptionRequest,
-    output: Schemas_CreateAddonSubscriptionResponse,
+    input: CreateAddonSubscriptionRequest,
+    output: CreateAddonSubscriptionResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -342,14 +342,14 @@ const createAddressListOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAddressListRequest,
-    output: Schemas_CreateAddressListResponse,
+    input: CreateAddressListRequest,
+    output: CreateAddressListResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -370,14 +370,14 @@ const createAddressListImportJobOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateAddressListImportJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAddressListImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAddressListImportJobRequest,
-    output: Schemas_CreateAddressListImportJobResponse,
+    input: CreateAddressListImportJobRequest,
+    output: CreateAddressListImportJobResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -397,14 +397,14 @@ const createArchiveOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateArchiveRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateArchiveRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateArchiveRequest,
-    output: Schemas_CreateArchiveResponse,
+    input: CreateArchiveRequest,
+    output: CreateArchiveResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -425,14 +425,14 @@ const createIngressPointOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateIngressPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateIngressPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateIngressPointRequest,
-    output: Schemas_CreateIngressPointResponse,
+    input: CreateIngressPointRequest,
+    output: CreateIngressPointResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -451,14 +451,14 @@ const createRelayOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateRelayRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRelayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateRelayRequest,
-    output: Schemas_CreateRelayResponse,
+    input: CreateRelayRequest,
+    output: CreateRelayResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -477,14 +477,14 @@ const createRuleSetOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateRuleSetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRuleSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateRuleSetRequest,
-    output: Schemas_CreateRuleSetResponse,
+    input: CreateRuleSetRequest,
+    output: CreateRuleSetResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -503,14 +503,14 @@ const createTrafficPolicyOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateTrafficPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateTrafficPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateTrafficPolicyRequest,
-    output: Schemas_CreateTrafficPolicyResponse,
+    input: CreateTrafficPolicyRequest,
+    output: CreateTrafficPolicyResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -528,13 +528,13 @@ const deleteAddonInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteAddonInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAddonInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAddonInstanceRequest,
+    input: DeleteAddonInstanceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -552,13 +552,13 @@ const deleteAddonSubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteAddonSubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAddonSubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAddonSubscriptionRequest,
+    input: DeleteAddonSubscriptionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -576,13 +576,13 @@ const deleteAddressListOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAddressListRequest,
+    input: DeleteAddressListRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -602,13 +602,13 @@ const deleteArchiveOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteArchiveRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteArchiveRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteArchiveRequest,
+    input: DeleteArchiveRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -628,13 +628,13 @@ const deleteIngressPointOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteIngressPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteIngressPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteIngressPointRequest,
+    input: DeleteIngressPointRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -653,13 +653,13 @@ const deleteRelayOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteRelayRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRelayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteRelayRequest,
+    input: DeleteRelayRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -678,13 +678,13 @@ const deleteRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteRuleSetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRuleSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteRuleSetRequest,
+    input: DeleteRuleSetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -702,13 +702,13 @@ const deleteTrafficPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteTrafficPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteTrafficPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteTrafficPolicyRequest,
+    input: DeleteTrafficPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -727,13 +727,13 @@ const deregisterMemberFromAddressListOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeregisterMemberFromAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterMemberFromAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeregisterMemberFromAddressListRequest,
+    input: DeregisterMemberFromAddressListRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -754,14 +754,14 @@ const getAddonInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAddonInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAddonInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAddonInstanceRequest,
-    output: Schemas_GetAddonInstanceResponse,
+    input: GetAddonInstanceRequest,
+    output: GetAddonInstanceResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -778,14 +778,14 @@ const getAddonSubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAddonSubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAddonSubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAddonSubscriptionRequest,
-    output: Schemas_GetAddonSubscriptionResponse,
+    input: GetAddonSubscriptionRequest,
+    output: GetAddonSubscriptionResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -802,14 +802,14 @@ const getAddressListOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAddressListRequest,
-    output: Schemas_GetAddressListResponse,
+    input: GetAddressListRequest,
+    output: GetAddressListResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -828,14 +828,14 @@ const getAddressListImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAddressListImportJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAddressListImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAddressListImportJobRequest,
-    output: Schemas_GetAddressListImportJobResponse,
+    input: GetAddressListImportJobRequest,
+    output: GetAddressListImportJobResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -854,14 +854,14 @@ const getArchiveOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetArchiveRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetArchiveRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetArchiveRequest,
-    output: Schemas_GetArchiveResponse,
+    input: GetArchiveRequest,
+    output: GetArchiveResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -880,14 +880,14 @@ const getArchiveExportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetArchiveExportRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetArchiveExportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetArchiveExportRequest,
-    output: Schemas_GetArchiveExportResponse,
+    input: GetArchiveExportRequest,
+    output: GetArchiveExportResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -905,14 +905,14 @@ const getArchiveMessageOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetArchiveMessageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetArchiveMessageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetArchiveMessageRequest,
-    output: Schemas_GetArchiveMessageResponse,
+    input: GetArchiveMessageRequest,
+    output: GetArchiveMessageResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -930,14 +930,14 @@ const getArchiveMessageContentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetArchiveMessageContentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetArchiveMessageContentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetArchiveMessageContentRequest,
-    output: Schemas_GetArchiveMessageContentResponse,
+    input: GetArchiveMessageContentRequest,
+    output: GetArchiveMessageContentResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -955,14 +955,14 @@ const getArchiveSearchOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetArchiveSearchRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetArchiveSearchRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetArchiveSearchRequest,
-    output: Schemas_GetArchiveSearchResponse,
+    input: GetArchiveSearchRequest,
+    output: GetArchiveSearchResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -980,14 +980,14 @@ const getArchiveSearchResultsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetArchiveSearchResultsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetArchiveSearchResultsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetArchiveSearchResultsRequest,
-    output: Schemas_GetArchiveSearchResultsResponse,
+    input: GetArchiveSearchResultsRequest,
+    output: GetArchiveSearchResultsResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1006,14 +1006,14 @@ const getIngressPointOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetIngressPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetIngressPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetIngressPointRequest,
-    output: Schemas_GetIngressPointResponse,
+    input: GetIngressPointRequest,
+    output: GetIngressPointResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -1030,14 +1030,14 @@ const getMemberOfAddressListOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetMemberOfAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetMemberOfAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetMemberOfAddressListRequest,
-    output: Schemas_GetMemberOfAddressListResponse,
+    input: GetMemberOfAddressListRequest,
+    output: GetMemberOfAddressListResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1056,14 +1056,14 @@ const getRelayOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRelayRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRelayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRelayRequest,
-    output: Schemas_GetRelayResponse,
+    input: GetRelayRequest,
+    output: GetRelayResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -1080,14 +1080,14 @@ const getRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRuleSetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRuleSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRuleSetRequest,
-    output: Schemas_GetRuleSetResponse,
+    input: GetRuleSetRequest,
+    output: GetRuleSetResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -1104,14 +1104,14 @@ const getTrafficPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetTrafficPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetTrafficPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetTrafficPolicyRequest,
-    output: Schemas_GetTrafficPolicyResponse,
+    input: GetTrafficPolicyRequest,
+    output: GetTrafficPolicyResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -1132,14 +1132,14 @@ const listAddonInstancesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAddonInstancesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAddonInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAddonInstancesRequest,
-    output: Schemas_ListAddonInstancesResponse,
+    input: ListAddonInstancesRequest,
+    output: ListAddonInstancesResponse,
     errors: [mailManagerErrorValidationException],
   }) as const;
 
@@ -1157,14 +1157,14 @@ const listAddonSubscriptionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAddonSubscriptionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAddonSubscriptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAddonSubscriptionsRequest,
-    output: Schemas_ListAddonSubscriptionsResponse,
+    input: ListAddonSubscriptionsRequest,
+    output: ListAddonSubscriptionsResponse,
     errors: [mailManagerErrorValidationException],
   }) as const;
 
@@ -1182,14 +1182,14 @@ const listAddressListImportJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAddressListImportJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAddressListImportJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAddressListImportJobsRequest,
-    output: Schemas_ListAddressListImportJobsResponse,
+    input: ListAddressListImportJobsRequest,
+    output: ListAddressListImportJobsResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1212,14 +1212,14 @@ const listAddressListsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAddressListsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAddressListsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAddressListsRequest,
-    output: Schemas_ListAddressListsResponse,
+    input: ListAddressListsRequest,
+    output: ListAddressListsResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1241,14 +1241,14 @@ const listArchiveExportsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListArchiveExportsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListArchiveExportsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListArchiveExportsRequest,
-    output: Schemas_ListArchiveExportsResponse,
+    input: ListArchiveExportsRequest,
+    output: ListArchiveExportsResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1271,14 +1271,14 @@ const listArchiveSearchesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListArchiveSearchesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListArchiveSearchesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListArchiveSearchesRequest,
-    output: Schemas_ListArchiveSearchesResponse,
+    input: ListArchiveSearchesRequest,
+    output: ListArchiveSearchesResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1301,14 +1301,14 @@ const listArchivesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListArchivesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListArchivesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListArchivesRequest,
-    output: Schemas_ListArchivesResponse,
+    input: ListArchivesRequest,
+    output: ListArchivesResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1330,14 +1330,14 @@ const listIngressPointsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListIngressPointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListIngressPointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListIngressPointsRequest,
-    output: Schemas_ListIngressPointsResponse,
+    input: ListIngressPointsRequest,
+    output: ListIngressPointsResponse,
     errors: [mailManagerErrorValidationException],
   }) as const;
 
@@ -1355,14 +1355,14 @@ const listMembersOfAddressListOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListMembersOfAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListMembersOfAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListMembersOfAddressListRequest,
-    output: Schemas_ListMembersOfAddressListResponse,
+    input: ListMembersOfAddressListRequest,
+    output: ListMembersOfAddressListResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorAccessDeniedException,
@@ -1385,14 +1385,14 @@ const listRelaysOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListRelaysRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRelaysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRelaysRequest,
-    output: Schemas_ListRelaysResponse,
+    input: ListRelaysRequest,
+    output: ListRelaysResponse,
     errors: [mailManagerErrorValidationException],
   }) as const;
 
@@ -1410,14 +1410,14 @@ const listRuleSetsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListRuleSetsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRuleSetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRuleSetsRequest,
-    output: Schemas_ListRuleSetsResponse,
+    input: ListRuleSetsRequest,
+    output: ListRuleSetsResponse,
     errors: [mailManagerErrorValidationException],
   }) as const;
 
@@ -1431,14 +1431,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorResourceNotFoundException,
@@ -1459,14 +1459,14 @@ const listTrafficPoliciesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListTrafficPoliciesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTrafficPoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTrafficPoliciesRequest,
-    output: Schemas_ListTrafficPoliciesResponse,
+    input: ListTrafficPoliciesRequest,
+    output: ListTrafficPoliciesResponse,
     errors: [mailManagerErrorValidationException],
   }) as const;
 
@@ -1480,13 +1480,13 @@ const registerMemberToAddressListOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RegisterMemberToAddressListRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterMemberToAddressListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RegisterMemberToAddressListRequest,
+    input: RegisterMemberToAddressListRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1508,13 +1508,13 @@ const startAddressListImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StartAddressListImportJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartAddressListImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartAddressListImportJobRequest,
+    input: StartAddressListImportJobRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1536,14 +1536,14 @@ const startArchiveExportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StartArchiveExportRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartArchiveExportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartArchiveExportRequest,
-    output: Schemas_StartArchiveExportResponse,
+    input: StartArchiveExportRequest,
+    output: StartArchiveExportResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -1563,14 +1563,14 @@ const startArchiveSearchOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StartArchiveSearchRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartArchiveSearchRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartArchiveSearchRequest,
-    output: Schemas_StartArchiveSearchResponse,
+    input: StartArchiveSearchRequest,
+    output: StartArchiveSearchResponse,
     errors: [
       mailManagerErrorValidationException,
       mailManagerErrorServiceQuotaExceededException,
@@ -1591,13 +1591,13 @@ const stopAddressListImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StopAddressListImportJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopAddressListImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StopAddressListImportJobRequest,
+    input: StopAddressListImportJobRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1618,13 +1618,13 @@ const stopArchiveExportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StopArchiveExportRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopArchiveExportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StopArchiveExportRequest,
+    input: StopArchiveExportRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1643,13 +1643,13 @@ const stopArchiveSearchOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StopArchiveSearchRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopArchiveSearchRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StopArchiveSearchRequest,
+    input: StopArchiveSearchRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1668,13 +1668,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1694,13 +1694,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1719,13 +1719,13 @@ const updateArchiveOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateArchiveRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateArchiveRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateArchiveRequest,
+    input: UpdateArchiveRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1747,13 +1747,13 @@ const updateIngressPointOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateIngressPointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateIngressPointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateIngressPointRequest,
+    input: UpdateIngressPointRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1772,13 +1772,13 @@ const updateRelayOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateRelayRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRelayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateRelayRequest,
+    input: UpdateRelayRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1797,13 +1797,13 @@ const updateRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateRuleSetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRuleSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateRuleSetRequest,
+    input: UpdateRuleSetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1822,13 +1822,13 @@ const updateTrafficPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateTrafficPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateTrafficPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateTrafficPolicyRequest,
+    input: UpdateTrafficPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       mailManagerErrorValidationException,
@@ -1839,25 +1839,25 @@ const updateTrafficPolicyOperation = () =>
 
 /** Creates an Add On instance for the subscription indicated in the request. The resulting Amazon Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy. */
 export const makeCreateAddonInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createAddonInstanceOperation()),
   );
 
 /** Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies. */
 export const makeCreateAddonSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createAddonSubscriptionOperation()),
   );
 
 /** Creates a new address list. */
 export const makeCreateAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createAddressListOperation()),
   );
 
 /** Creates an import job for an address list. */
 export const makeCreateAddressListImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(
       createAddressListImportJobOperation(),
     ),
@@ -1865,85 +1865,85 @@ export const makeCreateAddressListImportJob = () =>
 
 /** Creates a new email archive resource for storing and retaining emails. */
 export const makeCreateArchive = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createArchiveOperation()),
   );
 
 /** Provision a new ingress endpoint resource. */
 export const makeCreateIngressPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createIngressPointOperation()),
   );
 
 /** Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations. */
 export const makeCreateRelay = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createRelayOperation()),
   );
 
 /** Provision a new rule set. */
 export const makeCreateRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createRuleSetOperation()),
   );
 
 /** Provision a new traffic policy resource. */
 export const makeCreateTrafficPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(createTrafficPolicyOperation()),
   );
 
 /** Deletes an Add On instance. Success means AWS accepted the request. */
 export const makeDeleteAddonInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteAddonInstanceOperation()),
   );
 
 /** Deletes an Add On subscription. Success means AWS accepted the request. */
 export const makeDeleteAddonSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteAddonSubscriptionOperation()),
   );
 
 /** Deletes an address list. Success means AWS accepted the request. */
 export const makeDeleteAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteAddressListOperation()),
   );
 
 /** Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. Success means AWS accepted the request. */
 export const makeDeleteArchive = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteArchiveOperation()),
   );
 
 /** Delete an ingress endpoint resource. Success means AWS accepted the request. */
 export const makeDeleteIngressPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteIngressPointOperation()),
   );
 
 /** Deletes an existing relay resource. Success means AWS accepted the request. */
 export const makeDeleteRelay = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteRelayOperation()),
   );
 
 /** Delete a rule set. Success means AWS accepted the request. */
 export const makeDeleteRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteRuleSetOperation()),
   );
 
 /** Delete a traffic policy resource. Success means AWS accepted the request. */
 export const makeDeleteTrafficPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(deleteTrafficPolicyOperation()),
   );
 
 /** Removes a member from an address list. Success means AWS accepted the request. */
 export const makeDeregisterMemberFromAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(
       deregisterMemberFromAddressListOperation(),
     ),
@@ -1951,175 +1951,175 @@ export const makeDeregisterMemberFromAddressList = () =>
 
 /** Gets detailed information about an Add On instance. */
 export const makeGetAddonInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getAddonInstanceOperation()),
   );
 
 /** Gets detailed information about an Add On subscription. */
 export const makeGetAddonSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getAddonSubscriptionOperation()),
   );
 
 /** Fetch attributes of an address list. */
 export const makeGetAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getAddressListOperation()),
   );
 
 /** Fetch attributes of an import job. */
 export const makeGetAddressListImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getAddressListImportJobOperation()),
   );
 
 /** Retrieves the full details and current state of a specified email archive. */
 export const makeGetArchive = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getArchiveOperation()),
   );
 
 /** Retrieves the details and current status of a specific email archive export job. */
 export const makeGetArchiveExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getArchiveExportOperation()),
   );
 
 /** Returns a pre-signed URL that provides temporary download access to the specific email message stored in the archive. */
 export const makeGetArchiveMessage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getArchiveMessageOperation()),
   );
 
 /** Returns the textual content of a specific email message stored in the archive. Attachments are not included. */
 export const makeGetArchiveMessageContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getArchiveMessageContentOperation()),
   );
 
 /** Retrieves the details and current status of a specific email archive search job. */
 export const makeGetArchiveSearch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getArchiveSearchOperation()),
   );
 
 /** Returns the results of a completed email archive search job. */
 export const makeGetArchiveSearchResults = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getArchiveSearchResultsOperation()),
   );
 
 /** Fetch ingress endpoint resource attributes. */
 export const makeGetIngressPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getIngressPointOperation()),
   );
 
 /** Fetch attributes of a member in an address list. */
 export const makeGetMemberOfAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getMemberOfAddressListOperation()),
   );
 
 /** Fetch the relay resource and it's attributes. */
 export const makeGetRelay = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getRelayOperation()),
   );
 
 /** Fetch attributes of a rule set. */
 export const makeGetRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getRuleSetOperation()),
   );
 
 /** Fetch attributes of a traffic policy resource. */
 export const makeGetTrafficPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(getTrafficPolicyOperation()),
   );
 
 /** Lists all Add On instances in your account. This call returns one page. Use listAddonInstancesPages to read subsequent pages. */
 export const makeListAddonInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listAddonInstancesOperation()),
   );
 
 /** Lists all Add On subscriptions in your account. This call returns one page. Use listAddonSubscriptionsPages to read subsequent pages. */
 export const makeListAddonSubscriptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listAddonSubscriptionsOperation()),
   );
 
 /** Lists jobs for an address list. This call returns one page. Use listAddressListImportJobsPages to read subsequent pages. */
 export const makeListAddressListImportJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listAddressListImportJobsOperation()),
   );
 
 /** Lists address lists for this account. This call returns one page. Use listAddressListsPages to read subsequent pages. */
 export const makeListAddressLists = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listAddressListsOperation()),
   );
 
 /** Returns a list of email archive export jobs. This call returns one page. Use listArchiveExportsPages to read subsequent pages. */
 export const makeListArchiveExports = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listArchiveExportsOperation()),
   );
 
 /** Returns a list of email archive search jobs. This call returns one page. Use listArchiveSearchesPages to read subsequent pages. */
 export const makeListArchiveSearches = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listArchiveSearchesOperation()),
   );
 
 /** Returns a list of all email archives in your account. This call returns one page. Use listArchivesPages to read subsequent pages. */
 export const makeListArchives = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listArchivesOperation()),
   );
 
 /** List all ingress endpoint resources. This call returns one page. Use listIngressPointsPages to read subsequent pages. */
 export const makeListIngressPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listIngressPointsOperation()),
   );
 
 /** Lists members of an address list. This call returns one page. Use listMembersOfAddressListPages to read subsequent pages. */
 export const makeListMembersOfAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listMembersOfAddressListOperation()),
   );
 
 /** Lists all the existing relay resources. This call returns one page. Use listRelaysPages to read subsequent pages. */
 export const makeListRelays = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listRelaysOperation()),
   );
 
 /** List rule sets for this account. This call returns one page. Use listRuleSetsPages to read subsequent pages. */
 export const makeListRuleSets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listRuleSetsOperation()),
   );
 
 /** Retrieves the list of tags (keys and values) assigned to the resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listTagsForResourceOperation()),
   );
 
 /** List traffic policy resources. This call returns one page. Use listTrafficPoliciesPages to read subsequent pages. */
 export const makeListTrafficPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(listTrafficPoliciesOperation()),
   );
 
 /** Adds a member to an address list. Success means AWS accepted the request. */
 export const makeRegisterMemberToAddressList = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(
       registerMemberToAddressListOperation(),
     ),
@@ -2127,298 +2127,281 @@ export const makeRegisterMemberToAddressList = () =>
 
 /** Starts an import job for an address list. Success means AWS accepted the request. */
 export const makeStartAddressListImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(startAddressListImportJobOperation()),
   );
 
 /** Initiates an export of emails from the specified archive. */
 export const makeStartArchiveExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(startArchiveExportOperation()),
   );
 
 /** Initiates a search across emails in the specified archive. */
 export const makeStartArchiveSearch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(startArchiveSearchOperation()),
   );
 
 /** Stops an ongoing import job for an address list. Success means AWS accepted the request. */
 export const makeStopAddressListImportJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(stopAddressListImportJobOperation()),
   );
 
 /** Stops an in-progress export of emails from an archive. Success means AWS accepted the request. */
 export const makeStopArchiveExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(stopArchiveExportOperation()),
   );
 
 /** Stops an in-progress archive search job. Success means AWS accepted the request. */
 export const makeStopArchiveSearch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(stopArchiveSearchOperation()),
   );
 
 /** Adds one or more tags (keys and values) to a specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(tagResourceOperation()),
   );
 
 /** Remove one or more tags (keys and values) from a specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(untagResourceOperation()),
   );
 
 /** Updates the attributes of an existing email archive. Success means AWS accepted the request. */
 export const makeUpdateArchive = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(updateArchiveOperation()),
   );
 
 /** Update attributes of a provisioned ingress endpoint resource. Success means AWS accepted the request. */
 export const makeUpdateIngressPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(updateIngressPointOperation()),
   );
 
 /** Updates the attributes of an existing relay resource. Success means AWS accepted the request. */
 export const makeUpdateRelay = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(updateRelayOperation()),
   );
 
 /** Update attributes of an already provisioned rule set. Success means AWS accepted the request. */
 export const makeUpdateRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(updateRuleSetOperation()),
   );
 
 /** Update attributes of an already provisioned traffic policy resource. Success means AWS accepted the request. */
 export const makeUpdateTrafficPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mailManagerService)(updateTrafficPolicyOperation()),
   );
 
 /** The makeMailManagerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMailManagerClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(mailManagerService);
-    const bindOperationPages = aws.bindOperationPages(mailManagerService);
-    const listAddonInstancesOperationDefinition = listAddonInstancesOperation();
-    const listAddonSubscriptionsOperationDefinition =
-      listAddonSubscriptionsOperation();
-    const listAddressListImportJobsOperationDefinition =
-      listAddressListImportJobsOperation();
-    const listAddressListsOperationDefinition = listAddressListsOperation();
-    const listArchiveExportsOperationDefinition = listArchiveExportsOperation();
-    const listArchiveSearchesOperationDefinition =
-      listArchiveSearchesOperation();
-    const listArchivesOperationDefinition = listArchivesOperation();
-    const listIngressPointsOperationDefinition = listIngressPointsOperation();
-    const listMembersOfAddressListOperationDefinition =
-      listMembersOfAddressListOperation();
-    const listRelaysOperationDefinition = listRelaysOperation();
-    const listRuleSetsOperationDefinition = listRuleSetsOperation();
-    const listTrafficPoliciesOperationDefinition =
-      listTrafficPoliciesOperation();
-    return {
-      /** Creates an Add On instance for the subscription indicated in the request. The resulting Amazon Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy. */
-      createAddonInstance: bindOperation(createAddonInstanceOperation()),
-      /** Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies. */
-      createAddonSubscription: bindOperation(
-        createAddonSubscriptionOperation(),
-      ),
-      /** Creates a new address list. */
-      createAddressList: bindOperation(createAddressListOperation()),
-      /** Creates an import job for an address list. */
-      createAddressListImportJob: bindOperation(
-        createAddressListImportJobOperation(),
-      ),
-      /** Creates a new email archive resource for storing and retaining emails. */
-      createArchive: bindOperation(createArchiveOperation()),
-      /** Provision a new ingress endpoint resource. */
-      createIngressPoint: bindOperation(createIngressPointOperation()),
-      /** Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations. */
-      createRelay: bindOperation(createRelayOperation()),
-      /** Provision a new rule set. */
-      createRuleSet: bindOperation(createRuleSetOperation()),
-      /** Provision a new traffic policy resource. */
-      createTrafficPolicy: bindOperation(createTrafficPolicyOperation()),
-      /** Deletes an Add On instance. Success means AWS accepted the request. */
-      deleteAddonInstance: bindOperation(deleteAddonInstanceOperation()),
-      /** Deletes an Add On subscription. Success means AWS accepted the request. */
-      deleteAddonSubscription: bindOperation(
-        deleteAddonSubscriptionOperation(),
-      ),
-      /** Deletes an address list. Success means AWS accepted the request. */
-      deleteAddressList: bindOperation(deleteAddressListOperation()),
-      /** Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. Success means AWS accepted the request. */
-      deleteArchive: bindOperation(deleteArchiveOperation()),
-      /** Delete an ingress endpoint resource. Success means AWS accepted the request. */
-      deleteIngressPoint: bindOperation(deleteIngressPointOperation()),
-      /** Deletes an existing relay resource. Success means AWS accepted the request. */
-      deleteRelay: bindOperation(deleteRelayOperation()),
-      /** Delete a rule set. Success means AWS accepted the request. */
-      deleteRuleSet: bindOperation(deleteRuleSetOperation()),
-      /** Delete a traffic policy resource. Success means AWS accepted the request. */
-      deleteTrafficPolicy: bindOperation(deleteTrafficPolicyOperation()),
-      /** Removes a member from an address list. Success means AWS accepted the request. */
-      deregisterMemberFromAddressList: bindOperation(
-        deregisterMemberFromAddressListOperation(),
-      ),
-      /** Gets detailed information about an Add On instance. */
-      getAddonInstance: bindOperation(getAddonInstanceOperation()),
-      /** Gets detailed information about an Add On subscription. */
-      getAddonSubscription: bindOperation(getAddonSubscriptionOperation()),
-      /** Fetch attributes of an address list. */
-      getAddressList: bindOperation(getAddressListOperation()),
-      /** Fetch attributes of an import job. */
-      getAddressListImportJob: bindOperation(
-        getAddressListImportJobOperation(),
-      ),
-      /** Retrieves the full details and current state of a specified email archive. */
-      getArchive: bindOperation(getArchiveOperation()),
-      /** Retrieves the details and current status of a specific email archive export job. */
-      getArchiveExport: bindOperation(getArchiveExportOperation()),
-      /** Returns a pre-signed URL that provides temporary download access to the specific email message stored in the archive. */
-      getArchiveMessage: bindOperation(getArchiveMessageOperation()),
-      /** Returns the textual content of a specific email message stored in the archive. Attachments are not included. */
-      getArchiveMessageContent: bindOperation(
-        getArchiveMessageContentOperation(),
-      ),
-      /** Retrieves the details and current status of a specific email archive search job. */
-      getArchiveSearch: bindOperation(getArchiveSearchOperation()),
-      /** Returns the results of a completed email archive search job. */
-      getArchiveSearchResults: bindOperation(
-        getArchiveSearchResultsOperation(),
-      ),
-      /** Fetch ingress endpoint resource attributes. */
-      getIngressPoint: bindOperation(getIngressPointOperation()),
-      /** Fetch attributes of a member in an address list. */
-      getMemberOfAddressList: bindOperation(getMemberOfAddressListOperation()),
-      /** Fetch the relay resource and it's attributes. */
-      getRelay: bindOperation(getRelayOperation()),
-      /** Fetch attributes of a rule set. */
-      getRuleSet: bindOperation(getRuleSetOperation()),
-      /** Fetch attributes of a traffic policy resource. */
-      getTrafficPolicy: bindOperation(getTrafficPolicyOperation()),
-      /** Lists all Add On instances in your account. This call returns one page. Use listAddonInstancesPages to read subsequent pages. */
-      listAddonInstances: bindOperation(listAddonInstancesOperationDefinition),
-      /** Lists all Add On subscriptions in your account. This call returns one page. Use listAddonSubscriptionsPages to read subsequent pages. */
-      listAddonSubscriptions: bindOperation(
-        listAddonSubscriptionsOperationDefinition,
-      ),
-      /** Lists jobs for an address list. This call returns one page. Use listAddressListImportJobsPages to read subsequent pages. */
-      listAddressListImportJobs: bindOperation(
-        listAddressListImportJobsOperationDefinition,
-      ),
-      /** Lists address lists for this account. This call returns one page. Use listAddressListsPages to read subsequent pages. */
-      listAddressLists: bindOperation(listAddressListsOperationDefinition),
-      /** Returns a list of email archive export jobs. This call returns one page. Use listArchiveExportsPages to read subsequent pages. */
-      listArchiveExports: bindOperation(listArchiveExportsOperationDefinition),
-      /** Returns a list of email archive search jobs. This call returns one page. Use listArchiveSearchesPages to read subsequent pages. */
-      listArchiveSearches: bindOperation(
-        listArchiveSearchesOperationDefinition,
-      ),
-      /** Returns a list of all email archives in your account. This call returns one page. Use listArchivesPages to read subsequent pages. */
-      listArchives: bindOperation(listArchivesOperationDefinition),
-      /** List all ingress endpoint resources. This call returns one page. Use listIngressPointsPages to read subsequent pages. */
-      listIngressPoints: bindOperation(listIngressPointsOperationDefinition),
-      /** Lists members of an address list. This call returns one page. Use listMembersOfAddressListPages to read subsequent pages. */
-      listMembersOfAddressList: bindOperation(
-        listMembersOfAddressListOperationDefinition,
-      ),
-      /** Lists all the existing relay resources. This call returns one page. Use listRelaysPages to read subsequent pages. */
-      listRelays: bindOperation(listRelaysOperationDefinition),
-      /** List rule sets for this account. This call returns one page. Use listRuleSetsPages to read subsequent pages. */
-      listRuleSets: bindOperation(listRuleSetsOperationDefinition),
-      /** Retrieves the list of tags (keys and values) assigned to the resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** List traffic policy resources. This call returns one page. Use listTrafficPoliciesPages to read subsequent pages. */
-      listTrafficPolicies: bindOperation(
-        listTrafficPoliciesOperationDefinition,
-      ),
-      /** Adds a member to an address list. Success means AWS accepted the request. */
-      registerMemberToAddressList: bindOperation(
-        registerMemberToAddressListOperation(),
-      ),
-      /** Starts an import job for an address list. Success means AWS accepted the request. */
-      startAddressListImportJob: bindOperation(
-        startAddressListImportJobOperation(),
-      ),
-      /** Initiates an export of emails from the specified archive. */
-      startArchiveExport: bindOperation(startArchiveExportOperation()),
-      /** Initiates a search across emails in the specified archive. */
-      startArchiveSearch: bindOperation(startArchiveSearchOperation()),
-      /** Stops an ongoing import job for an address list. Success means AWS accepted the request. */
-      stopAddressListImportJob: bindOperation(
-        stopAddressListImportJobOperation(),
-      ),
-      /** Stops an in-progress export of emails from an archive. Success means AWS accepted the request. */
-      stopArchiveExport: bindOperation(stopArchiveExportOperation()),
-      /** Stops an in-progress archive search job. Success means AWS accepted the request. */
-      stopArchiveSearch: bindOperation(stopArchiveSearchOperation()),
-      /** Adds one or more tags (keys and values) to a specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Remove one or more tags (keys and values) from a specified resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the attributes of an existing email archive. Success means AWS accepted the request. */
-      updateArchive: bindOperation(updateArchiveOperation()),
-      /** Update attributes of a provisioned ingress endpoint resource. Success means AWS accepted the request. */
-      updateIngressPoint: bindOperation(updateIngressPointOperation()),
-      /** Updates the attributes of an existing relay resource. Success means AWS accepted the request. */
-      updateRelay: bindOperation(updateRelayOperation()),
-      /** Update attributes of an already provisioned rule set. Success means AWS accepted the request. */
-      updateRuleSet: bindOperation(updateRuleSetOperation()),
-      /** Update attributes of an already provisioned traffic policy resource. Success means AWS accepted the request. */
-      updateTrafficPolicy: bindOperation(updateTrafficPolicyOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAddonInstancesPages: bindOperationPages(
-        listAddonInstancesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAddonSubscriptionsPages: bindOperationPages(
-        listAddonSubscriptionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAddressListImportJobsPages: bindOperationPages(
-        listAddressListImportJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAddressListsPages: bindOperationPages(
-        listAddressListsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listArchiveExportsPages: bindOperationPages(
-        listArchiveExportsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listArchiveSearchesPages: bindOperationPages(
-        listArchiveSearchesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listArchivesPages: bindOperationPages(listArchivesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIngressPointsPages: bindOperationPages(
-        listIngressPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMembersOfAddressListPages: bindOperationPages(
-        listMembersOfAddressListOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRelaysPages: bindOperationPages(listRelaysOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRuleSetsPages: bindOperationPages(listRuleSetsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTrafficPoliciesPages: bindOperationPages(
-        listTrafficPoliciesOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeMailManagerClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(mailManagerService);
+  const bindOperationPages = aws.bindOperationPages(mailManagerService);
+  const listAddonInstancesOperationDefinition = listAddonInstancesOperation();
+  const listAddonSubscriptionsOperationDefinition =
+    listAddonSubscriptionsOperation();
+  const listAddressListImportJobsOperationDefinition =
+    listAddressListImportJobsOperation();
+  const listAddressListsOperationDefinition = listAddressListsOperation();
+  const listArchiveExportsOperationDefinition = listArchiveExportsOperation();
+  const listArchiveSearchesOperationDefinition = listArchiveSearchesOperation();
+  const listArchivesOperationDefinition = listArchivesOperation();
+  const listIngressPointsOperationDefinition = listIngressPointsOperation();
+  const listMembersOfAddressListOperationDefinition =
+    listMembersOfAddressListOperation();
+  const listRelaysOperationDefinition = listRelaysOperation();
+  const listRuleSetsOperationDefinition = listRuleSetsOperation();
+  const listTrafficPoliciesOperationDefinition = listTrafficPoliciesOperation();
+  return {
+    /** Creates an Add On instance for the subscription indicated in the request. The resulting Amazon Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy. */
+    createAddonInstance: bindOperation(createAddonInstanceOperation()),
+    /** Creates a subscription for an Add On representing the acceptance of its terms of use and additional pricing. The subscription can then be used to create an instance for use in rule sets or traffic policies. */
+    createAddonSubscription: bindOperation(createAddonSubscriptionOperation()),
+    /** Creates a new address list. */
+    createAddressList: bindOperation(createAddressListOperation()),
+    /** Creates an import job for an address list. */
+    createAddressListImportJob: bindOperation(
+      createAddressListImportJobOperation(),
+    ),
+    /** Creates a new email archive resource for storing and retaining emails. */
+    createArchive: bindOperation(createArchiveOperation()),
+    /** Provision a new ingress endpoint resource. */
+    createIngressPoint: bindOperation(createIngressPointOperation()),
+    /** Creates a relay resource which can be used in rules to relay incoming emails to defined relay destinations. */
+    createRelay: bindOperation(createRelayOperation()),
+    /** Provision a new rule set. */
+    createRuleSet: bindOperation(createRuleSetOperation()),
+    /** Provision a new traffic policy resource. */
+    createTrafficPolicy: bindOperation(createTrafficPolicyOperation()),
+    /** Deletes an Add On instance. Success means AWS accepted the request. */
+    deleteAddonInstance: bindOperation(deleteAddonInstanceOperation()),
+    /** Deletes an Add On subscription. Success means AWS accepted the request. */
+    deleteAddonSubscription: bindOperation(deleteAddonSubscriptionOperation()),
+    /** Deletes an address list. Success means AWS accepted the request. */
+    deleteAddressList: bindOperation(deleteAddressListOperation()),
+    /** Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. Success means AWS accepted the request. */
+    deleteArchive: bindOperation(deleteArchiveOperation()),
+    /** Delete an ingress endpoint resource. Success means AWS accepted the request. */
+    deleteIngressPoint: bindOperation(deleteIngressPointOperation()),
+    /** Deletes an existing relay resource. Success means AWS accepted the request. */
+    deleteRelay: bindOperation(deleteRelayOperation()),
+    /** Delete a rule set. Success means AWS accepted the request. */
+    deleteRuleSet: bindOperation(deleteRuleSetOperation()),
+    /** Delete a traffic policy resource. Success means AWS accepted the request. */
+    deleteTrafficPolicy: bindOperation(deleteTrafficPolicyOperation()),
+    /** Removes a member from an address list. Success means AWS accepted the request. */
+    deregisterMemberFromAddressList: bindOperation(
+      deregisterMemberFromAddressListOperation(),
+    ),
+    /** Gets detailed information about an Add On instance. */
+    getAddonInstance: bindOperation(getAddonInstanceOperation()),
+    /** Gets detailed information about an Add On subscription. */
+    getAddonSubscription: bindOperation(getAddonSubscriptionOperation()),
+    /** Fetch attributes of an address list. */
+    getAddressList: bindOperation(getAddressListOperation()),
+    /** Fetch attributes of an import job. */
+    getAddressListImportJob: bindOperation(getAddressListImportJobOperation()),
+    /** Retrieves the full details and current state of a specified email archive. */
+    getArchive: bindOperation(getArchiveOperation()),
+    /** Retrieves the details and current status of a specific email archive export job. */
+    getArchiveExport: bindOperation(getArchiveExportOperation()),
+    /** Returns a pre-signed URL that provides temporary download access to the specific email message stored in the archive. */
+    getArchiveMessage: bindOperation(getArchiveMessageOperation()),
+    /** Returns the textual content of a specific email message stored in the archive. Attachments are not included. */
+    getArchiveMessageContent: bindOperation(
+      getArchiveMessageContentOperation(),
+    ),
+    /** Retrieves the details and current status of a specific email archive search job. */
+    getArchiveSearch: bindOperation(getArchiveSearchOperation()),
+    /** Returns the results of a completed email archive search job. */
+    getArchiveSearchResults: bindOperation(getArchiveSearchResultsOperation()),
+    /** Fetch ingress endpoint resource attributes. */
+    getIngressPoint: bindOperation(getIngressPointOperation()),
+    /** Fetch attributes of a member in an address list. */
+    getMemberOfAddressList: bindOperation(getMemberOfAddressListOperation()),
+    /** Fetch the relay resource and it's attributes. */
+    getRelay: bindOperation(getRelayOperation()),
+    /** Fetch attributes of a rule set. */
+    getRuleSet: bindOperation(getRuleSetOperation()),
+    /** Fetch attributes of a traffic policy resource. */
+    getTrafficPolicy: bindOperation(getTrafficPolicyOperation()),
+    /** Lists all Add On instances in your account. This call returns one page. Use listAddonInstancesPages to read subsequent pages. */
+    listAddonInstances: bindOperation(listAddonInstancesOperationDefinition),
+    /** Lists all Add On subscriptions in your account. This call returns one page. Use listAddonSubscriptionsPages to read subsequent pages. */
+    listAddonSubscriptions: bindOperation(
+      listAddonSubscriptionsOperationDefinition,
+    ),
+    /** Lists jobs for an address list. This call returns one page. Use listAddressListImportJobsPages to read subsequent pages. */
+    listAddressListImportJobs: bindOperation(
+      listAddressListImportJobsOperationDefinition,
+    ),
+    /** Lists address lists for this account. This call returns one page. Use listAddressListsPages to read subsequent pages. */
+    listAddressLists: bindOperation(listAddressListsOperationDefinition),
+    /** Returns a list of email archive export jobs. This call returns one page. Use listArchiveExportsPages to read subsequent pages. */
+    listArchiveExports: bindOperation(listArchiveExportsOperationDefinition),
+    /** Returns a list of email archive search jobs. This call returns one page. Use listArchiveSearchesPages to read subsequent pages. */
+    listArchiveSearches: bindOperation(listArchiveSearchesOperationDefinition),
+    /** Returns a list of all email archives in your account. This call returns one page. Use listArchivesPages to read subsequent pages. */
+    listArchives: bindOperation(listArchivesOperationDefinition),
+    /** List all ingress endpoint resources. This call returns one page. Use listIngressPointsPages to read subsequent pages. */
+    listIngressPoints: bindOperation(listIngressPointsOperationDefinition),
+    /** Lists members of an address list. This call returns one page. Use listMembersOfAddressListPages to read subsequent pages. */
+    listMembersOfAddressList: bindOperation(
+      listMembersOfAddressListOperationDefinition,
+    ),
+    /** Lists all the existing relay resources. This call returns one page. Use listRelaysPages to read subsequent pages. */
+    listRelays: bindOperation(listRelaysOperationDefinition),
+    /** List rule sets for this account. This call returns one page. Use listRuleSetsPages to read subsequent pages. */
+    listRuleSets: bindOperation(listRuleSetsOperationDefinition),
+    /** Retrieves the list of tags (keys and values) assigned to the resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** List traffic policy resources. This call returns one page. Use listTrafficPoliciesPages to read subsequent pages. */
+    listTrafficPolicies: bindOperation(listTrafficPoliciesOperationDefinition),
+    /** Adds a member to an address list. Success means AWS accepted the request. */
+    registerMemberToAddressList: bindOperation(
+      registerMemberToAddressListOperation(),
+    ),
+    /** Starts an import job for an address list. Success means AWS accepted the request. */
+    startAddressListImportJob: bindOperation(
+      startAddressListImportJobOperation(),
+    ),
+    /** Initiates an export of emails from the specified archive. */
+    startArchiveExport: bindOperation(startArchiveExportOperation()),
+    /** Initiates a search across emails in the specified archive. */
+    startArchiveSearch: bindOperation(startArchiveSearchOperation()),
+    /** Stops an ongoing import job for an address list. Success means AWS accepted the request. */
+    stopAddressListImportJob: bindOperation(
+      stopAddressListImportJobOperation(),
+    ),
+    /** Stops an in-progress export of emails from an archive. Success means AWS accepted the request. */
+    stopArchiveExport: bindOperation(stopArchiveExportOperation()),
+    /** Stops an in-progress archive search job. Success means AWS accepted the request. */
+    stopArchiveSearch: bindOperation(stopArchiveSearchOperation()),
+    /** Adds one or more tags (keys and values) to a specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Remove one or more tags (keys and values) from a specified resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the attributes of an existing email archive. Success means AWS accepted the request. */
+    updateArchive: bindOperation(updateArchiveOperation()),
+    /** Update attributes of a provisioned ingress endpoint resource. Success means AWS accepted the request. */
+    updateIngressPoint: bindOperation(updateIngressPointOperation()),
+    /** Updates the attributes of an existing relay resource. Success means AWS accepted the request. */
+    updateRelay: bindOperation(updateRelayOperation()),
+    /** Update attributes of an already provisioned rule set. Success means AWS accepted the request. */
+    updateRuleSet: bindOperation(updateRuleSetOperation()),
+    /** Update attributes of an already provisioned traffic policy resource. Success means AWS accepted the request. */
+    updateTrafficPolicy: bindOperation(updateTrafficPolicyOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAddonInstancesPages: bindOperationPages(
+      listAddonInstancesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAddonSubscriptionsPages: bindOperationPages(
+      listAddonSubscriptionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAddressListImportJobsPages: bindOperationPages(
+      listAddressListImportJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAddressListsPages: bindOperationPages(
+      listAddressListsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listArchiveExportsPages: bindOperationPages(
+      listArchiveExportsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listArchiveSearchesPages: bindOperationPages(
+      listArchiveSearchesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listArchivesPages: bindOperationPages(listArchivesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIngressPointsPages: bindOperationPages(
+      listIngressPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMembersOfAddressListPages: bindOperationPages(
+      listMembersOfAddressListOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRelaysPages: bindOperationPages(listRelaysOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRuleSetsPages: bindOperationPages(listRuleSetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTrafficPoliciesPages: bindOperationPages(
+      listTrafficPoliciesOperationDefinition,
+    ),
+  };
+});

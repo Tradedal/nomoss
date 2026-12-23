@@ -1,9 +1,218 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AccessDeniedException,
+  AssociateGatewayWithClusterRequest,
+  AssociateGatewayWithClusterResponse,
+  AttributeLimitExceededException,
+  BlockedException,
+  ClientException,
+  ClusterContainsCapacityProviderException,
+  ClusterContainsContainerInstancesException,
+  ClusterContainsServicesException,
+  ClusterContainsTasksException,
+  ClusterNotFoundException,
+  ConflictException,
+  ContinueServiceDeploymentRequest,
+  ContinueServiceDeploymentResponse,
+  CreateCapacityProviderRequest,
+  CreateCapacityProviderResponse,
+  CreateClusterRequest,
+  CreateClusterResponse,
+  CreateDaemonRequest,
+  CreateDaemonResponse,
+  CreateExpressGatewayServiceRequest,
+  CreateExpressGatewayServiceResponse,
+  CreateGatewayRequest,
+  CreateGatewayResponse,
+  CreateServiceRequest,
+  CreateServiceResponse,
+  CreateTaskSetRequest,
+  CreateTaskSetResponse,
+  DaemonNotActiveException,
+  DaemonNotFoundException,
+  DeleteAccountSettingRequest,
+  DeleteAccountSettingResponse,
+  DeleteAttributesRequest,
+  DeleteAttributesResponse,
+  DeleteCapacityProviderRequest,
+  DeleteCapacityProviderResponse,
+  DeleteClusterRequest,
+  DeleteClusterResponse,
+  DeleteDaemonRequest,
+  DeleteDaemonResponse,
+  DeleteDaemonTaskDefinitionRequest,
+  DeleteDaemonTaskDefinitionResponse,
+  DeleteExpressGatewayServiceRequest,
+  DeleteExpressGatewayServiceResponse,
+  DeleteGatewayRequest,
+  DeleteGatewayResponse,
+  DeleteServiceRequest,
+  DeleteServiceResponse,
+  DeleteTaskDefinitionsRequest,
+  DeleteTaskDefinitionsResponse,
+  DeleteTaskSetRequest,
+  DeleteTaskSetResponse,
+  DeregisterContainerInstanceRequest,
+  DeregisterContainerInstanceResponse,
+  DeregisterTaskDefinitionRequest,
+  DeregisterTaskDefinitionResponse,
+  DescribeCapacityProvidersRequest,
+  DescribeCapacityProvidersResponse,
+  DescribeClustersRequest,
+  DescribeClustersResponse,
+  DescribeContainerInstancesRequest,
+  DescribeContainerInstancesResponse,
+  DescribeDaemonDeploymentsRequest,
+  DescribeDaemonDeploymentsResponse,
+  DescribeDaemonRequest,
+  DescribeDaemonResponse,
+  DescribeDaemonRevisionsRequest,
+  DescribeDaemonRevisionsResponse,
+  DescribeDaemonTaskDefinitionRequest,
+  DescribeDaemonTaskDefinitionResponse,
+  DescribeExpressGatewayServiceRequest,
+  DescribeExpressGatewayServiceResponse,
+  DescribeGatewayRequest,
+  DescribeGatewayResourcesRequest,
+  DescribeGatewayResourcesResponse,
+  DescribeGatewayResponse,
+  DescribeGatewayRouteRequest,
+  DescribeGatewayRouteResponse,
+  DescribeServiceDeploymentsRequest,
+  DescribeServiceDeploymentsResponse,
+  DescribeServiceRevisionsRequest,
+  DescribeServiceRevisionsResponse,
+  DescribeServicesRequest,
+  DescribeServicesResponse,
+  DescribeTaskDefinitionRequest,
+  DescribeTaskDefinitionResponse,
+  DescribeTaskSetsRequest,
+  DescribeTaskSetsResponse,
+  DescribeTasksRequest,
+  DescribeTasksResponse,
+  DisassociateGatewayFromClusterRequest,
+  DisassociateGatewayFromClusterResponse,
+  DiscoverPollEndpointRequest,
+  DiscoverPollEndpointResponse,
+  ExecuteCommandRequest,
+  ExecuteCommandResponse,
+  GatewayNotFoundException,
+  GetTaskProtectionRequest,
+  GetTaskProtectionResponse,
+  InvalidParameterException,
+  LimitExceededException,
+  ListAccountSettingsRequest,
+  ListAccountSettingsResponse,
+  ListAttributesRequest,
+  ListAttributesResponse,
+  ListClustersRequest,
+  ListClustersResponse,
+  ListContainerInstancesRequest,
+  ListContainerInstancesResponse,
+  ListDaemonDeploymentsRequest,
+  ListDaemonDeploymentsResponse,
+  ListDaemonsRequest,
+  ListDaemonsResponse,
+  ListDaemonTaskDefinitionsRequest,
+  ListDaemonTaskDefinitionsResponse,
+  ListGatewayClusterAssociationsRequest,
+  ListGatewayClusterAssociationsResponse,
+  ListGatewayRoutesRequest,
+  ListGatewayRoutesResponse,
+  ListGatewaysRequest,
+  ListGatewaysResponse,
+  ListServiceDeploymentsRequest,
+  ListServiceDeploymentsResponse,
+  ListServicesByNamespaceRequest,
+  ListServicesByNamespaceResponse,
+  ListServicesRequest,
+  ListServicesResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTaskDefinitionFamiliesRequest,
+  ListTaskDefinitionFamiliesResponse,
+  ListTaskDefinitionsRequest,
+  ListTaskDefinitionsResponse,
+  ListTasksRequest,
+  ListTasksResponse,
+  MissingVersionException,
+  NamespaceNotFoundException,
+  NoUpdateAvailableException,
+  PlatformTaskDefinitionIncompatibilityException,
+  PlatformUnknownException,
+  PutAccountSettingDefaultRequest,
+  PutAccountSettingDefaultResponse,
+  PutAccountSettingRequest,
+  PutAccountSettingResponse,
+  PutAttributesRequest,
+  PutAttributesResponse,
+  PutClusterCapacityProvidersRequest,
+  PutClusterCapacityProvidersResponse,
+  RegisterContainerInstanceRequest,
+  RegisterContainerInstanceResponse,
+  RegisterDaemonTaskDefinitionRequest,
+  RegisterDaemonTaskDefinitionResponse,
+  RegisterTaskDefinitionRequest,
+  RegisterTaskDefinitionResponse,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  RunTaskRequest,
+  RunTaskResponse,
+  ServerException,
+  ServiceDeploymentNotFoundException,
+  ServiceNotActiveException,
+  ServiceNotFoundException,
+  StartTaskRequest,
+  StartTaskResponse,
+  StopServiceDeploymentRequest,
+  StopServiceDeploymentResponse,
+  StopTaskRequest,
+  StopTaskResponse,
+  SubmitAttachmentStateChangesRequest,
+  SubmitAttachmentStateChangesResponse,
+  SubmitContainerStateChangeRequest,
+  SubmitContainerStateChangeResponse,
+  SubmitTaskStateChangeRequest,
+  SubmitTaskStateChangeResponse,
+  TagResourceRequest,
+  TargetNotConnectedException,
+  TargetNotFoundException,
+  TaskSetNotFoundException,
+  UnsupportedFeatureException,
+  UntagResourceRequest,
+  UpdateCapacityProviderRequest,
+  UpdateCapacityProviderResponse,
+  UpdateClusterRequest,
+  UpdateClusterResponse,
+  UpdateClusterSettingsRequest,
+  UpdateClusterSettingsResponse,
+  UpdateContainerAgentRequest,
+  UpdateContainerAgentResponse,
+  UpdateContainerInstancesStateRequest,
+  UpdateContainerInstancesStateResponse,
+  UpdateDaemonRequest,
+  UpdateDaemonResponse,
+  UpdateExpressGatewayServiceRequest,
+  UpdateExpressGatewayServiceResponse,
+  UpdateGatewayRequest,
+  UpdateGatewayResponse,
+  UpdateInProgressException,
+  UpdateServicePrimaryTaskSetRequest,
+  UpdateServicePrimaryTaskSetResponse,
+  UpdateServiceRequest,
+  UpdateServiceResponse,
+  UpdateTaskProtectionRequest,
+  UpdateTaskProtectionResponse,
+  UpdateTaskSetRequest,
+  UpdateTaskSetResponse,
+} from "./schemas.js";
 
 export const ecsService: AwsServiceDefinition = {
   service: "com.amazonaws.ecs#AmazonEC2ContainerServiceV20141113",
@@ -135,187 +344,187 @@ export const ecsService: AwsServiceDefinition = {
 const ecsErrorClientException = {
   name: "ClientException",
   retryable: null,
-  schema: Schemas.ClientException,
+  schema: ClientException,
 };
 
 const ecsErrorClusterNotFoundException = {
   name: "ClusterNotFoundException",
   retryable: null,
-  schema: Schemas.ClusterNotFoundException,
+  schema: ClusterNotFoundException,
 };
 
 const ecsErrorGatewayNotFoundException = {
   name: "GatewayNotFoundException",
   retryable: null,
-  schema: Schemas.GatewayNotFoundException,
+  schema: GatewayNotFoundException,
 };
 
 const ecsErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const ecsErrorUnsupportedFeatureException = {
   name: "UnsupportedFeatureException",
   retryable: null,
-  schema: Schemas.UnsupportedFeatureException,
+  schema: UnsupportedFeatureException,
 };
 
 const ecsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const ecsErrorServerException = {
   name: "ServerException",
   retryable: null,
-  schema: Schemas.ServerException,
+  schema: ServerException,
 };
 
 const ecsErrorServiceDeploymentNotFoundException = {
   name: "ServiceDeploymentNotFoundException",
   retryable: null,
-  schema: Schemas.ServiceDeploymentNotFoundException,
+  schema: ServiceDeploymentNotFoundException,
 };
 
 const ecsErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const ecsErrorUpdateInProgressException = {
   name: "UpdateInProgressException",
   retryable: null,
-  schema: Schemas.UpdateInProgressException,
+  schema: UpdateInProgressException,
 };
 
 const ecsErrorNamespaceNotFoundException = {
   name: "NamespaceNotFoundException",
   retryable: null,
-  schema: Schemas.NamespaceNotFoundException,
+  schema: NamespaceNotFoundException,
 };
 
 const ecsErrorPlatformUnknownException = {
   name: "PlatformUnknownException",
   retryable: null,
-  schema: Schemas.PlatformUnknownException,
+  schema: PlatformUnknownException,
 };
 
 const ecsErrorPlatformTaskDefinitionIncompatibilityException = {
   name: "PlatformTaskDefinitionIncompatibilityException",
   retryable: null,
-  schema: Schemas.PlatformTaskDefinitionIncompatibilityException,
+  schema: PlatformTaskDefinitionIncompatibilityException,
 };
 
 const ecsErrorServiceNotActiveException = {
   name: "ServiceNotActiveException",
   retryable: null,
-  schema: Schemas.ServiceNotActiveException,
+  schema: ServiceNotActiveException,
 };
 
 const ecsErrorServiceNotFoundException = {
   name: "ServiceNotFoundException",
   retryable: null,
-  schema: Schemas.ServiceNotFoundException,
+  schema: ServiceNotFoundException,
 };
 
 const ecsErrorTargetNotFoundException = {
   name: "TargetNotFoundException",
   retryable: null,
-  schema: Schemas.TargetNotFoundException,
+  schema: TargetNotFoundException,
 };
 
 const ecsErrorClusterContainsCapacityProviderException = {
   name: "ClusterContainsCapacityProviderException",
   retryable: null,
-  schema: Schemas.ClusterContainsCapacityProviderException,
+  schema: ClusterContainsCapacityProviderException,
 };
 
 const ecsErrorClusterContainsContainerInstancesException = {
   name: "ClusterContainsContainerInstancesException",
   retryable: null,
-  schema: Schemas.ClusterContainsContainerInstancesException,
+  schema: ClusterContainsContainerInstancesException,
 };
 
 const ecsErrorClusterContainsServicesException = {
   name: "ClusterContainsServicesException",
   retryable: null,
-  schema: Schemas.ClusterContainsServicesException,
+  schema: ClusterContainsServicesException,
 };
 
 const ecsErrorClusterContainsTasksException = {
   name: "ClusterContainsTasksException",
   retryable: null,
-  schema: Schemas.ClusterContainsTasksException,
+  schema: ClusterContainsTasksException,
 };
 
 const ecsErrorDaemonNotActiveException = {
   name: "DaemonNotActiveException",
   retryable: null,
-  schema: Schemas.DaemonNotActiveException,
+  schema: DaemonNotActiveException,
 };
 
 const ecsErrorDaemonNotFoundException = {
   name: "DaemonNotFoundException",
   retryable: null,
-  schema: Schemas.DaemonNotFoundException,
+  schema: DaemonNotFoundException,
 };
 
 const ecsErrorTaskSetNotFoundException = {
   name: "TaskSetNotFoundException",
   retryable: null,
-  schema: Schemas.TaskSetNotFoundException,
+  schema: TaskSetNotFoundException,
 };
 
 const ecsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const ecsErrorTargetNotConnectedException = {
   name: "TargetNotConnectedException",
   retryable: null,
-  schema: Schemas.TargetNotConnectedException,
+  schema: TargetNotConnectedException,
 };
 
 const ecsErrorAttributeLimitExceededException = {
   name: "AttributeLimitExceededException",
   retryable: null,
-  schema: Schemas.AttributeLimitExceededException,
+  schema: AttributeLimitExceededException,
 };
 
 const ecsErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas.ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const ecsErrorBlockedException = {
   name: "BlockedException",
   retryable: null,
-  schema: Schemas.BlockedException,
+  schema: BlockedException,
 };
 
 const ecsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const ecsErrorMissingVersionException = {
   name: "MissingVersionException",
   retryable: null,
-  schema: Schemas.MissingVersionException,
+  schema: MissingVersionException,
 };
 
 const ecsErrorNoUpdateAvailableException = {
   name: "NoUpdateAvailableException",
   retryable: null,
-  schema: Schemas.NoUpdateAvailableException,
+  schema: NoUpdateAvailableException,
 };
 
 const associateGatewayWithClusterOperation = () =>
@@ -329,14 +538,14 @@ const associateGatewayWithClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateGatewayWithClusterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateGatewayWithClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateGatewayWithClusterRequest,
-    output: Schemas.AssociateGatewayWithClusterResponse,
+    input: AssociateGatewayWithClusterRequest,
+    output: AssociateGatewayWithClusterResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -359,14 +568,14 @@ const continueServiceDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ContinueServiceDeploymentRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ContinueServiceDeploymentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ContinueServiceDeploymentRequest,
-    output: Schemas.ContinueServiceDeploymentResponse,
+    input: ContinueServiceDeploymentRequest,
+    output: ContinueServiceDeploymentResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -388,14 +597,14 @@ const createCapacityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateCapacityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateCapacityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateCapacityProviderRequest,
-    output: Schemas.CreateCapacityProviderResponse,
+    input: CreateCapacityProviderRequest,
+    output: CreateCapacityProviderResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -418,14 +627,14 @@ const createClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateClusterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateClusterRequest,
-    output: Schemas.CreateClusterResponse,
+    input: CreateClusterRequest,
+    output: CreateClusterResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -445,14 +654,14 @@ const createDaemonOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateDaemonRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateDaemonRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateDaemonRequest,
-    output: Schemas.CreateDaemonResponse,
+    input: CreateDaemonRequest,
+    output: CreateDaemonResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -475,14 +684,14 @@ const createExpressGatewayServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateExpressGatewayServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateExpressGatewayServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateExpressGatewayServiceRequest,
-    output: Schemas.CreateExpressGatewayServiceResponse,
+    input: CreateExpressGatewayServiceRequest,
+    output: CreateExpressGatewayServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -506,14 +715,14 @@ const createGatewayOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas.CreateGatewayRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGatewayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateGatewayRequest,
-    output: Schemas.CreateGatewayResponse,
+    input: CreateGatewayRequest,
+    output: CreateGatewayResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -533,14 +742,14 @@ const createServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateServiceRequest,
-    output: Schemas.CreateServiceResponse,
+    input: CreateServiceRequest,
+    output: CreateServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -564,14 +773,14 @@ const createTaskSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateTaskSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateTaskSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateTaskSetRequest,
-    output: Schemas.CreateTaskSetResponse,
+    input: CreateTaskSetRequest,
+    output: CreateTaskSetResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -598,14 +807,14 @@ const deleteAccountSettingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAccountSettingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAccountSettingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAccountSettingRequest,
-    output: Schemas.DeleteAccountSettingResponse,
+    input: DeleteAccountSettingRequest,
+    output: DeleteAccountSettingResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -624,14 +833,14 @@ const deleteAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAttributesRequest,
-    output: Schemas.DeleteAttributesResponse,
+    input: DeleteAttributesRequest,
+    output: DeleteAttributesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -653,14 +862,14 @@ const deleteCapacityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteCapacityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteCapacityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteCapacityProviderRequest,
-    output: Schemas.DeleteCapacityProviderResponse,
+    input: DeleteCapacityProviderRequest,
+    output: DeleteCapacityProviderResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -682,14 +891,14 @@ const deleteClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteClusterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteClusterRequest,
-    output: Schemas.DeleteClusterResponse,
+    input: DeleteClusterRequest,
+    output: DeleteClusterResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterContainsCapacityProviderException,
@@ -714,14 +923,14 @@ const deleteDaemonOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDaemonRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDaemonRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDaemonRequest,
-    output: Schemas.DeleteDaemonResponse,
+    input: DeleteDaemonRequest,
+    output: DeleteDaemonResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -745,14 +954,14 @@ const deleteDaemonTaskDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDaemonTaskDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDaemonTaskDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDaemonTaskDefinitionRequest,
-    output: Schemas.DeleteDaemonTaskDefinitionResponse,
+    input: DeleteDaemonTaskDefinitionRequest,
+    output: DeleteDaemonTaskDefinitionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -772,14 +981,14 @@ const deleteExpressGatewayServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteExpressGatewayServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteExpressGatewayServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteExpressGatewayServiceRequest,
-    output: Schemas.DeleteExpressGatewayServiceResponse,
+    input: DeleteExpressGatewayServiceRequest,
+    output: DeleteExpressGatewayServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -802,14 +1011,14 @@ const deleteGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteGatewayRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteGatewayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteGatewayRequest,
-    output: Schemas.DeleteGatewayResponse,
+    input: DeleteGatewayRequest,
+    output: DeleteGatewayResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorGatewayNotFoundException,
@@ -830,14 +1039,14 @@ const deleteServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteServiceRequest,
-    output: Schemas.DeleteServiceResponse,
+    input: DeleteServiceRequest,
+    output: DeleteServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -859,14 +1068,14 @@ const deleteTaskDefinitionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTaskDefinitionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTaskDefinitionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTaskDefinitionsRequest,
-    output: Schemas.DeleteTaskDefinitionsResponse,
+    input: DeleteTaskDefinitionsRequest,
+    output: DeleteTaskDefinitionsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -885,14 +1094,14 @@ const deleteTaskSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTaskSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTaskSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTaskSetRequest,
-    output: Schemas.DeleteTaskSetResponse,
+    input: DeleteTaskSetRequest,
+    output: DeleteTaskSetResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -918,14 +1127,14 @@ const deregisterContainerInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeregisterContainerInstanceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeregisterContainerInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeregisterContainerInstanceRequest,
-    output: Schemas.DeregisterContainerInstanceResponse,
+    input: DeregisterContainerInstanceRequest,
+    output: DeregisterContainerInstanceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -946,14 +1155,14 @@ const deregisterTaskDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeregisterTaskDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeregisterTaskDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeregisterTaskDefinitionRequest,
-    output: Schemas.DeregisterTaskDefinitionResponse,
+    input: DeregisterTaskDefinitionRequest,
+    output: DeregisterTaskDefinitionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -973,14 +1182,14 @@ const describeCapacityProvidersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeCapacityProvidersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCapacityProvidersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCapacityProvidersRequest,
-    output: Schemas.DescribeCapacityProvidersResponse,
+    input: DescribeCapacityProvidersRequest,
+    output: DescribeCapacityProvidersResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1001,14 +1210,14 @@ const describeClustersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeClustersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeClustersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeClustersRequest,
-    output: Schemas.DescribeClustersResponse,
+    input: DescribeClustersRequest,
+    output: DescribeClustersResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1028,14 +1237,14 @@ const describeContainerInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeContainerInstancesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeContainerInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeContainerInstancesRequest,
-    output: Schemas.DescribeContainerInstancesResponse,
+    input: DescribeContainerInstancesRequest,
+    output: DescribeContainerInstancesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1055,14 +1264,14 @@ const describeDaemonOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeDaemonRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDaemonRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDaemonRequest,
-    output: Schemas.DescribeDaemonResponse,
+    input: DescribeDaemonRequest,
+    output: DescribeDaemonResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1085,14 +1294,14 @@ const describeDaemonDeploymentsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeDaemonDeploymentsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDaemonDeploymentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDaemonDeploymentsRequest,
-    output: Schemas.DescribeDaemonDeploymentsResponse,
+    input: DescribeDaemonDeploymentsRequest,
+    output: DescribeDaemonDeploymentsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1114,14 +1323,14 @@ const describeDaemonRevisionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeDaemonRevisionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDaemonRevisionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDaemonRevisionsRequest,
-    output: Schemas.DescribeDaemonRevisionsResponse,
+    input: DescribeDaemonRevisionsRequest,
+    output: DescribeDaemonRevisionsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1143,14 +1352,14 @@ const describeDaemonTaskDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeDaemonTaskDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDaemonTaskDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDaemonTaskDefinitionRequest,
-    output: Schemas.DescribeDaemonTaskDefinitionResponse,
+    input: DescribeDaemonTaskDefinitionRequest,
+    output: DescribeDaemonTaskDefinitionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1170,14 +1379,14 @@ const describeExpressGatewayServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeExpressGatewayServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeExpressGatewayServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeExpressGatewayServiceRequest,
-    output: Schemas.DescribeExpressGatewayServiceResponse,
+    input: DescribeExpressGatewayServiceRequest,
+    output: DescribeExpressGatewayServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1199,14 +1408,14 @@ const describeGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeGatewayRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGatewayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeGatewayRequest,
-    output: Schemas.DescribeGatewayResponse,
+    input: DescribeGatewayRequest,
+    output: DescribeGatewayResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorGatewayNotFoundException,
@@ -1228,14 +1437,14 @@ const describeGatewayResourcesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeGatewayResourcesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGatewayResourcesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeGatewayResourcesRequest,
-    output: Schemas.DescribeGatewayResourcesResponse,
+    input: DescribeGatewayResourcesRequest,
+    output: DescribeGatewayResourcesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorGatewayNotFoundException,
@@ -1256,14 +1465,14 @@ const describeGatewayRouteOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeGatewayRouteRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGatewayRouteRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeGatewayRouteRequest,
-    output: Schemas.DescribeGatewayRouteResponse,
+    input: DescribeGatewayRouteRequest,
+    output: DescribeGatewayRouteResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1285,14 +1494,14 @@ const describeServiceDeploymentsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeServiceDeploymentsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeServiceDeploymentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeServiceDeploymentsRequest,
-    output: Schemas.DescribeServiceDeploymentsResponse,
+    input: DescribeServiceDeploymentsRequest,
+    output: DescribeServiceDeploymentsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1315,14 +1524,14 @@ const describeServiceRevisionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeServiceRevisionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeServiceRevisionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeServiceRevisionsRequest,
-    output: Schemas.DescribeServiceRevisionsResponse,
+    input: DescribeServiceRevisionsRequest,
+    output: DescribeServiceRevisionsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1344,14 +1553,14 @@ const describeServicesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeServicesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeServicesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeServicesRequest,
-    output: Schemas.DescribeServicesResponse,
+    input: DescribeServicesRequest,
+    output: DescribeServicesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1372,14 +1581,14 @@ const describeTaskDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeTaskDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTaskDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTaskDefinitionRequest,
-    output: Schemas.DescribeTaskDefinitionResponse,
+    input: DescribeTaskDefinitionRequest,
+    output: DescribeTaskDefinitionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1398,14 +1607,14 @@ const describeTaskSetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeTaskSetsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTaskSetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTaskSetsRequest,
-    output: Schemas.DescribeTaskSetsResponse,
+    input: DescribeTaskSetsRequest,
+    output: DescribeTaskSetsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1428,14 +1637,14 @@ const describeTasksOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeTasksRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTasksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTasksRequest,
-    output: Schemas.DescribeTasksResponse,
+    input: DescribeTasksRequest,
+    output: DescribeTasksResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1456,14 +1665,14 @@ const disassociateGatewayFromClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateGatewayFromClusterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateGatewayFromClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateGatewayFromClusterRequest,
-    output: Schemas.DisassociateGatewayFromClusterResponse,
+    input: DisassociateGatewayFromClusterRequest,
+    output: DisassociateGatewayFromClusterResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1486,14 +1695,14 @@ const discoverPollEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DiscoverPollEndpointRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DiscoverPollEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DiscoverPollEndpointRequest,
-    output: Schemas.DiscoverPollEndpointResponse,
+    input: DiscoverPollEndpointRequest,
+    output: DiscoverPollEndpointResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1512,14 +1721,14 @@ const executeCommandOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ExecuteCommandRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ExecuteCommandRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ExecuteCommandRequest,
-    output: Schemas.ExecuteCommandResponse,
+    input: ExecuteCommandRequest,
+    output: ExecuteCommandResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1540,14 +1749,14 @@ const getTaskProtectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetTaskProtectionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetTaskProtectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetTaskProtectionRequest,
-    output: Schemas.GetTaskProtectionResponse,
+    input: GetTaskProtectionRequest,
+    output: GetTaskProtectionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1573,14 +1782,14 @@ const listAccountSettingsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListAccountSettingsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAccountSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAccountSettingsRequest,
-    output: Schemas.ListAccountSettingsResponse,
+    input: ListAccountSettingsRequest,
+    output: ListAccountSettingsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1603,14 +1812,14 @@ const listAttributesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAttributesRequest,
-    output: Schemas.ListAttributesResponse,
+    input: ListAttributesRequest,
+    output: ListAttributesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1634,14 +1843,14 @@ const listClustersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListClustersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListClustersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListClustersRequest,
-    output: Schemas.ListClustersResponse,
+    input: ListClustersRequest,
+    output: ListClustersResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1665,14 +1874,14 @@ const listContainerInstancesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListContainerInstancesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListContainerInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListContainerInstancesRequest,
-    output: Schemas.ListContainerInstancesResponse,
+    input: ListContainerInstancesRequest,
+    output: ListContainerInstancesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1693,14 +1902,14 @@ const listDaemonDeploymentsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListDaemonDeploymentsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDaemonDeploymentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDaemonDeploymentsRequest,
-    output: Schemas.ListDaemonDeploymentsResponse,
+    input: ListDaemonDeploymentsRequest,
+    output: ListDaemonDeploymentsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1722,14 +1931,14 @@ const listDaemonTaskDefinitionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListDaemonTaskDefinitionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDaemonTaskDefinitionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDaemonTaskDefinitionsRequest,
-    output: Schemas.ListDaemonTaskDefinitionsResponse,
+    input: ListDaemonTaskDefinitionsRequest,
+    output: ListDaemonTaskDefinitionsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1748,14 +1957,14 @@ const listDaemonsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListDaemonsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDaemonsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDaemonsRequest,
-    output: Schemas.ListDaemonsResponse,
+    input: ListDaemonsRequest,
+    output: ListDaemonsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1781,14 +1990,14 @@ const listGatewayClusterAssociationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListGatewayClusterAssociationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGatewayClusterAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGatewayClusterAssociationsRequest,
-    output: Schemas.ListGatewayClusterAssociationsResponse,
+    input: ListGatewayClusterAssociationsRequest,
+    output: ListGatewayClusterAssociationsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1812,14 +2021,14 @@ const listGatewayRoutesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListGatewayRoutesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGatewayRoutesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGatewayRoutesRequest,
-    output: Schemas.ListGatewayRoutesResponse,
+    input: ListGatewayRoutesRequest,
+    output: ListGatewayRoutesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorGatewayNotFoundException,
@@ -1844,14 +2053,14 @@ const listGatewaysOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListGatewaysRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGatewaysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGatewaysRequest,
-    output: Schemas.ListGatewaysResponse,
+    input: ListGatewaysRequest,
+    output: ListGatewaysResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1872,14 +2081,14 @@ const listServiceDeploymentsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListServiceDeploymentsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListServiceDeploymentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListServiceDeploymentsRequest,
-    output: Schemas.ListServiceDeploymentsResponse,
+    input: ListServiceDeploymentsRequest,
+    output: ListServiceDeploymentsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1905,14 +2114,14 @@ const listServicesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListServicesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListServicesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListServicesRequest,
-    output: Schemas.ListServicesResponse,
+    input: ListServicesRequest,
+    output: ListServicesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1937,14 +2146,14 @@ const listServicesByNamespaceOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListServicesByNamespaceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListServicesByNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListServicesByNamespaceRequest,
-    output: Schemas.ListServicesByNamespaceResponse,
+    input: ListServicesByNamespaceRequest,
+    output: ListServicesByNamespaceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -1964,14 +2173,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -1996,14 +2205,14 @@ const listTaskDefinitionFamiliesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListTaskDefinitionFamiliesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTaskDefinitionFamiliesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTaskDefinitionFamiliesRequest,
-    output: Schemas.ListTaskDefinitionFamiliesResponse,
+    input: ListTaskDefinitionFamiliesRequest,
+    output: ListTaskDefinitionFamiliesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -2026,14 +2235,14 @@ const listTaskDefinitionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListTaskDefinitionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTaskDefinitionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTaskDefinitionsRequest,
-    output: Schemas.ListTaskDefinitionsResponse,
+    input: ListTaskDefinitionsRequest,
+    output: ListTaskDefinitionsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -2056,14 +2265,14 @@ const listTasksOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListTasksRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTasksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTasksRequest,
-    output: Schemas.ListTasksResponse,
+    input: ListTasksRequest,
+    output: ListTasksResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2084,14 +2293,14 @@ const putAccountSettingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutAccountSettingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAccountSettingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutAccountSettingRequest,
-    output: Schemas.PutAccountSettingResponse,
+    input: PutAccountSettingRequest,
+    output: PutAccountSettingResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -2111,14 +2320,14 @@ const putAccountSettingDefaultOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutAccountSettingDefaultRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAccountSettingDefaultRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutAccountSettingDefaultRequest,
-    output: Schemas.PutAccountSettingDefaultResponse,
+    input: PutAccountSettingDefaultRequest,
+    output: PutAccountSettingDefaultResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -2137,14 +2346,14 @@ const putAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutAttributesRequest,
-    output: Schemas.PutAttributesResponse,
+    input: PutAttributesRequest,
+    output: PutAttributesResponse,
     errors: [
       ecsErrorAttributeLimitExceededException,
       ecsErrorClientException,
@@ -2167,14 +2376,14 @@ const putClusterCapacityProvidersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutClusterCapacityProvidersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutClusterCapacityProvidersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutClusterCapacityProvidersRequest,
-    output: Schemas.PutClusterCapacityProvidersResponse,
+    input: PutClusterCapacityProvidersRequest,
+    output: PutClusterCapacityProvidersResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2197,14 +2406,14 @@ const registerContainerInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterContainerInstanceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterContainerInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterContainerInstanceRequest,
-    output: Schemas.RegisterContainerInstanceResponse,
+    input: RegisterContainerInstanceRequest,
+    output: RegisterContainerInstanceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2225,14 +2434,14 @@ const registerDaemonTaskDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterDaemonTaskDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterDaemonTaskDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterDaemonTaskDefinitionRequest,
-    output: Schemas.RegisterDaemonTaskDefinitionResponse,
+    input: RegisterDaemonTaskDefinitionRequest,
+    output: RegisterDaemonTaskDefinitionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -2253,14 +2462,14 @@ const registerTaskDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterTaskDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterTaskDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterTaskDefinitionRequest,
-    output: Schemas.RegisterTaskDefinitionResponse,
+    input: RegisterTaskDefinitionRequest,
+    output: RegisterTaskDefinitionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorInvalidParameterException,
@@ -2281,14 +2490,14 @@ const runTaskOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas.RunTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RunTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RunTaskRequest,
-    output: Schemas.RunTaskResponse,
+    input: RunTaskRequest,
+    output: RunTaskResponse,
     errors: [
       ecsErrorBlockedException,
       ecsErrorClientException,
@@ -2313,14 +2522,14 @@ const startTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartTaskRequest,
-    output: Schemas.StartTaskResponse,
+    input: StartTaskRequest,
+    output: StartTaskResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2343,14 +2552,14 @@ const stopServiceDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopServiceDeploymentRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopServiceDeploymentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopServiceDeploymentRequest,
-    output: Schemas.StopServiceDeploymentResponse,
+    input: StopServiceDeploymentRequest,
+    output: StopServiceDeploymentResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorConflictException,
@@ -2372,14 +2581,14 @@ const stopTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopTaskRequest,
-    output: Schemas.StopTaskResponse,
+    input: StopTaskRequest,
+    output: StopTaskResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2400,14 +2609,14 @@ const submitAttachmentStateChangesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SubmitAttachmentStateChangesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SubmitAttachmentStateChangesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SubmitAttachmentStateChangesRequest,
-    output: Schemas.SubmitAttachmentStateChangesResponse,
+    input: SubmitAttachmentStateChangesRequest,
+    output: SubmitAttachmentStateChangesResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2428,14 +2637,14 @@ const submitContainerStateChangeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SubmitContainerStateChangeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SubmitContainerStateChangeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SubmitContainerStateChangeRequest,
-    output: Schemas.SubmitContainerStateChangeResponse,
+    input: SubmitContainerStateChangeRequest,
+    output: SubmitContainerStateChangeResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2456,14 +2665,14 @@ const submitTaskStateChangeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SubmitTaskStateChangeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SubmitTaskStateChangeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SubmitTaskStateChangeRequest,
-    output: Schemas.SubmitTaskStateChangeResponse,
+    input: SubmitTaskStateChangeRequest,
+    output: SubmitTaskStateChangeResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2483,13 +2692,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       ecsErrorClientException,
@@ -2512,13 +2721,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       ecsErrorClientException,
@@ -2541,14 +2750,14 @@ const updateCapacityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateCapacityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateCapacityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateCapacityProviderRequest,
-    output: Schemas.UpdateCapacityProviderResponse,
+    input: UpdateCapacityProviderRequest,
+    output: UpdateCapacityProviderResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2569,14 +2778,14 @@ const updateClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateClusterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateClusterRequest,
-    output: Schemas.UpdateClusterResponse,
+    input: UpdateClusterRequest,
+    output: UpdateClusterResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2598,14 +2807,14 @@ const updateClusterSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateClusterSettingsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateClusterSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateClusterSettingsRequest,
-    output: Schemas.UpdateClusterSettingsResponse,
+    input: UpdateClusterSettingsRequest,
+    output: UpdateClusterSettingsResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2626,14 +2835,14 @@ const updateContainerAgentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateContainerAgentRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateContainerAgentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateContainerAgentRequest,
-    output: Schemas.UpdateContainerAgentResponse,
+    input: UpdateContainerAgentRequest,
+    output: UpdateContainerAgentResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2657,14 +2866,14 @@ const updateContainerInstancesStateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateContainerInstancesStateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateContainerInstancesStateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateContainerInstancesStateRequest,
-    output: Schemas.UpdateContainerInstancesStateResponse,
+    input: UpdateContainerInstancesStateRequest,
+    output: UpdateContainerInstancesStateResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2684,14 +2893,14 @@ const updateDaemonOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDaemonRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDaemonRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDaemonRequest,
-    output: Schemas.UpdateDaemonResponse,
+    input: UpdateDaemonRequest,
+    output: UpdateDaemonResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2716,14 +2925,14 @@ const updateExpressGatewayServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateExpressGatewayServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateExpressGatewayServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateExpressGatewayServiceRequest,
-    output: Schemas.UpdateExpressGatewayServiceResponse,
+    input: UpdateExpressGatewayServiceRequest,
+    output: UpdateExpressGatewayServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2746,14 +2955,14 @@ const updateGatewayOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateGatewayRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGatewayRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateGatewayRequest,
-    output: Schemas.UpdateGatewayResponse,
+    input: UpdateGatewayRequest,
+    output: UpdateGatewayResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorGatewayNotFoundException,
@@ -2774,14 +2983,14 @@ const updateServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateServiceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateServiceRequest,
-    output: Schemas.UpdateServiceResponse,
+    input: UpdateServiceRequest,
+    output: UpdateServiceResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2808,14 +3017,14 @@ const updateServicePrimaryTaskSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateServicePrimaryTaskSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateServicePrimaryTaskSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateServicePrimaryTaskSetRequest,
-    output: Schemas.UpdateServicePrimaryTaskSetResponse,
+    input: UpdateServicePrimaryTaskSetRequest,
+    output: UpdateServicePrimaryTaskSetResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2839,14 +3048,14 @@ const updateTaskProtectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateTaskProtectionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTaskProtectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateTaskProtectionRequest,
-    output: Schemas.UpdateTaskProtectionResponse,
+    input: UpdateTaskProtectionRequest,
+    output: UpdateTaskProtectionResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2868,14 +3077,14 @@ const updateTaskSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateTaskSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTaskSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateTaskSetRequest,
-    output: Schemas.UpdateTaskSetResponse,
+    input: UpdateTaskSetRequest,
+    output: UpdateTaskSetResponse,
     errors: [
       ecsErrorClientException,
       ecsErrorClusterNotFoundException,
@@ -2892,534 +3101,534 @@ const updateTaskSetOperation = () =>
 
 /** Associates a gateway with an Amazon ECS cluster. After a cluster is associated with a gateway, services in that cluster can use the gateway for ingress. No changes take effect until you update a service in the cluster to use the gateway. A single cluster can be associated with up to 5 gateways. */
 export const makeAssociateGatewayWithCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(associateGatewayWithClusterOperation()),
   );
 
 /** Continues or rolls back an Amazon ECS service deployment that is paused at a lifecycle hook. */
 export const makeContinueServiceDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(continueServiceDeploymentOperation()),
   );
 
 /** Creates a capacity provider. Capacity providers are associated with a cluster and are used in capacity provider strategies to facilitate cluster auto scaling. You can create capacity providers for Amazon ECS Managed Instances and EC2 instances. Fargate has the predefined FARGATE and FARGATE_SPOT capacity providers. */
 export const makeCreateCapacityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createCapacityProviderOperation()),
   );
 
 /** Creates a new Amazon ECS cluster. By default, your account receives a default cluster when you launch your first container instance. However, you can create your own cluster with a unique name. */
 export const makeCreateCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createClusterOperation()),
   );
 
 /** Creates a new daemon in the specified cluster and capacity providers. A daemon deploys cross-cutting software agents such as security monitoring, telemetry, and logging independently across your Amazon ECS infrastructure. */
 export const makeCreateDaemon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createDaemonOperation()),
   );
 
 /** Creates an Express service that simplifies deploying containerized web applications on Amazon ECS with managed Amazon Web Services infrastructure. This operation provisions and configures Application Load Balancers, target groups, security groups, and auto-scaling policies automatically. */
 export const makeCreateExpressGatewayService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createExpressGatewayServiceOperation()),
   );
 
 /** Creates a gateway. A gateway defines and dynamically manages ingress paths for your Amazon ECS services, handling traffic routing and infrastructure across multiple services while optimizing infrastructure usage. CreateGateway is a synchronous operation and the gateway is returned with a status of ACTIVE. The load balancers and other infrastructure that a gateway manages aren't created until a service in an associated cluster begins using the gateway. */
 export const makeCreateGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createGatewayOperation()),
   );
 
 /** Runs and maintains your desired number of tasks from a specified task definition. If the number of tasks running in a service drops below the desiredCount, Amazon ECS runs another copy of the task in the specified cluster. To update an existing service, use UpdateService. */
 export const makeCreateService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createServiceOperation()),
   );
 
 /** Create a task set in the specified cluster and service. This is used when a service uses the EXTERNAL deployment controller type. For more information, see Amazon ECS deployment types in the Amazon Elastic Container Service Developer Guide. */
 export const makeCreateTaskSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(createTaskSetOperation()),
   );
 
 /** Disables an account setting for a specified user, role, or the root user for an account. */
 export const makeDeleteAccountSetting = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteAccountSettingOperation()),
   );
 
 /** Deletes one or more custom attributes from an Amazon ECS resource. */
 export const makeDeleteAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteAttributesOperation()),
   );
 
 /** Deletes the specified capacity provider. */
 export const makeDeleteCapacityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteCapacityProviderOperation()),
   );
 
 /** Deletes the specified cluster. The cluster transitions to the INACTIVE state. Clusters with an INACTIVE status might remain discoverable in your account for a period of time. However, this behavior is subject to change in the future. We don't recommend that you rely on INACTIVE clusters persisting. */
 export const makeDeleteCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteClusterOperation()),
   );
 
 /** Deletes the specified daemon. The daemon must be in an ACTIVE state to be deleted. Deleting a daemon stops all running daemon tasks on the associated container instances. Amazon ECS drains existing container instances and provisions new instances without the deleted daemon. Amazon ECS automatically launches replacement tasks for your Amazon ECS services. */
 export const makeDeleteDaemon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteDaemonOperation()),
   );
 
 /** Deletes the specified daemon task definition. After a daemon task definition is deleted, no new daemons can be created using this definition. Existing daemons that reference the deleted daemon task definition continue to run. */
 export const makeDeleteDaemonTaskDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteDaemonTaskDefinitionOperation()),
   );
 
 /** Deletes an Express service and removes all associated Amazon Web Services resources. This operation stops service tasks, removes the Application Load Balancer, target groups, security groups, auto-scaling policies, and other managed infrastructure components. */
 export const makeDeleteExpressGatewayService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteExpressGatewayServiceOperation()),
   );
 
 /** Deletes a gateway. Before you can delete a gateway, deletion protection must be disabled and the gateway must not have any cluster associations that are in the ACTIVE or DISASSOCIATING state. If associations exist, the operation fails; disassociate all clusters first. DeleteGateway is a synchronous operation. After you delete a gateway, subsequent requests for it return a GatewayNotFoundException. */
 export const makeDeleteGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteGatewayOperation()),
   );
 
 /** Deletes a specified service within a cluster. You can delete a service if you have no running tasks in it and the desired task count is zero. If the service is actively maintaining tasks, you can't delete it, and you must update the service to a desired task count of zero. For more information, see UpdateService. */
 export const makeDeleteService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteServiceOperation()),
   );
 
 /** Deletes one or more task definitions. */
 export const makeDeleteTaskDefinitions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteTaskDefinitionsOperation()),
   );
 
 /** Deletes a specified task set within a service. This is used when a service uses the EXTERNAL deployment controller type. For more information, see Amazon ECS deployment types in the Amazon Elastic Container Service Developer Guide. */
 export const makeDeleteTaskSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deleteTaskSetOperation()),
   );
 
 /** Deregisters an Amazon ECS container instance from the specified cluster. This instance is no longer available to run tasks. */
 export const makeDeregisterContainerInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deregisterContainerInstanceOperation()),
   );
 
 /** Deregisters the specified task definition by family and revision. Upon deregistration, the task definition is marked as INACTIVE. Existing tasks and services that reference an INACTIVE task definition continue to run without disruption. Existing services that reference an INACTIVE task definition can still scale up or down by modifying the service's desired count. If you want to delete a task definition revision, you must first deregister the task definition revision. */
 export const makeDeregisterTaskDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(deregisterTaskDefinitionOperation()),
   );
 
 /** Describes one or more of your capacity providers. */
 export const makeDescribeCapacityProviders = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeCapacityProvidersOperation()),
   );
 
 /** Describes one or more of your clusters. */
 export const makeDescribeClusters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeClustersOperation()),
   );
 
 /** Describes one or more container instances. Returns metadata about each container instance requested. */
 export const makeDescribeContainerInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeContainerInstancesOperation()),
   );
 
 /** Describes the specified daemon. */
 export const makeDescribeDaemon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeDaemonOperation()),
   );
 
 /** Describes one or more of your daemon deployments. */
 export const makeDescribeDaemonDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeDaemonDeploymentsOperation()),
   );
 
 /** Describes one or more of your daemon revisions. */
 export const makeDescribeDaemonRevisions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeDaemonRevisionsOperation()),
   );
 
 /** Describes a daemon task definition. You can specify a family and revision to find information about a specific daemon task definition, or you can simply specify the family to find the latest ACTIVE revision in that family. */
 export const makeDescribeDaemonTaskDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeDaemonTaskDefinitionOperation()),
   );
 
 /** Retrieves detailed information about an Express service, including current status, configuration, managed infrastructure, and service revisions. */
 export const makeDescribeExpressGatewayService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeExpressGatewayServiceOperation()),
   );
 
 /** Describes a gateway, including its configuration, status, and the type-specific infrastructure settings that it uses. */
 export const makeDescribeGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeGatewayOperation()),
   );
 
 /** Returns the infrastructure that a gateway has created and manages, so that you can follow the traffic path from top-level shared resources, such as load balancers, to the service-specific resources represented as gateway routes. Responses include only the Amazon Resource Names (ARNs) of gateway-managed infrastructure. For the current state of a resource, describe it with the corresponding Amazon Web Services service (Elastic Load Balancing, Amazon EC2, or Amazon Web Services Certificate Manager). The results are paginated. */
 export const makeDescribeGatewayResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeGatewayResourcesOperation()),
   );
 
 /** Describes a gateway route, including its status, the service it routes traffic to, and the service-specific infrastructure, such as target groups and listener rules, that the gateway manages for it. */
 export const makeDescribeGatewayRoute = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeGatewayRouteOperation()),
   );
 
 /** Describes one or more of your service deployments. */
 export const makeDescribeServiceDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeServiceDeploymentsOperation()),
   );
 
 /** Describes one or more service revisions. */
 export const makeDescribeServiceRevisions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeServiceRevisionsOperation()),
   );
 
 /** Describes the specified services running in your cluster. */
 export const makeDescribeServices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeServicesOperation()),
   );
 
 /** Describes a task definition. You can specify a family and revision to find information about a specific task definition, or you can simply specify the family to find the latest ACTIVE revision in that family. */
 export const makeDescribeTaskDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeTaskDefinitionOperation()),
   );
 
 /** Describes the task sets in the specified cluster and service. This is used when a service uses the EXTERNAL deployment controller type. For more information, see Amazon ECS Deployment Types in the Amazon Elastic Container Service Developer Guide. */
 export const makeDescribeTaskSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeTaskSetsOperation()),
   );
 
 /** Describes a specified task or tasks. */
 export const makeDescribeTasks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(describeTasksOperation()),
   );
 
 /** Removes the association between a gateway and an Amazon ECS cluster. The association remains in the DISASSOCIATING state until you remove all of the gateway routes for the cluster by updating the associated services. You can use ListGatewayRoutes with a cluster filter to determine which routes are preventing disassociation. No infrastructure changes are made until the affected services are updated. */
 export const makeDisassociateGatewayFromCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(disassociateGatewayFromClusterOperation()),
   );
 
 /** This action is only used by the Amazon ECS agent, and it is not intended for use outside of the agent. */
 export const makeDiscoverPollEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(discoverPollEndpointOperation()),
   );
 
 /** Runs a command remotely on a container within a task. */
 export const makeExecuteCommand = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(executeCommandOperation()),
   );
 
 /** Retrieves the protection status of tasks in an Amazon ECS service. */
 export const makeGetTaskProtection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(getTaskProtectionOperation()),
   );
 
 /** Lists the account settings for a specified principal. This call returns one page. Use listAccountSettingsPages to read subsequent pages. */
 export const makeListAccountSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listAccountSettingsOperation()),
   );
 
 /** Lists the attributes for Amazon ECS resources within a specified target type and cluster. When you specify a target type and cluster, ListAttributes returns a list of attribute objects, one for each attribute on each resource. You can filter the list of results to a single attribute name to only return results that have that name. You can also filter the results by attribute name and value. You can do this, for example, to see which container instances in a cluster are running a Linux AMI (ecs.os-type=linux). This call returns one page. Use listAttributesPages to read subsequent pages. */
 export const makeListAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listAttributesOperation()),
   );
 
 /** Returns a list of existing clusters. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listClustersOperation()),
   );
 
 /** Returns a list of container instances in a specified cluster. You can filter the results of a ListContainerInstances operation with cluster query language statements inside the filter parameter. For more information, see Cluster Query Language in the Amazon Elastic Container Service Developer Guide. This call returns one page. Use listContainerInstancesPages to read subsequent pages. */
 export const makeListContainerInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listContainerInstancesOperation()),
   );
 
 /** Returns a list of daemon deployments for a specified daemon. You can filter the results by status or creation time. */
 export const makeListDaemonDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listDaemonDeploymentsOperation()),
   );
 
 /** Returns a list of daemon task definitions that are registered to your account. You can filter the results by family name, status, or both to find daemon task definitions that match your criteria. */
 export const makeListDaemonTaskDefinitions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listDaemonTaskDefinitionsOperation()),
   );
 
 /** Returns a list of daemons. You can filter the results by cluster or capacity provider. */
 export const makeListDaemons = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listDaemonsOperation()),
   );
 
 /** Returns a list of the associations between gateways and clusters. You can filter the results by gateway, cluster, and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listGatewayClusterAssociationsPages to read subsequent pages. */
 export const makeListGatewayClusterAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listGatewayClusterAssociationsOperation()),
   );
 
 /** Returns a list of gateway routes. A gateway route represents the association between a service and a gateway and the service-specific infrastructure the gateway manages for it. You can filter the results by gateway, cluster, service, container port name, and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listGatewayRoutesPages to read subsequent pages. */
 export const makeListGatewayRoutes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listGatewayRoutesOperation()),
   );
 
 /** Returns a list of gateways in your account. You can filter the results by gateway name and status. The results are paginated. We recommend that you use pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listGatewaysPages to read subsequent pages. */
 export const makeListGateways = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listGatewaysOperation()),
   );
 
 /** This operation lists all the service deployments that meet the specified filter criteria. */
 export const makeListServiceDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listServiceDeploymentsOperation()),
   );
 
 /** Returns a list of services. You can filter the results by cluster, launch type, and scheduling strategy. This call returns one page. Use listServicesPages to read subsequent pages. */
 export const makeListServices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listServicesOperation()),
   );
 
 /** This operation lists all of the services that are associated with a Cloud Map namespace. This list might include services in different clusters. In contrast, ListServices can only list services in one cluster at a time. If you need to filter the list of services in a single cluster by various parameters, use ListServices. For more information, see Service Connect in the Amazon Elastic Container Service Developer Guide. This call returns one page. Use listServicesByNamespacePages to read subsequent pages. */
 export const makeListServicesByNamespace = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listServicesByNamespaceOperation()),
   );
 
 /** List the tags for an Amazon ECS resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listTagsForResourceOperation()),
   );
 
 /** Returns a list of task definition families that are registered to your account. This list includes task definition families that no longer have any ACTIVE task definition revisions. This call returns one page. Use listTaskDefinitionFamiliesPages to read subsequent pages. */
 export const makeListTaskDefinitionFamilies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listTaskDefinitionFamiliesOperation()),
   );
 
 /** Returns a list of task definitions that are registered to your account. You can filter the results by family name with the familyPrefix parameter or by status with the status parameter. This call returns one page. Use listTaskDefinitionsPages to read subsequent pages. */
 export const makeListTaskDefinitions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listTaskDefinitionsOperation()),
   );
 
 /** Returns a list of tasks. You can filter the results by cluster, task definition family, container instance, launch type, what IAM principal started the task, or by the desired status of the task. This call returns one page. Use listTasksPages to read subsequent pages. */
 export const makeListTasks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(listTasksOperation()),
   );
 
 /** Modifies an account setting. Account settings are set on a per-Region basis. */
 export const makePutAccountSetting = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(putAccountSettingOperation()),
   );
 
 /** Modifies an account setting for all users on an account for whom no individual account setting has been specified. Account settings are set on a per-Region basis. */
 export const makePutAccountSettingDefault = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(putAccountSettingDefaultOperation()),
   );
 
 /** Create or update an attribute on an Amazon ECS resource. If the attribute doesn't exist, it's created. If the attribute exists, its value is replaced with the specified value. To delete an attribute, use DeleteAttributes. For more information, see Attributes in the Amazon Elastic Container Service Developer Guide. */
 export const makePutAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(putAttributesOperation()),
   );
 
 /** Modifies the available capacity providers and the default capacity provider strategy for a cluster. */
 export const makePutClusterCapacityProviders = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(putClusterCapacityProvidersOperation()),
   );
 
 /** This action is only used by the Amazon ECS agent, and it is not intended for use outside of the agent. */
 export const makeRegisterContainerInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(registerContainerInstanceOperation()),
   );
 
 /** Registers a new daemon task definition from the supplied family and containerDefinitions. Optionally, you can add data volumes to your containers with the volumes parameter. For more information, see Daemon task definitions in the Amazon Elastic Container Service Developer Guide. */
 export const makeRegisterDaemonTaskDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(registerDaemonTaskDefinitionOperation()),
   );
 
 /** Registers a new task definition from the supplied family and containerDefinitions. Optionally, you can add data volumes to your containers with the volumes parameter. For more information about task definition parameters and defaults, see Amazon ECS Task Definitions in the Amazon Elastic Container Service Developer Guide. */
 export const makeRegisterTaskDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(registerTaskDefinitionOperation()),
   );
 
 /** Starts a new task using the specified task definition. */
 export const makeRunTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(runTaskOperation()),
   );
 
 /** Starts a new task from the specified task definition on the specified container instance or instances. */
 export const makeStartTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(startTaskOperation()),
   );
 
 /** Stops an ongoing service deployment. */
 export const makeStopServiceDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(stopServiceDeploymentOperation()),
   );
 
 /** Stops a running task. Any tags associated with the task will be deleted. */
 export const makeStopTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(stopTaskOperation()),
   );
 
 /** This action is only used by the Amazon ECS agent, and it is not intended for use outside of the agent. */
 export const makeSubmitAttachmentStateChanges = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(submitAttachmentStateChangesOperation()),
   );
 
 /** This action is only used by the Amazon ECS agent, and it is not intended for use outside of the agent. */
 export const makeSubmitContainerStateChange = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(submitContainerStateChangeOperation()),
   );
 
 /** This action is only used by the Amazon ECS agent, and it is not intended for use outside of the agent. */
 export const makeSubmitTaskStateChange = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(submitTaskStateChangeOperation()),
   );
 
 /** Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags that are associated with that resource are deleted as well. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(untagResourceOperation()),
   );
 
 /** Modifies the parameters for a capacity provider. */
 export const makeUpdateCapacityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateCapacityProviderOperation()),
   );
 
 /** Updates the cluster. */
 export const makeUpdateCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateClusterOperation()),
   );
 
 /** Modifies the settings to use for a cluster. */
 export const makeUpdateClusterSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateClusterSettingsOperation()),
   );
 
 /** Updates the Amazon ECS container agent on a specified container instance. Updating the Amazon ECS container agent doesn't interrupt running tasks or services on the container instance. The process for updating the agent differs depending on whether your container instance was launched with the Amazon ECS-optimized AMI or another operating system. */
 export const makeUpdateContainerAgent = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateContainerAgentOperation()),
   );
 
 /** Modifies the status of an Amazon ECS container instance. */
 export const makeUpdateContainerInstancesState = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateContainerInstancesStateOperation()),
   );
 
 /** Updates the specified daemon. When you update a daemon, a new deployment is triggered that progressively rolls out the changes to the container instances associated with the daemon's capacity providers. For more information, see Daemon deployments in the Amazon Elastic Container Service Developer Guide. */
 export const makeUpdateDaemon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateDaemonOperation()),
   );
 
 /** Updates an existing Express service configuration. Modifies container settings, resource allocation, auto-scaling configuration, and other service parameters without recreating the service. */
 export const makeUpdateExpressGatewayService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateExpressGatewayServiceOperation()),
   );
 
 /** Modifies the configuration of a gateway. You can change only the properties that can be applied without interrupting traffic, and the configuration variant that you provide must match the gateway's type. UpdateGateway is an asynchronous operation: the changes are applied to each load balancer the gateway manages, and the gateway reports a status of UPDATE_IN_PROGRESS until the update completes. If Amazon ECS can't update one or more resources, it makes a best effort to update the rest and the gateway status changes to UPDATE_FAILED. Use DescribeGateway to inspect the gateway's statusReason and failures list, which gives the ARN of each load balancer that was not updated and the operation, error code, and message for each failure. */
 export const makeUpdateGateway = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateGatewayOperation()),
   );
 
 /** Modifies the parameters of a service. */
 export const makeUpdateService = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateServiceOperation()),
   );
 
 /** Modifies which task set in a service is the primary task set. Any parameters that are updated on the primary task set in a service will transition to the service. This is used when a service uses the EXTERNAL deployment controller type. For more information, see Amazon ECS Deployment Types in the Amazon Elastic Container Service Developer Guide. */
 export const makeUpdateServicePrimaryTaskSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateServicePrimaryTaskSetOperation()),
   );
 
 /** Updates the protection status of a task. You can set protectionEnabled to true to protect your task from termination during scale-in events from Service Autoscaling or deployments. */
 export const makeUpdateTaskProtection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateTaskProtectionOperation()),
   );
 
 /** Modifies a task set. This is used when a service uses the EXTERNAL deployment controller type. For more information, see Amazon ECS Deployment Types in the Amazon Elastic Container Service Developer Guide. */
 export const makeUpdateTaskSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ecsService)(updateTaskSetOperation()),
   );
 
 /** The makeECSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeECSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeECSClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(ecsService);
   const bindOperationPages = aws.bindOperationPages(ecsService);
   const listAccountSettingsOperationDefinition = listAccountSettingsOperation();

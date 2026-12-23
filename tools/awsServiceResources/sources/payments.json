@@ -1,0 +1,9 @@
+{
+  "serviceName": "Payments",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/payments/service/2026-09-23/payments-2026-09-23.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "ac6e29b2f9263e10094cba32444563dd337a4acddb69f1c5daa54f3f68995460",
+    "serviceId": "com.amazonaws.payments#AWSPayments"
+  }
+}

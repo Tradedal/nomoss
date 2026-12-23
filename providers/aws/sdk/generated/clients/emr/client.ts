@@ -4,120 +4,128 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AddInstanceFleetInput as Schemas_AddInstanceFleetInput,
-  AddInstanceFleetOutput as Schemas_AddInstanceFleetOutput,
-  AddInstanceGroupsInput as Schemas_AddInstanceGroupsInput,
-  AddInstanceGroupsOutput as Schemas_AddInstanceGroupsOutput,
-  AddJobFlowStepsInput as Schemas_AddJobFlowStepsInput,
-  AddJobFlowStepsOutput as Schemas_AddJobFlowStepsOutput,
-  AddTagsInput as Schemas_AddTagsInput,
-  CancelStepsInput as Schemas_CancelStepsInput,
-  CancelStepsOutput as Schemas_CancelStepsOutput,
-  CreatePersistentAppUIInput as Schemas_CreatePersistentAppUIInput,
-  CreatePersistentAppUIOutput as Schemas_CreatePersistentAppUIOutput,
-  CreateSecurityConfigurationInput as Schemas_CreateSecurityConfigurationInput,
-  CreateSecurityConfigurationOutput as Schemas_CreateSecurityConfigurationOutput,
-  CreateStudioInput as Schemas_CreateStudioInput,
-  CreateStudioOutput as Schemas_CreateStudioOutput,
-  CreateStudioSessionMappingInput as Schemas_CreateStudioSessionMappingInput,
-  DeleteSecurityConfigurationInput as Schemas_DeleteSecurityConfigurationInput,
-  DeleteStudioInput as Schemas_DeleteStudioInput,
-  DeleteStudioSessionMappingInput as Schemas_DeleteStudioSessionMappingInput,
-  DescribeClusterInput as Schemas_DescribeClusterInput,
-  DescribeClusterOutput as Schemas_DescribeClusterOutput,
-  DescribeJobFlowsInput as Schemas_DescribeJobFlowsInput,
-  DescribeJobFlowsOutput as Schemas_DescribeJobFlowsOutput,
-  DescribeNotebookExecutionInput as Schemas_DescribeNotebookExecutionInput,
-  DescribeNotebookExecutionOutput as Schemas_DescribeNotebookExecutionOutput,
-  DescribePersistentAppUIInput as Schemas_DescribePersistentAppUIInput,
-  DescribePersistentAppUIOutput as Schemas_DescribePersistentAppUIOutput,
-  DescribeReleaseLabelInput as Schemas_DescribeReleaseLabelInput,
-  DescribeReleaseLabelOutput as Schemas_DescribeReleaseLabelOutput,
-  DescribeSecurityConfigurationInput as Schemas_DescribeSecurityConfigurationInput,
-  DescribeSecurityConfigurationOutput as Schemas_DescribeSecurityConfigurationOutput,
-  DescribeStepInput as Schemas_DescribeStepInput,
-  DescribeStepOutput as Schemas_DescribeStepOutput,
-  DescribeStudioInput as Schemas_DescribeStudioInput,
-  DescribeStudioOutput as Schemas_DescribeStudioOutput,
-  GetAutoTerminationPolicyInput as Schemas_GetAutoTerminationPolicyInput,
-  GetAutoTerminationPolicyOutput as Schemas_GetAutoTerminationPolicyOutput,
-  GetBlockPublicAccessConfigurationInput as Schemas_GetBlockPublicAccessConfigurationInput,
-  GetBlockPublicAccessConfigurationOutput as Schemas_GetBlockPublicAccessConfigurationOutput,
-  GetClusterSessionCredentialsInput as Schemas_GetClusterSessionCredentialsInput,
-  GetClusterSessionCredentialsOutput as Schemas_GetClusterSessionCredentialsOutput,
-  GetManagedScalingPolicyInput as Schemas_GetManagedScalingPolicyInput,
-  GetManagedScalingPolicyOutput as Schemas_GetManagedScalingPolicyOutput,
-  GetOnClusterAppUIPresignedURLInput as Schemas_GetOnClusterAppUIPresignedURLInput,
-  GetOnClusterAppUIPresignedURLOutput as Schemas_GetOnClusterAppUIPresignedURLOutput,
-  GetPersistentAppUIPresignedURLInput as Schemas_GetPersistentAppUIPresignedURLInput,
-  GetPersistentAppUIPresignedURLOutput as Schemas_GetPersistentAppUIPresignedURLOutput,
-  GetSessionEndpointInput as Schemas_GetSessionEndpointInput,
-  GetSessionEndpointOutput as Schemas_GetSessionEndpointOutput,
-  GetSessionInput as Schemas_GetSessionInput,
-  GetSessionOutput as Schemas_GetSessionOutput,
-  GetStudioSessionMappingInput as Schemas_GetStudioSessionMappingInput,
-  GetStudioSessionMappingOutput as Schemas_GetStudioSessionMappingOutput,
-  InternalServerError as Schemas_InternalServerError,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  ListBootstrapActionsInput as Schemas_ListBootstrapActionsInput,
-  ListBootstrapActionsOutput as Schemas_ListBootstrapActionsOutput,
-  ListClustersInput as Schemas_ListClustersInput,
-  ListClustersOutput as Schemas_ListClustersOutput,
-  ListInstanceFleetsInput as Schemas_ListInstanceFleetsInput,
-  ListInstanceFleetsOutput as Schemas_ListInstanceFleetsOutput,
-  ListInstanceGroupsInput as Schemas_ListInstanceGroupsInput,
-  ListInstanceGroupsOutput as Schemas_ListInstanceGroupsOutput,
-  ListInstancesInput as Schemas_ListInstancesInput,
-  ListInstancesOutput as Schemas_ListInstancesOutput,
-  ListNotebookExecutionsInput as Schemas_ListNotebookExecutionsInput,
-  ListNotebookExecutionsOutput as Schemas_ListNotebookExecutionsOutput,
-  ListReleaseLabelsInput as Schemas_ListReleaseLabelsInput,
-  ListReleaseLabelsOutput as Schemas_ListReleaseLabelsOutput,
-  ListSecurityConfigurationsInput as Schemas_ListSecurityConfigurationsInput,
-  ListSecurityConfigurationsOutput as Schemas_ListSecurityConfigurationsOutput,
-  ListSessionsInput as Schemas_ListSessionsInput,
-  ListSessionsOutput as Schemas_ListSessionsOutput,
-  ListStepsInput as Schemas_ListStepsInput,
-  ListStepsOutput as Schemas_ListStepsOutput,
-  ListStudioSessionMappingsInput as Schemas_ListStudioSessionMappingsInput,
-  ListStudioSessionMappingsOutput as Schemas_ListStudioSessionMappingsOutput,
-  ListStudiosInput as Schemas_ListStudiosInput,
-  ListStudiosOutput as Schemas_ListStudiosOutput,
-  ListSupportedInstanceTypesInput as Schemas_ListSupportedInstanceTypesInput,
-  ListSupportedInstanceTypesOutput as Schemas_ListSupportedInstanceTypesOutput,
-  ModifyClusterInput as Schemas_ModifyClusterInput,
-  ModifyClusterOutput as Schemas_ModifyClusterOutput,
-  ModifyInstanceFleetInput as Schemas_ModifyInstanceFleetInput,
-  ModifyInstanceGroupsInput as Schemas_ModifyInstanceGroupsInput,
-  PutAutoScalingPolicyInput as Schemas_PutAutoScalingPolicyInput,
-  PutAutoScalingPolicyOutput as Schemas_PutAutoScalingPolicyOutput,
-  PutAutoTerminationPolicyInput as Schemas_PutAutoTerminationPolicyInput,
-  PutBlockPublicAccessConfigurationInput as Schemas_PutBlockPublicAccessConfigurationInput,
-  PutManagedScalingPolicyInput as Schemas_PutManagedScalingPolicyInput,
-  RemoveAutoScalingPolicyInput as Schemas_RemoveAutoScalingPolicyInput,
-  RemoveAutoTerminationPolicyInput as Schemas_RemoveAutoTerminationPolicyInput,
-  RemoveManagedScalingPolicyInput as Schemas_RemoveManagedScalingPolicyInput,
-  RemoveTagsInput as Schemas_RemoveTagsInput,
-  RunJobFlowInput as Schemas_RunJobFlowInput,
-  RunJobFlowOutput as Schemas_RunJobFlowOutput,
-  SetKeepJobFlowAliveWhenNoStepsInput as Schemas_SetKeepJobFlowAliveWhenNoStepsInput,
-  SetTerminationProtectionInput as Schemas_SetTerminationProtectionInput,
-  SetUnhealthyNodeReplacementInput as Schemas_SetUnhealthyNodeReplacementInput,
-  SetVisibleToAllUsersInput as Schemas_SetVisibleToAllUsersInput,
-  StartNotebookExecutionInput as Schemas_StartNotebookExecutionInput,
-  StartNotebookExecutionOutput as Schemas_StartNotebookExecutionOutput,
-  StartSessionInput as Schemas_StartSessionInput,
-  StartSessionOutput as Schemas_StartSessionOutput,
-  StopNotebookExecutionInput as Schemas_StopNotebookExecutionInput,
-  TerminateJobFlowsInput as Schemas_TerminateJobFlowsInput,
-  TerminateSessionInput as Schemas_TerminateSessionInput,
-  TerminateSessionOutput as Schemas_TerminateSessionOutput,
-  UpdateStudioInput as Schemas_UpdateStudioInput,
-  UpdateStudioSessionMappingInput as Schemas_UpdateStudioSessionMappingInput,
+  AccessDeniedException,
+  AddInstanceFleetInput,
+  AddInstanceFleetOutput,
+  AddInstanceGroupsInput,
+  AddInstanceGroupsOutput,
+  AddJobFlowStepsInput,
+  AddJobFlowStepsOutput,
+  AddTagsInput,
+  CancelStepsInput,
+  CancelStepsOutput,
+  ConflictException,
+  CreatePersistentAppUIInput,
+  CreatePersistentAppUIOutput,
+  CreateSecurityConfigurationInput,
+  CreateSecurityConfigurationOutput,
+  CreateStudioInput,
+  CreateStudioOutput,
+  CreateStudioSessionMappingInput,
+  DeleteSecurityConfigurationInput,
+  DeleteStudioInput,
+  DeleteStudioSessionMappingInput,
+  DescribeClusterInput,
+  DescribeClusterOutput,
+  DescribeJobFlowsInput,
+  DescribeJobFlowsOutput,
+  DescribeNotebookExecutionInput,
+  DescribeNotebookExecutionOutput,
+  DescribePersistentAppUIInput,
+  DescribePersistentAppUIOutput,
+  DescribeReleaseLabelInput,
+  DescribeReleaseLabelOutput,
+  DescribeSecurityConfigurationInput,
+  DescribeSecurityConfigurationOutput,
+  DescribeStepInput,
+  DescribeStepOutput,
+  DescribeStudioInput,
+  DescribeStudioOutput,
+  GetAutoTerminationPolicyInput,
+  GetAutoTerminationPolicyOutput,
+  GetBlockPublicAccessConfigurationInput,
+  GetBlockPublicAccessConfigurationOutput,
+  GetClusterSessionCredentialsInput,
+  GetClusterSessionCredentialsOutput,
+  GetManagedScalingPolicyInput,
+  GetManagedScalingPolicyOutput,
+  GetOnClusterAppUIPresignedURLInput,
+  GetOnClusterAppUIPresignedURLOutput,
+  GetPersistentAppUIPresignedURLInput,
+  GetPersistentAppUIPresignedURLOutput,
+  GetSessionEndpointInput,
+  GetSessionEndpointOutput,
+  GetSessionInput,
+  GetSessionOutput,
+  GetStudioSessionMappingInput,
+  GetStudioSessionMappingOutput,
+  GetSystemTablesConfigurationInput,
+  GetSystemTablesConfigurationOutput,
+  InternalServerError,
+  InternalServerException,
+  InvalidRequestException,
+  ListBootstrapActionsInput,
+  ListBootstrapActionsOutput,
+  ListClustersInput,
+  ListClustersOutput,
+  ListInstanceFleetsInput,
+  ListInstanceFleetsOutput,
+  ListInstanceGroupsInput,
+  ListInstanceGroupsOutput,
+  ListInstancesInput,
+  ListInstancesOutput,
+  ListNotebookExecutionsInput,
+  ListNotebookExecutionsOutput,
+  ListReleaseLabelsInput,
+  ListReleaseLabelsOutput,
+  ListSecurityConfigurationsInput,
+  ListSecurityConfigurationsOutput,
+  ListSessionsInput,
+  ListSessionsOutput,
+  ListStepsInput,
+  ListStepsOutput,
+  ListStudioSessionMappingsInput,
+  ListStudioSessionMappingsOutput,
+  ListStudiosInput,
+  ListStudiosOutput,
+  ListSupportedInstanceTypesInput,
+  ListSupportedInstanceTypesOutput,
+  ModifyClusterInput,
+  ModifyClusterOutput,
+  ModifyInstanceFleetInput,
+  ModifyInstanceGroupsInput,
+  PutAutoScalingPolicyInput,
+  PutAutoScalingPolicyOutput,
+  PutAutoTerminationPolicyInput,
+  PutBlockPublicAccessConfigurationInput,
+  PutManagedScalingPolicyInput,
+  PutSystemTablesConfigurationInput,
+  PutSystemTablesConfigurationOutput,
+  RemoveAutoScalingPolicyInput,
+  RemoveAutoTerminationPolicyInput,
+  RemoveManagedScalingPolicyInput,
+  RemoveTagsInput,
+  RunJobFlowInput,
+  RunJobFlowOutput,
+  SetKeepJobFlowAliveWhenNoStepsInput,
+  SetTerminationProtectionInput,
+  SetUnhealthyNodeReplacementInput,
+  SetVisibleToAllUsersInput,
+  StartNotebookExecutionInput,
+  StartNotebookExecutionOutput,
+  StartSessionInput,
+  StartSessionOutput,
+  StopNotebookExecutionInput,
+  TerminateJobFlowsInput,
+  TerminateSessionInput,
+  TerminateSessionOutput,
+  ThrottlingException,
+  UpdateStudioInput,
+  UpdateStudioSessionMappingInput,
+  ValidationException,
 } from "./schemas.js";
 
 export const emrService: AwsServiceDefinition = {
@@ -254,20 +262,48 @@ export const emrService: AwsServiceDefinition = {
 const emrErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const emrErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const emrErrorInternalServerError = {
   name: "InternalServerError",
   code: "InternalFailure",
   retryable: null,
-  schema: Schemas_InternalServerError,
+  schema: InternalServerError,
+};
+
+const emrErrorValidationException = {
+  name: "ValidationException",
+  code: "ValidationException",
+  retryable: null,
+  schema: ValidationException,
+};
+
+const emrErrorAccessDeniedException = {
+  name: "AccessDeniedException",
+  code: "AccessDeniedException",
+  retryable: null,
+  schema: AccessDeniedException,
+};
+
+const emrErrorThrottlingException = {
+  name: "ThrottlingException",
+  code: "ThrottlingException",
+  retryable: null,
+  schema: ThrottlingException,
+};
+
+const emrErrorConflictException = {
+  name: "ConflictException",
+  code: "ConflictException",
+  retryable: null,
+  schema: ConflictException,
 };
 
 const addInstanceFleetOperation = () =>
@@ -280,14 +316,14 @@ const addInstanceFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddInstanceFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AddInstanceFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddInstanceFleetInput,
-    output: Schemas_AddInstanceFleetOutput,
+    input: AddInstanceFleetInput,
+    output: AddInstanceFleetOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -301,14 +337,14 @@ const addInstanceGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddInstanceGroupsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AddInstanceGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddInstanceGroupsInput,
-    output: Schemas_AddInstanceGroupsOutput,
+    input: AddInstanceGroupsInput,
+    output: AddInstanceGroupsOutput,
     errors: [emrErrorInternalServerError],
   }) as const;
 
@@ -322,14 +358,14 @@ const addJobFlowStepsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddJobFlowStepsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AddJobFlowStepsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddJobFlowStepsInput,
-    output: Schemas_AddJobFlowStepsOutput,
+    input: AddJobFlowStepsInput,
+    output: AddJobFlowStepsOutput,
     errors: [emrErrorInternalServerError],
   }) as const;
 
@@ -343,13 +379,13 @@ const addTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddTagsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AddTagsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddTagsInput,
+    input: AddTagsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -364,14 +400,14 @@ const cancelStepsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CancelStepsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelStepsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CancelStepsInput,
-    output: Schemas_CancelStepsOutput,
+    input: CancelStepsInput,
+    output: CancelStepsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -385,14 +421,14 @@ const createPersistentAppUIOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreatePersistentAppUIInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePersistentAppUIInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePersistentAppUIInput,
-    output: Schemas_CreatePersistentAppUIOutput,
+    input: CreatePersistentAppUIInput,
+    output: CreatePersistentAppUIOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -406,14 +442,14 @@ const createSecurityConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSecurityConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSecurityConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSecurityConfigurationInput,
-    output: Schemas_CreateSecurityConfigurationOutput,
+    input: CreateSecurityConfigurationInput,
+    output: CreateSecurityConfigurationOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -427,14 +463,14 @@ const createStudioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateStudioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateStudioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateStudioInput,
-    output: Schemas_CreateStudioOutput,
+    input: CreateStudioInput,
+    output: CreateStudioOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -448,13 +484,13 @@ const createStudioSessionMappingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateStudioSessionMappingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateStudioSessionMappingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateStudioSessionMappingInput,
+    input: CreateStudioSessionMappingInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
@@ -469,13 +505,13 @@ const deleteSecurityConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSecurityConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSecurityConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSecurityConfigurationInput,
+    input: DeleteSecurityConfigurationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -490,13 +526,13 @@ const deleteStudioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteStudioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteStudioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteStudioInput,
+    input: DeleteStudioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -511,13 +547,13 @@ const deleteStudioSessionMappingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteStudioSessionMappingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteStudioSessionMappingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteStudioSessionMappingInput,
+    input: DeleteStudioSessionMappingInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
@@ -532,14 +568,14 @@ const describeClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeClusterInput,
-    output: Schemas_DescribeClusterOutput,
+    input: DescribeClusterInput,
+    output: DescribeClusterOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -553,14 +589,14 @@ const describeJobFlowsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeJobFlowsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeJobFlowsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeJobFlowsInput,
-    output: Schemas_DescribeJobFlowsOutput,
+    input: DescribeJobFlowsInput,
+    output: DescribeJobFlowsOutput,
     errors: [emrErrorInternalServerError],
   }) as const;
 
@@ -574,14 +610,14 @@ const describeNotebookExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeNotebookExecutionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeNotebookExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeNotebookExecutionInput,
-    output: Schemas_DescribeNotebookExecutionOutput,
+    input: DescribeNotebookExecutionInput,
+    output: DescribeNotebookExecutionOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -595,14 +631,14 @@ const describePersistentAppUIOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribePersistentAppUIInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribePersistentAppUIInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribePersistentAppUIInput,
-    output: Schemas_DescribePersistentAppUIOutput,
+    input: DescribePersistentAppUIInput,
+    output: DescribePersistentAppUIOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -616,14 +652,14 @@ const describeReleaseLabelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeReleaseLabelInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeReleaseLabelInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeReleaseLabelInput,
-    output: Schemas_DescribeReleaseLabelOutput,
+    input: DescribeReleaseLabelInput,
+    output: DescribeReleaseLabelOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -637,14 +673,14 @@ const describeSecurityConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeSecurityConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSecurityConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSecurityConfigurationInput,
-    output: Schemas_DescribeSecurityConfigurationOutput,
+    input: DescribeSecurityConfigurationInput,
+    output: DescribeSecurityConfigurationOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -658,14 +694,14 @@ const describeStepOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeStepInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeStepInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeStepInput,
-    output: Schemas_DescribeStepOutput,
+    input: DescribeStepInput,
+    output: DescribeStepOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -679,14 +715,14 @@ const describeStudioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeStudioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeStudioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeStudioInput,
-    output: Schemas_DescribeStudioOutput,
+    input: DescribeStudioInput,
+    output: DescribeStudioOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -700,14 +736,14 @@ const getAutoTerminationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAutoTerminationPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutoTerminationPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAutoTerminationPolicyInput,
-    output: Schemas_GetAutoTerminationPolicyOutput,
+    input: GetAutoTerminationPolicyInput,
+    output: GetAutoTerminationPolicyOutput,
     errors: [],
   }) as const;
 
@@ -721,14 +757,14 @@ const getBlockPublicAccessConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetBlockPublicAccessConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBlockPublicAccessConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetBlockPublicAccessConfigurationInput,
-    output: Schemas_GetBlockPublicAccessConfigurationOutput,
+    input: GetBlockPublicAccessConfigurationInput,
+    output: GetBlockPublicAccessConfigurationOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -742,14 +778,14 @@ const getClusterSessionCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetClusterSessionCredentialsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetClusterSessionCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetClusterSessionCredentialsInput,
-    output: Schemas_GetClusterSessionCredentialsOutput,
+    input: GetClusterSessionCredentialsInput,
+    output: GetClusterSessionCredentialsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -763,14 +799,14 @@ const getManagedScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetManagedScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetManagedScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetManagedScalingPolicyInput,
-    output: Schemas_GetManagedScalingPolicyOutput,
+    input: GetManagedScalingPolicyInput,
+    output: GetManagedScalingPolicyOutput,
     errors: [],
   }) as const;
 
@@ -784,14 +820,14 @@ const getOnClusterAppUIPresignedURLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetOnClusterAppUIPresignedURLInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOnClusterAppUIPresignedURLInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetOnClusterAppUIPresignedURLInput,
-    output: Schemas_GetOnClusterAppUIPresignedURLOutput,
+    input: GetOnClusterAppUIPresignedURLInput,
+    output: GetOnClusterAppUIPresignedURLOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -805,14 +841,14 @@ const getPersistentAppUIPresignedURLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetPersistentAppUIPresignedURLInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPersistentAppUIPresignedURLInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetPersistentAppUIPresignedURLInput,
-    output: Schemas_GetPersistentAppUIPresignedURLOutput,
+    input: GetPersistentAppUIPresignedURLInput,
+    output: GetPersistentAppUIPresignedURLOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -826,14 +862,14 @@ const getSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSessionInput,
-    output: Schemas_GetSessionOutput,
+    input: GetSessionInput,
+    output: GetSessionOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -847,14 +883,14 @@ const getSessionEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSessionEndpointInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSessionEndpointInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSessionEndpointInput,
-    output: Schemas_GetSessionEndpointOutput,
+    input: GetSessionEndpointInput,
+    output: GetSessionEndpointOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -868,15 +904,41 @@ const getStudioSessionMappingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetStudioSessionMappingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetStudioSessionMappingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetStudioSessionMappingInput,
-    output: Schemas_GetStudioSessionMappingOutput,
+    input: GetStudioSessionMappingInput,
+    output: GetStudioSessionMappingOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
+  }) as const;
+
+const getSystemTablesConfigurationOperation = () =>
+  ({
+    name: "GetSystemTablesConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ElasticMapReduce.GetSystemTablesConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetSystemTablesConfigurationInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetSystemTablesConfigurationInput,
+    output: GetSystemTablesConfigurationOutput,
+    errors: [
+      emrErrorValidationException,
+      emrErrorAccessDeniedException,
+      emrErrorThrottlingException,
+      emrErrorInternalServerException,
+    ],
   }) as const;
 
 const listBootstrapActionsOperation = () =>
@@ -893,14 +955,14 @@ const listBootstrapActionsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListBootstrapActionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBootstrapActionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListBootstrapActionsInput,
-    output: Schemas_ListBootstrapActionsOutput,
+    input: ListBootstrapActionsInput,
+    output: ListBootstrapActionsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -918,14 +980,14 @@ const listClustersOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListClustersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListClustersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListClustersInput,
-    output: Schemas_ListClustersOutput,
+    input: ListClustersInput,
+    output: ListClustersOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -943,14 +1005,14 @@ const listInstanceFleetsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListInstanceFleetsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListInstanceFleetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListInstanceFleetsInput,
-    output: Schemas_ListInstanceFleetsOutput,
+    input: ListInstanceFleetsInput,
+    output: ListInstanceFleetsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -968,14 +1030,14 @@ const listInstanceGroupsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListInstanceGroupsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListInstanceGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListInstanceGroupsInput,
-    output: Schemas_ListInstanceGroupsOutput,
+    input: ListInstanceGroupsInput,
+    output: ListInstanceGroupsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -993,14 +1055,14 @@ const listInstancesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListInstancesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListInstancesInput,
-    output: Schemas_ListInstancesOutput,
+    input: ListInstancesInput,
+    output: ListInstancesOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1018,14 +1080,14 @@ const listNotebookExecutionsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListNotebookExecutionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListNotebookExecutionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListNotebookExecutionsInput,
-    output: Schemas_ListNotebookExecutionsOutput,
+    input: ListNotebookExecutionsInput,
+    output: ListNotebookExecutionsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -1043,14 +1105,14 @@ const listReleaseLabelsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListReleaseLabelsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReleaseLabelsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReleaseLabelsInput,
-    output: Schemas_ListReleaseLabelsOutput,
+    input: ListReleaseLabelsInput,
+    output: ListReleaseLabelsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1068,14 +1130,14 @@ const listSecurityConfigurationsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListSecurityConfigurationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSecurityConfigurationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSecurityConfigurationsInput,
-    output: Schemas_ListSecurityConfigurationsOutput,
+    input: ListSecurityConfigurationsInput,
+    output: ListSecurityConfigurationsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1093,14 +1155,14 @@ const listSessionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListSessionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSessionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSessionsInput,
-    output: Schemas_ListSessionsOutput,
+    input: ListSessionsInput,
+    output: ListSessionsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1118,14 +1180,14 @@ const listStepsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListStepsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListStepsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListStepsInput,
-    output: Schemas_ListStepsOutput,
+    input: ListStepsInput,
+    output: ListStepsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1143,14 +1205,14 @@ const listStudioSessionMappingsOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListStudioSessionMappingsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListStudioSessionMappingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListStudioSessionMappingsInput,
-    output: Schemas_ListStudioSessionMappingsOutput,
+    input: ListStudioSessionMappingsInput,
+    output: ListStudioSessionMappingsOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -1168,14 +1230,14 @@ const listStudiosOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListStudiosInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListStudiosInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListStudiosInput,
-    output: Schemas_ListStudiosOutput,
+    input: ListStudiosInput,
+    output: ListStudiosOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1193,14 +1255,14 @@ const listSupportedInstanceTypesOperation = () =>
       outputToken: "Marker",
     },
     requestFields: {
-      payload: Schemas_ListSupportedInstanceTypesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSupportedInstanceTypesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSupportedInstanceTypesInput,
-    output: Schemas_ListSupportedInstanceTypesOutput,
+    input: ListSupportedInstanceTypesInput,
+    output: ListSupportedInstanceTypesOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1214,14 +1276,14 @@ const modifyClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyClusterInput,
-    output: Schemas_ModifyClusterOutput,
+    input: ModifyClusterInput,
+    output: ModifyClusterOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
@@ -1235,13 +1297,13 @@ const modifyInstanceFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyInstanceFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyInstanceFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyInstanceFleetInput,
+    input: ModifyInstanceFleetInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -1256,13 +1318,13 @@ const modifyInstanceGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyInstanceGroupsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyInstanceGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyInstanceGroupsInput,
+    input: ModifyInstanceGroupsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInternalServerError],
   }) as const;
@@ -1277,14 +1339,14 @@ const putAutoScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutAutoScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: PutAutoScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutAutoScalingPolicyInput,
-    output: Schemas_PutAutoScalingPolicyOutput,
+    input: PutAutoScalingPolicyInput,
+    output: PutAutoScalingPolicyOutput,
     errors: [],
   }) as const;
 
@@ -1298,13 +1360,13 @@ const putAutoTerminationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutAutoTerminationPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: PutAutoTerminationPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutAutoTerminationPolicyInput,
+    input: PutAutoTerminationPolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [],
   }) as const;
@@ -1319,13 +1381,13 @@ const putBlockPublicAccessConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutBlockPublicAccessConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: PutBlockPublicAccessConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutBlockPublicAccessConfigurationInput,
+    input: PutBlockPublicAccessConfigurationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -1340,15 +1402,42 @@ const putManagedScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutManagedScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: PutManagedScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutManagedScalingPolicyInput,
+    input: PutManagedScalingPolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [],
+  }) as const;
+
+const putSystemTablesConfigurationOperation = () =>
+  ({
+    name: "PutSystemTablesConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "ElasticMapReduce.PutSystemTablesConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: PutSystemTablesConfigurationInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: PutSystemTablesConfigurationInput,
+    output: PutSystemTablesConfigurationOutput,
+    errors: [
+      emrErrorValidationException,
+      emrErrorAccessDeniedException,
+      emrErrorConflictException,
+      emrErrorThrottlingException,
+      emrErrorInternalServerException,
+    ],
   }) as const;
 
 const removeAutoScalingPolicyOperation = () =>
@@ -1361,13 +1450,13 @@ const removeAutoScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveAutoScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveAutoScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveAutoScalingPolicyInput,
+    input: RemoveAutoScalingPolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [],
   }) as const;
@@ -1382,13 +1471,13 @@ const removeAutoTerminationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveAutoTerminationPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveAutoTerminationPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveAutoTerminationPolicyInput,
+    input: RemoveAutoTerminationPolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [],
   }) as const;
@@ -1403,13 +1492,13 @@ const removeManagedScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveManagedScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveManagedScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveManagedScalingPolicyInput,
+    input: RemoveManagedScalingPolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [],
   }) as const;
@@ -1424,13 +1513,13 @@ const removeTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveTagsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveTagsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveTagsInput,
+    input: RemoveTagsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -1445,14 +1534,14 @@ const runJobFlowOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RunJobFlowInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RunJobFlowInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RunJobFlowInput,
-    output: Schemas_RunJobFlowOutput,
+    input: RunJobFlowInput,
+    output: RunJobFlowOutput,
     errors: [emrErrorInternalServerError],
   }) as const;
 
@@ -1466,13 +1555,13 @@ const setKeepJobFlowAliveWhenNoStepsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetKeepJobFlowAliveWhenNoStepsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SetKeepJobFlowAliveWhenNoStepsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetKeepJobFlowAliveWhenNoStepsInput,
+    input: SetKeepJobFlowAliveWhenNoStepsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInternalServerError],
   }) as const;
@@ -1487,13 +1576,13 @@ const setTerminationProtectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetTerminationProtectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SetTerminationProtectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetTerminationProtectionInput,
+    input: SetTerminationProtectionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInternalServerError],
   }) as const;
@@ -1508,13 +1597,13 @@ const setUnhealthyNodeReplacementOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetUnhealthyNodeReplacementInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SetUnhealthyNodeReplacementInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetUnhealthyNodeReplacementInput,
+    input: SetUnhealthyNodeReplacementInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInternalServerError],
   }) as const;
@@ -1529,13 +1618,13 @@ const setVisibleToAllUsersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SetVisibleToAllUsersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SetVisibleToAllUsersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SetVisibleToAllUsersInput,
+    input: SetVisibleToAllUsersInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInternalServerError],
   }) as const;
@@ -1550,14 +1639,14 @@ const startNotebookExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartNotebookExecutionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartNotebookExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartNotebookExecutionInput,
-    output: Schemas_StartNotebookExecutionOutput,
+    input: StartNotebookExecutionInput,
+    output: StartNotebookExecutionOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1571,14 +1660,14 @@ const startSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartSessionInput,
-    output: Schemas_StartSessionOutput,
+    input: StartSessionInput,
+    output: StartSessionOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1592,13 +1681,13 @@ const stopNotebookExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopNotebookExecutionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopNotebookExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopNotebookExecutionInput,
+    input: StopNotebookExecutionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
@@ -1613,13 +1702,13 @@ const terminateJobFlowsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TerminateJobFlowsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateJobFlowsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateJobFlowsInput,
+    input: TerminateJobFlowsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInternalServerError],
   }) as const;
@@ -1634,14 +1723,14 @@ const terminateSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TerminateSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateSessionInput,
-    output: Schemas_TerminateSessionOutput,
+    input: TerminateSessionInput,
+    output: TerminateSessionOutput,
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
 
@@ -1655,13 +1744,13 @@ const updateStudioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateStudioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateStudioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateStudioInput,
+    input: UpdateStudioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerException],
   }) as const;
@@ -1676,409 +1765,421 @@ const updateStudioSessionMappingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateStudioSessionMappingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateStudioSessionMappingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateStudioSessionMappingInput,
+    input: UpdateStudioSessionMappingInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [emrErrorInvalidRequestException, emrErrorInternalServerError],
   }) as const;
 
 /** Adds an instance fleet to a running cluster. */
 export const makeAddInstanceFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(addInstanceFleetOperation()),
   );
 
 /** Adds one or more instance groups to a running cluster. */
 export const makeAddInstanceGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(addInstanceGroupsOperation()),
   );
 
 /** AddJobFlowSteps adds new steps to a running cluster. A maximum of 256 steps are allowed in each job flow. */
 export const makeAddJobFlowSteps = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(addJobFlowStepsOperation()),
   );
 
 /** Adds tags to an Amazon EMR resource, such as a cluster or an Amazon EMR Studio. Tags make it easier to associate resources in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see Tag Clusters. Success means AWS accepted the request. */
 export const makeAddTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(addTagsOperation()),
   );
 
 /** Cancels a pending step or steps in a running cluster. Available only in Amazon EMR versions 4.8.0 and later, excluding version 5.0.0. A maximum of 256 steps are allowed in each CancelSteps request. CancelSteps is idempotent but asynchronous; it does not guarantee that a step will be canceled, even if the request is successfully submitted. When you use Amazon EMR releases 5.28.0 and later, you can cancel steps that are in a PENDING or RUNNING state. In earlier versions of Amazon EMR, you can only cancel steps that are in a PENDING state. */
 export const makeCancelSteps = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(cancelStepsOperation()),
   );
 
 /** Creates a persistent application user interface. */
 export const makeCreatePersistentAppUI = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(createPersistentAppUIOperation()),
   );
 
 /** Creates a security configuration, which is stored in the service and can be specified when a cluster is created. */
 export const makeCreateSecurityConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(createSecurityConfigurationOperation()),
   );
 
 /** Creates a new Amazon EMR Studio. */
 export const makeCreateStudio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(createStudioOperation()),
   );
 
 /** Maps a user or group to the Amazon EMR Studio specified by StudioId, and applies a session policy to refine Studio permissions for that user or group. Use CreateStudioSessionMapping to assign users to a Studio when you use IAM Identity Center authentication. For instructions on how to assign users to a Studio when you use IAM authentication, see Assign a user or group to your EMR Studio. Success means AWS accepted the request. */
 export const makeCreateStudioSessionMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(createStudioSessionMappingOperation()),
   );
 
 /** Deletes a security configuration. Success means AWS accepted the request. */
 export const makeDeleteSecurityConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(deleteSecurityConfigurationOperation()),
   );
 
 /** Removes an Amazon EMR Studio from the Studio metadata store. Success means AWS accepted the request. */
 export const makeDeleteStudio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(deleteStudioOperation()),
   );
 
 /** Removes a user or group from an Amazon EMR Studio. Success means AWS accepted the request. */
 export const makeDeleteStudioSessionMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(deleteStudioSessionMappingOperation()),
   );
 
 /** Provides cluster-level details including status, hardware and software configuration, VPC settings, and so on. */
 export const makeDescribeCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeClusterOperation()),
   );
 
 /** This API is no longer supported and will eventually be removed. We recommend you use ListClusters, DescribeCluster, ListSteps, ListInstanceGroups and ListBootstrapActions instead. */
 export const makeDescribeJobFlows = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeJobFlowsOperation()),
   );
 
 /** Provides details of a notebook execution. */
 export const makeDescribeNotebookExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeNotebookExecutionOperation()),
   );
 
 /** Describes a persistent application user interface. */
 export const makeDescribePersistentAppUI = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describePersistentAppUIOperation()),
   );
 
 /** Provides Amazon EMR release label details, such as the releases available the Region where the API request is run, and the available applications for a specific Amazon EMR release label. Can also list Amazon EMR releases that support a specified version of Spark. */
 export const makeDescribeReleaseLabel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeReleaseLabelOperation()),
   );
 
 /** Provides the details of a security configuration by returning the configuration JSON. */
 export const makeDescribeSecurityConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeSecurityConfigurationOperation()),
   );
 
 /** Provides more detail about the cluster step. */
 export const makeDescribeStep = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeStepOperation()),
   );
 
 /** Returns details for the specified Amazon EMR Studio including ID, Name, VPC, Studio access URL, and so on. */
 export const makeDescribeStudio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(describeStudioOperation()),
   );
 
 /** Returns the auto-termination policy for an Amazon EMR cluster. */
 export const makeGetAutoTerminationPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getAutoTerminationPolicyOperation()),
   );
 
 /** Returns the Amazon EMR block public access configuration for your Amazon Web Services account in the current Region. For more information see Configure Block Public Access for Amazon EMR in the Amazon EMR Management Guide. */
 export const makeGetBlockPublicAccessConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getBlockPublicAccessConfigurationOperation()),
   );
 
 /** Provides temporary, HTTP basic credentials that are associated with a given runtime IAM role and used by a cluster with fine-grained access control activated. You can use these credentials to connect to cluster endpoints that support username and password authentication. */
 export const makeGetClusterSessionCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getClusterSessionCredentialsOperation()),
   );
 
 /** Fetches the attached managed scaling policy for an Amazon EMR cluster. */
 export const makeGetManagedScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getManagedScalingPolicyOperation()),
   );
 
 /** The presigned URL properties for the cluster's application user interface. */
 export const makeGetOnClusterAppUIPresignedURL = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getOnClusterAppUIPresignedURLOperation()),
   );
 
 /** The presigned URL properties for the cluster's application user interface. */
 export const makeGetPersistentAppUIPresignedURL = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getPersistentAppUIPresignedURLOperation()),
   );
 
 /** Returns detailed information about a session. */
 export const makeGetSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getSessionOperation()),
   );
 
 /** Returns the Spark Connect endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a PySpark client to the session. Call this operation again when the token expires to obtain a new one. */
 export const makeGetSessionEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getSessionEndpointOperation()),
   );
 
 /** Fetches mapping details for the specified Amazon EMR Studio and identity (user or group). */
 export const makeGetStudioSessionMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(getStudioSessionMappingOperation()),
+  );
+
+/** Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform. */
+export const makeGetSystemTablesConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(emrService)(getSystemTablesConfigurationOperation()),
   );
 
 /** Provides information about the bootstrap actions associated with a cluster. This call returns one page. Use listBootstrapActionsPages to read subsequent pages. */
 export const makeListBootstrapActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listBootstrapActionsOperation()),
   );
 
 /** Provides the status of all clusters visible to this Amazon Web Services account. Allows you to filter the list of clusters based on certain criteria; for example, filtering by cluster creation date and time or by status. This call returns a maximum of 50 clusters in unsorted order per call, but returns a marker to track the paging of the cluster list across multiple ListClusters calls. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listClustersOperation()),
   );
 
 /** Lists all available details about the instance fleets in a cluster. This call returns one page. Use listInstanceFleetsPages to read subsequent pages. */
 export const makeListInstanceFleets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listInstanceFleetsOperation()),
   );
 
 /** Provides all available details about the instance groups in a cluster. This call returns one page. Use listInstanceGroupsPages to read subsequent pages. */
 export const makeListInstanceGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listInstanceGroupsOperation()),
   );
 
 /** Provides information for all active Amazon EC2 instances and Amazon EC2 instances terminated in the last 30 days, up to a maximum of 2,000. Amazon EC2 instances in any of the following states are considered active: AWAITING_FULFILLMENT, PROVISIONING, BOOTSTRAPPING, RUNNING. This call returns one page. Use listInstancesPages to read subsequent pages. */
 export const makeListInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listInstancesOperation()),
   );
 
 /** Provides summaries of all notebook executions. You can filter the list based on multiple criteria such as status, time range, and editor id. Returns a maximum of 50 notebook executions and a marker to track the paging of a longer notebook execution list across multiple ListNotebookExecutions calls. This call returns one page. Use listNotebookExecutionsPages to read subsequent pages. */
 export const makeListNotebookExecutions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listNotebookExecutionsOperation()),
   );
 
 /** Retrieves release labels of Amazon EMR services in the Region where the API is called. This call returns one page. Use listReleaseLabelsPages to read subsequent pages. */
 export const makeListReleaseLabels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listReleaseLabelsOperation()),
   );
 
 /** Lists all the security configurations visible to this account, providing their creation dates and times, and their names. This call returns a maximum of 50 clusters per call, but returns a marker to track the paging of the cluster list across multiple ListSecurityConfigurations calls. This call returns one page. Use listSecurityConfigurationsPages to read subsequent pages. */
 export const makeListSecurityConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listSecurityConfigurationsOperation()),
   );
 
 /** Lists the sessions on a cluster. You can filter the results by session state. Newer sessions are returned first. This call returns one page. Use listSessionsPages to read subsequent pages. */
 export const makeListSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listSessionsOperation()),
   );
 
 /** Provides a list of steps for the cluster in reverse order unless you specify stepIds with the request or filter by StepStates. You can specify a maximum of 10 stepIDs. The CLI automatically paginates results to return a list greater than 50 steps. To return more than 50 steps using the CLI, specify a Marker, which is a pagination token that indicates the next set of steps to retrieve. This call returns one page. Use listStepsPages to read subsequent pages. */
 export const makeListSteps = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listStepsOperation()),
   );
 
 /** Returns a list of all user or group session mappings for the Amazon EMR Studio specified by StudioId. This call returns one page. Use listStudioSessionMappingsPages to read subsequent pages. */
 export const makeListStudioSessionMappings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listStudioSessionMappingsOperation()),
   );
 
 /** Returns a list of all Amazon EMR Studios associated with the Amazon Web Services account. The list includes details such as ID, Studio Access URL, and creation time for each Studio. This call returns one page. Use listStudiosPages to read subsequent pages. */
 export const makeListStudios = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listStudiosOperation()),
   );
 
 /** A list of the instance types that Amazon EMR supports. You can filter the list by Amazon Web Services Region and Amazon EMR release. This call returns one page. Use listSupportedInstanceTypesPages to read subsequent pages. */
 export const makeListSupportedInstanceTypes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(listSupportedInstanceTypesOperation()),
   );
 
 /** Modifies the number of steps that can be executed concurrently for the cluster specified using ClusterID. */
 export const makeModifyCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(modifyClusterOperation()),
   );
 
 /** Modifies the target On-Demand and target Spot capacities for the instance fleet with the specified InstanceFleetID within the cluster specified using ClusterID. The call either succeeds or fails atomically. Success means AWS accepted the request. */
 export const makeModifyInstanceFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(modifyInstanceFleetOperation()),
   );
 
 /** ModifyInstanceGroups modifies the number of nodes and configuration settings of an instance group. The input parameters include the new target instance count for the group and the instance group ID. The call will either succeed or fail atomically. Success means AWS accepted the request. */
 export const makeModifyInstanceGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(modifyInstanceGroupsOperation()),
   );
 
 /** Creates or updates an automatic scaling policy for a core instance group or task instance group in an Amazon EMR cluster. The automatic scaling policy defines how an instance group dynamically adds and terminates Amazon EC2 instances in response to the value of a CloudWatch metric. */
 export const makePutAutoScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(putAutoScalingPolicyOperation()),
   );
 
 /** Auto-termination is supported in Amazon EMR releases 5.30.0 and 6.1.0 and later. For more information, see Using an auto-termination policy. Success means AWS accepted the request. */
 export const makePutAutoTerminationPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(putAutoTerminationPolicyOperation()),
   );
 
 /** Creates or updates an Amazon EMR block public access configuration for your Amazon Web Services account in the current Region. For more information see Configure Block Public Access for Amazon EMR in the Amazon EMR Management Guide. Success means AWS accepted the request. */
 export const makePutBlockPublicAccessConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(putBlockPublicAccessConfigurationOperation()),
   );
 
 /** Creates or updates a managed scaling policy for an Amazon EMR cluster. The managed scaling policy defines the limits for resources, such as Amazon EC2 instances that can be added or terminated from a cluster. The policy only applies to the core and task nodes. The master node cannot be scaled after initial configuration. Success means AWS accepted the request. */
 export const makePutManagedScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(putManagedScalingPolicyOperation()),
+  );
+
+/** Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call GetSystemTablesConfiguration to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports PROVISIONING until it is ready. Use GetSystemTablesConfiguration to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a ConflictException. Wait a few minutes and retry. */
+export const makePutSystemTablesConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(emrService)(putSystemTablesConfigurationOperation()),
   );
 
 /** Removes an automatic scaling policy from a specified instance group within an Amazon EMR cluster. Success means AWS accepted the request. */
 export const makeRemoveAutoScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(removeAutoScalingPolicyOperation()),
   );
 
 /** Removes an auto-termination policy from an Amazon EMR cluster. Success means AWS accepted the request. */
 export const makeRemoveAutoTerminationPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(removeAutoTerminationPolicyOperation()),
   );
 
 /** Removes a managed scaling policy from a specified Amazon EMR cluster. Success means AWS accepted the request. */
 export const makeRemoveManagedScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(removeManagedScalingPolicyOperation()),
   );
 
 /** Removes tags from an Amazon EMR resource, such as a cluster or Amazon EMR Studio. Tags make it easier to associate resources in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see Tag Clusters. Success means AWS accepted the request. */
 export const makeRemoveTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(removeTagsOperation()),
   );
 
 /** RunJobFlow creates and starts running a new cluster (job flow). The cluster runs the steps specified. After the steps complete, the cluster stops and the HDFS partition is lost. To prevent loss of data, configure the last step of the job flow to store results in Amazon S3. If the JobFlowInstancesConfig KeepJobFlowAliveWhenNoSteps parameter is set to TRUE, the cluster transitions to the WAITING state rather than shutting down after the steps have completed. */
 export const makeRunJobFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(runJobFlowOperation()),
   );
 
 /** You can use the SetKeepJobFlowAliveWhenNoSteps to configure a cluster (job flow) to terminate after the step execution, i.e., all your steps are executed. If you want a transient cluster that shuts down after the last of the current executing steps are completed, you can configure SetKeepJobFlowAliveWhenNoSteps to false. If you want a long running cluster, configure SetKeepJobFlowAliveWhenNoSteps to true. Success means AWS accepted the request. */
 export const makeSetKeepJobFlowAliveWhenNoSteps = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(setKeepJobFlowAliveWhenNoStepsOperation()),
   );
 
 /** SetTerminationProtection locks a cluster (job flow) so the Amazon EC2 instances in the cluster cannot be terminated by user intervention, an API call, or in the event of a job-flow error. The cluster still terminates upon successful completion of the job flow. Calling SetTerminationProtection on a cluster is similar to calling the Amazon EC2 DisableAPITermination API on all Amazon EC2 instances in a cluster. Success means AWS accepted the request. */
 export const makeSetTerminationProtection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(setTerminationProtectionOperation()),
   );
 
 /** Specify whether to enable unhealthy node replacement, which lets Amazon EMR gracefully replace core nodes on a cluster if any nodes become unhealthy. For example, a node becomes unhealthy if disk usage is above 90%. If unhealthy node replacement is on and TerminationProtected are off, Amazon EMR immediately terminates the unhealthy core nodes. To use unhealthy node replacement and retain unhealthy core nodes, use to turn on termination protection. In such cases, Amazon EMR adds the unhealthy nodes to a denylist, reducing job interruptions and failures. Success means AWS accepted the request. */
 export const makeSetUnhealthyNodeReplacement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(setUnhealthyNodeReplacementOperation()),
   );
 
 /** The SetVisibleToAllUsers parameter is no longer supported. Your cluster may be visible to all users in your account. To restrict cluster access using an IAM policy, see Identity and Access Management for Amazon EMR. Success means AWS accepted the request. */
 export const makeSetVisibleToAllUsers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(setVisibleToAllUsersOperation()),
   );
 
 /** Starts a notebook execution. */
 export const makeStartNotebookExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(startNotebookExecutionOperation()),
   );
 
 /** Creates and starts a new Spark Connect session on the specified cluster. The cluster must be in the RUNNING or WAITING state and have sessions enabled. This operation is supported in Amazon EMR Spark 8.0.0 and later. */
 export const makeStartSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(startSessionOperation()),
   );
 
 /** Stops a notebook execution. Success means AWS accepted the request. */
 export const makeStopNotebookExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(stopNotebookExecutionOperation()),
   );
 
 /** TerminateJobFlows shuts a list of clusters (job flows) down. When a job flow is shut down, any step not yet completed is canceled and the Amazon EC2 instances on which the cluster is running are stopped. Any log files not already saved are uploaded to Amazon S3 if a LogUri was specified when the cluster was created. Success means AWS accepted the request. */
 export const makeTerminateJobFlows = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(terminateJobFlowsOperation()),
   );
 
 /** Terminates an active session. After you call this operation, the session enters the TERMINATING state and then transitions to TERMINATED. */
 export const makeTerminateSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(terminateSessionOperation()),
   );
 
 /** Updates an Amazon EMR Studio configuration, including attributes such as name, description, and subnets. Success means AWS accepted the request. */
 export const makeUpdateStudio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(updateStudioOperation()),
   );
 
 /** Updates the session policy attached to the user or group for the specified Amazon EMR Studio. Success means AWS accepted the request. */
 export const makeUpdateStudioSessionMapping = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(emrService)(updateStudioSessionMappingOperation()),
   );
 
 /** The makeEMRClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEMRClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeEMRClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(emrService);
   const bindOperationPages = aws.bindOperationPages(emrService);
   const listBootstrapActionsOperationDefinition =
@@ -2180,6 +2281,10 @@ export const makeEMRClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     getSessionEndpoint: bindOperation(getSessionEndpointOperation()),
     /** Fetches mapping details for the specified Amazon EMR Studio and identity (user or group). */
     getStudioSessionMapping: bindOperation(getStudioSessionMappingOperation()),
+    /** Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform. */
+    getSystemTablesConfiguration: bindOperation(
+      getSystemTablesConfigurationOperation(),
+    ),
     /** Provides information about the bootstrap actions associated with a cluster. This call returns one page. Use listBootstrapActionsPages to read subsequent pages. */
     listBootstrapActions: bindOperation(
       listBootstrapActionsOperationDefinition,
@@ -2234,6 +2339,10 @@ export const makeEMRClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     ),
     /** Creates or updates a managed scaling policy for an Amazon EMR cluster. The managed scaling policy defines the limits for resources, such as Amazon EC2 instances that can be added or terminated from a cluster. The policy only applies to the core and task nodes. The master node cannot be scaled after initial configuration. Success means AWS accepted the request. */
     putManagedScalingPolicy: bindOperation(putManagedScalingPolicyOperation()),
+    /** Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call GetSystemTablesConfiguration to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports PROVISIONING until it is ready. Use GetSystemTablesConfiguration to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a ConflictException. Wait a few minutes and retry. */
+    putSystemTablesConfiguration: bindOperation(
+      putSystemTablesConfigurationOperation(),
+    ),
     /** Removes an automatic scaling policy from a specified instance group within an Amazon EMR cluster. Success means AWS accepted the request. */
     removeAutoScalingPolicy: bindOperation(removeAutoScalingPolicyOperation()),
     /** Removes an auto-termination policy from an Amazon EMR cluster. Success means AWS accepted the request. */

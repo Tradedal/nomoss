@@ -3,57 +3,57 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateConnectorRequest as Schemas_CreateConnectorRequest,
-  CreateConnectorResponseContent as Schemas_CreateConnectorResponseContent,
-  CreateDirectoryRegistrationRequest as Schemas_CreateDirectoryRegistrationRequest,
-  CreateDirectoryRegistrationResponseContent as Schemas_CreateDirectoryRegistrationResponseContent,
-  CreateServicePrincipalNameRequest as Schemas_CreateServicePrincipalNameRequest,
-  CreateTemplateGroupAccessControlEntryRequest as Schemas_CreateTemplateGroupAccessControlEntryRequest,
-  CreateTemplateRequest as Schemas_CreateTemplateRequest,
-  CreateTemplateResponseContent as Schemas_CreateTemplateResponseContent,
-  DeleteConnectorRequest as Schemas_DeleteConnectorRequest,
-  DeleteDirectoryRegistrationRequest as Schemas_DeleteDirectoryRegistrationRequest,
-  DeleteServicePrincipalNameRequest as Schemas_DeleteServicePrincipalNameRequest,
-  DeleteTemplateGroupAccessControlEntryRequest as Schemas_DeleteTemplateGroupAccessControlEntryRequest,
-  DeleteTemplateRequest as Schemas_DeleteTemplateRequest,
-  GetConnectorRequest as Schemas_GetConnectorRequest,
-  GetConnectorResponseContent as Schemas_GetConnectorResponseContent,
-  GetDirectoryRegistrationRequest as Schemas_GetDirectoryRegistrationRequest,
-  GetDirectoryRegistrationResponseContent as Schemas_GetDirectoryRegistrationResponseContent,
-  GetServicePrincipalNameRequest as Schemas_GetServicePrincipalNameRequest,
-  GetServicePrincipalNameResponseContent as Schemas_GetServicePrincipalNameResponseContent,
-  GetTemplateGroupAccessControlEntryRequest as Schemas_GetTemplateGroupAccessControlEntryRequest,
-  GetTemplateGroupAccessControlEntryResponseContent as Schemas_GetTemplateGroupAccessControlEntryResponseContent,
-  GetTemplateRequest as Schemas_GetTemplateRequest,
-  GetTemplateResponseContent as Schemas_GetTemplateResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListConnectorsRequest as Schemas_ListConnectorsRequest,
-  ListConnectorsResponseContent as Schemas_ListConnectorsResponseContent,
-  ListDirectoryRegistrationsRequest as Schemas_ListDirectoryRegistrationsRequest,
-  ListDirectoryRegistrationsResponseContent as Schemas_ListDirectoryRegistrationsResponseContent,
-  ListServicePrincipalNamesRequest as Schemas_ListServicePrincipalNamesRequest,
-  ListServicePrincipalNamesResponseContent as Schemas_ListServicePrincipalNamesResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTemplateGroupAccessControlEntriesRequest as Schemas_ListTemplateGroupAccessControlEntriesRequest,
-  ListTemplateGroupAccessControlEntriesResponseContent as Schemas_ListTemplateGroupAccessControlEntriesResponseContent,
-  ListTemplatesRequest as Schemas_ListTemplatesRequest,
-  ListTemplatesResponseContent as Schemas_ListTemplatesResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateTemplateGroupAccessControlEntryRequest as Schemas_UpdateTemplateGroupAccessControlEntryRequest,
-  UpdateTemplateRequest as Schemas_UpdateTemplateRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateConnectorRequest,
+  CreateConnectorResponseContent,
+  CreateDirectoryRegistrationRequest,
+  CreateDirectoryRegistrationResponseContent,
+  CreateServicePrincipalNameRequest,
+  CreateTemplateGroupAccessControlEntryRequest,
+  CreateTemplateRequest,
+  CreateTemplateResponseContent,
+  DeleteConnectorRequest,
+  DeleteDirectoryRegistrationRequest,
+  DeleteServicePrincipalNameRequest,
+  DeleteTemplateGroupAccessControlEntryRequest,
+  DeleteTemplateRequest,
+  GetConnectorRequest,
+  GetConnectorResponseContent,
+  GetDirectoryRegistrationRequest,
+  GetDirectoryRegistrationResponseContent,
+  GetServicePrincipalNameRequest,
+  GetServicePrincipalNameResponseContent,
+  GetTemplateGroupAccessControlEntryRequest,
+  GetTemplateGroupAccessControlEntryResponseContent,
+  GetTemplateRequest,
+  GetTemplateResponseContent,
+  InternalServerException,
+  ListConnectorsRequest,
+  ListConnectorsResponseContent,
+  ListDirectoryRegistrationsRequest,
+  ListDirectoryRegistrationsResponseContent,
+  ListServicePrincipalNamesRequest,
+  ListServicePrincipalNamesResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTemplateGroupAccessControlEntriesRequest,
+  ListTemplateGroupAccessControlEntriesResponseContent,
+  ListTemplatesRequest,
+  ListTemplatesResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateTemplateGroupAccessControlEntryRequest,
+  UpdateTemplateRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const pcaConnectorAdService: AwsServiceDefinition = {
@@ -90,8 +90,12 @@ export const pcaConnectorAdService: AwsServiceDefinition = {
     ],
     fips: [
       {
-        locations: ["aws", "aws-us-gov"],
+        locations: ["aws"],
         url: "https://pca-connector-ad-fips.{region}.amazonaws.com",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://pca-connector-ad.{region}.amazonaws.com",
       },
       {
         locations: ["aws-cn"],
@@ -142,8 +146,12 @@ export const pcaConnectorAdService: AwsServiceDefinition = {
     ],
     fipsDualStack: [
       {
-        locations: ["aws", "aws-us-gov"],
+        locations: ["aws"],
         url: "https://pca-connector-ad-fips.{region}.api.aws",
+      },
+      {
+        locations: ["aws-us-gov"],
+        url: "https://pca-connector-ad.{region}.api.aws",
       },
       {
         locations: ["aws-cn"],
@@ -186,31 +194,31 @@ export const pcaConnectorAdService: AwsServiceDefinition = {
 const pcaConnectorAdErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const pcaConnectorAdErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const pcaConnectorAdErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const pcaConnectorAdErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const pcaConnectorAdErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const pcaConnectorAdErrorThrottlingException = {
@@ -218,13 +226,13 @@ const pcaConnectorAdErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const pcaConnectorAdErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const createConnectorOperation = () =>
@@ -237,8 +245,8 @@ const createConnectorOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateConnectorRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConnectorRequest.mapFields(
+        pick([
           "CertificateAuthorityArn",
           "DirectoryId",
           "VpcInformation",
@@ -247,8 +255,8 @@ const createConnectorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConnectorRequest,
-    output: Schemas_CreateConnectorResponseContent,
+    input: CreateConnectorRequest,
+    output: CreateConnectorResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -270,12 +278,12 @@ const createDirectoryRegistrationOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateDirectoryRegistrationRequest.mapFields(
-        FxStruct_pick(["DirectoryId", "ClientToken", "Tags"]),
+      payload: CreateDirectoryRegistrationRequest.mapFields(
+        pick(["DirectoryId", "ClientToken", "Tags"]),
       ),
     },
-    input: Schemas_CreateDirectoryRegistrationRequest,
-    output: Schemas_CreateDirectoryRegistrationResponseContent,
+    input: CreateDirectoryRegistrationRequest,
+    output: CreateDirectoryRegistrationResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -296,15 +304,15 @@ const createServicePrincipalNameOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateServicePrincipalNameRequest.mapFields(
-        FxStruct_pick(["ConnectorArn", "DirectoryRegistrationArn"]),
+      params: CreateServicePrincipalNameRequest.mapFields(
+        pick(["ConnectorArn", "DirectoryRegistrationArn"]),
       ),
-      payload: Schemas_CreateServicePrincipalNameRequest.mapFields(
-        FxStruct_pick(["ClientToken"]),
+      payload: CreateServicePrincipalNameRequest.mapFields(
+        pick(["ClientToken"]),
       ),
     },
-    input: Schemas_CreateServicePrincipalNameRequest,
-    output: HttpApiSchema_Empty(202),
+    input: CreateServicePrincipalNameRequest,
+    output: Empty(202),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -325,18 +333,12 @@ const createTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateTemplateRequest.mapFields(
-        FxStruct_pick([
-          "ConnectorArn",
-          "Definition",
-          "ClientToken",
-          "Tags",
-          "Name",
-        ]),
+      payload: CreateTemplateRequest.mapFields(
+        pick(["ConnectorArn", "Definition", "ClientToken", "Tags", "Name"]),
       ),
     },
-    input: Schemas_CreateTemplateRequest,
-    output: Schemas_CreateTemplateResponseContent,
+    input: CreateTemplateRequest,
+    output: CreateTemplateResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -358,11 +360,11 @@ const createTemplateGroupAccessControlEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateTemplateGroupAccessControlEntryRequest.mapFields(
-        FxStruct_pick(["TemplateArn"]),
+      params: CreateTemplateGroupAccessControlEntryRequest.mapFields(
+        pick(["TemplateArn"]),
       ),
-      payload: Schemas_CreateTemplateGroupAccessControlEntryRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateTemplateGroupAccessControlEntryRequest.mapFields(
+        pick([
           "AccessRights",
           "GroupDisplayName",
           "ClientToken",
@@ -370,8 +372,8 @@ const createTemplateGroupAccessControlEntryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateTemplateGroupAccessControlEntryRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CreateTemplateGroupAccessControlEntryRequest,
+    output: Empty(200),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -392,12 +394,10 @@ const deleteConnectorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteConnectorRequest.mapFields(
-        FxStruct_pick(["ConnectorArn"]),
-      ),
+      params: DeleteConnectorRequest.mapFields(pick(["ConnectorArn"])),
     },
-    input: Schemas_DeleteConnectorRequest,
-    output: HttpApiSchema_Empty(202),
+    input: DeleteConnectorRequest,
+    output: Empty(202),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -417,12 +417,12 @@ const deleteDirectoryRegistrationOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteDirectoryRegistrationRequest.mapFields(
-        FxStruct_pick(["DirectoryRegistrationArn"]),
+      params: DeleteDirectoryRegistrationRequest.mapFields(
+        pick(["DirectoryRegistrationArn"]),
       ),
     },
-    input: Schemas_DeleteDirectoryRegistrationRequest,
-    output: HttpApiSchema_Empty(202),
+    input: DeleteDirectoryRegistrationRequest,
+    output: Empty(202),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -441,12 +441,12 @@ const deleteServicePrincipalNameOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteServicePrincipalNameRequest.mapFields(
-        FxStruct_pick(["ConnectorArn", "DirectoryRegistrationArn"]),
+      params: DeleteServicePrincipalNameRequest.mapFields(
+        pick(["ConnectorArn", "DirectoryRegistrationArn"]),
       ),
     },
-    input: Schemas_DeleteServicePrincipalNameRequest,
-    output: HttpApiSchema_Empty(202),
+    input: DeleteServicePrincipalNameRequest,
+    output: Empty(202),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -465,12 +465,10 @@ const deleteTemplateOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteTemplateRequest.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
+      params: DeleteTemplateRequest.mapFields(pick(["TemplateArn"])),
     },
-    input: Schemas_DeleteTemplateRequest,
-    output: HttpApiSchema_Empty(202),
+    input: DeleteTemplateRequest,
+    output: Empty(202),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -490,12 +488,12 @@ const deleteTemplateGroupAccessControlEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteTemplateGroupAccessControlEntryRequest.mapFields(
-        FxStruct_pick(["TemplateArn", "GroupSecurityIdentifier"]),
+      params: DeleteTemplateGroupAccessControlEntryRequest.mapFields(
+        pick(["TemplateArn", "GroupSecurityIdentifier"]),
       ),
     },
-    input: Schemas_DeleteTemplateGroupAccessControlEntryRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTemplateGroupAccessControlEntryRequest,
+    output: Empty(200),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -515,12 +513,10 @@ const getConnectorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectorRequest.mapFields(
-        FxStruct_pick(["ConnectorArn"]),
-      ),
+      params: GetConnectorRequest.mapFields(pick(["ConnectorArn"])),
     },
-    input: Schemas_GetConnectorRequest,
-    output: Schemas_GetConnectorResponseContent,
+    input: GetConnectorRequest,
+    output: GetConnectorResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -539,12 +535,12 @@ const getDirectoryRegistrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDirectoryRegistrationRequest.mapFields(
-        FxStruct_pick(["DirectoryRegistrationArn"]),
+      params: GetDirectoryRegistrationRequest.mapFields(
+        pick(["DirectoryRegistrationArn"]),
       ),
     },
-    input: Schemas_GetDirectoryRegistrationRequest,
-    output: Schemas_GetDirectoryRegistrationResponseContent,
+    input: GetDirectoryRegistrationRequest,
+    output: GetDirectoryRegistrationResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -563,12 +559,12 @@ const getServicePrincipalNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetServicePrincipalNameRequest.mapFields(
-        FxStruct_pick(["ConnectorArn", "DirectoryRegistrationArn"]),
+      params: GetServicePrincipalNameRequest.mapFields(
+        pick(["ConnectorArn", "DirectoryRegistrationArn"]),
       ),
     },
-    input: Schemas_GetServicePrincipalNameRequest,
-    output: Schemas_GetServicePrincipalNameResponseContent,
+    input: GetServicePrincipalNameRequest,
+    output: GetServicePrincipalNameResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -587,12 +583,10 @@ const getTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTemplateRequest.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
+      params: GetTemplateRequest.mapFields(pick(["TemplateArn"])),
     },
-    input: Schemas_GetTemplateRequest,
-    output: Schemas_GetTemplateResponseContent,
+    input: GetTemplateRequest,
+    output: GetTemplateResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -611,12 +605,12 @@ const getTemplateGroupAccessControlEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTemplateGroupAccessControlEntryRequest.mapFields(
-        FxStruct_pick(["TemplateArn", "GroupSecurityIdentifier"]),
+      params: GetTemplateGroupAccessControlEntryRequest.mapFields(
+        pick(["TemplateArn", "GroupSecurityIdentifier"]),
       ),
     },
-    input: Schemas_GetTemplateGroupAccessControlEntryRequest,
-    output: Schemas_GetTemplateGroupAccessControlEntryResponseContent,
+    input: GetTemplateGroupAccessControlEntryRequest,
+    output: GetTemplateGroupAccessControlEntryResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -639,12 +633,10 @@ const listConnectorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListConnectorsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListConnectorsRequest.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListConnectorsRequest,
-    output: Schemas_ListConnectorsResponseContent,
+    input: ListConnectorsRequest,
+    output: ListConnectorsResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -666,12 +658,12 @@ const listDirectoryRegistrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDirectoryRegistrationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListDirectoryRegistrationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListDirectoryRegistrationsRequest,
-    output: Schemas_ListDirectoryRegistrationsResponseContent,
+    input: ListDirectoryRegistrationsRequest,
+    output: ListDirectoryRegistrationsResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -693,15 +685,15 @@ const listServicePrincipalNamesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListServicePrincipalNamesRequest.mapFields(
-        FxStruct_pick(["DirectoryRegistrationArn"]),
+      params: ListServicePrincipalNamesRequest.mapFields(
+        pick(["DirectoryRegistrationArn"]),
       ),
-      query: Schemas_ListServicePrincipalNamesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListServicePrincipalNamesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListServicePrincipalNamesRequest,
-    output: Schemas_ListServicePrincipalNamesResponseContent,
+    input: ListServicePrincipalNamesRequest,
+    output: ListServicePrincipalNamesResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -720,12 +712,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -748,15 +738,15 @@ const listTemplateGroupAccessControlEntriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTemplateGroupAccessControlEntriesRequest.mapFields(
-        FxStruct_pick(["TemplateArn"]),
+      params: ListTemplateGroupAccessControlEntriesRequest.mapFields(
+        pick(["TemplateArn"]),
       ),
-      query: Schemas_ListTemplateGroupAccessControlEntriesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListTemplateGroupAccessControlEntriesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListTemplateGroupAccessControlEntriesRequest,
-    output: Schemas_ListTemplateGroupAccessControlEntriesResponseContent,
+    input: ListTemplateGroupAccessControlEntriesRequest,
+    output: ListTemplateGroupAccessControlEntriesResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -779,12 +769,12 @@ const listTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListTemplatesRequest.mapFields(
-        FxStruct_pick(["ConnectorArn", "NextToken", "MaxResults"]),
+      query: ListTemplatesRequest.mapFields(
+        pick(["ConnectorArn", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListTemplatesRequest,
-    output: Schemas_ListTemplatesResponseContent,
+    input: ListTemplatesRequest,
+    output: ListTemplatesResponseContent,
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -803,13 +793,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -828,19 +816,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorInternalServerException,
@@ -859,15 +843,13 @@ const updateTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTemplateRequest.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
-      payload: Schemas_UpdateTemplateRequest.mapFields(
-        FxStruct_pick(["Definition", "ReenrollAllCertificateHolders"]),
+      params: UpdateTemplateRequest.mapFields(pick(["TemplateArn"])),
+      payload: UpdateTemplateRequest.mapFields(
+        pick(["Definition", "ReenrollAllCertificateHolders"]),
       ),
     },
-    input: Schemas_UpdateTemplateRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateTemplateRequest,
+    output: Empty(200),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -887,15 +869,15 @@ const updateTemplateGroupAccessControlEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTemplateGroupAccessControlEntryRequest.mapFields(
-        FxStruct_pick(["TemplateArn", "GroupSecurityIdentifier"]),
+      params: UpdateTemplateGroupAccessControlEntryRequest.mapFields(
+        pick(["TemplateArn", "GroupSecurityIdentifier"]),
       ),
-      payload: Schemas_UpdateTemplateGroupAccessControlEntryRequest.mapFields(
-        FxStruct_pick(["AccessRights", "GroupDisplayName"]),
+      payload: UpdateTemplateGroupAccessControlEntryRequest.mapFields(
+        pick(["AccessRights", "GroupDisplayName"]),
       ),
     },
-    input: Schemas_UpdateTemplateGroupAccessControlEntryRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateTemplateGroupAccessControlEntryRequest,
+    output: Empty(200),
     errors: [
       pcaConnectorAdErrorAccessDeniedException,
       pcaConnectorAdErrorConflictException,
@@ -908,13 +890,13 @@ const updateTemplateGroupAccessControlEntryOperation = () =>
 
 /** Creates a connector between Amazon Web Services Private CA and an Active Directory. You must specify the private CA, directory ID, and security groups. */
 export const makeCreateConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(createConnectorOperation()),
   );
 
 /** Creates a directory registration that authorizes communication between Amazon Web Services Private CA and an Active Directory */
 export const makeCreateDirectoryRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       createDirectoryRegistrationOperation(),
     ),
@@ -922,7 +904,7 @@ export const makeCreateDirectoryRegistration = () =>
 
 /** Creates a service principal name (SPN) for the service account in Active Directory. Kerberos authentication uses SPNs to associate a service instance with a service sign-in account. Success means AWS accepted the request. */
 export const makeCreateServicePrincipalName = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       createServicePrincipalNameOperation(),
     ),
@@ -930,13 +912,13 @@ export const makeCreateServicePrincipalName = () =>
 
 /** Creates an Active Directory compatible certificate template. The connectors issues certificates using these templates based on the requester’s Active Directory group membership. */
 export const makeCreateTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(createTemplateOperation()),
   );
 
 /** Create a group access control entry. Allow or deny Active Directory groups from enrolling and/or autoenrolling with the template based on the group security identifiers (SIDs). Success means AWS accepted the request. */
 export const makeCreateTemplateGroupAccessControlEntry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       createTemplateGroupAccessControlEntryOperation(),
     ),
@@ -944,13 +926,13 @@ export const makeCreateTemplateGroupAccessControlEntry = () =>
 
 /** Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration action. Success means AWS accepted the request. */
 export const makeDeleteConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(deleteConnectorOperation()),
   );
 
 /** Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory. Success means AWS accepted the request. */
 export const makeDeleteDirectoryRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       deleteDirectoryRegistrationOperation(),
     ),
@@ -958,7 +940,7 @@ export const makeDeleteDirectoryRegistration = () =>
 
 /** Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory. Success means AWS accepted the request. */
 export const makeDeleteServicePrincipalName = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       deleteServicePrincipalNameOperation(),
     ),
@@ -966,13 +948,13 @@ export const makeDeleteServicePrincipalName = () =>
 
 /** Deletes a template. Certificates issued using the template are still valid until they are revoked or expired. Success means AWS accepted the request. */
 export const makeDeleteTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(deleteTemplateOperation()),
   );
 
 /** Deletes a group access control entry. Success means AWS accepted the request. */
 export const makeDeleteTemplateGroupAccessControlEntry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       deleteTemplateGroupAccessControlEntryOperation(),
     ),
@@ -980,13 +962,13 @@ export const makeDeleteTemplateGroupAccessControlEntry = () =>
 
 /** Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name). */
 export const makeGetConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(getConnectorOperation()),
   );
 
 /** A structure that contains information about your directory registration. */
 export const makeGetDirectoryRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       getDirectoryRegistrationOperation(),
     ),
@@ -994,7 +976,7 @@ export const makeGetDirectoryRegistration = () =>
 
 /** Lists the service principal name that the connector uses to authenticate with Active Directory. */
 export const makeGetServicePrincipalName = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       getServicePrincipalNameOperation(),
     ),
@@ -1002,13 +984,13 @@ export const makeGetServicePrincipalName = () =>
 
 /** Retrieves a certificate template that the connector uses to issue certificates from a private CA. */
 export const makeGetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(getTemplateOperation()),
   );
 
 /** Retrieves the group access control entries for a template. */
 export const makeGetTemplateGroupAccessControlEntry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       getTemplateGroupAccessControlEntryOperation(),
     ),
@@ -1016,13 +998,13 @@ export const makeGetTemplateGroupAccessControlEntry = () =>
 
 /** Lists the connectors that you created by using the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector action. This call returns one page. Use listConnectorsPages to read subsequent pages. */
 export const makeListConnectors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(listConnectorsOperation()),
   );
 
 /** Lists the directory registrations that you created by using the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration action. This call returns one page. Use listDirectoryRegistrationsPages to read subsequent pages. */
 export const makeListDirectoryRegistrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       listDirectoryRegistrationsOperation(),
     ),
@@ -1030,7 +1012,7 @@ export const makeListDirectoryRegistrations = () =>
 
 /** Lists the service principal names that the connector uses to authenticate with Active Directory. This call returns one page. Use listServicePrincipalNamesPages to read subsequent pages. */
 export const makeListServicePrincipalNames = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       listServicePrincipalNamesOperation(),
     ),
@@ -1038,13 +1020,13 @@ export const makeListServicePrincipalNames = () =>
 
 /** Lists the tags, if any, that are associated with your resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(listTagsForResourceOperation()),
   );
 
 /** Lists group access control entries you created. This call returns one page. Use listTemplateGroupAccessControlEntriesPages to read subsequent pages. */
 export const makeListTemplateGroupAccessControlEntries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       listTemplateGroupAccessControlEntriesOperation(),
     ),
@@ -1052,38 +1034,38 @@ export const makeListTemplateGroupAccessControlEntries = () =>
 
 /** Lists the templates, if any, that are associated with a connector. This call returns one page. Use listTemplatesPages to read subsequent pages. */
 export const makeListTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(listTemplatesOperation()),
   );
 
 /** Adds one or more tags to your resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from your resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(untagResourceOperation()),
   );
 
 /** Update template configuration to define the information included in certificates. Success means AWS accepted the request. */
 export const makeUpdateTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(updateTemplateOperation()),
   );
 
 /** Update a group access control entry you created using CreateTemplateGroupAccessControlEntry. Success means AWS accepted the request. */
 export const makeUpdateTemplateGroupAccessControlEntry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcaConnectorAdService)(
       updateTemplateGroupAccessControlEntryOperation(),
     ),
   );
 
 /** The makePcaConnectorAdClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePcaConnectorAdClient = /* @__PURE__ */ FxEffect_map(
+export const makePcaConnectorAdClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(pcaConnectorAdService);

@@ -4,73 +4,73 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  ConditionalCheckFailedException as Schemas_ConditionalCheckFailedException,
-  ConflictException as Schemas_ConflictException,
-  CreateConnectionInput as Schemas_CreateConnectionInput,
-  CreateConnectionOutput as Schemas_CreateConnectionOutput,
-  CreateHostInput as Schemas_CreateHostInput,
-  CreateHostOutput as Schemas_CreateHostOutput,
-  CreateRepositoryLinkInput as Schemas_CreateRepositoryLinkInput,
-  CreateRepositoryLinkOutput as Schemas_CreateRepositoryLinkOutput,
-  CreateSyncConfigurationInput as Schemas_CreateSyncConfigurationInput,
-  CreateSyncConfigurationOutput as Schemas_CreateSyncConfigurationOutput,
-  DeleteConnectionInput as Schemas_DeleteConnectionInput,
-  DeleteHostInput as Schemas_DeleteHostInput,
-  DeleteRepositoryLinkInput as Schemas_DeleteRepositoryLinkInput,
-  DeleteSyncConfigurationInput as Schemas_DeleteSyncConfigurationInput,
-  GetConnectionInput as Schemas_GetConnectionInput,
-  GetConnectionOutput as Schemas_GetConnectionOutput,
-  GetHostInput as Schemas_GetHostInput,
-  GetHostOutput as Schemas_GetHostOutput,
-  GetRepositoryLinkInput as Schemas_GetRepositoryLinkInput,
-  GetRepositoryLinkOutput as Schemas_GetRepositoryLinkOutput,
-  GetRepositorySyncStatusInput as Schemas_GetRepositorySyncStatusInput,
-  GetRepositorySyncStatusOutput as Schemas_GetRepositorySyncStatusOutput,
-  GetResourceSyncStatusInput as Schemas_GetResourceSyncStatusInput,
-  GetResourceSyncStatusOutput as Schemas_GetResourceSyncStatusOutput,
-  GetSyncBlockerSummaryInput as Schemas_GetSyncBlockerSummaryInput,
-  GetSyncBlockerSummaryOutput as Schemas_GetSyncBlockerSummaryOutput,
-  GetSyncConfigurationInput as Schemas_GetSyncConfigurationInput,
-  GetSyncConfigurationOutput as Schemas_GetSyncConfigurationOutput,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidInputException as Schemas_InvalidInputException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListConnectionsInput as Schemas_ListConnectionsInput,
-  ListConnectionsOutput as Schemas_ListConnectionsOutput,
-  ListHostsInput as Schemas_ListHostsInput,
-  ListHostsOutput as Schemas_ListHostsOutput,
-  ListRepositoryLinksInput as Schemas_ListRepositoryLinksInput,
-  ListRepositoryLinksOutput as Schemas_ListRepositoryLinksOutput,
-  ListRepositorySyncDefinitionsInput as Schemas_ListRepositorySyncDefinitionsInput,
-  ListRepositorySyncDefinitionsOutput as Schemas_ListRepositorySyncDefinitionsOutput,
-  ListSyncConfigurationsInput as Schemas_ListSyncConfigurationsInput,
-  ListSyncConfigurationsOutput as Schemas_ListSyncConfigurationsOutput,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceOutput as Schemas_ListTagsForResourceOutput,
-  ResourceAlreadyExistsException as Schemas_ResourceAlreadyExistsException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceUnavailableException as Schemas_ResourceUnavailableException,
-  RetryLatestCommitFailedException as Schemas_RetryLatestCommitFailedException,
-  SyncBlockerDoesNotExistException as Schemas_SyncBlockerDoesNotExistException,
-  SyncConfigurationStillExistsException as Schemas_SyncConfigurationStillExistsException,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnsupportedOperationException as Schemas_UnsupportedOperationException,
-  UnsupportedProviderTypeException as Schemas_UnsupportedProviderTypeException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateHostInput as Schemas_UpdateHostInput,
-  UpdateOutOfSyncException as Schemas_UpdateOutOfSyncException,
-  UpdateRepositoryLinkInput as Schemas_UpdateRepositoryLinkInput,
-  UpdateRepositoryLinkOutput as Schemas_UpdateRepositoryLinkOutput,
-  UpdateSyncBlockerInput as Schemas_UpdateSyncBlockerInput,
-  UpdateSyncBlockerOutput as Schemas_UpdateSyncBlockerOutput,
-  UpdateSyncConfigurationInput as Schemas_UpdateSyncConfigurationInput,
-  UpdateSyncConfigurationOutput as Schemas_UpdateSyncConfigurationOutput,
+  AccessDeniedException,
+  ConcurrentModificationException,
+  ConditionalCheckFailedException,
+  ConflictException,
+  CreateConnectionInput,
+  CreateConnectionOutput,
+  CreateHostInput,
+  CreateHostOutput,
+  CreateRepositoryLinkInput,
+  CreateRepositoryLinkOutput,
+  CreateSyncConfigurationInput,
+  CreateSyncConfigurationOutput,
+  DeleteConnectionInput,
+  DeleteHostInput,
+  DeleteRepositoryLinkInput,
+  DeleteSyncConfigurationInput,
+  GetConnectionInput,
+  GetConnectionOutput,
+  GetHostInput,
+  GetHostOutput,
+  GetRepositoryLinkInput,
+  GetRepositoryLinkOutput,
+  GetRepositorySyncStatusInput,
+  GetRepositorySyncStatusOutput,
+  GetResourceSyncStatusInput,
+  GetResourceSyncStatusOutput,
+  GetSyncBlockerSummaryInput,
+  GetSyncBlockerSummaryOutput,
+  GetSyncConfigurationInput,
+  GetSyncConfigurationOutput,
+  InternalServerException,
+  InvalidInputException,
+  LimitExceededException,
+  ListConnectionsInput,
+  ListConnectionsOutput,
+  ListHostsInput,
+  ListHostsOutput,
+  ListRepositoryLinksInput,
+  ListRepositoryLinksOutput,
+  ListRepositorySyncDefinitionsInput,
+  ListRepositorySyncDefinitionsOutput,
+  ListSyncConfigurationsInput,
+  ListSyncConfigurationsOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  ResourceAlreadyExistsException,
+  ResourceNotFoundException,
+  ResourceUnavailableException,
+  RetryLatestCommitFailedException,
+  SyncBlockerDoesNotExistException,
+  SyncConfigurationStillExistsException,
+  TagResourceInput,
+  ThrottlingException,
+  UnsupportedOperationException,
+  UnsupportedProviderTypeException,
+  UntagResourceInput,
+  UpdateHostInput,
+  UpdateOutOfSyncException,
+  UpdateRepositoryLinkInput,
+  UpdateRepositoryLinkOutput,
+  UpdateSyncBlockerInput,
+  UpdateSyncBlockerOutput,
+  UpdateSyncConfigurationInput,
+  UpdateSyncConfigurationOutput,
 } from "./schemas.js";
 
 export const codeConnectionsService: AwsServiceDefinition = {
@@ -200,106 +200,106 @@ export const codeConnectionsService: AwsServiceDefinition = {
   },
 };
 
-const codeConnectionsErrorResourceUnavailableException = {
-  name: "ResourceUnavailableException",
-  retryable: null,
-  schema: Schemas_ResourceUnavailableException,
-};
-
-const codeConnectionsErrorResourceNotFoundException = {
-  name: "ResourceNotFoundException",
-  retryable: null,
-  schema: Schemas_ResourceNotFoundException,
-};
-
-const codeConnectionsErrorLimitExceededException = {
-  name: "LimitExceededException",
-  retryable: null,
-  schema: Schemas_LimitExceededException,
-};
-
 const codeConnectionsErrorInvalidInputException = {
   name: "InvalidInputException",
   retryable: null,
-  schema: Schemas_InvalidInputException,
+  schema: InvalidInputException,
 };
 
-const codeConnectionsErrorAccessDeniedException = {
-  name: "AccessDeniedException",
+const codeConnectionsErrorResourceUnavailableException = {
+  name: "ResourceUnavailableException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
-};
-
-const codeConnectionsErrorConcurrentModificationException = {
-  name: "ConcurrentModificationException",
-  retryable: null,
-  schema: Schemas_ConcurrentModificationException,
-};
-
-const codeConnectionsErrorResourceAlreadyExistsException = {
-  name: "ResourceAlreadyExistsException",
-  retryable: null,
-  schema: Schemas_ResourceAlreadyExistsException,
-};
-
-const codeConnectionsErrorThrottlingException = {
-  name: "ThrottlingException",
-  retryable: null,
-  schema: Schemas_ThrottlingException,
-};
-
-const codeConnectionsErrorInternalServerException = {
-  name: "InternalServerException",
-  retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: ResourceUnavailableException,
 };
 
 const codeConnectionsErrorUnsupportedProviderTypeException = {
   name: "UnsupportedProviderTypeException",
   retryable: null,
-  schema: Schemas_UnsupportedProviderTypeException,
+  schema: UnsupportedProviderTypeException,
+};
+
+const codeConnectionsErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: ResourceNotFoundException,
+};
+
+const codeConnectionsErrorLimitExceededException = {
+  name: "LimitExceededException",
+  retryable: null,
+  schema: LimitExceededException,
+};
+
+const codeConnectionsErrorAccessDeniedException = {
+  name: "AccessDeniedException",
+  retryable: null,
+  schema: AccessDeniedException,
+};
+
+const codeConnectionsErrorConcurrentModificationException = {
+  name: "ConcurrentModificationException",
+  retryable: null,
+  schema: ConcurrentModificationException,
+};
+
+const codeConnectionsErrorResourceAlreadyExistsException = {
+  name: "ResourceAlreadyExistsException",
+  retryable: null,
+  schema: ResourceAlreadyExistsException,
+};
+
+const codeConnectionsErrorThrottlingException = {
+  name: "ThrottlingException",
+  retryable: null,
+  schema: ThrottlingException,
+};
+
+const codeConnectionsErrorInternalServerException = {
+  name: "InternalServerException",
+  retryable: null,
+  schema: InternalServerException,
 };
 
 const codeConnectionsErrorSyncConfigurationStillExistsException = {
   name: "SyncConfigurationStillExistsException",
   retryable: null,
-  schema: Schemas_SyncConfigurationStillExistsException,
+  schema: SyncConfigurationStillExistsException,
 };
 
 const codeConnectionsErrorUnsupportedOperationException = {
   name: "UnsupportedOperationException",
   retryable: null,
-  schema: Schemas_UnsupportedOperationException,
+  schema: UnsupportedOperationException,
 };
 
 const codeConnectionsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const codeConnectionsErrorConditionalCheckFailedException = {
   name: "ConditionalCheckFailedException",
   retryable: null,
-  schema: Schemas_ConditionalCheckFailedException,
+  schema: ConditionalCheckFailedException,
 };
 
 const codeConnectionsErrorUpdateOutOfSyncException = {
   name: "UpdateOutOfSyncException",
   retryable: null,
-  schema: Schemas_UpdateOutOfSyncException,
+  schema: UpdateOutOfSyncException,
 };
 
 const codeConnectionsErrorSyncBlockerDoesNotExistException = {
   name: "SyncBlockerDoesNotExistException",
   retryable: null,
-  schema: Schemas_SyncBlockerDoesNotExistException,
+  schema: SyncBlockerDoesNotExistException,
 };
 
 const codeConnectionsErrorRetryLatestCommitFailedException = {
   name: "RetryLatestCommitFailedException",
   retryable: null,
-  schema: Schemas_RetryLatestCommitFailedException,
+  schema: RetryLatestCommitFailedException,
 };
 
 const createConnectionOperation = () =>
@@ -312,16 +312,18 @@ const createConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreateConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateConnectionInput,
-    output: Schemas_CreateConnectionOutput,
+    input: CreateConnectionInput,
+    output: CreateConnectionOutput,
     errors: [
+      codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorResourceUnavailableException,
+      codeConnectionsErrorUnsupportedProviderTypeException,
       codeConnectionsErrorResourceNotFoundException,
       codeConnectionsErrorLimitExceededException,
     ],
@@ -337,14 +339,14 @@ const createHostOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreateHostInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateHostInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateHostInput,
-    output: Schemas_CreateHostOutput,
+    input: CreateHostInput,
+    output: CreateHostOutput,
     errors: [codeConnectionsErrorLimitExceededException],
   }) as const;
 
@@ -358,17 +360,18 @@ const createRepositoryLinkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreateRepositoryLinkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateRepositoryLinkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateRepositoryLinkInput,
-    output: Schemas_CreateRepositoryLinkOutput,
+    input: CreateRepositoryLinkInput,
+    output: CreateRepositoryLinkOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
+      codeConnectionsErrorResourceNotFoundException,
       codeConnectionsErrorConcurrentModificationException,
       codeConnectionsErrorResourceAlreadyExistsException,
       codeConnectionsErrorLimitExceededException,
@@ -387,17 +390,18 @@ const createSyncConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreateSyncConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSyncConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateSyncConfigurationInput,
-    output: Schemas_CreateSyncConfigurationOutput,
+    input: CreateSyncConfigurationInput,
+    output: CreateSyncConfigurationOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
+      codeConnectionsErrorResourceNotFoundException,
       codeConnectionsErrorConcurrentModificationException,
       codeConnectionsErrorResourceAlreadyExistsException,
       codeConnectionsErrorLimitExceededException,
@@ -416,13 +420,13 @@ const deleteConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteConnectionInput,
+    input: DeleteConnectionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [codeConnectionsErrorResourceNotFoundException],
   }) as const;
@@ -437,13 +441,13 @@ const deleteHostOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteHostInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteHostInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteHostInput,
+    input: DeleteHostInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       codeConnectionsErrorResourceUnavailableException,
@@ -461,13 +465,13 @@ const deleteRepositoryLinkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteRepositoryLinkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteRepositoryLinkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteRepositoryLinkInput,
+    input: DeleteRepositoryLinkInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       codeConnectionsErrorInvalidInputException,
@@ -491,13 +495,13 @@ const deleteSyncConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteSyncConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSyncConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteSyncConfigurationInput,
+    input: DeleteSyncConfigurationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       codeConnectionsErrorInvalidInputException,
@@ -519,14 +523,14 @@ const getConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetConnectionInput,
-    output: Schemas_GetConnectionOutput,
+    input: GetConnectionInput,
+    output: GetConnectionOutput,
     errors: [
       codeConnectionsErrorResourceUnavailableException,
       codeConnectionsErrorResourceNotFoundException,
@@ -543,14 +547,14 @@ const getHostOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetHostInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetHostInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetHostInput,
-    output: Schemas_GetHostOutput,
+    input: GetHostInput,
+    output: GetHostOutput,
     errors: [
       codeConnectionsErrorResourceUnavailableException,
       codeConnectionsErrorResourceNotFoundException,
@@ -567,14 +571,14 @@ const getRepositoryLinkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRepositoryLinkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRepositoryLinkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRepositoryLinkInput,
-    output: Schemas_GetRepositoryLinkOutput,
+    input: GetRepositoryLinkInput,
+    output: GetRepositoryLinkOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -595,14 +599,14 @@ const getRepositorySyncStatusOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetRepositorySyncStatusInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetRepositorySyncStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetRepositorySyncStatusInput,
-    output: Schemas_GetRepositorySyncStatusOutput,
+    input: GetRepositorySyncStatusInput,
+    output: GetRepositorySyncStatusOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -622,14 +626,14 @@ const getResourceSyncStatusOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetResourceSyncStatusInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetResourceSyncStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetResourceSyncStatusInput,
-    output: Schemas_GetResourceSyncStatusOutput,
+    input: GetResourceSyncStatusInput,
+    output: GetResourceSyncStatusOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -649,14 +653,14 @@ const getSyncBlockerSummaryOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetSyncBlockerSummaryInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSyncBlockerSummaryInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetSyncBlockerSummaryInput,
-    output: Schemas_GetSyncBlockerSummaryOutput,
+    input: GetSyncBlockerSummaryInput,
+    output: GetSyncBlockerSummaryOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -676,14 +680,14 @@ const getSyncConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetSyncConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSyncConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetSyncConfigurationInput,
-    output: Schemas_GetSyncConfigurationOutput,
+    input: GetSyncConfigurationInput,
+    output: GetSyncConfigurationOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -707,14 +711,14 @@ const listConnectionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListConnectionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListConnectionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListConnectionsInput,
-    output: Schemas_ListConnectionsOutput,
+    input: ListConnectionsInput,
+    output: ListConnectionsOutput,
     errors: [codeConnectionsErrorResourceNotFoundException],
   }) as const;
 
@@ -732,14 +736,14 @@ const listHostsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListHostsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListHostsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListHostsInput,
-    output: Schemas_ListHostsOutput,
+    input: ListHostsInput,
+    output: ListHostsOutput,
     errors: [],
   }) as const;
 
@@ -757,14 +761,14 @@ const listRepositoryLinksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListRepositoryLinksInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRepositoryLinksInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRepositoryLinksInput,
-    output: Schemas_ListRepositoryLinksOutput,
+    input: ListRepositoryLinksInput,
+    output: ListRepositoryLinksOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -785,14 +789,14 @@ const listRepositorySyncDefinitionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListRepositorySyncDefinitionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRepositorySyncDefinitionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRepositorySyncDefinitionsInput,
-    output: Schemas_ListRepositorySyncDefinitionsOutput,
+    input: ListRepositorySyncDefinitionsInput,
+    output: ListRepositorySyncDefinitionsOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -816,14 +820,14 @@ const listSyncConfigurationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListSyncConfigurationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSyncConfigurationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListSyncConfigurationsInput,
-    output: Schemas_ListSyncConfigurationsOutput,
+    input: ListSyncConfigurationsInput,
+    output: ListSyncConfigurationsOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -843,14 +847,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceOutput,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceOutput,
     errors: [codeConnectionsErrorResourceNotFoundException],
   }) as const;
 
@@ -864,13 +868,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceInput,
+    input: TagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       codeConnectionsErrorResourceNotFoundException,
@@ -888,13 +892,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceInput,
+    input: UntagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [codeConnectionsErrorResourceNotFoundException],
   }) as const;
@@ -909,13 +913,13 @@ const updateHostOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateHostInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateHostInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateHostInput,
+    input: UpdateHostInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       codeConnectionsErrorResourceUnavailableException,
@@ -935,14 +939,14 @@ const updateRepositoryLinkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateRepositoryLinkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRepositoryLinkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateRepositoryLinkInput,
-    output: Schemas_UpdateRepositoryLinkOutput,
+    input: UpdateRepositoryLinkInput,
+    output: UpdateRepositoryLinkOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -964,14 +968,14 @@ const updateSyncBlockerOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateSyncBlockerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSyncBlockerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateSyncBlockerInput,
-    output: Schemas_UpdateSyncBlockerOutput,
+    input: UpdateSyncBlockerInput,
+    output: UpdateSyncBlockerOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -993,14 +997,14 @@ const updateSyncConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateSyncConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSyncConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateSyncConfigurationInput,
-    output: Schemas_UpdateSyncConfigurationOutput,
+    input: UpdateSyncConfigurationInput,
+    output: UpdateSyncConfigurationOutput,
     errors: [
       codeConnectionsErrorInvalidInputException,
       codeConnectionsErrorAccessDeniedException,
@@ -1014,25 +1018,25 @@ const updateSyncConfigurationOperation = () =>
 
 /** Creates a connection that can then be given to other Amazon Web Services services like CodePipeline so that it can access third-party code repositories. The connection is in pending status until the third-party connection handshake is completed from the console. */
 export const makeCreateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(createConnectionOperation()),
   );
 
 /** Creates a resource that represents the infrastructure where a third-party provider is installed. The host is used when you create connections to an installed third-party provider type, such as GitHub Enterprise Server. You create one host for all connections to that provider. */
 export const makeCreateHost = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(createHostOperation()),
   );
 
 /** Creates a link to a specified external Git repository. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository. */
 export const makeCreateRepositoryLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(createRepositoryLinkOperation()),
   );
 
 /** Creates a sync configuration which allows Amazon Web Services to sync content from a Git repository to update a specified Amazon Web Services resource. Parameters for the sync configuration are determined by the sync type. */
 export const makeCreateSyncConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(
       createSyncConfigurationOperation(),
     ),
@@ -1040,25 +1044,25 @@ export const makeCreateSyncConfiguration = () =>
 
 /** The connection to be deleted. Success means AWS accepted the request. */
 export const makeDeleteConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(deleteConnectionOperation()),
   );
 
 /** The host to be deleted. Before you delete a host, all connections associated to the host must be deleted. Success means AWS accepted the request. */
 export const makeDeleteHost = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(deleteHostOperation()),
   );
 
 /** Deletes the association between your connection and a specified external Git repository. Success means AWS accepted the request. */
 export const makeDeleteRepositoryLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(deleteRepositoryLinkOperation()),
   );
 
 /** Deletes the sync configuration for a specified repository and connection. Success means AWS accepted the request. */
 export const makeDeleteSyncConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(
       deleteSyncConfigurationOperation(),
     ),
@@ -1066,25 +1070,25 @@ export const makeDeleteSyncConfiguration = () =>
 
 /** Returns the connection ARN and details such as status, owner, and provider type. */
 export const makeGetConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(getConnectionOperation()),
   );
 
 /** Returns the host ARN and details such as status, provider type, endpoint, and, if applicable, the VPC configuration. */
 export const makeGetHost = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(getHostOperation()),
   );
 
 /** Returns details about a repository link. A repository link allows Git sync to monitor and sync changes from files in a specified Git repository. */
 export const makeGetRepositoryLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(getRepositoryLinkOperation()),
   );
 
 /** Returns details about the sync status for a repository. A repository sync uses Git sync to push and pull changes from your remote repository. */
 export const makeGetRepositorySyncStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(
       getRepositorySyncStatusOperation(),
     ),
@@ -1092,43 +1096,43 @@ export const makeGetRepositorySyncStatus = () =>
 
 /** Returns the status of the sync with the Git repository for a specific Amazon Web Services resource. */
 export const makeGetResourceSyncStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(getResourceSyncStatusOperation()),
   );
 
 /** Returns a list of the most recent sync blockers. */
 export const makeGetSyncBlockerSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(getSyncBlockerSummaryOperation()),
   );
 
 /** Returns details about a sync configuration, including the sync type and resource name. A sync configuration allows the configuration to sync (push and pull) changes from the remote repository for a specified branch in a Git repository. */
 export const makeGetSyncConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(getSyncConfigurationOperation()),
   );
 
 /** Lists the connections associated with your account. This call returns one page. Use listConnectionsPages to read subsequent pages. */
 export const makeListConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(listConnectionsOperation()),
   );
 
 /** Lists the hosts associated with your account. This call returns one page. Use listHostsPages to read subsequent pages. */
 export const makeListHosts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(listHostsOperation()),
   );
 
 /** Lists the repository links created for connections in your account. This call returns one page. Use listRepositoryLinksPages to read subsequent pages. */
 export const makeListRepositoryLinks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(listRepositoryLinksOperation()),
   );
 
 /** Lists the repository sync definitions for repository links in your account. */
 export const makeListRepositorySyncDefinitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(
       listRepositorySyncDefinitionsOperation(),
     ),
@@ -1136,7 +1140,7 @@ export const makeListRepositorySyncDefinitions = () =>
 
 /** Returns a list of sync configurations for a specified repository. This call returns one page. Use listSyncConfigurationsPages to read subsequent pages. */
 export const makeListSyncConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(
       listSyncConfigurationsOperation(),
     ),
@@ -1144,50 +1148,50 @@ export const makeListSyncConfigurations = () =>
 
 /** Gets the set of key-value pairs (metadata) that are used to manage the resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(listTagsForResourceOperation()),
   );
 
 /** Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(tagResourceOperation()),
   );
 
 /** Removes tags from an Amazon Web Services resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(untagResourceOperation()),
   );
 
 /** Updates a specified host with the provided configurations. Success means AWS accepted the request. */
 export const makeUpdateHost = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(updateHostOperation()),
   );
 
 /** Updates the association between your connection and a specified external Git repository. A repository link allows Git sync to monitor and sync changes to files in a specified Git repository. */
 export const makeUpdateRepositoryLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(updateRepositoryLinkOperation()),
   );
 
 /** Allows you to update the status of a sync blocker, resolving the blocker and allowing syncing to continue. */
 export const makeUpdateSyncBlocker = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(updateSyncBlockerOperation()),
   );
 
 /** Updates the sync configuration for your connection and a specified external Git repository. */
 export const makeUpdateSyncConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeConnectionsService)(
       updateSyncConfigurationOperation(),
     ),
   );
 
 /** The makeCodeConnectionsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCodeConnectionsClient = /* @__PURE__ */ FxEffect_map(
+export const makeCodeConnectionsClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(codeConnectionsService);

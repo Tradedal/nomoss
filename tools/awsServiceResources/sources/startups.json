@@ -1,0 +1,9 @@
+{
+  "serviceName": "Startups",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/startups/service/2026-05-15/startups-2026-05-15.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "3ab6966772f8f9c5a779f2ccef53b6d276af799402eb4fb7c5d2dc035d946919",
+    "serviceId": "com.amazonaws.startups#Startups"
+  }
+}

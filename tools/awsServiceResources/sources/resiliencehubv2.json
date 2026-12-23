@@ -2,8 +2,8 @@
   "serviceName": "ResilienceHubV2",
   "smithy": {
     "specification": "refs/aws-api-models/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "c59de681670da159a853b3f4e265e45715e74c1fa96446168d7c79620662146a",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "5c82a35edcaad1db48d48442055749e63ecd8da81ad76f048e6b9e13d3e966b6",
     "serviceId": "com.amazonaws.resiliencehubv2#NGRHServiceCore"
   }
 }

@@ -3,88 +3,93 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedByMetaException as Schemas_AccessDeniedByMetaException,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateWhatsAppBusinessAccountInput as Schemas_AssociateWhatsAppBusinessAccountInput,
-  AssociateWhatsAppBusinessAccountResponseContent as Schemas_AssociateWhatsAppBusinessAccountResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateWhatsAppDatasetInput as Schemas_CreateWhatsAppDatasetInput,
-  CreateWhatsAppDatasetResponseContent as Schemas_CreateWhatsAppDatasetResponseContent,
-  CreateWhatsAppFlowInput as Schemas_CreateWhatsAppFlowInput,
-  CreateWhatsAppFlowResponseContent as Schemas_CreateWhatsAppFlowResponseContent,
-  CreateWhatsAppMessageTemplateFromLibraryInput as Schemas_CreateWhatsAppMessageTemplateFromLibraryInput,
-  CreateWhatsAppMessageTemplateFromLibraryResponseContent as Schemas_CreateWhatsAppMessageTemplateFromLibraryResponseContent,
-  CreateWhatsAppMessageTemplateInput as Schemas_CreateWhatsAppMessageTemplateInput,
-  CreateWhatsAppMessageTemplateMediaInput as Schemas_CreateWhatsAppMessageTemplateMediaInput,
-  CreateWhatsAppMessageTemplateMediaResponseContent as Schemas_CreateWhatsAppMessageTemplateMediaResponseContent,
-  CreateWhatsAppMessageTemplateResponseContent as Schemas_CreateWhatsAppMessageTemplateResponseContent,
-  DeleteWhatsAppFlowInput as Schemas_DeleteWhatsAppFlowInput,
-  DeleteWhatsAppMessageMediaInput as Schemas_DeleteWhatsAppMessageMediaInput,
-  DeleteWhatsAppMessageMediaResponseContent as Schemas_DeleteWhatsAppMessageMediaResponseContent,
-  DeleteWhatsAppMessageTemplateInput as Schemas_DeleteWhatsAppMessageTemplateInput,
-  DependencyException as Schemas_DependencyException,
-  DeprecateWhatsAppFlowInput as Schemas_DeprecateWhatsAppFlowInput,
-  DisassociateWhatsAppBusinessAccountInput as Schemas_DisassociateWhatsAppBusinessAccountInput,
-  GetLinkedWhatsAppBusinessAccountInput as Schemas_GetLinkedWhatsAppBusinessAccountInput,
-  GetLinkedWhatsAppBusinessAccountPhoneNumberInput as Schemas_GetLinkedWhatsAppBusinessAccountPhoneNumberInput,
-  GetLinkedWhatsAppBusinessAccountPhoneNumberResponseContent as Schemas_GetLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
-  GetLinkedWhatsAppBusinessAccountResponseContent as Schemas_GetLinkedWhatsAppBusinessAccountResponseContent,
-  GetWhatsAppBusinessPublicKeyInput as Schemas_GetWhatsAppBusinessPublicKeyInput,
-  GetWhatsAppBusinessPublicKeyResponseContent as Schemas_GetWhatsAppBusinessPublicKeyResponseContent,
-  GetWhatsAppCallPermissionInput as Schemas_GetWhatsAppCallPermissionInput,
-  GetWhatsAppCallPermissionResponseContent as Schemas_GetWhatsAppCallPermissionResponseContent,
-  GetWhatsAppFlowInput as Schemas_GetWhatsAppFlowInput,
-  GetWhatsAppFlowPreviewInput as Schemas_GetWhatsAppFlowPreviewInput,
-  GetWhatsAppFlowPreviewResponseContent as Schemas_GetWhatsAppFlowPreviewResponseContent,
-  GetWhatsAppFlowResponseContent as Schemas_GetWhatsAppFlowResponseContent,
-  GetWhatsAppMessageMediaInput as Schemas_GetWhatsAppMessageMediaInput,
-  GetWhatsAppMessageMediaResponseContent as Schemas_GetWhatsAppMessageMediaResponseContent,
-  GetWhatsAppMessageTemplateInput as Schemas_GetWhatsAppMessageTemplateInput,
-  GetWhatsAppMessageTemplateResponseContent as Schemas_GetWhatsAppMessageTemplateResponseContent,
-  InternalServiceException as Schemas_InternalServiceException,
-  InvalidParametersException as Schemas_InvalidParametersException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListLinkedWhatsAppBusinessAccountsInput as Schemas_ListLinkedWhatsAppBusinessAccountsInput,
-  ListLinkedWhatsAppBusinessAccountsResponseContent as Schemas_ListLinkedWhatsAppBusinessAccountsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListWhatsAppFlowAssetsInput as Schemas_ListWhatsAppFlowAssetsInput,
-  ListWhatsAppFlowAssetsResponseContent as Schemas_ListWhatsAppFlowAssetsResponseContent,
-  ListWhatsAppFlowsInput as Schemas_ListWhatsAppFlowsInput,
-  ListWhatsAppFlowsResponseContent as Schemas_ListWhatsAppFlowsResponseContent,
-  ListWhatsAppMessageTemplatesInput as Schemas_ListWhatsAppMessageTemplatesInput,
-  ListWhatsAppMessageTemplatesResponseContent as Schemas_ListWhatsAppMessageTemplatesResponseContent,
-  ListWhatsAppTemplateLibraryInput as Schemas_ListWhatsAppTemplateLibraryInput,
-  ListWhatsAppTemplateLibraryResponseContent as Schemas_ListWhatsAppTemplateLibraryResponseContent,
-  PostWhatsAppMessageMediaInput as Schemas_PostWhatsAppMessageMediaInput,
-  PostWhatsAppMessageMediaResponseContent as Schemas_PostWhatsAppMessageMediaResponseContent,
-  PublishWhatsAppFlowInput as Schemas_PublishWhatsAppFlowInput,
-  PutWhatsAppBusinessAccountEventDestinationsInput as Schemas_PutWhatsAppBusinessAccountEventDestinationsInput,
-  PutWhatsAppBusinessPublicKeyInput as Schemas_PutWhatsAppBusinessPublicKeyInput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SendWhatsAppCallEventInput as Schemas_SendWhatsAppCallEventInput,
-  SendWhatsAppCallEventResponseContent as Schemas_SendWhatsAppCallEventResponseContent,
-  SendWhatsAppConversionEventInput as Schemas_SendWhatsAppConversionEventInput,
-  SendWhatsAppConversionEventResponseContent as Schemas_SendWhatsAppConversionEventResponseContent,
-  SendWhatsAppMessageInput as Schemas_SendWhatsAppMessageInput,
-  SendWhatsAppMessageResponseContent as Schemas_SendWhatsAppMessageResponseContent,
-  TagResourceInput as Schemas_TagResourceInput,
-  TagResourceResponseContent as Schemas_TagResourceResponseContent,
-  ThrottledRequestException as Schemas_ThrottledRequestException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UntagResourceResponseContent as Schemas_UntagResourceResponseContent,
-  UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput as Schemas_UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput,
-  UpdateLinkedWhatsAppBusinessAccountPhoneNumberResponseContent as Schemas_UpdateLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
-  UpdateWhatsAppFlowAssetsInput as Schemas_UpdateWhatsAppFlowAssetsInput,
-  UpdateWhatsAppFlowAssetsResponseContent as Schemas_UpdateWhatsAppFlowAssetsResponseContent,
-  UpdateWhatsAppFlowInput as Schemas_UpdateWhatsAppFlowInput,
-  UpdateWhatsAppMessageTemplateInput as Schemas_UpdateWhatsAppMessageTemplateInput,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedByMetaException,
+  AccessDeniedException,
+  AssociateWhatsAppBusinessAccountInput,
+  AssociateWhatsAppBusinessAccountResponseContent,
+  ConflictException,
+  CreateWhatsAppDatasetInput,
+  CreateWhatsAppDatasetResponseContent,
+  CreateWhatsAppFlowInput,
+  CreateWhatsAppFlowResponseContent,
+  CreateWhatsAppMessageTemplateFromLibraryInput,
+  CreateWhatsAppMessageTemplateFromLibraryResponseContent,
+  CreateWhatsAppMessageTemplateInput,
+  CreateWhatsAppMessageTemplateMediaInput,
+  CreateWhatsAppMessageTemplateMediaResponseContent,
+  CreateWhatsAppMessageTemplateResponseContent,
+  DeleteWhatsAppFlowInput,
+  DeleteWhatsAppMessageMediaInput,
+  DeleteWhatsAppMessageMediaResponseContent,
+  DeleteWhatsAppMessageTemplateInput,
+  DeleteWhatsAppUsernameInput,
+  DependencyException,
+  DeprecateWhatsAppFlowInput,
+  DisassociateWhatsAppBusinessAccountInput,
+  GetLinkedWhatsAppBusinessAccountInput,
+  GetLinkedWhatsAppBusinessAccountPhoneNumberInput,
+  GetLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
+  GetLinkedWhatsAppBusinessAccountResponseContent,
+  GetWhatsAppBusinessPublicKeyInput,
+  GetWhatsAppBusinessPublicKeyResponseContent,
+  GetWhatsAppCallPermissionInput,
+  GetWhatsAppCallPermissionResponseContent,
+  GetWhatsAppFlowInput,
+  GetWhatsAppFlowPreviewInput,
+  GetWhatsAppFlowPreviewResponseContent,
+  GetWhatsAppFlowResponseContent,
+  GetWhatsAppMessageMediaInput,
+  GetWhatsAppMessageMediaResponseContent,
+  GetWhatsAppMessageTemplateInput,
+  GetWhatsAppMessageTemplateResponseContent,
+  InternalServiceException,
+  InvalidParametersException,
+  LimitExceededException,
+  ListLinkedWhatsAppBusinessAccountsInput,
+  ListLinkedWhatsAppBusinessAccountsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ListWhatsAppFlowAssetsInput,
+  ListWhatsAppFlowAssetsResponseContent,
+  ListWhatsAppFlowsInput,
+  ListWhatsAppFlowsResponseContent,
+  ListWhatsAppMessageTemplatesInput,
+  ListWhatsAppMessageTemplatesResponseContent,
+  ListWhatsAppTemplateLibraryInput,
+  ListWhatsAppTemplateLibraryResponseContent,
+  ListWhatsAppUsernameSuggestionsInput,
+  ListWhatsAppUsernameSuggestionsResponseContent,
+  PostWhatsAppMessageMediaInput,
+  PostWhatsAppMessageMediaResponseContent,
+  PublishWhatsAppFlowInput,
+  PutWhatsAppBusinessAccountEventDestinationsInput,
+  PutWhatsAppBusinessPublicKeyInput,
+  ResourceNotFoundException,
+  SendWhatsAppCallEventInput,
+  SendWhatsAppCallEventResponseContent,
+  SendWhatsAppConversionEventInput,
+  SendWhatsAppConversionEventResponseContent,
+  SendWhatsAppMessageInput,
+  SendWhatsAppMessageResponseContent,
+  TagResourceInput,
+  TagResourceResponseContent,
+  ThrottledRequestException,
+  UntagResourceInput,
+  UntagResourceResponseContent,
+  UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput,
+  UpdateLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
+  UpdateWhatsAppFlowAssetsInput,
+  UpdateWhatsAppFlowAssetsResponseContent,
+  UpdateWhatsAppFlowInput,
+  UpdateWhatsAppMessageTemplateInput,
+  UpdateWhatsAppUsernameInput,
+  UpdateWhatsAppUsernameResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const socialMessagingService: AwsServiceDefinition = {
@@ -217,61 +222,61 @@ export const socialMessagingService: AwsServiceDefinition = {
 const socialMessagingErrorDependencyException = {
   name: "DependencyException",
   retryable: {},
-  schema: Schemas_DependencyException,
+  schema: DependencyException,
 };
 
 const socialMessagingErrorInvalidParametersException = {
   name: "InvalidParametersException",
   retryable: null,
-  schema: Schemas_InvalidParametersException,
+  schema: InvalidParametersException,
 };
 
 const socialMessagingErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const socialMessagingErrorThrottledRequestException = {
   name: "ThrottledRequestException",
   retryable: {},
-  schema: Schemas_ThrottledRequestException,
+  schema: ThrottledRequestException,
 };
 
 const socialMessagingErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const socialMessagingErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const socialMessagingErrorAccessDeniedByMetaException = {
   name: "AccessDeniedByMetaException",
   retryable: null,
-  schema: Schemas_AccessDeniedByMetaException,
+  schema: AccessDeniedByMetaException,
 };
 
 const socialMessagingErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: {},
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const socialMessagingErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const socialMessagingErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const associateWhatsAppBusinessAccountOperation = () =>
@@ -283,12 +288,12 @@ const associateWhatsAppBusinessAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AssociateWhatsAppBusinessAccountInput.mapFields(
-        FxStruct_pick(["setupFinalization", "signupCallback"]),
+      payload: AssociateWhatsAppBusinessAccountInput.mapFields(
+        pick(["setupFinalization", "signupCallback"]),
       ),
     },
-    input: Schemas_AssociateWhatsAppBusinessAccountInput,
-    output: Schemas_AssociateWhatsAppBusinessAccountResponseContent,
+    input: AssociateWhatsAppBusinessAccountInput,
+    output: AssociateWhatsAppBusinessAccountResponseContent,
     errors: [
       socialMessagingErrorDependencyException,
       socialMessagingErrorInvalidParametersException,
@@ -308,12 +313,10 @@ const createWhatsAppDatasetOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateWhatsAppDatasetInput.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      payload: CreateWhatsAppDatasetInput.mapFields(pick(["id"])),
     },
-    input: Schemas_CreateWhatsAppDatasetInput,
-    output: Schemas_CreateWhatsAppDatasetResponseContent,
+    input: CreateWhatsAppDatasetInput,
+    output: CreateWhatsAppDatasetResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -335,8 +338,8 @@ const createWhatsAppFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateWhatsAppFlowInput.mapFields(
-        FxStruct_pick([
+      payload: CreateWhatsAppFlowInput.mapFields(
+        pick([
           "flowJson",
           "publish",
           "id",
@@ -347,8 +350,8 @@ const createWhatsAppFlowOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateWhatsAppFlowInput,
-    output: Schemas_CreateWhatsAppFlowResponseContent,
+    input: CreateWhatsAppFlowInput,
+    output: CreateWhatsAppFlowResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -370,12 +373,12 @@ const createWhatsAppMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateWhatsAppMessageTemplateInput.mapFields(
-        FxStruct_pick(["templateDefinition", "id"]),
+      payload: CreateWhatsAppMessageTemplateInput.mapFields(
+        pick(["templateDefinition", "id"]),
       ),
     },
-    input: Schemas_CreateWhatsAppMessageTemplateInput,
-    output: Schemas_CreateWhatsAppMessageTemplateResponseContent,
+    input: CreateWhatsAppMessageTemplateInput,
+    output: CreateWhatsAppMessageTemplateResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -397,12 +400,12 @@ const createWhatsAppMessageTemplateFromLibraryOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateWhatsAppMessageTemplateFromLibraryInput.mapFields(
-        FxStruct_pick(["metaLibraryTemplate", "id"]),
+      payload: CreateWhatsAppMessageTemplateFromLibraryInput.mapFields(
+        pick(["metaLibraryTemplate", "id"]),
       ),
     },
-    input: Schemas_CreateWhatsAppMessageTemplateFromLibraryInput,
-    output: Schemas_CreateWhatsAppMessageTemplateFromLibraryResponseContent,
+    input: CreateWhatsAppMessageTemplateFromLibraryInput,
+    output: CreateWhatsAppMessageTemplateFromLibraryResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -424,12 +427,12 @@ const createWhatsAppMessageTemplateMediaOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateWhatsAppMessageTemplateMediaInput.mapFields(
-        FxStruct_pick(["id", "sourceS3File"]),
+      payload: CreateWhatsAppMessageTemplateMediaInput.mapFields(
+        pick(["id", "sourceS3File"]),
       ),
     },
-    input: Schemas_CreateWhatsAppMessageTemplateMediaInput,
-    output: Schemas_CreateWhatsAppMessageTemplateMediaResponseContent,
+    input: CreateWhatsAppMessageTemplateMediaInput,
+    output: CreateWhatsAppMessageTemplateMediaResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -451,12 +454,10 @@ const deleteWhatsAppFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DeleteWhatsAppFlowInput.mapFields(
-        FxStruct_pick(["id", "flowId"]),
-      ),
+      query: DeleteWhatsAppFlowInput.mapFields(pick(["id", "flowId"])),
     },
-    input: Schemas_DeleteWhatsAppFlowInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteWhatsAppFlowInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -478,12 +479,12 @@ const deleteWhatsAppMessageMediaOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DeleteWhatsAppMessageMediaInput.mapFields(
-        FxStruct_pick(["originationPhoneNumberId", "mediaId"]),
+      query: DeleteWhatsAppMessageMediaInput.mapFields(
+        pick(["originationPhoneNumberId", "mediaId"]),
       ),
     },
-    input: Schemas_DeleteWhatsAppMessageMediaInput,
-    output: Schemas_DeleteWhatsAppMessageMediaResponseContent,
+    input: DeleteWhatsAppMessageMediaInput,
+    output: DeleteWhatsAppMessageMediaResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -505,21 +506,16 @@ const deleteWhatsAppMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DeleteWhatsAppMessageTemplateInput.mapFields(
-        FxStruct_pick([
-          "deleteAllLanguages",
-          "templateName",
-          "metaTemplateId",
-          "id",
-        ]),
+      query: DeleteWhatsAppMessageTemplateInput.mapFields(
+        pick(["deleteAllLanguages", "templateName", "metaTemplateId", "id"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           deleteAllLanguages: "deleteAllTemplates",
         }),
       ),
     },
-    input: Schemas_DeleteWhatsAppMessageTemplateInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteWhatsAppMessageTemplateInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -528,6 +524,32 @@ const deleteWhatsAppMessageTemplateOperation = () =>
       socialMessagingErrorResourceNotFoundException,
       socialMessagingErrorThrottledRequestException,
       socialMessagingErrorAccessDeniedException,
+      socialMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const deleteWhatsAppUsernameOperation = () =>
+  ({
+    name: "DeleteWhatsAppUsername",
+    method: "DELETE",
+    path: "/v1/whatsapp/username",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: DeleteWhatsAppUsernameInput.mapFields(
+        pick(["originationPhoneNumberId"]),
+      ),
+    },
+    input: DeleteWhatsAppUsernameInput,
+    output: Empty(200),
+    errors: [
+      socialMessagingErrorAccessDeniedException,
+      socialMessagingErrorDependencyException,
+      socialMessagingErrorInternalServiceException,
+      socialMessagingErrorInvalidParametersException,
+      socialMessagingErrorResourceNotFoundException,
+      socialMessagingErrorThrottledRequestException,
       socialMessagingErrorValidationException,
     ],
   }) as const;
@@ -541,12 +563,10 @@ const deprecateWhatsAppFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeprecateWhatsAppFlowInput.mapFields(
-        FxStruct_pick(["id", "flowId"]),
-      ),
+      payload: DeprecateWhatsAppFlowInput.mapFields(pick(["id", "flowId"])),
     },
-    input: Schemas_DeprecateWhatsAppFlowInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeprecateWhatsAppFlowInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -568,12 +588,10 @@ const disassociateWhatsAppBusinessAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DisassociateWhatsAppBusinessAccountInput.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      query: DisassociateWhatsAppBusinessAccountInput.mapFields(pick(["id"])),
     },
-    input: Schemas_DisassociateWhatsAppBusinessAccountInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateWhatsAppBusinessAccountInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorDependencyException,
       socialMessagingErrorInvalidParametersException,
@@ -593,12 +611,10 @@ const getLinkedWhatsAppBusinessAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetLinkedWhatsAppBusinessAccountInput.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      query: GetLinkedWhatsAppBusinessAccountInput.mapFields(pick(["id"])),
     },
-    input: Schemas_GetLinkedWhatsAppBusinessAccountInput,
-    output: Schemas_GetLinkedWhatsAppBusinessAccountResponseContent,
+    input: GetLinkedWhatsAppBusinessAccountInput,
+    output: GetLinkedWhatsAppBusinessAccountResponseContent,
     errors: [
       socialMessagingErrorDependencyException,
       socialMessagingErrorInternalServiceException,
@@ -619,12 +635,12 @@ const getLinkedWhatsAppBusinessAccountPhoneNumberOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetLinkedWhatsAppBusinessAccountPhoneNumberInput.mapFields(
-        FxStruct_pick(["id"]),
+      query: GetLinkedWhatsAppBusinessAccountPhoneNumberInput.mapFields(
+        pick(["id"]),
       ),
     },
-    input: Schemas_GetLinkedWhatsAppBusinessAccountPhoneNumberInput,
-    output: Schemas_GetLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
+    input: GetLinkedWhatsAppBusinessAccountPhoneNumberInput,
+    output: GetLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
     errors: [
       socialMessagingErrorDependencyException,
       socialMessagingErrorInternalServiceException,
@@ -645,12 +661,12 @@ const getWhatsAppBusinessPublicKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetWhatsAppBusinessPublicKeyInput.mapFields(
-        FxStruct_pick(["originationPhoneNumberId"]),
+      query: GetWhatsAppBusinessPublicKeyInput.mapFields(
+        pick(["originationPhoneNumberId"]),
       ),
     },
-    input: Schemas_GetWhatsAppBusinessPublicKeyInput,
-    output: Schemas_GetWhatsAppBusinessPublicKeyResponseContent,
+    input: GetWhatsAppBusinessPublicKeyInput,
+    output: GetWhatsAppBusinessPublicKeyResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorAccessDeniedException,
@@ -672,16 +688,16 @@ const getWhatsAppCallPermissionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetWhatsAppCallPermissionInput.mapFields(
-        FxStruct_pick([
+      payload: GetWhatsAppCallPermissionInput.mapFields(
+        pick([
           "originationPhoneNumberId",
           "destinationPhoneNumber",
           "endUserBsuid",
         ]),
       ),
     },
-    input: Schemas_GetWhatsAppCallPermissionInput,
-    output: Schemas_GetWhatsAppCallPermissionResponseContent,
+    input: GetWhatsAppCallPermissionInput,
+    output: GetWhatsAppCallPermissionResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -703,12 +719,10 @@ const getWhatsAppFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetWhatsAppFlowInput.mapFields(
-        FxStruct_pick(["id", "flowId"]),
-      ),
+      query: GetWhatsAppFlowInput.mapFields(pick(["id", "flowId"])),
     },
-    input: Schemas_GetWhatsAppFlowInput,
-    output: Schemas_GetWhatsAppFlowResponseContent,
+    input: GetWhatsAppFlowInput,
+    output: GetWhatsAppFlowResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -730,12 +744,12 @@ const getWhatsAppFlowPreviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetWhatsAppFlowPreviewInput.mapFields(
-        FxStruct_pick(["id", "invalidate", "flowId"]),
+      query: GetWhatsAppFlowPreviewInput.mapFields(
+        pick(["id", "invalidate", "flowId"]),
       ),
     },
-    input: Schemas_GetWhatsAppFlowPreviewInput,
-    output: Schemas_GetWhatsAppFlowPreviewResponseContent,
+    input: GetWhatsAppFlowPreviewInput,
+    output: GetWhatsAppFlowPreviewResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -757,8 +771,8 @@ const getWhatsAppMessageMediaOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetWhatsAppMessageMediaInput.mapFields(
-        FxStruct_pick([
+      payload: GetWhatsAppMessageMediaInput.mapFields(
+        pick([
           "originationPhoneNumberId",
           "destinationS3File",
           "metadataOnly",
@@ -767,8 +781,8 @@ const getWhatsAppMessageMediaOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetWhatsAppMessageMediaInput,
-    output: Schemas_GetWhatsAppMessageMediaResponseContent,
+    input: GetWhatsAppMessageMediaInput,
+    output: GetWhatsAppMessageMediaResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -790,17 +804,12 @@ const getWhatsAppMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetWhatsAppMessageTemplateInput.mapFields(
-        FxStruct_pick([
-          "templateLanguageCode",
-          "templateName",
-          "metaTemplateId",
-          "id",
-        ]),
+      query: GetWhatsAppMessageTemplateInput.mapFields(
+        pick(["templateLanguageCode", "templateName", "metaTemplateId", "id"]),
       ),
     },
-    input: Schemas_GetWhatsAppMessageTemplateInput,
-    output: Schemas_GetWhatsAppMessageTemplateResponseContent,
+    input: GetWhatsAppMessageTemplateInput,
+    output: GetWhatsAppMessageTemplateResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -826,12 +835,12 @@ const listLinkedWhatsAppBusinessAccountsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListLinkedWhatsAppBusinessAccountsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListLinkedWhatsAppBusinessAccountsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListLinkedWhatsAppBusinessAccountsInput,
-    output: Schemas_ListLinkedWhatsAppBusinessAccountsResponseContent,
+    input: ListLinkedWhatsAppBusinessAccountsInput,
+    output: ListLinkedWhatsAppBusinessAccountsResponseContent,
     errors: [
       socialMessagingErrorInternalServiceException,
       socialMessagingErrorInvalidParametersException,
@@ -851,12 +860,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      query: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       socialMessagingErrorInternalServiceException,
       socialMessagingErrorInvalidParametersException,
@@ -879,12 +886,12 @@ const listWhatsAppFlowAssetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListWhatsAppFlowAssetsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "id", "flowId"]),
+      query: ListWhatsAppFlowAssetsInput.mapFields(
+        pick(["nextToken", "maxResults", "id", "flowId"]),
       ),
     },
-    input: Schemas_ListWhatsAppFlowAssetsInput,
-    output: Schemas_ListWhatsAppFlowAssetsResponseContent,
+    input: ListWhatsAppFlowAssetsInput,
+    output: ListWhatsAppFlowAssetsResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -910,12 +917,12 @@ const listWhatsAppFlowsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListWhatsAppFlowsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "id"]),
+      query: ListWhatsAppFlowsInput.mapFields(
+        pick(["nextToken", "maxResults", "id"]),
       ),
     },
-    input: Schemas_ListWhatsAppFlowsInput,
-    output: Schemas_ListWhatsAppFlowsResponseContent,
+    input: ListWhatsAppFlowsInput,
+    output: ListWhatsAppFlowsResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -941,12 +948,12 @@ const listWhatsAppMessageTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListWhatsAppMessageTemplatesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "id"]),
+      query: ListWhatsAppMessageTemplatesInput.mapFields(
+        pick(["nextToken", "maxResults", "id"]),
       ),
     },
-    input: Schemas_ListWhatsAppMessageTemplatesInput,
-    output: Schemas_ListWhatsAppMessageTemplatesResponseContent,
+    input: ListWhatsAppMessageTemplatesInput,
+    output: ListWhatsAppMessageTemplatesResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -972,15 +979,13 @@ const listWhatsAppTemplateLibraryOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListWhatsAppTemplateLibraryInput.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_ListWhatsAppTemplateLibraryInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "filters"]),
+      query: ListWhatsAppTemplateLibraryInput.mapFields(pick(["id"])),
+      payload: ListWhatsAppTemplateLibraryInput.mapFields(
+        pick(["nextToken", "maxResults", "filters"]),
       ),
     },
-    input: Schemas_ListWhatsAppTemplateLibraryInput,
-    output: Schemas_ListWhatsAppTemplateLibraryResponseContent,
+    input: ListWhatsAppTemplateLibraryInput,
+    output: ListWhatsAppTemplateLibraryResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -989,6 +994,32 @@ const listWhatsAppTemplateLibraryOperation = () =>
       socialMessagingErrorResourceNotFoundException,
       socialMessagingErrorThrottledRequestException,
       socialMessagingErrorAccessDeniedException,
+      socialMessagingErrorValidationException,
+    ],
+  }) as const;
+
+const listWhatsAppUsernameSuggestionsOperation = () =>
+  ({
+    name: "ListWhatsAppUsernameSuggestions",
+    method: "GET",
+    path: "/v1/whatsapp/username/suggestions",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListWhatsAppUsernameSuggestionsInput.mapFields(
+        pick(["originationPhoneNumberId"]),
+      ),
+    },
+    input: ListWhatsAppUsernameSuggestionsInput,
+    output: ListWhatsAppUsernameSuggestionsResponseContent,
+    errors: [
+      socialMessagingErrorAccessDeniedException,
+      socialMessagingErrorDependencyException,
+      socialMessagingErrorInternalServiceException,
+      socialMessagingErrorInvalidParametersException,
+      socialMessagingErrorResourceNotFoundException,
+      socialMessagingErrorThrottledRequestException,
       socialMessagingErrorValidationException,
     ],
   }) as const;
@@ -1002,16 +1033,16 @@ const postWhatsAppMessageMediaOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PostWhatsAppMessageMediaInput.mapFields(
-        FxStruct_pick([
+      payload: PostWhatsAppMessageMediaInput.mapFields(
+        pick([
           "originationPhoneNumberId",
           "sourceS3File",
           "sourceS3PresignedUrl",
         ]),
       ),
     },
-    input: Schemas_PostWhatsAppMessageMediaInput,
-    output: Schemas_PostWhatsAppMessageMediaResponseContent,
+    input: PostWhatsAppMessageMediaInput,
+    output: PostWhatsAppMessageMediaResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1033,12 +1064,10 @@ const publishWhatsAppFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PublishWhatsAppFlowInput.mapFields(
-        FxStruct_pick(["id", "flowId"]),
-      ),
+      payload: PublishWhatsAppFlowInput.mapFields(pick(["id", "flowId"])),
     },
-    input: Schemas_PublishWhatsAppFlowInput,
-    output: HttpApiSchema_Empty(200),
+    input: PublishWhatsAppFlowInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1060,13 +1089,12 @@ const putWhatsAppBusinessAccountEventDestinationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_PutWhatsAppBusinessAccountEventDestinationsInput.mapFields(
-          FxStruct_pick(["eventDestinations", "id"]),
-        ),
+      payload: PutWhatsAppBusinessAccountEventDestinationsInput.mapFields(
+        pick(["eventDestinations", "id"]),
+      ),
     },
-    input: Schemas_PutWhatsAppBusinessAccountEventDestinationsInput,
-    output: HttpApiSchema_Empty(200),
+    input: PutWhatsAppBusinessAccountEventDestinationsInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorInternalServiceException,
       socialMessagingErrorInvalidParametersException,
@@ -1085,16 +1113,12 @@ const putWhatsAppBusinessPublicKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutWhatsAppBusinessPublicKeyInput.mapFields(
-        FxStruct_pick([
-          "businessPublicKey",
-          "originationPhoneNumberId",
-          "kmsKeyArn",
-        ]),
+      payload: PutWhatsAppBusinessPublicKeyInput.mapFields(
+        pick(["businessPublicKey", "originationPhoneNumberId", "kmsKeyArn"]),
       ),
     },
-    input: Schemas_PutWhatsAppBusinessPublicKeyInput,
-    output: HttpApiSchema_Empty(200),
+    input: PutWhatsAppBusinessPublicKeyInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorAccessDeniedException,
@@ -1116,16 +1140,12 @@ const sendWhatsAppCallEventOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendWhatsAppCallEventInput.mapFields(
-        FxStruct_pick([
-          "originationPhoneNumberId",
-          "callEvent",
-          "metaApiVersion",
-        ]),
+      payload: SendWhatsAppCallEventInput.mapFields(
+        pick(["originationPhoneNumberId", "callEvent", "metaApiVersion"]),
       ),
     },
-    input: Schemas_SendWhatsAppCallEventInput,
-    output: Schemas_SendWhatsAppCallEventResponseContent,
+    input: SendWhatsAppCallEventInput,
+    output: SendWhatsAppCallEventResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorConflictException,
@@ -1148,12 +1168,12 @@ const sendWhatsAppConversionEventOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendWhatsAppConversionEventInput.mapFields(
-        FxStruct_pick(["eventData", "datasetId", "id"]),
+      payload: SendWhatsAppConversionEventInput.mapFields(
+        pick(["eventData", "datasetId", "id"]),
       ),
     },
-    input: Schemas_SendWhatsAppConversionEventInput,
-    output: Schemas_SendWhatsAppConversionEventResponseContent,
+    input: SendWhatsAppConversionEventInput,
+    output: SendWhatsAppConversionEventResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1175,16 +1195,12 @@ const sendWhatsAppMessageOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendWhatsAppMessageInput.mapFields(
-        FxStruct_pick([
-          "originationPhoneNumberId",
-          "metaApiVersion",
-          "message",
-        ]),
+      payload: SendWhatsAppMessageInput.mapFields(
+        pick(["originationPhoneNumberId", "metaApiVersion", "message"]),
       ),
     },
-    input: Schemas_SendWhatsAppMessageInput,
-    output: Schemas_SendWhatsAppMessageResponseContent,
+    input: SendWhatsAppMessageInput,
+    output: SendWhatsAppMessageResponseContent,
     errors: [
       socialMessagingErrorDependencyException,
       socialMessagingErrorInternalServiceException,
@@ -1205,12 +1221,10 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn", "tags"]),
-      ),
+      payload: TagResourceInput.mapFields(pick(["resourceArn", "tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: Schemas_TagResourceResponseContent,
+    input: TagResourceInput,
+    output: TagResourceResponseContent,
     errors: [
       socialMessagingErrorInternalServiceException,
       socialMessagingErrorInvalidParametersException,
@@ -1229,12 +1243,10 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["tagKeys", "resourceArn"]),
-      ),
+      payload: UntagResourceInput.mapFields(pick(["tagKeys", "resourceArn"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: Schemas_UntagResourceResponseContent,
+    input: UntagResourceInput,
+    output: UntagResourceResponseContent,
     errors: [
       socialMessagingErrorInternalServiceException,
       socialMessagingErrorInvalidParametersException,
@@ -1253,18 +1265,15 @@ const updateLinkedWhatsAppBusinessAccountPhoneNumberOperation = () =>
       status: 200,
     },
     requestFields: {
-      query:
-        Schemas_UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput.mapFields(
-          FxStruct_pick(["id"]),
-        ),
-      payload:
-        Schemas_UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput.mapFields(
-          FxStruct_pick(["callSettings"]),
-        ),
+      query: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput.mapFields(
+        pick(["id"]),
+      ),
+      payload: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput.mapFields(
+        pick(["callSettings"]),
+      ),
     },
-    input: Schemas_UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput,
-    output:
-      Schemas_UpdateLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
+    input: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput,
+    output: UpdateLinkedWhatsAppBusinessAccountPhoneNumberResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1286,8 +1295,8 @@ const updateWhatsAppFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateWhatsAppFlowInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateWhatsAppFlowInput.mapFields(
+        pick([
           "id",
           "categories",
           "endpointUri",
@@ -1297,8 +1306,8 @@ const updateWhatsAppFlowOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateWhatsAppFlowInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateWhatsAppFlowInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1320,12 +1329,12 @@ const updateWhatsAppFlowAssetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateWhatsAppFlowAssetsInput.mapFields(
-        FxStruct_pick(["flowJson", "id", "flowId"]),
+      payload: UpdateWhatsAppFlowAssetsInput.mapFields(
+        pick(["flowJson", "id", "flowId"]),
       ),
     },
-    input: Schemas_UpdateWhatsAppFlowAssetsInput,
-    output: Schemas_UpdateWhatsAppFlowAssetsResponseContent,
+    input: UpdateWhatsAppFlowAssetsInput,
+    output: UpdateWhatsAppFlowAssetsResponseContent,
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1347,8 +1356,8 @@ const updateWhatsAppMessageTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateWhatsAppMessageTemplateInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateWhatsAppMessageTemplateInput.mapFields(
+        pick([
           "templateCategory",
           "templateLanguageCode",
           "templateName",
@@ -1360,8 +1369,8 @@ const updateWhatsAppMessageTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateWhatsAppMessageTemplateInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateWhatsAppMessageTemplateInput,
+    output: Empty(200),
     errors: [
       socialMessagingErrorAccessDeniedByMetaException,
       socialMessagingErrorDependencyException,
@@ -1374,9 +1383,35 @@ const updateWhatsAppMessageTemplateOperation = () =>
     ],
   }) as const;
 
+const updateWhatsAppUsernameOperation = () =>
+  ({
+    name: "UpdateWhatsAppUsername",
+    method: "POST",
+    path: "/v1/whatsapp/username",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: UpdateWhatsAppUsernameInput.mapFields(
+        pick(["transferAction", "originationPhoneNumberId", "username"]),
+      ),
+    },
+    input: UpdateWhatsAppUsernameInput,
+    output: UpdateWhatsAppUsernameResponseContent,
+    errors: [
+      socialMessagingErrorAccessDeniedException,
+      socialMessagingErrorDependencyException,
+      socialMessagingErrorInternalServiceException,
+      socialMessagingErrorInvalidParametersException,
+      socialMessagingErrorResourceNotFoundException,
+      socialMessagingErrorThrottledRequestException,
+      socialMessagingErrorValidationException,
+    ],
+  }) as const;
+
 /** This is only used through the Amazon Web Services console during sign-up to associate your WhatsApp Business Account to your Amazon Web Services account. */
 export const makeAssociateWhatsAppBusinessAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       associateWhatsAppBusinessAccountOperation(),
     ),
@@ -1384,19 +1419,19 @@ export const makeAssociateWhatsAppBusinessAccount = () =>
 
 /** Creates a Meta Conversions API dataset for a WhatsApp Business Account. */
 export const makeCreateWhatsAppDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(createWhatsAppDatasetOperation()),
   );
 
 /** Creates a new WhatsApp Flow. Flows enable businesses to create rich, interactive forms and experiences that users can complete without leaving WhatsApp. The Flow is created in DRAFT status. If publish is set to true and a valid flowJson is provided, the Flow is published immediately. */
 export const makeCreateWhatsAppFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(createWhatsAppFlowOperation()),
   );
 
 /** Creates a new WhatsApp message template from a custom definition. */
 export const makeCreateWhatsAppMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       createWhatsAppMessageTemplateOperation(),
     ),
@@ -1404,7 +1439,7 @@ export const makeCreateWhatsAppMessageTemplate = () =>
 
 /** Creates a new WhatsApp message template using a template from Meta's template library. */
 export const makeCreateWhatsAppMessageTemplateFromLibrary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       createWhatsAppMessageTemplateFromLibraryOperation(),
     ),
@@ -1412,7 +1447,7 @@ export const makeCreateWhatsAppMessageTemplateFromLibrary = () =>
 
 /** Uploads media for use in a WhatsApp message template. */
 export const makeCreateWhatsAppMessageTemplateMedia = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       createWhatsAppMessageTemplateMediaOperation(),
     ),
@@ -1420,13 +1455,13 @@ export const makeCreateWhatsAppMessageTemplateMedia = () =>
 
 /** Deletes a WhatsApp Flow permanently. Only Flows in DRAFT status can be deleted. Published or deprecated Flows cannot be deleted. Success means AWS accepted the request. */
 export const makeDeleteWhatsAppFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(deleteWhatsAppFlowOperation()),
   );
 
 /** Delete a media object from the WhatsApp service. If the object is still in an Amazon S3 bucket you should delete it from there too. */
 export const makeDeleteWhatsAppMessageMedia = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       deleteWhatsAppMessageMediaOperation(),
     ),
@@ -1434,21 +1469,29 @@ export const makeDeleteWhatsAppMessageMedia = () =>
 
 /** Deletes a WhatsApp message template. Success means AWS accepted the request. */
 export const makeDeleteWhatsAppMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       deleteWhatsAppMessageTemplateOperation(),
     ),
   );
 
+/** Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username. Success means AWS accepted the request. */
+export const makeDeleteWhatsAppUsername = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(socialMessagingService)(
+      deleteWhatsAppUsernameOperation(),
+    ),
+  );
+
 /** Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation. Success means AWS accepted the request. */
 export const makeDeprecateWhatsAppFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(deprecateWhatsAppFlowOperation()),
   );
 
 /** Disassociate a WhatsApp Business Account (WABA) from your Amazon Web Services account. Success means AWS accepted the request. */
 export const makeDisassociateWhatsAppBusinessAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       disassociateWhatsAppBusinessAccountOperation(),
     ),
@@ -1456,7 +1499,7 @@ export const makeDisassociateWhatsAppBusinessAccount = () =>
 
 /** Get the details of your linked WhatsApp Business Account. */
 export const makeGetLinkedWhatsAppBusinessAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getLinkedWhatsAppBusinessAccountOperation(),
     ),
@@ -1464,7 +1507,7 @@ export const makeGetLinkedWhatsAppBusinessAccount = () =>
 
 /** Retrieve the WABA account id and phone number details of a WhatsApp business account phone number. */
 export const makeGetLinkedWhatsAppBusinessAccountPhoneNumber = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getLinkedWhatsAppBusinessAccountPhoneNumberOperation(),
     ),
@@ -1472,7 +1515,7 @@ export const makeGetLinkedWhatsAppBusinessAccountPhoneNumber = () =>
 
 /** Retrieves the business public key for a phone number and its signature status. */
 export const makeGetWhatsAppBusinessPublicKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getWhatsAppBusinessPublicKeyOperation(),
     ),
@@ -1480,7 +1523,7 @@ export const makeGetWhatsAppBusinessPublicKey = () =>
 
 /** Retrieves the current calling permission for a WhatsApp end user, along with the calling actions the business is allowed to take with that user. Provide the destination phone number or the business-scoped user ID to identify the end user. */
 export const makeGetWhatsAppCallPermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getWhatsAppCallPermissionOperation(),
     ),
@@ -1488,13 +1531,13 @@ export const makeGetWhatsAppCallPermission = () =>
 
 /** Retrieves the metadata and status of a WhatsApp Flow, including validation errors, preview information, and health status. */
 export const makeGetWhatsAppFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(getWhatsAppFlowOperation()),
   );
 
 /** Generates a web preview URL for testing a WhatsApp Flow before publishing. Preview URLs expire in 30 days and can be shared with stakeholders for review. */
 export const makeGetWhatsAppFlowPreview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getWhatsAppFlowPreviewOperation(),
     ),
@@ -1502,7 +1545,7 @@ export const makeGetWhatsAppFlowPreview = () =>
 
 /** Get a media file from the WhatsApp service. On successful completion the media file is retrieved from Meta and stored in the specified Amazon S3 bucket. Use either destinationS3File or destinationS3PresignedUrl for the destination. If both are used then an InvalidParameterException is returned. */
 export const makeGetWhatsAppMessageMedia = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getWhatsAppMessageMediaOperation(),
     ),
@@ -1510,7 +1553,7 @@ export const makeGetWhatsAppMessageMedia = () =>
 
 /** Retrieves a specific WhatsApp message template. */
 export const makeGetWhatsAppMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       getWhatsAppMessageTemplateOperation(),
     ),
@@ -1518,7 +1561,7 @@ export const makeGetWhatsAppMessageTemplate = () =>
 
 /** List all WhatsApp Business Accounts linked to your Amazon Web Services account. This call returns one page. Use listLinkedWhatsAppBusinessAccountsPages to read subsequent pages. */
 export const makeListLinkedWhatsAppBusinessAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       listLinkedWhatsAppBusinessAccountsOperation(),
     ),
@@ -1526,13 +1569,13 @@ export const makeListLinkedWhatsAppBusinessAccounts = () =>
 
 /** List all tags associated with a resource, such as a phone number or WABA. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(listTagsForResourceOperation()),
   );
 
 /** Lists the assets (Flow JSON definition) of a WhatsApp Flow with presigned download URLs. Download URLs are generated by Meta and expire after a short period. This call returns one page. Use listWhatsAppFlowAssetsPages to read subsequent pages. */
 export const makeListWhatsAppFlowAssets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       listWhatsAppFlowAssetsOperation(),
     ),
@@ -1540,13 +1583,13 @@ export const makeListWhatsAppFlowAssets = () =>
 
 /** Lists all WhatsApp Flows for a WhatsApp Business Account. Returns summary information including Flow ID, name, status, and categories. This call returns one page. Use listWhatsAppFlowsPages to read subsequent pages. */
 export const makeListWhatsAppFlows = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(listWhatsAppFlowsOperation()),
   );
 
 /** Lists WhatsApp message templates for a specific WhatsApp Business Account. This call returns one page. Use listWhatsAppMessageTemplatesPages to read subsequent pages. */
 export const makeListWhatsAppMessageTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       listWhatsAppMessageTemplatesOperation(),
     ),
@@ -1554,15 +1597,23 @@ export const makeListWhatsAppMessageTemplates = () =>
 
 /** Lists templates available in Meta's template library for WhatsApp messaging. This call returns one page. Use listWhatsAppTemplateLibraryPages to read subsequent pages. */
 export const makeListWhatsAppTemplateLibrary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       listWhatsAppTemplateLibraryOperation(),
     ),
   );
 
+/** Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call UpdateWhatsAppUsername. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first. */
+export const makeListWhatsAppUsernameSuggestions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(socialMessagingService)(
+      listWhatsAppUsernameSuggestionsOperation(),
+    ),
+  );
+
 /** Upload a media file to the WhatsApp service. Only the specified originationPhoneNumberId has the permissions to send the media file when using SendWhatsAppMessage. You must use either sourceS3File or sourceS3PresignedUrl for the source. If both or neither are specified then an InvalidParameterException is returned. */
 export const makePostWhatsAppMessageMedia = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       postWhatsAppMessageMediaOperation(),
     ),
@@ -1570,13 +1621,13 @@ export const makePostWhatsAppMessageMedia = () =>
 
 /** Publishes a WhatsApp Flow, making it available for use in template messages. The Flow must be in DRAFT status with valid Flow JSON that passes Meta's validation. This is an irreversible operation. Success means AWS accepted the request. */
 export const makePublishWhatsAppFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(publishWhatsAppFlowOperation()),
   );
 
 /** Add an event destination to log event data from WhatsApp for a WhatsApp Business Account (WABA). A WABA can only have one event destination at a time. All resources associated with the WABA use the same event destination. Success means AWS accepted the request. */
 export const makePutWhatsAppBusinessAccountEventDestinations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       putWhatsAppBusinessAccountEventDestinationsOperation(),
     ),
@@ -1584,7 +1635,7 @@ export const makePutWhatsAppBusinessAccountEventDestinations = () =>
 
 /** Sets the business public key used to encrypt the data exchanged with the endpoint of a data exchange Flow. Success means AWS accepted the request. */
 export const makePutWhatsAppBusinessPublicKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       putWhatsAppBusinessPublicKeyOperation(),
     ),
@@ -1592,13 +1643,13 @@ export const makePutWhatsAppBusinessPublicKey = () =>
 
 /** Sends a WhatsApp calling event, such as connecting or terminating a call, for a business phone number. This operation passes the event through to Meta. To use this operation, the origination phone number must belong to a WhatsApp Business Account that is linked to your Amazon Web Services account. */
 export const makeSendWhatsAppCallEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(sendWhatsAppCallEventOperation()),
   );
 
 /** Sends a conversion event to Meta's Conversions API for the specified WhatsApp Business Account dataset. */
 export const makeSendWhatsAppConversionEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       sendWhatsAppConversionEventOperation(),
     ),
@@ -1606,25 +1657,25 @@ export const makeSendWhatsAppConversionEvent = () =>
 
 /** Send a WhatsApp message. For examples of sending a message using the Amazon Web Services CLI, see Sending messages in the Amazon Web Services End User Messaging Social User Guide . */
 export const makeSendWhatsAppMessage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(sendWhatsAppMessageOperation()),
   );
 
 /** Adds or overwrites only the specified tags for the specified resource. When you specify an existing tag key, the value is overwritten with the new value. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from a resource. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(untagResourceOperation()),
   );
 
 /** Updates the calling settings for a linked WhatsApp business phone number, such as whether calling is enabled and the hours during which the business accepts calls. */
 export const makeUpdateLinkedWhatsAppBusinessAccountPhoneNumber = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       updateLinkedWhatsAppBusinessAccountPhoneNumberOperation(),
     ),
@@ -1632,13 +1683,13 @@ export const makeUpdateLinkedWhatsAppBusinessAccountPhoneNumber = () =>
 
 /** Updates the metadata of a WhatsApp Flow, such as its name or categories. This does not update the Flow JSON definition. Use UpdateWhatsAppFlowAssets to update the Flow JSON. Success means AWS accepted the request. */
 export const makeUpdateWhatsAppFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(updateWhatsAppFlowOperation()),
   );
 
 /** Updates the Flow JSON definition (assets) of a WhatsApp Flow. Updating a published Flow's assets reverts it to DRAFT status, requiring re-publishing. */
 export const makeUpdateWhatsAppFlowAssets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       updateWhatsAppFlowAssetsOperation(),
     ),
@@ -1646,14 +1697,22 @@ export const makeUpdateWhatsAppFlowAssets = () =>
 
 /** Updates an existing WhatsApp message template. Success means AWS accepted the request. */
 export const makeUpdateWhatsAppMessageTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(socialMessagingService)(
       updateWhatsAppMessageTemplateOperation(),
     ),
   );
 
+/** Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp. */
+export const makeUpdateWhatsAppUsername = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(socialMessagingService)(
+      updateWhatsAppUsernameOperation(),
+    ),
+  );
+
 /** The makeSocialMessagingClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSocialMessagingClient = /* @__PURE__ */ FxEffect_map(
+export const makeSocialMessagingClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(socialMessagingService);
@@ -1698,6 +1757,8 @@ export const makeSocialMessagingClient = /* @__PURE__ */ FxEffect_map(
       deleteWhatsAppMessageTemplate: bindOperation(
         deleteWhatsAppMessageTemplateOperation(),
       ),
+      /** Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username. Success means AWS accepted the request. */
+      deleteWhatsAppUsername: bindOperation(deleteWhatsAppUsernameOperation()),
       /** Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation. Success means AWS accepted the request. */
       deprecateWhatsAppFlow: bindOperation(deprecateWhatsAppFlowOperation()),
       /** Disassociate a WhatsApp Business Account (WABA) from your Amazon Web Services account. Success means AWS accepted the request. */
@@ -1752,6 +1813,10 @@ export const makeSocialMessagingClient = /* @__PURE__ */ FxEffect_map(
       listWhatsAppTemplateLibrary: bindOperation(
         listWhatsAppTemplateLibraryOperationDefinition,
       ),
+      /** Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call UpdateWhatsAppUsername. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first. */
+      listWhatsAppUsernameSuggestions: bindOperation(
+        listWhatsAppUsernameSuggestionsOperation(),
+      ),
       /** Upload a media file to the WhatsApp service. Only the specified originationPhoneNumberId has the permissions to send the media file when using SendWhatsAppMessage. You must use either sourceS3File or sourceS3PresignedUrl for the source. If both or neither are specified then an InvalidParameterException is returned. */
       postWhatsAppMessageMedia: bindOperation(
         postWhatsAppMessageMediaOperation(),
@@ -1792,6 +1857,8 @@ export const makeSocialMessagingClient = /* @__PURE__ */ FxEffect_map(
       updateWhatsAppMessageTemplate: bindOperation(
         updateWhatsAppMessageTemplateOperation(),
       ),
+      /** Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp. */
+      updateWhatsAppUsername: bindOperation(updateWhatsAppUsernameOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listLinkedWhatsAppBusinessAccountsPages: bindOperationPages(
         listLinkedWhatsAppBusinessAccountsOperationDefinition,

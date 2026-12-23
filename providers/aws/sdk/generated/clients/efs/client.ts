@@ -1,10 +1,100 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
+import {
+  AccessPointAlreadyExists,
+  AccessPointLimitExceeded,
+  AccessPointNotFound,
+  AvailabilityZonesMismatch,
+  BadRequest,
+  ConflictException,
+  CreateAccessPointRequest,
+  CreateAccessPointResponseContent,
+  CreateFileSystemRequest,
+  CreateFileSystemResponseContent,
+  CreateMountSessionRequest,
+  CreateMountSessionResponseContent,
+  CreateMountTargetRequest,
+  CreateMountTargetResponseContent,
+  CreateReplicationConfigurationRequest,
+  CreateReplicationConfigurationResponseContent,
+  CreateTagsRequest,
+  DeleteAccessPointRequest,
+  DeleteFileSystemPolicyRequest,
+  DeleteFileSystemRequest,
+  DeleteMountTargetRequest,
+  DeleteReplicationConfigurationRequest,
+  DeleteTagsRequest,
+  DependencyTimeout,
+  DescribeAccessPointsRequest,
+  DescribeAccessPointsResponseContent,
+  DescribeAccountPreferencesRequest,
+  DescribeAccountPreferencesResponseContent,
+  DescribeBackupPolicyRequest,
+  DescribeBackupPolicyResponseContent,
+  DescribeFileSystemPolicyRequest,
+  DescribeFileSystemPolicyResponseContent,
+  DescribeFileSystemsRequest,
+  DescribeFileSystemsResponseContent,
+  DescribeLifecycleConfigurationRequest,
+  DescribeLifecycleConfigurationResponseContent,
+  DescribeMountTargetSecurityGroupsRequest,
+  DescribeMountTargetSecurityGroupsResponseContent,
+  DescribeMountTargetsRequest,
+  DescribeMountTargetsResponseContent,
+  DescribeReplicationConfigurationsRequest,
+  DescribeReplicationConfigurationsResponseContent,
+  DescribeTagsRequest,
+  DescribeTagsResponseContent,
+  FileSystemAlreadyExists,
+  FileSystemInUse,
+  FileSystemLimitExceeded,
+  FileSystemNotFound,
+  IncorrectFileSystemLifeCycleState,
+  IncorrectMountTargetState,
+  InsufficientThroughputCapacity,
+  InternalServerError,
+  InvalidPolicyException,
+  IpAddressInUse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ModifyMountTargetSecurityGroupsRequest,
+  MountTargetConflict,
+  MountTargetNotFound,
+  NetworkInterfaceLimitExceeded,
+  NoFreeAddressesInSubnet,
+  PolicyNotFound,
+  PutAccountPreferencesRequest,
+  PutAccountPreferencesResponseContent,
+  PutBackupPolicyRequest,
+  PutBackupPolicyResponseContent,
+  PutFileSystemPolicyRequest,
+  PutFileSystemPolicyResponseContent,
+  PutLifecycleConfigurationRequest,
+  PutLifecycleConfigurationResponseContent,
+  ReplicationAlreadyExists,
+  ReplicationNotFound,
+  SecurityGroupLimitExceeded,
+  SecurityGroupNotFound,
+  SubnetNotFound,
+  TagResourceRequest,
+  ThrottlingException,
+  ThroughputLimitExceeded,
+  TooManyRequests,
+  UnsupportedAvailabilityZone,
+  UntagResourceRequest,
+  UpdateFileSystemProtectionRequest,
+  UpdateFileSystemProtectionResponseContent,
+  UpdateFileSystemRequest,
+  UpdateFileSystemResponseContent,
+  ValidationException,
+} from "./schemas.js";
 
 export const efsService: AwsServiceDefinition = {
   service: "com.amazonaws.efs#MagnolioAPIService_v20150201",
@@ -136,193 +226,193 @@ export const efsService: AwsServiceDefinition = {
 const efsErrorAccessPointAlreadyExists = {
   name: "AccessPointAlreadyExists",
   retryable: null,
-  schema: Schemas.AccessPointAlreadyExists,
+  schema: AccessPointAlreadyExists,
 };
 
 const efsErrorAccessPointLimitExceeded = {
   name: "AccessPointLimitExceeded",
   retryable: null,
-  schema: Schemas.AccessPointLimitExceeded,
+  schema: AccessPointLimitExceeded,
 };
 
 const efsErrorBadRequest = {
   name: "BadRequest",
   retryable: null,
-  schema: Schemas.BadRequest,
+  schema: BadRequest,
 };
 
 const efsErrorFileSystemNotFound = {
   name: "FileSystemNotFound",
   retryable: null,
-  schema: Schemas.FileSystemNotFound,
+  schema: FileSystemNotFound,
 };
 
 const efsErrorIncorrectFileSystemLifeCycleState = {
   name: "IncorrectFileSystemLifeCycleState",
   retryable: null,
-  schema: Schemas.IncorrectFileSystemLifeCycleState,
+  schema: IncorrectFileSystemLifeCycleState,
 };
 
 const efsErrorInternalServerError = {
   name: "InternalServerError",
   retryable: null,
-  schema: Schemas.InternalServerError,
+  schema: InternalServerError,
 };
 
 const efsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const efsErrorFileSystemAlreadyExists = {
   name: "FileSystemAlreadyExists",
   retryable: null,
-  schema: Schemas.FileSystemAlreadyExists,
+  schema: FileSystemAlreadyExists,
 };
 
 const efsErrorFileSystemLimitExceeded = {
   name: "FileSystemLimitExceeded",
   retryable: null,
-  schema: Schemas.FileSystemLimitExceeded,
+  schema: FileSystemLimitExceeded,
 };
 
 const efsErrorInsufficientThroughputCapacity = {
   name: "InsufficientThroughputCapacity",
   retryable: null,
-  schema: Schemas.InsufficientThroughputCapacity,
+  schema: InsufficientThroughputCapacity,
 };
 
 const efsErrorThroughputLimitExceeded = {
   name: "ThroughputLimitExceeded",
   retryable: null,
-  schema: Schemas.ThroughputLimitExceeded,
+  schema: ThroughputLimitExceeded,
 };
 
 const efsErrorUnsupportedAvailabilityZone = {
   name: "UnsupportedAvailabilityZone",
   retryable: null,
-  schema: Schemas.UnsupportedAvailabilityZone,
+  schema: UnsupportedAvailabilityZone,
 };
 
 const efsErrorAvailabilityZonesMismatch = {
   name: "AvailabilityZonesMismatch",
   retryable: null,
-  schema: Schemas.AvailabilityZonesMismatch,
+  schema: AvailabilityZonesMismatch,
 };
 
 const efsErrorIpAddressInUse = {
   name: "IpAddressInUse",
   retryable: null,
-  schema: Schemas.IpAddressInUse,
+  schema: IpAddressInUse,
 };
 
 const efsErrorMountTargetConflict = {
   name: "MountTargetConflict",
   retryable: null,
-  schema: Schemas.MountTargetConflict,
+  schema: MountTargetConflict,
 };
 
 const efsErrorNetworkInterfaceLimitExceeded = {
   name: "NetworkInterfaceLimitExceeded",
   retryable: null,
-  schema: Schemas.NetworkInterfaceLimitExceeded,
+  schema: NetworkInterfaceLimitExceeded,
 };
 
 const efsErrorNoFreeAddressesInSubnet = {
   name: "NoFreeAddressesInSubnet",
   retryable: null,
-  schema: Schemas.NoFreeAddressesInSubnet,
+  schema: NoFreeAddressesInSubnet,
 };
 
 const efsErrorSecurityGroupLimitExceeded = {
   name: "SecurityGroupLimitExceeded",
   retryable: null,
-  schema: Schemas.SecurityGroupLimitExceeded,
+  schema: SecurityGroupLimitExceeded,
 };
 
 const efsErrorSecurityGroupNotFound = {
   name: "SecurityGroupNotFound",
   retryable: null,
-  schema: Schemas.SecurityGroupNotFound,
+  schema: SecurityGroupNotFound,
 };
 
 const efsErrorSubnetNotFound = {
   name: "SubnetNotFound",
   retryable: null,
-  schema: Schemas.SubnetNotFound,
+  schema: SubnetNotFound,
 };
 
 const efsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const efsErrorReplicationNotFound = {
   name: "ReplicationNotFound",
   retryable: null,
-  schema: Schemas.ReplicationNotFound,
+  schema: ReplicationNotFound,
 };
 
 const efsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const efsErrorAccessPointNotFound = {
   name: "AccessPointNotFound",
   retryable: null,
-  schema: Schemas.AccessPointNotFound,
+  schema: AccessPointNotFound,
 };
 
 const efsErrorFileSystemInUse = {
   name: "FileSystemInUse",
   retryable: null,
-  schema: Schemas.FileSystemInUse,
+  schema: FileSystemInUse,
 };
 
 const efsErrorDependencyTimeout = {
   name: "DependencyTimeout",
   retryable: null,
-  schema: Schemas.DependencyTimeout,
+  schema: DependencyTimeout,
 };
 
 const efsErrorMountTargetNotFound = {
   name: "MountTargetNotFound",
   retryable: null,
-  schema: Schemas.MountTargetNotFound,
+  schema: MountTargetNotFound,
 };
 
 const efsErrorPolicyNotFound = {
   name: "PolicyNotFound",
   retryable: null,
-  schema: Schemas.PolicyNotFound,
+  schema: PolicyNotFound,
 };
 
 const efsErrorIncorrectMountTargetState = {
   name: "IncorrectMountTargetState",
   retryable: null,
-  schema: Schemas.IncorrectMountTargetState,
+  schema: IncorrectMountTargetState,
 };
 
 const efsErrorInvalidPolicyException = {
   name: "InvalidPolicyException",
   retryable: null,
-  schema: Schemas.InvalidPolicyException,
+  schema: InvalidPolicyException,
 };
 
 const efsErrorTooManyRequests = {
   name: "TooManyRequests",
   retryable: null,
-  schema: Schemas.TooManyRequests,
+  schema: TooManyRequests,
 };
 
 const efsErrorReplicationAlreadyExists = {
   name: "ReplicationAlreadyExists",
   retryable: null,
-  schema: Schemas.ReplicationAlreadyExists,
+  schema: ReplicationAlreadyExists,
 };
 
 const createAccessPointOperation = () =>
@@ -335,8 +425,8 @@ const createAccessPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateAccessPointRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateAccessPointRequest.mapFields(
+        pick([
           "FileSystemId",
           "RootDirectory",
           "ClientToken",
@@ -345,8 +435,8 @@ const createAccessPointOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateAccessPointRequest,
-    output: Schemas.CreateAccessPointResponseContent,
+    input: CreateAccessPointRequest,
+    output: CreateAccessPointResponseContent,
     errors: [
       efsErrorAccessPointAlreadyExists,
       efsErrorAccessPointLimitExceeded,
@@ -368,8 +458,8 @@ const createFileSystemOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateFileSystemRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateFileSystemRequest.mapFields(
+        pick([
           "CreationToken",
           "KmsKeyId",
           "PerformanceMode",
@@ -382,16 +472,42 @@ const createFileSystemOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateFileSystemRequest,
-    output: Schemas.CreateFileSystemResponseContent,
+    input: CreateFileSystemRequest,
+    output: CreateFileSystemResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemAlreadyExists,
       efsErrorFileSystemLimitExceeded,
       efsErrorInsufficientThroughputCapacity,
       efsErrorInternalServerError,
+      efsErrorThrottlingException,
       efsErrorThroughputLimitExceeded,
       efsErrorUnsupportedAvailabilityZone,
+    ],
+  }) as const;
+
+const createMountSessionOperation = () =>
+  ({
+    name: "CreateMountSession",
+    method: "POST",
+    path: "/2015-02-01/file-systems/:FileSystemId/mount-sessions",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CreateMountSessionRequest.mapFields(pick(["FileSystemId"])),
+      payload: CreateMountSessionRequest.mapFields(
+        pick(["PreferredAvailabilityZoneId", "NetworkOrigin"]),
+      ),
+    },
+    input: CreateMountSessionRequest,
+    output: CreateMountSessionResponseContent,
+    errors: [
+      efsErrorBadRequest,
+      efsErrorFileSystemNotFound,
+      efsErrorIncorrectFileSystemLifeCycleState,
+      efsErrorInternalServerError,
+      efsErrorThrottlingException,
     ],
   }) as const;
 
@@ -404,8 +520,8 @@ const createMountTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateMountTargetRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateMountTargetRequest.mapFields(
+        pick([
           "IpAddressType",
           "SecurityGroups",
           "FileSystemId",
@@ -415,8 +531,8 @@ const createMountTargetOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateMountTargetRequest,
-    output: Schemas.CreateMountTargetResponseContent,
+    input: CreateMountTargetRequest,
+    output: CreateMountTargetResponseContent,
     errors: [
       efsErrorAvailabilityZonesMismatch,
       efsErrorBadRequest,
@@ -430,6 +546,7 @@ const createMountTargetOperation = () =>
       efsErrorSecurityGroupLimitExceeded,
       efsErrorSecurityGroupNotFound,
       efsErrorSubnetNotFound,
+      efsErrorThrottlingException,
       efsErrorUnsupportedAvailabilityZone,
     ],
   }) as const;
@@ -443,15 +560,15 @@ const createReplicationConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateReplicationConfigurationRequest.mapFields(
-        FxStruct.pick(["SourceFileSystemId"]),
+      params: CreateReplicationConfigurationRequest.mapFields(
+        pick(["SourceFileSystemId"]),
       ),
-      payload: Schemas.CreateReplicationConfigurationRequest.mapFields(
-        FxStruct.pick(["Destinations"]),
+      payload: CreateReplicationConfigurationRequest.mapFields(
+        pick(["Destinations"]),
       ),
     },
-    input: Schemas.CreateReplicationConfigurationRequest,
-    output: Schemas.CreateReplicationConfigurationResponseContent,
+    input: CreateReplicationConfigurationRequest,
+    output: CreateReplicationConfigurationResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorConflictException,
@@ -476,13 +593,11 @@ const createTagsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.CreateTagsRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
-      payload: Schemas.CreateTagsRequest.mapFields(FxStruct.pick(["Tags"])),
+      params: CreateTagsRequest.mapFields(pick(["FileSystemId"])),
+      payload: CreateTagsRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas.CreateTagsRequest,
-    output: HttpApiSchema.Empty(204),
+    input: CreateTagsRequest,
+    output: Empty(204),
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -499,12 +614,10 @@ const deleteAccessPointOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteAccessPointRequest.mapFields(
-        FxStruct.pick(["AccessPointId"]),
-      ),
+      params: DeleteAccessPointRequest.mapFields(pick(["AccessPointId"])),
     },
-    input: Schemas.DeleteAccessPointRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteAccessPointRequest,
+    output: Empty(204),
     errors: [
       efsErrorAccessPointNotFound,
       efsErrorBadRequest,
@@ -521,12 +634,10 @@ const deleteFileSystemOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteFileSystemRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
+      params: DeleteFileSystemRequest.mapFields(pick(["FileSystemId"])),
     },
-    input: Schemas.DeleteFileSystemRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFileSystemRequest,
+    output: Empty(204),
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemInUse,
@@ -544,12 +655,10 @@ const deleteFileSystemPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteFileSystemPolicyRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
+      params: DeleteFileSystemPolicyRequest.mapFields(pick(["FileSystemId"])),
     },
-    input: Schemas.DeleteFileSystemPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteFileSystemPolicyRequest,
+    output: Empty(200),
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -567,17 +676,16 @@ const deleteMountTargetOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteMountTargetRequest.mapFields(
-        FxStruct.pick(["MountTargetId"]),
-      ),
+      params: DeleteMountTargetRequest.mapFields(pick(["MountTargetId"])),
     },
-    input: Schemas.DeleteMountTargetRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteMountTargetRequest,
+    output: Empty(204),
     errors: [
       efsErrorBadRequest,
       efsErrorDependencyTimeout,
       efsErrorInternalServerError,
       efsErrorMountTargetNotFound,
+      efsErrorThrottlingException,
     ],
   }) as const;
 
@@ -590,24 +698,25 @@ const deleteReplicationConfigurationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteReplicationConfigurationRequest.mapFields(
-        FxStruct.pick(["SourceFileSystemId"]),
+      params: DeleteReplicationConfigurationRequest.mapFields(
+        pick(["SourceFileSystemId"]),
       ),
-      query: Schemas.DeleteReplicationConfigurationRequest.mapFields(
-        FxStruct.pick(["DeletionMode"]),
+      query: DeleteReplicationConfigurationRequest.mapFields(
+        pick(["DeletionMode"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           DeletionMode: "deletionMode",
         }),
       ),
     },
-    input: Schemas.DeleteReplicationConfigurationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteReplicationConfigurationRequest,
+    output: Empty(204),
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
       efsErrorInternalServerError,
       efsErrorReplicationNotFound,
+      efsErrorThrottlingException,
     ],
   }) as const;
 
@@ -620,13 +729,11 @@ const deleteTagsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteTagsRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
-      payload: Schemas.DeleteTagsRequest.mapFields(FxStruct.pick(["TagKeys"])),
+      params: DeleteTagsRequest.mapFields(pick(["FileSystemId"])),
+      payload: DeleteTagsRequest.mapFields(pick(["TagKeys"])),
     },
-    input: Schemas.DeleteTagsRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteTagsRequest,
+    output: Empty(204),
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -647,17 +754,12 @@ const describeAccessPointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeAccessPointsRequest.mapFields(
-        FxStruct.pick([
-          "NextToken",
-          "MaxResults",
-          "AccessPointId",
-          "FileSystemId",
-        ]),
+      query: DescribeAccessPointsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "AccessPointId", "FileSystemId"]),
       ),
     },
-    input: Schemas.DescribeAccessPointsRequest,
-    output: Schemas.DescribeAccessPointsResponseContent,
+    input: DescribeAccessPointsRequest,
+    output: DescribeAccessPointsResponseContent,
     errors: [
       efsErrorAccessPointNotFound,
       efsErrorBadRequest,
@@ -675,12 +777,12 @@ const describeAccountPreferencesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.DescribeAccountPreferencesRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: DescribeAccountPreferencesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.DescribeAccountPreferencesRequest,
-    output: Schemas.DescribeAccountPreferencesResponseContent,
+    input: DescribeAccountPreferencesRequest,
+    output: DescribeAccountPreferencesResponseContent,
     errors: [efsErrorInternalServerError],
   }) as const;
 
@@ -693,12 +795,10 @@ const describeBackupPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeBackupPolicyRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
+      params: DescribeBackupPolicyRequest.mapFields(pick(["FileSystemId"])),
     },
-    input: Schemas.DescribeBackupPolicyRequest,
-    output: Schemas.DescribeBackupPolicyResponseContent,
+    input: DescribeBackupPolicyRequest,
+    output: DescribeBackupPolicyResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -717,12 +817,10 @@ const describeFileSystemPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeFileSystemPolicyRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
+      params: DescribeFileSystemPolicyRequest.mapFields(pick(["FileSystemId"])),
     },
-    input: Schemas.DescribeFileSystemPolicyRequest,
-    output: Schemas.DescribeFileSystemPolicyResponseContent,
+    input: DescribeFileSystemPolicyRequest,
+    output: DescribeFileSystemPolicyResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -744,12 +842,12 @@ const describeFileSystemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeFileSystemsRequest.mapFields(
-        FxStruct.pick(["CreationToken", "FileSystemId", "MaxItems", "Marker"]),
+      query: DescribeFileSystemsRequest.mapFields(
+        pick(["CreationToken", "FileSystemId", "MaxItems", "Marker"]),
       ),
     },
-    input: Schemas.DescribeFileSystemsRequest,
-    output: Schemas.DescribeFileSystemsResponseContent,
+    input: DescribeFileSystemsRequest,
+    output: DescribeFileSystemsResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -766,12 +864,12 @@ const describeLifecycleConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
+      params: DescribeLifecycleConfigurationRequest.mapFields(
+        pick(["FileSystemId"]),
       ),
     },
-    input: Schemas.DescribeLifecycleConfigurationRequest,
-    output: Schemas.DescribeLifecycleConfigurationResponseContent,
+    input: DescribeLifecycleConfigurationRequest,
+    output: DescribeLifecycleConfigurationResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -788,12 +886,12 @@ const describeMountTargetSecurityGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeMountTargetSecurityGroupsRequest.mapFields(
-        FxStruct.pick(["MountTargetId"]),
+      params: DescribeMountTargetSecurityGroupsRequest.mapFields(
+        pick(["MountTargetId"]),
       ),
     },
-    input: Schemas.DescribeMountTargetSecurityGroupsRequest,
-    output: Schemas.DescribeMountTargetSecurityGroupsResponseContent,
+    input: DescribeMountTargetSecurityGroupsRequest,
+    output: DescribeMountTargetSecurityGroupsResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorIncorrectMountTargetState,
@@ -815,8 +913,8 @@ const describeMountTargetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeMountTargetsRequest.mapFields(
-        FxStruct.pick([
+      query: DescribeMountTargetsRequest.mapFields(
+        pick([
           "AccessPointId",
           "FileSystemId",
           "MaxItems",
@@ -825,8 +923,8 @@ const describeMountTargetsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.DescribeMountTargetsRequest,
-    output: Schemas.DescribeMountTargetsResponseContent,
+    input: DescribeMountTargetsRequest,
+    output: DescribeMountTargetsResponseContent,
     errors: [
       efsErrorAccessPointNotFound,
       efsErrorBadRequest,
@@ -849,12 +947,12 @@ const describeReplicationConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeReplicationConfigurationsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "FileSystemId"]),
+      query: DescribeReplicationConfigurationsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "FileSystemId"]),
       ),
     },
-    input: Schemas.DescribeReplicationConfigurationsRequest,
-    output: Schemas.DescribeReplicationConfigurationsResponseContent,
+    input: DescribeReplicationConfigurationsRequest,
+    output: DescribeReplicationConfigurationsResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -877,15 +975,11 @@ const describeTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeTagsRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
-      query: Schemas.DescribeTagsRequest.mapFields(
-        FxStruct.pick(["MaxItems", "Marker"]),
-      ),
+      params: DescribeTagsRequest.mapFields(pick(["FileSystemId"])),
+      query: DescribeTagsRequest.mapFields(pick(["MaxItems", "Marker"])),
     },
-    input: Schemas.DescribeTagsRequest,
-    output: Schemas.DescribeTagsResponseContent,
+    input: DescribeTagsRequest,
+    output: DescribeTagsResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -906,15 +1000,13 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["ResourceId"]),
-      ),
-      query: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceId"])),
+      query: ListTagsForResourceRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       efsErrorAccessPointNotFound,
       efsErrorBadRequest,
@@ -932,15 +1024,15 @@ const modifyMountTargetSecurityGroupsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.ModifyMountTargetSecurityGroupsRequest.mapFields(
-        FxStruct.pick(["MountTargetId"]),
+      params: ModifyMountTargetSecurityGroupsRequest.mapFields(
+        pick(["MountTargetId"]),
       ),
-      payload: Schemas.ModifyMountTargetSecurityGroupsRequest.mapFields(
-        FxStruct.pick(["SecurityGroups"]),
+      payload: ModifyMountTargetSecurityGroupsRequest.mapFields(
+        pick(["SecurityGroups"]),
       ),
     },
-    input: Schemas.ModifyMountTargetSecurityGroupsRequest,
-    output: HttpApiSchema.Empty(204),
+    input: ModifyMountTargetSecurityGroupsRequest,
+    output: Empty(204),
     errors: [
       efsErrorBadRequest,
       efsErrorIncorrectMountTargetState,
@@ -948,6 +1040,7 @@ const modifyMountTargetSecurityGroupsOperation = () =>
       efsErrorMountTargetNotFound,
       efsErrorSecurityGroupLimitExceeded,
       efsErrorSecurityGroupNotFound,
+      efsErrorThrottlingException,
     ],
   }) as const;
 
@@ -960,12 +1053,10 @@ const putAccountPreferencesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.PutAccountPreferencesRequest.mapFields(
-        FxStruct.pick(["ResourceIdType"]),
-      ),
+      payload: PutAccountPreferencesRequest.mapFields(pick(["ResourceIdType"])),
     },
-    input: Schemas.PutAccountPreferencesRequest,
-    output: Schemas.PutAccountPreferencesResponseContent,
+    input: PutAccountPreferencesRequest,
+    output: PutAccountPreferencesResponseContent,
     errors: [efsErrorBadRequest, efsErrorInternalServerError],
   }) as const;
 
@@ -978,15 +1069,11 @@ const putBackupPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutBackupPolicyRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
-      payload: Schemas.PutBackupPolicyRequest.mapFields(
-        FxStruct.pick(["BackupPolicy"]),
-      ),
+      params: PutBackupPolicyRequest.mapFields(pick(["FileSystemId"])),
+      payload: PutBackupPolicyRequest.mapFields(pick(["BackupPolicy"])),
     },
-    input: Schemas.PutBackupPolicyRequest,
-    output: Schemas.PutBackupPolicyResponseContent,
+    input: PutBackupPolicyRequest,
+    output: PutBackupPolicyResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -1005,15 +1092,13 @@ const putFileSystemPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutFileSystemPolicyRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
-      payload: Schemas.PutFileSystemPolicyRequest.mapFields(
-        FxStruct.pick(["Policy", "BypassPolicyLockoutSafetyCheck"]),
+      params: PutFileSystemPolicyRequest.mapFields(pick(["FileSystemId"])),
+      payload: PutFileSystemPolicyRequest.mapFields(
+        pick(["Policy", "BypassPolicyLockoutSafetyCheck"]),
       ),
     },
-    input: Schemas.PutFileSystemPolicyRequest,
-    output: Schemas.PutFileSystemPolicyResponseContent,
+    input: PutFileSystemPolicyRequest,
+    output: PutFileSystemPolicyResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -1032,15 +1117,15 @@ const putLifecycleConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
+      params: PutLifecycleConfigurationRequest.mapFields(
+        pick(["FileSystemId"]),
       ),
-      payload: Schemas.PutLifecycleConfigurationRequest.mapFields(
-        FxStruct.pick(["LifecyclePolicies"]),
+      payload: PutLifecycleConfigurationRequest.mapFields(
+        pick(["LifecyclePolicies"]),
       ),
     },
-    input: Schemas.PutLifecycleConfigurationRequest,
-    output: Schemas.PutLifecycleConfigurationResponseContent,
+    input: PutLifecycleConfigurationRequest,
+    output: PutLifecycleConfigurationResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -1058,13 +1143,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["ResourceId"]),
-      ),
-      payload: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceId"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       efsErrorAccessPointNotFound,
       efsErrorBadRequest,
@@ -1082,19 +1165,15 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["ResourceId"]),
-      ),
-      query: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["TagKeys"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceId"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       efsErrorAccessPointNotFound,
       efsErrorBadRequest,
@@ -1112,15 +1191,13 @@ const updateFileSystemOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.UpdateFileSystemRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
-      ),
-      payload: Schemas.UpdateFileSystemRequest.mapFields(
-        FxStruct.pick(["ProvisionedThroughputInMibps", "ThroughputMode"]),
+      params: UpdateFileSystemRequest.mapFields(pick(["FileSystemId"])),
+      payload: UpdateFileSystemRequest.mapFields(
+        pick(["ProvisionedThroughputInMibps", "ThroughputMode"]),
       ),
     },
-    input: Schemas.UpdateFileSystemRequest,
-    output: Schemas.UpdateFileSystemResponseContent,
+    input: UpdateFileSystemRequest,
+    output: UpdateFileSystemResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -1141,15 +1218,15 @@ const updateFileSystemProtectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFileSystemProtectionRequest.mapFields(
-        FxStruct.pick(["FileSystemId"]),
+      params: UpdateFileSystemProtectionRequest.mapFields(
+        pick(["FileSystemId"]),
       ),
-      payload: Schemas.UpdateFileSystemProtectionRequest.mapFields(
-        FxStruct.pick(["ReplicationOverwriteProtection"]),
+      payload: UpdateFileSystemProtectionRequest.mapFields(
+        pick(["ReplicationOverwriteProtection"]),
       ),
     },
-    input: Schemas.UpdateFileSystemProtectionRequest,
-    output: Schemas.UpdateFileSystemProtectionResponseContent,
+    input: UpdateFileSystemProtectionRequest,
+    output: UpdateFileSystemProtectionResponseContent,
     errors: [
       efsErrorBadRequest,
       efsErrorFileSystemNotFound,
@@ -1164,192 +1241,198 @@ const updateFileSystemProtectionOperation = () =>
 
 /** Creates an EFS access point. An access point is an application-specific view into an EFS file system that applies an operating system user and group, and a file system path, to any file system request made through the access point. The operating system user and group override any identity information provided by the NFS client. The file system path is exposed as the access point's root directory. Applications using the access point can only access data in the application's own directory and any subdirectories. A file system can have a maximum of 10,000 access points unless you request an increase. To learn more, see Mounting a file system using EFS access points. */
 export const makeCreateAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(createAccessPointOperation()),
   );
 
 /** Creates a new, empty file system. The operation requires a creation token in the request that Amazon EFS uses to ensure idempotent creation (calling the operation with same creation token has no effect). If a file system does not currently exist that is owned by the caller's Amazon Web Services account with the specified creation token, this operation does the following: */
 export const makeCreateFileSystem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(createFileSystemOperation()),
   );
 
-/** Creates a mount target for a file system. You can then mount the file system on EC2 instances by using the mount target. */
+/** Creates a mount session for an Amazon EFS file system and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint. */
+export const makeCreateMountSession = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(efsService)(createMountSessionOperation()),
+  );
+
+/** Creates a mount target for a file system. You can then mount the file system on EC2 instances by using the mount target. For more information about mount targets, see Managing mount targets. */
 export const makeCreateMountTarget = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(createMountTargetOperation()),
   );
 
 /** Creates a replication conﬁguration to either a new or existing EFS file system. For more information, see Amazon EFS replication in the Amazon EFS User Guide. The replication configuration specifies the following: */
 export const makeCreateReplicationConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(createReplicationConfigurationOperation()),
   );
 
 /** DEPRECATED - CreateTags is deprecated and not maintained. To create tags for EFS resources, use the API action. Success means AWS accepted the request. */
 export const makeCreateTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(createTagsOperation()),
   );
 
 /** Deletes the specified access point. After deletion is complete, new clients can no longer connect to the access points. Clients connected to the access point at the time of deletion will continue to function until they terminate their connection. Success means AWS accepted the request. */
 export const makeDeleteAccessPoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(deleteAccessPointOperation()),
   );
 
 /** Deletes a file system, permanently severing access to its contents. Upon return, the file system no longer exists and you can't access any contents of the deleted file system. Success means AWS accepted the request. */
 export const makeDeleteFileSystem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(deleteFileSystemOperation()),
   );
 
 /** Deletes the FileSystemPolicy for the specified file system. The default FileSystemPolicy goes into effect once the existing policy is deleted. For more information about the default file system policy, see Using Resource-based Policies with EFS. Success means AWS accepted the request. */
 export const makeDeleteFileSystemPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(deleteFileSystemPolicyOperation()),
   );
 
 /** Deletes the specified mount target. Success means AWS accepted the request. */
 export const makeDeleteMountTarget = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(deleteMountTargetOperation()),
   );
 
 /** Deletes a replication configuration. Deleting a replication configuration ends the replication process. After a replication configuration is deleted, the destination file system becomes Writeable and its replication overwrite protection is re-enabled. For more information, see Delete a replication configuration. Success means AWS accepted the request. */
 export const makeDeleteReplicationConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(deleteReplicationConfigurationOperation()),
   );
 
 /** DEPRECATED - DeleteTags is deprecated and not maintained. To remove tags from EFS resources, use the API action. Success means AWS accepted the request. */
 export const makeDeleteTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(deleteTagsOperation()),
   );
 
 /** Returns the description of a specific Amazon EFS access point if the AccessPointId is provided. If you provide an EFS FileSystemId, it returns descriptions of all access points for that file system. You can provide either an AccessPointId or a FileSystemId in the request, but not both. This call returns one page. Use describeAccessPointsPages to read subsequent pages. */
 export const makeDescribeAccessPoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeAccessPointsOperation()),
   );
 
 /** Returns the account preferences settings for the Amazon Web Services account associated with the user making the request, in the current Amazon Web Services Region. */
 export const makeDescribeAccountPreferences = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeAccountPreferencesOperation()),
   );
 
 /** Returns the backup policy for the specified EFS file system. */
 export const makeDescribeBackupPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeBackupPolicyOperation()),
   );
 
 /** Returns the FileSystemPolicy for the specified EFS file system. */
 export const makeDescribeFileSystemPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeFileSystemPolicyOperation()),
   );
 
 /** Returns the description of a specific Amazon EFS file system if either the file system CreationToken or the FileSystemId is provided. Otherwise, it returns descriptions of all file systems owned by the caller's Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. This call returns one page. Use describeFileSystemsPages to read subsequent pages. */
 export const makeDescribeFileSystems = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeFileSystemsOperation()),
   );
 
 /** Returns the current LifecycleConfiguration object for the specified EFS file system. Lifecycle management uses the LifecycleConfiguration object to identify when to move files between storage classes. For a file system without a LifecycleConfiguration object, the call returns an empty array in the response. */
 export const makeDescribeLifecycleConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeLifecycleConfigurationOperation()),
   );
 
 /** Returns the security groups currently in effect for a mount target. This operation requires that the network interface of the mount target has been created and the lifecycle state of the mount target is not deleted. */
 export const makeDescribeMountTargetSecurityGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeMountTargetSecurityGroupsOperation()),
   );
 
 /** Returns the descriptions of all the current mount targets, or a specific mount target, for a file system. When requesting all of the current mount targets, the order of mount targets returned in the response is unspecified. This call returns one page. Use describeMountTargetsPages to read subsequent pages. */
 export const makeDescribeMountTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeMountTargetsOperation()),
   );
 
 /** Retrieves the replication configuration for a specific file system. If a file system is not specified, all of the replication configurations for the Amazon Web Services account in an Amazon Web Services Region are retrieved. This call returns one page. Use describeReplicationConfigurationsPages to read subsequent pages. */
 export const makeDescribeReplicationConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeReplicationConfigurationsOperation()),
   );
 
 /** DEPRECATED - The DescribeTags action is deprecated and not maintained. To view tags associated with EFS resources, use the ListTagsForResource API action. This call returns one page. Use describeTagsPages to read subsequent pages. */
 export const makeDescribeTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(describeTagsOperation()),
   );
 
 /** Lists all tags for a top-level EFS resource. You must provide the ID of the resource that you want to retrieve the tags for. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(listTagsForResourceOperation()),
   );
 
 /** Modifies the set of security groups in effect for a mount target. Success means AWS accepted the request. */
 export const makeModifyMountTargetSecurityGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(modifyMountTargetSecurityGroupsOperation()),
   );
 
 /** Use this operation to set the account preference in the current Amazon Web Services Region to use long 17 character (63 bit) or short 8 character (32 bit) resource IDs for new EFS file system and mount target resources. All existing resource IDs are not affected by any changes you make. You can set the ID preference during the opt-in period as EFS transitions to long resource IDs. For more information, see Managing Amazon EFS resource IDs. */
 export const makePutAccountPreferences = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(putAccountPreferencesOperation()),
   );
 
 /** Updates the file system's backup policy. Use this action to start or stop automatic backups of the file system. */
 export const makePutBackupPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(putBackupPolicyOperation()),
   );
 
 /** Applies an Amazon EFS FileSystemPolicy to an Amazon EFS file system. A file system policy is an IAM resource-based policy and can contain multiple policy statements. A file system always has exactly one file system policy, which can be the default policy or an explicit policy set or updated using this API operation. EFS file system policies have a 20,000 character limit. When an explicit policy is set, it overrides the default policy. For more information about the default file system policy, see Default EFS file system policy. */
 export const makePutFileSystemPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(putFileSystemPolicyOperation()),
   );
 
 /** Use this action to manage storage for your file system. A LifecycleConfiguration consists of one or more LifecyclePolicy objects that define the following: */
 export const makePutLifecycleConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(putLifecycleConfigurationOperation()),
   );
 
 /** Creates a tag for an EFS resource. You can create tags for EFS file systems and access points using this API operation. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(tagResourceOperation()),
   );
 
 /** Removes tags from an EFS resource. You can remove tags from EFS file systems and access points using this API operation. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(untagResourceOperation()),
   );
 
 /** Updates the throughput mode or the amount of provisioned throughput of an existing file system. */
 export const makeUpdateFileSystem = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(updateFileSystemOperation()),
   );
 
 /** Updates protection on the file system. */
 export const makeUpdateFileSystemProtection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(efsService)(updateFileSystemProtectionOperation()),
   );
 
 /** The makeEFSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEFSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeEFSClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(efsService);
   const bindOperationPages = aws.bindOperationPages(efsService);
   const describeAccessPointsOperationDefinition =
@@ -1366,7 +1449,9 @@ export const makeEFSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     createAccessPoint: bindOperation(createAccessPointOperation()),
     /** Creates a new, empty file system. The operation requires a creation token in the request that Amazon EFS uses to ensure idempotent creation (calling the operation with same creation token has no effect). If a file system does not currently exist that is owned by the caller's Amazon Web Services account with the specified creation token, this operation does the following: */
     createFileSystem: bindOperation(createFileSystemOperation()),
-    /** Creates a mount target for a file system. You can then mount the file system on EC2 instances by using the mount target. */
+    /** Creates a mount session for an Amazon EFS file system and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint. */
+    createMountSession: bindOperation(createMountSessionOperation()),
+    /** Creates a mount target for a file system. You can then mount the file system on EC2 instances by using the mount target. For more information about mount targets, see Managing mount targets. */
     createMountTarget: bindOperation(createMountTargetOperation()),
     /** Creates a replication conﬁguration to either a new or existing EFS file system. For more information, see Amazon EFS replication in the Amazon EFS User Guide. The replication configuration specifies the following: */
     createReplicationConfiguration: bindOperation(

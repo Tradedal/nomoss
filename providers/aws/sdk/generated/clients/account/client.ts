@@ -1,9 +1,56 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
+import {
+  AcceptPrimaryEmailUpdateRequest,
+  AcceptPrimaryEmailUpdateResponseContent,
+  AccessDeniedException,
+  ConflictException,
+  DeleteAlternateContactRequest,
+  DeleteMpaConfigurationRequest,
+  DeleteMpaConfigurationResponseContent,
+  DisableRegionRequest,
+  EnableRegionRequest,
+  GetAccountInformationRequest,
+  GetAccountInformationResponseContent,
+  GetAlternateContactRequest,
+  GetAlternateContactResponseContent,
+  GetContactInformationRequest,
+  GetContactInformationResponseContent,
+  GetGovCloudAccountInformationRequest,
+  GetGovCloudAccountInformationResponseContent,
+  GetMpaConfigurationRequest,
+  GetMpaConfigurationResponseContent,
+  GetPrimaryEmailRequest,
+  GetPrimaryEmailResponseContent,
+  GetPrimaryEmailUpdateStatusRequest,
+  GetPrimaryEmailUpdateStatusResponseContent,
+  GetRegionOptStatusRequest,
+  GetRegionOptStatusResponseContent,
+  InternalServerException,
+  ListRegionsRequest,
+  ListRegionsResponseContent,
+  PutAccountNameRequest,
+  PutAlternateContactRequest,
+  PutContactInformationRequest,
+  PutMpaConfigurationRequest,
+  PutMpaConfigurationResponseContent,
+  ResourceNotFoundException,
+  ResourceUnavailableException,
+  SendPhoneNumberVerificationRequest,
+  SendPhoneNumberVerificationResponseContent,
+  StartPrimaryEmailUpdateRequest,
+  StartPrimaryEmailUpdateResponseContent,
+  TooManyRequestsException,
+  ValidationException,
+  VerifyPhoneNumberRequest,
+  VerifyPhoneNumberResponseContent,
+} from "./schemas.js";
 
 export const accountService: AwsServiceDefinition = {
   service: "com.amazonaws.account#Account",
@@ -255,25 +302,25 @@ export const accountService: AwsServiceDefinition = {
 const accountErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const accountErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const accountErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas.InternalServerException,
+  schema: InternalServerException,
 };
 
 const accountErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const accountErrorTooManyRequestsException = {
@@ -281,19 +328,19 @@ const accountErrorTooManyRequestsException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas.TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const accountErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const accountErrorResourceUnavailableException = {
   name: "ResourceUnavailableException",
   retryable: null,
-  schema: Schemas.ResourceUnavailableException,
+  schema: ResourceUnavailableException,
 };
 
 const acceptPrimaryEmailUpdateOperation = () =>
@@ -305,12 +352,12 @@ const acceptPrimaryEmailUpdateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.AcceptPrimaryEmailUpdateRequest.mapFields(
-        FxStruct.pick(["AccountId", "PrimaryEmail", "Otp"]),
+      payload: AcceptPrimaryEmailUpdateRequest.mapFields(
+        pick(["AccountId", "RequesterComment", "PrimaryEmail", "Otp"]),
       ),
     },
-    input: Schemas.AcceptPrimaryEmailUpdateRequest,
-    output: Schemas.AcceptPrimaryEmailUpdateResponseContent,
+    input: AcceptPrimaryEmailUpdateRequest,
+    output: AcceptPrimaryEmailUpdateResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorConflictException,
@@ -330,16 +377,41 @@ const deleteAlternateContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.DeleteAlternateContactRequest.mapFields(
-        FxStruct.pick(["AccountId", "AlternateContactType"]),
+      payload: DeleteAlternateContactRequest.mapFields(
+        pick(["AccountId", "AlternateContactType"]),
       ),
     },
-    input: Schemas.DeleteAlternateContactRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAlternateContactRequest,
+    output: Empty(200),
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
       accountErrorResourceNotFoundException,
+      accountErrorTooManyRequestsException,
+      accountErrorValidationException,
+    ],
+  }) as const;
+
+const deleteMpaConfigurationOperation = () =>
+  ({
+    name: "DeleteMpaConfiguration",
+    method: "POST",
+    path: "/deleteMpaConfiguration",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: DeleteMpaConfigurationRequest.mapFields(
+        pick(["RequesterComment", "ClientToken"]),
+      ),
+    },
+    input: DeleteMpaConfigurationRequest,
+    output: DeleteMpaConfigurationResponseContent,
+    errors: [
+      accountErrorAccessDeniedException,
+      accountErrorConflictException,
+      accountErrorInternalServerException,
       accountErrorTooManyRequestsException,
       accountErrorValidationException,
     ],
@@ -354,12 +426,12 @@ const disableRegionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.DisableRegionRequest.mapFields(
-        FxStruct.pick(["AccountId", "RegionName"]),
+      payload: DisableRegionRequest.mapFields(
+        pick(["AccountId", "RegionName"]),
       ),
     },
-    input: Schemas.DisableRegionRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DisableRegionRequest,
+    output: Empty(200),
     errors: [
       accountErrorAccessDeniedException,
       accountErrorConflictException,
@@ -378,12 +450,10 @@ const enableRegionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.EnableRegionRequest.mapFields(
-        FxStruct.pick(["AccountId", "RegionName"]),
-      ),
+      payload: EnableRegionRequest.mapFields(pick(["AccountId", "RegionName"])),
     },
-    input: Schemas.EnableRegionRequest,
-    output: HttpApiSchema.Empty(200),
+    input: EnableRegionRequest,
+    output: Empty(200),
     errors: [
       accountErrorAccessDeniedException,
       accountErrorConflictException,
@@ -402,12 +472,10 @@ const getAccountInformationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetAccountInformationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ),
+      payload: GetAccountInformationRequest.mapFields(pick(["AccountId"])),
     },
-    input: Schemas.GetAccountInformationRequest,
-    output: Schemas.GetAccountInformationResponseContent,
+    input: GetAccountInformationRequest,
+    output: GetAccountInformationResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -425,12 +493,12 @@ const getAlternateContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetAlternateContactRequest.mapFields(
-        FxStruct.pick(["AccountId", "AlternateContactType"]),
+      payload: GetAlternateContactRequest.mapFields(
+        pick(["AccountId", "AlternateContactType"]),
       ),
     },
-    input: Schemas.GetAlternateContactRequest,
-    output: Schemas.GetAlternateContactResponseContent,
+    input: GetAlternateContactRequest,
+    output: GetAlternateContactResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -449,12 +517,10 @@ const getContactInformationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetContactInformationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ),
+      payload: GetContactInformationRequest.mapFields(pick(["AccountId"])),
     },
-    input: Schemas.GetContactInformationRequest,
-    output: Schemas.GetContactInformationResponseContent,
+    input: GetContactInformationRequest,
+    output: GetContactInformationResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -473,12 +539,12 @@ const getGovCloudAccountInformationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetGovCloudAccountInformationRequest.mapFields(
-        FxStruct.pick(["StandardAccountId"]),
+      payload: GetGovCloudAccountInformationRequest.mapFields(
+        pick(["StandardAccountId"]),
       ),
     },
-    input: Schemas.GetGovCloudAccountInformationRequest,
-    output: Schemas.GetGovCloudAccountInformationResponseContent,
+    input: GetGovCloudAccountInformationRequest,
+    output: GetGovCloudAccountInformationResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -486,6 +552,24 @@ const getGovCloudAccountInformationOperation = () =>
       accountErrorResourceUnavailableException,
       accountErrorTooManyRequestsException,
       accountErrorValidationException,
+    ],
+  }) as const;
+
+const getMpaConfigurationOperation = () =>
+  ({
+    name: "GetMpaConfiguration",
+    method: "POST",
+    path: "/getMpaConfiguration",
+    rest: {
+      status: 200,
+    },
+    requestFields: {},
+    input: GetMpaConfigurationRequest,
+    output: GetMpaConfigurationResponseContent,
+    errors: [
+      accountErrorAccessDeniedException,
+      accountErrorInternalServerException,
+      accountErrorTooManyRequestsException,
     ],
   }) as const;
 
@@ -498,12 +582,10 @@ const getPrimaryEmailOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetPrimaryEmailRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
-      ),
+      payload: GetPrimaryEmailRequest.mapFields(pick(["AccountId"])),
     },
-    input: Schemas.GetPrimaryEmailRequest,
-    output: Schemas.GetPrimaryEmailResponseContent,
+    input: GetPrimaryEmailRequest,
+    output: GetPrimaryEmailResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -522,12 +604,12 @@ const getPrimaryEmailUpdateStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetPrimaryEmailUpdateStatusRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      payload: GetPrimaryEmailUpdateStatusRequest.mapFields(
+        pick(["AccountId"]),
       ),
     },
-    input: Schemas.GetPrimaryEmailUpdateStatusRequest,
-    output: Schemas.GetPrimaryEmailUpdateStatusResponseContent,
+    input: GetPrimaryEmailUpdateStatusRequest,
+    output: GetPrimaryEmailUpdateStatusResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -546,12 +628,12 @@ const getRegionOptStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.GetRegionOptStatusRequest.mapFields(
-        FxStruct.pick(["AccountId", "RegionName"]),
+      payload: GetRegionOptStatusRequest.mapFields(
+        pick(["AccountId", "RegionName"]),
       ),
     },
-    input: Schemas.GetRegionOptStatusRequest,
-    output: Schemas.GetRegionOptStatusResponseContent,
+    input: GetRegionOptStatusRequest,
+    output: GetRegionOptStatusResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -573,8 +655,8 @@ const listRegionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.ListRegionsRequest.mapFields(
-        FxStruct.pick([
+      payload: ListRegionsRequest.mapFields(
+        pick([
           "AccountId",
           "NextToken",
           "MaxResults",
@@ -582,8 +664,8 @@ const listRegionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListRegionsRequest,
-    output: Schemas.ListRegionsResponseContent,
+    input: ListRegionsRequest,
+    output: ListRegionsResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -601,12 +683,12 @@ const putAccountNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.PutAccountNameRequest.mapFields(
-        FxStruct.pick(["AccountId", "AccountName"]),
+      payload: PutAccountNameRequest.mapFields(
+        pick(["AccountId", "AccountName"]),
       ),
     },
-    input: Schemas.PutAccountNameRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutAccountNameRequest,
+    output: Empty(200),
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -624,8 +706,8 @@ const putAlternateContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.PutAlternateContactRequest.mapFields(
-        FxStruct.pick([
+      payload: PutAlternateContactRequest.mapFields(
+        pick([
           "AccountId",
           "Title",
           "PhoneNumber",
@@ -635,8 +717,8 @@ const putAlternateContactOperation = () =>
         ]),
       ),
     },
-    input: Schemas.PutAlternateContactRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutAlternateContactRequest,
+    output: Empty(200),
     errors: [
       accountErrorAccessDeniedException,
       accountErrorInternalServerException,
@@ -654,14 +736,44 @@ const putContactInformationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.PutContactInformationRequest.mapFields(
-        FxStruct.pick(["AccountId", "ContactInformation"]),
+      payload: PutContactInformationRequest.mapFields(
+        pick(["AccountId", "ContactInformation"]),
       ),
     },
-    input: Schemas.PutContactInformationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: PutContactInformationRequest,
+    output: Empty(200),
     errors: [
       accountErrorAccessDeniedException,
+      accountErrorInternalServerException,
+      accountErrorTooManyRequestsException,
+      accountErrorValidationException,
+    ],
+  }) as const;
+
+const putMpaConfigurationOperation = () =>
+  ({
+    name: "PutMpaConfiguration",
+    method: "POST",
+    path: "/putMpaConfiguration",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: PutMpaConfigurationRequest.mapFields(
+        pick([
+          "RequesterComment",
+          "ProtectedActionsVersion",
+          "ClientToken",
+          "MpaApprovalTeamArn",
+        ]),
+      ),
+    },
+    input: PutMpaConfigurationRequest,
+    output: PutMpaConfigurationResponseContent,
+    errors: [
+      accountErrorAccessDeniedException,
+      accountErrorConflictException,
       accountErrorInternalServerException,
       accountErrorTooManyRequestsException,
       accountErrorValidationException,
@@ -677,12 +789,12 @@ const sendPhoneNumberVerificationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.SendPhoneNumberVerificationRequest.mapFields(
-        FxStruct.pick(["AccountId"]),
+      payload: SendPhoneNumberVerificationRequest.mapFields(
+        pick(["AccountId"]),
       ),
     },
-    input: Schemas.SendPhoneNumberVerificationRequest,
-    output: Schemas.SendPhoneNumberVerificationResponseContent,
+    input: SendPhoneNumberVerificationRequest,
+    output: SendPhoneNumberVerificationResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorConflictException,
@@ -702,12 +814,12 @@ const startPrimaryEmailUpdateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.StartPrimaryEmailUpdateRequest.mapFields(
-        FxStruct.pick(["AccountId", "PrimaryEmail"]),
+      payload: StartPrimaryEmailUpdateRequest.mapFields(
+        pick(["AccountId", "PrimaryEmail"]),
       ),
     },
-    input: Schemas.StartPrimaryEmailUpdateRequest,
-    output: Schemas.StartPrimaryEmailUpdateResponseContent,
+    input: StartPrimaryEmailUpdateRequest,
+    output: StartPrimaryEmailUpdateResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorConflictException,
@@ -727,12 +839,10 @@ const verifyPhoneNumberOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.VerifyPhoneNumberRequest.mapFields(
-        FxStruct.pick(["AccountId", "Otp"]),
-      ),
+      payload: VerifyPhoneNumberRequest.mapFields(pick(["AccountId", "Otp"])),
     },
-    input: Schemas.VerifyPhoneNumberRequest,
-    output: Schemas.VerifyPhoneNumberResponseContent,
+    input: VerifyPhoneNumberRequest,
+    output: VerifyPhoneNumberResponseContent,
     errors: [
       accountErrorAccessDeniedException,
       accountErrorConflictException,
@@ -745,168 +855,187 @@ const verifyPhoneNumberOperation = () =>
 
 /** Accepts the request that originated from StartPrimaryEmailUpdate to update the primary email address (also known as the root user email address) for the specified account. */
 export const makeAcceptPrimaryEmailUpdate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(acceptPrimaryEmailUpdateOperation()),
   );
 
 /** Deletes the specified alternate contact from an Amazon Web Services account. Success means AWS accepted the request. */
 export const makeDeleteAlternateContact = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(deleteAlternateContactOperation()),
+  );
+
+/** Removes multi-party approval from the calling management account. This operation starts an approval session for the currently associated team and returns an HTTP 202 response. Multi-party approval stays in effect for your account until the team approves the session. */
+export const makeDeleteMpaConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(accountService)(deleteMpaConfigurationOperation()),
   );
 
 /** Disables (opts-out) a particular Region for an account. Success means AWS accepted the request. */
 export const makeDisableRegion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(disableRegionOperation()),
   );
 
 /** Enables (opts-in) a particular Region for an account. Success means AWS accepted the request. */
 export const makeEnableRegion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(enableRegionOperation()),
   );
 
 /** Retrieves information about the specified account including its account name, account ID, account creation date and time, and account state. To use this API, an IAM user or role must have the account:GetAccountInformation IAM permission. */
 export const makeGetAccountInformation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getAccountInformationOperation()),
   );
 
 /** Retrieves the specified alternate contact attached to an Amazon Web Services account. */
 export const makeGetAlternateContact = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getAlternateContactOperation()),
   );
 
 /** Retrieves the primary contact information of an Amazon Web Services account. */
 export const makeGetContactInformation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getContactInformationOperation()),
   );
 
 /** Retrieves information about the GovCloud account linked to the specified standard account (if it exists) including the GovCloud account ID and state. To use this API, an IAM user or role must have the account:GetGovCloudAccountInformation IAM permission. */
 export const makeGetGovCloudAccountInformation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getGovCloudAccountInformationOperation()),
+  );
+
+/** Returns the multi-party approval configuration of the calling account, which must be the management account of an organization. A call from any other account returns an AccessDeniedException. */
+export const makeGetMpaConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(accountService)(getMpaConfigurationOperation()),
   );
 
 /** Retrieves the primary email address for the specified account. */
 export const makeGetPrimaryEmail = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getPrimaryEmailOperation()),
   );
 
-/** Retrieves the status of the most recent primary email update for the specified account. For complete details about how to update the primary email address, see Update the primary email address for your AWS account. */
+/** Retrieves the status of the most recent primary email update for the specified account. For more information about updating the primary email address, see Update the primary email address for your AWS account. */
 export const makeGetPrimaryEmailUpdateStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getPrimaryEmailUpdateStatusOperation()),
   );
 
 /** Retrieves the opt-in status of a particular Region. */
 export const makeGetRegionOptStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(getRegionOptStatusOperation()),
   );
 
 /** Lists all the Regions for a given account and their respective opt-in statuses. Optionally, this list can be filtered by the region-opt-status-contains parameter. This call returns one page. Use listRegionsPages to read subsequent pages. */
 export const makeListRegions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(listRegionsOperation()),
   );
 
 /** Updates the account name of the specified account. To use this API, IAM principals must have the account:PutAccountName IAM permission. Success means AWS accepted the request. */
 export const makePutAccountName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(putAccountNameOperation()),
   );
 
 /** Modifies the specified alternate contact attached to an Amazon Web Services account. Success means AWS accepted the request. */
 export const makePutAlternateContact = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(putAlternateContactOperation()),
   );
 
 /** Updates the primary contact information of an Amazon Web Services account. Success means AWS accepted the request. */
 export const makePutContactInformation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(putContactInformationOperation()),
   );
 
-/** Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account. Use VerifyPhoneNumber to submit the passcode and complete the verification. */
+/** Enables multi-party approval for the calling management account, or changes its approval team. The operation starts the required approval sessions and returns an HTTP 202 response. The change takes effect only after every session is approved. */
+export const makePutMpaConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(accountService)(putMpaConfigurationOperation()),
+  );
+
+/** Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web Services account, to begin verifying that phone number. You do not supply a phone number in the request; the operation uses the number currently on file for the account. To use this operation, you must have the account:SendPhoneNumberVerification IAM permission. After the code is delivered, call VerifyPhoneNumber with that code to complete verification. */
 export const makeSendPhoneNumberVerification = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(sendPhoneNumberVerificationOperation()),
   );
 
 /** Starts the process to update the primary email address for the specified account. */
 export const makeStartPrimaryEmailUpdate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(startPrimaryEmailUpdateOperation()),
   );
 
-/** Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that SendPhoneNumberVerification sent to that phone number. */
+/** Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time passcode (OTP) that was delivered by SendPhoneNumberVerification. You do not supply a phone number in the request; the operation verifies the number that the code was sent to. To use this operation, you must have the account:VerifyPhoneNumber IAM permission. */
 export const makeVerifyPhoneNumber = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(accountService)(verifyPhoneNumberOperation()),
   );
 
 /** The makeAccountClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeAccountClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(accountService);
-    const bindOperationPages = aws.bindOperationPages(accountService);
-    const listRegionsOperationDefinition = listRegionsOperation();
-    return {
-      /** Accepts the request that originated from StartPrimaryEmailUpdate to update the primary email address (also known as the root user email address) for the specified account. */
-      acceptPrimaryEmailUpdate: bindOperation(
-        acceptPrimaryEmailUpdateOperation(),
-      ),
-      /** Deletes the specified alternate contact from an Amazon Web Services account. Success means AWS accepted the request. */
-      deleteAlternateContact: bindOperation(deleteAlternateContactOperation()),
-      /** Disables (opts-out) a particular Region for an account. Success means AWS accepted the request. */
-      disableRegion: bindOperation(disableRegionOperation()),
-      /** Enables (opts-in) a particular Region for an account. Success means AWS accepted the request. */
-      enableRegion: bindOperation(enableRegionOperation()),
-      /** Retrieves information about the specified account including its account name, account ID, account creation date and time, and account state. To use this API, an IAM user or role must have the account:GetAccountInformation IAM permission. */
-      getAccountInformation: bindOperation(getAccountInformationOperation()),
-      /** Retrieves the specified alternate contact attached to an Amazon Web Services account. */
-      getAlternateContact: bindOperation(getAlternateContactOperation()),
-      /** Retrieves the primary contact information of an Amazon Web Services account. */
-      getContactInformation: bindOperation(getContactInformationOperation()),
-      /** Retrieves information about the GovCloud account linked to the specified standard account (if it exists) including the GovCloud account ID and state. To use this API, an IAM user or role must have the account:GetGovCloudAccountInformation IAM permission. */
-      getGovCloudAccountInformation: bindOperation(
-        getGovCloudAccountInformationOperation(),
-      ),
-      /** Retrieves the primary email address for the specified account. */
-      getPrimaryEmail: bindOperation(getPrimaryEmailOperation()),
-      /** Retrieves the status of the most recent primary email update for the specified account. For complete details about how to update the primary email address, see Update the primary email address for your AWS account. */
-      getPrimaryEmailUpdateStatus: bindOperation(
-        getPrimaryEmailUpdateStatusOperation(),
-      ),
-      /** Retrieves the opt-in status of a particular Region. */
-      getRegionOptStatus: bindOperation(getRegionOptStatusOperation()),
-      /** Lists all the Regions for a given account and their respective opt-in statuses. Optionally, this list can be filtered by the region-opt-status-contains parameter. This call returns one page. Use listRegionsPages to read subsequent pages. */
-      listRegions: bindOperation(listRegionsOperationDefinition),
-      /** Updates the account name of the specified account. To use this API, IAM principals must have the account:PutAccountName IAM permission. Success means AWS accepted the request. */
-      putAccountName: bindOperation(putAccountNameOperation()),
-      /** Modifies the specified alternate contact attached to an Amazon Web Services account. Success means AWS accepted the request. */
-      putAlternateContact: bindOperation(putAlternateContactOperation()),
-      /** Updates the primary contact information of an Amazon Web Services account. Success means AWS accepted the request. */
-      putContactInformation: bindOperation(putContactInformationOperation()),
-      /** Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account. Use VerifyPhoneNumber to submit the passcode and complete the verification. */
-      sendPhoneNumberVerification: bindOperation(
-        sendPhoneNumberVerificationOperation(),
-      ),
-      /** Starts the process to update the primary email address for the specified account. */
-      startPrimaryEmailUpdate: bindOperation(
-        startPrimaryEmailUpdateOperation(),
-      ),
-      /** Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that SendPhoneNumberVerification sent to that phone number. */
-      verifyPhoneNumber: bindOperation(verifyPhoneNumberOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRegionsPages: bindOperationPages(listRegionsOperationDefinition),
-    };
-  },
-);
+export const makeAccountClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(accountService);
+  const bindOperationPages = aws.bindOperationPages(accountService);
+  const listRegionsOperationDefinition = listRegionsOperation();
+  return {
+    /** Accepts the request that originated from StartPrimaryEmailUpdate to update the primary email address (also known as the root user email address) for the specified account. */
+    acceptPrimaryEmailUpdate: bindOperation(
+      acceptPrimaryEmailUpdateOperation(),
+    ),
+    /** Deletes the specified alternate contact from an Amazon Web Services account. Success means AWS accepted the request. */
+    deleteAlternateContact: bindOperation(deleteAlternateContactOperation()),
+    /** Removes multi-party approval from the calling management account. This operation starts an approval session for the currently associated team and returns an HTTP 202 response. Multi-party approval stays in effect for your account until the team approves the session. */
+    deleteMpaConfiguration: bindOperation(deleteMpaConfigurationOperation()),
+    /** Disables (opts-out) a particular Region for an account. Success means AWS accepted the request. */
+    disableRegion: bindOperation(disableRegionOperation()),
+    /** Enables (opts-in) a particular Region for an account. Success means AWS accepted the request. */
+    enableRegion: bindOperation(enableRegionOperation()),
+    /** Retrieves information about the specified account including its account name, account ID, account creation date and time, and account state. To use this API, an IAM user or role must have the account:GetAccountInformation IAM permission. */
+    getAccountInformation: bindOperation(getAccountInformationOperation()),
+    /** Retrieves the specified alternate contact attached to an Amazon Web Services account. */
+    getAlternateContact: bindOperation(getAlternateContactOperation()),
+    /** Retrieves the primary contact information of an Amazon Web Services account. */
+    getContactInformation: bindOperation(getContactInformationOperation()),
+    /** Retrieves information about the GovCloud account linked to the specified standard account (if it exists) including the GovCloud account ID and state. To use this API, an IAM user or role must have the account:GetGovCloudAccountInformation IAM permission. */
+    getGovCloudAccountInformation: bindOperation(
+      getGovCloudAccountInformationOperation(),
+    ),
+    /** Returns the multi-party approval configuration of the calling account, which must be the management account of an organization. A call from any other account returns an AccessDeniedException. */
+    getMpaConfiguration: bindOperation(getMpaConfigurationOperation()),
+    /** Retrieves the primary email address for the specified account. */
+    getPrimaryEmail: bindOperation(getPrimaryEmailOperation()),
+    /** Retrieves the status of the most recent primary email update for the specified account. For more information about updating the primary email address, see Update the primary email address for your AWS account. */
+    getPrimaryEmailUpdateStatus: bindOperation(
+      getPrimaryEmailUpdateStatusOperation(),
+    ),
+    /** Retrieves the opt-in status of a particular Region. */
+    getRegionOptStatus: bindOperation(getRegionOptStatusOperation()),
+    /** Lists all the Regions for a given account and their respective opt-in statuses. Optionally, this list can be filtered by the region-opt-status-contains parameter. This call returns one page. Use listRegionsPages to read subsequent pages. */
+    listRegions: bindOperation(listRegionsOperationDefinition),
+    /** Updates the account name of the specified account. To use this API, IAM principals must have the account:PutAccountName IAM permission. Success means AWS accepted the request. */
+    putAccountName: bindOperation(putAccountNameOperation()),
+    /** Modifies the specified alternate contact attached to an Amazon Web Services account. Success means AWS accepted the request. */
+    putAlternateContact: bindOperation(putAlternateContactOperation()),
+    /** Updates the primary contact information of an Amazon Web Services account. Success means AWS accepted the request. */
+    putContactInformation: bindOperation(putContactInformationOperation()),
+    /** Enables multi-party approval for the calling management account, or changes its approval team. The operation starts the required approval sessions and returns an HTTP 202 response. The change takes effect only after every session is approved. */
+    putMpaConfiguration: bindOperation(putMpaConfigurationOperation()),
+    /** Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web Services account, to begin verifying that phone number. You do not supply a phone number in the request; the operation uses the number currently on file for the account. To use this operation, you must have the account:SendPhoneNumberVerification IAM permission. After the code is delivered, call VerifyPhoneNumber with that code to complete verification. */
+    sendPhoneNumberVerification: bindOperation(
+      sendPhoneNumberVerificationOperation(),
+    ),
+    /** Starts the process to update the primary email address for the specified account. */
+    startPrimaryEmailUpdate: bindOperation(startPrimaryEmailUpdateOperation()),
+    /** Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time passcode (OTP) that was delivered by SendPhoneNumberVerification. You do not supply a phone number in the request; the operation verifies the number that the code was sent to. To use this operation, you must have the account:VerifyPhoneNumber IAM permission. */
+    verifyPhoneNumber: bindOperation(verifyPhoneNumberOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRegionsPages: bindOperationPages(listRegionsOperationDefinition),
+  };
+});

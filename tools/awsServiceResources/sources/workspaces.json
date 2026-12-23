@@ -2,8 +2,8 @@
   "serviceName": "WorkSpaces",
   "smithy": {
     "specification": "refs/aws-api-models/models/workspaces/service/2015-04-08/workspaces-2015-04-08.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "54407f2e433ce11b298405691b6aa679e5ea7dda58dfd2487c902a8003e27c9c",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "492201933822961607634d2d174466631c1ccaa32bdc9351ea73b24da8867577",
     "serviceId": "com.amazonaws.workspaces#WorkspacesService",
     "corrections": [
       {

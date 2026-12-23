@@ -2,8 +2,8 @@
   "serviceName": "DocDB",
   "smithy": {
     "specification": "refs/aws-api-models/models/docdb/service/2014-10-31/docdb-2014-10-31.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "ec32451e4bda486c84788fa7a3425a7862c1ca5d01165462236f9836e715c22c",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f229eb6b04fd7d30f3984f4119721070eeb3f71487d17e919e97e9703d9483d7",
     "serviceId": "com.amazonaws.docdb#AmazonRDSv19"
   }
 }

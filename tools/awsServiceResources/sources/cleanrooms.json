@@ -2,8 +2,8 @@
   "serviceName": "CleanRooms",
   "smithy": {
     "specification": "refs/aws-api-models/models/cleanrooms/service/2022-02-17/cleanrooms-2022-02-17.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "407b16f7000432ba5eadcfa9f680eef73099c5bac26c433197a9c693a5264ed4",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "5aa3574b9b6b6941a0b9aba89eccbe7e14e1af5bb8c581e7676cbcb97da24155",
     "serviceId": "com.amazonaws.cleanrooms#AWSBastionControlPlaneServiceLambda"
   }
 }

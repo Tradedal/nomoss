@@ -3,86 +3,83 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
+import { Empty, StreamUint8Array } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  Empty as HttpApiSchema_Empty,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-} from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
-import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CancelExportTaskInput as Schemas_CancelExportTaskInput,
-  CancelExportTaskResponseContent as Schemas_CancelExportTaskResponseContent,
-  CancelImportTaskInput as Schemas_CancelImportTaskInput,
-  CancelImportTaskResponseContent as Schemas_CancelImportTaskResponseContent,
-  CancelQueryInput as Schemas_CancelQueryInput,
-  ConflictException as Schemas_ConflictException,
-  CreateGraphInput as Schemas_CreateGraphInput,
-  CreateGraphResponseContent as Schemas_CreateGraphResponseContent,
-  CreateGraphSnapshotInput as Schemas_CreateGraphSnapshotInput,
-  CreateGraphSnapshotResponseContent as Schemas_CreateGraphSnapshotResponseContent,
-  CreateGraphUsingImportTaskInput as Schemas_CreateGraphUsingImportTaskInput,
-  CreateGraphUsingImportTaskResponseContent as Schemas_CreateGraphUsingImportTaskResponseContent,
-  CreatePrivateGraphEndpointInput as Schemas_CreatePrivateGraphEndpointInput,
-  CreatePrivateGraphEndpointResponseContent as Schemas_CreatePrivateGraphEndpointResponseContent,
-  DeleteGraphInput as Schemas_DeleteGraphInput,
-  DeleteGraphResponseContent as Schemas_DeleteGraphResponseContent,
-  DeleteGraphSnapshotInput as Schemas_DeleteGraphSnapshotInput,
-  DeleteGraphSnapshotResponseContent as Schemas_DeleteGraphSnapshotResponseContent,
-  DeletePrivateGraphEndpointInput as Schemas_DeletePrivateGraphEndpointInput,
-  DeletePrivateGraphEndpointResponseContent as Schemas_DeletePrivateGraphEndpointResponseContent,
-  ExecuteQueryInput as Schemas_ExecuteQueryInput,
-  GetExportTaskInput as Schemas_GetExportTaskInput,
-  GetExportTaskResponseContent as Schemas_GetExportTaskResponseContent,
-  GetGraphInput as Schemas_GetGraphInput,
-  GetGraphResponseContent as Schemas_GetGraphResponseContent,
-  GetGraphSnapshotInput as Schemas_GetGraphSnapshotInput,
-  GetGraphSnapshotResponseContent as Schemas_GetGraphSnapshotResponseContent,
-  GetGraphSummaryInput as Schemas_GetGraphSummaryInput,
-  GetGraphSummaryResponseContent as Schemas_GetGraphSummaryResponseContent,
-  GetImportTaskInput as Schemas_GetImportTaskInput,
-  GetImportTaskResponseContent as Schemas_GetImportTaskResponseContent,
-  GetPrivateGraphEndpointInput as Schemas_GetPrivateGraphEndpointInput,
-  GetPrivateGraphEndpointResponseContent as Schemas_GetPrivateGraphEndpointResponseContent,
-  GetQueryInput as Schemas_GetQueryInput,
-  GetQueryResponseContent as Schemas_GetQueryResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListExportTasksInput as Schemas_ListExportTasksInput,
-  ListExportTasksResponseContent as Schemas_ListExportTasksResponseContent,
-  ListGraphSnapshotsInput as Schemas_ListGraphSnapshotsInput,
-  ListGraphSnapshotsResponseContent as Schemas_ListGraphSnapshotsResponseContent,
-  ListGraphsInput as Schemas_ListGraphsInput,
-  ListGraphsResponseContent as Schemas_ListGraphsResponseContent,
-  ListImportTasksInput as Schemas_ListImportTasksInput,
-  ListImportTasksResponseContent as Schemas_ListImportTasksResponseContent,
-  ListPrivateGraphEndpointsInput as Schemas_ListPrivateGraphEndpointsInput,
-  ListPrivateGraphEndpointsResponseContent as Schemas_ListPrivateGraphEndpointsResponseContent,
-  ListQueriesInput as Schemas_ListQueriesInput,
-  ListQueriesResponseContent as Schemas_ListQueriesResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResetGraphInput as Schemas_ResetGraphInput,
-  ResetGraphResponseContent as Schemas_ResetGraphResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestoreGraphFromSnapshotInput as Schemas_RestoreGraphFromSnapshotInput,
-  RestoreGraphFromSnapshotResponseContent as Schemas_RestoreGraphFromSnapshotResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartExportTaskInput as Schemas_StartExportTaskInput,
-  StartExportTaskResponseContent as Schemas_StartExportTaskResponseContent,
-  StartGraphInput as Schemas_StartGraphInput,
-  StartGraphResponseContent as Schemas_StartGraphResponseContent,
-  StartImportTaskInput as Schemas_StartImportTaskInput,
-  StartImportTaskResponseContent as Schemas_StartImportTaskResponseContent,
-  StopGraphInput as Schemas_StopGraphInput,
-  StopGraphResponseContent as Schemas_StopGraphResponseContent,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnprocessableException as Schemas_UnprocessableException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateGraphInput as Schemas_UpdateGraphInput,
-  UpdateGraphResponseContent as Schemas_UpdateGraphResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  CancelExportTaskInput,
+  CancelExportTaskResponseContent,
+  CancelImportTaskInput,
+  CancelImportTaskResponseContent,
+  CancelQueryInput,
+  ConflictException,
+  CreateGraphInput,
+  CreateGraphResponseContent,
+  CreateGraphSnapshotInput,
+  CreateGraphSnapshotResponseContent,
+  CreateGraphUsingImportTaskInput,
+  CreateGraphUsingImportTaskResponseContent,
+  CreatePrivateGraphEndpointInput,
+  CreatePrivateGraphEndpointResponseContent,
+  DeleteGraphInput,
+  DeleteGraphResponseContent,
+  DeleteGraphSnapshotInput,
+  DeleteGraphSnapshotResponseContent,
+  DeletePrivateGraphEndpointInput,
+  DeletePrivateGraphEndpointResponseContent,
+  ExecuteQueryInput,
+  GetExportTaskInput,
+  GetExportTaskResponseContent,
+  GetGraphInput,
+  GetGraphResponseContent,
+  GetGraphSnapshotInput,
+  GetGraphSnapshotResponseContent,
+  GetGraphSummaryInput,
+  GetGraphSummaryResponseContent,
+  GetImportTaskInput,
+  GetImportTaskResponseContent,
+  GetPrivateGraphEndpointInput,
+  GetPrivateGraphEndpointResponseContent,
+  GetQueryInput,
+  GetQueryResponseContent,
+  InternalServerException,
+  ListExportTasksInput,
+  ListExportTasksResponseContent,
+  ListGraphSnapshotsInput,
+  ListGraphSnapshotsResponseContent,
+  ListGraphsInput,
+  ListGraphsResponseContent,
+  ListImportTasksInput,
+  ListImportTasksResponseContent,
+  ListPrivateGraphEndpointsInput,
+  ListPrivateGraphEndpointsResponseContent,
+  ListQueriesInput,
+  ListQueriesResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ResetGraphInput,
+  ResetGraphResponseContent,
+  ResourceNotFoundException,
+  RestoreGraphFromSnapshotInput,
+  RestoreGraphFromSnapshotResponseContent,
+  ServiceQuotaExceededException,
+  StartExportTaskInput,
+  StartExportTaskResponseContent,
+  StartGraphInput,
+  StartGraphResponseContent,
+  StartImportTaskInput,
+  StartImportTaskResponseContent,
+  StopGraphInput,
+  StopGraphResponseContent,
+  TagResourceInput,
+  ThrottlingException,
+  UnprocessableException,
+  UntagResourceInput,
+  UpdateGraphInput,
+  UpdateGraphResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const neptuneGraphService: AwsServiceDefinition = {
@@ -493,19 +490,19 @@ export const neptuneGraphService: AwsServiceDefinition = {
 const neptuneGraphErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const neptuneGraphErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const neptuneGraphErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const neptuneGraphErrorThrottlingException = {
@@ -513,31 +510,31 @@ const neptuneGraphErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const neptuneGraphErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const neptuneGraphErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const neptuneGraphErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const neptuneGraphErrorUnprocessableException = {
   name: "UnprocessableException",
   retryable: null,
-  schema: Schemas_UnprocessableException,
+  schema: UnprocessableException,
 };
 
 const cancelExportTaskOperation = () =>
@@ -549,12 +546,10 @@ const cancelExportTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelExportTaskInput.mapFields(
-        FxStruct_pick(["taskIdentifier"]),
-      ),
+      params: CancelExportTaskInput.mapFields(pick(["taskIdentifier"])),
     },
-    input: Schemas_CancelExportTaskInput,
-    output: Schemas_CancelExportTaskResponseContent,
+    input: CancelExportTaskInput,
+    output: CancelExportTaskResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -573,12 +568,10 @@ const cancelImportTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelImportTaskInput.mapFields(
-        FxStruct_pick(["taskIdentifier"]),
-      ),
+      params: CancelImportTaskInput.mapFields(pick(["taskIdentifier"])),
     },
-    input: Schemas_CancelImportTaskInput,
-    output: Schemas_CancelImportTaskResponseContent,
+    input: CancelImportTaskInput,
+    output: CancelImportTaskResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -598,13 +591,11 @@ const cancelQueryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelQueryInput.mapFields(FxStruct_pick(["queryId"])),
-      headers: Schemas_CancelQueryInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      params: CancelQueryInput.mapFields(pick(["queryId"])),
+      headers: CancelQueryInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_CancelQueryInput,
-    output: HttpApiSchema_Empty(200),
+    input: CancelQueryInput,
+    output: Empty(200),
     errors: [
       neptuneGraphErrorAccessDeniedException,
       neptuneGraphErrorInternalServerException,
@@ -623,9 +614,10 @@ const createGraphOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateGraphInput.mapFields(
-        FxStruct_pick([
+      payload: CreateGraphInput.mapFields(
+        pick([
           "graphName",
+          "computeConfiguration",
           "replicaCount",
           "kmsKeyIdentifier",
           "vectorSearchConfiguration",
@@ -636,8 +628,8 @@ const createGraphOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGraphInput,
-    output: Schemas_CreateGraphResponseContent,
+    input: CreateGraphInput,
+    output: CreateGraphResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -656,12 +648,12 @@ const createGraphSnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateGraphSnapshotInput.mapFields(
-        FxStruct_pick(["snapshotName", "graphIdentifier", "tags"]),
+      payload: CreateGraphSnapshotInput.mapFields(
+        pick(["snapshotName", "graphIdentifier", "tags"]),
       ),
     },
-    input: Schemas_CreateGraphSnapshotInput,
-    output: Schemas_CreateGraphSnapshotResponseContent,
+    input: CreateGraphSnapshotInput,
+    output: CreateGraphSnapshotResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -681,8 +673,8 @@ const createGraphUsingImportTaskOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateGraphUsingImportTaskInput.mapFields(
-        FxStruct_pick([
+      payload: CreateGraphUsingImportTaskInput.mapFields(
+        pick([
           "blankNodeHandling",
           "minProvisionedMemory",
           "kmsKeyIdentifier",
@@ -702,8 +694,8 @@ const createGraphUsingImportTaskOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGraphUsingImportTaskInput,
-    output: Schemas_CreateGraphUsingImportTaskResponseContent,
+    input: CreateGraphUsingImportTaskInput,
+    output: CreateGraphUsingImportTaskResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -722,15 +714,15 @@ const createPrivateGraphEndpointOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreatePrivateGraphEndpointInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
+      params: CreatePrivateGraphEndpointInput.mapFields(
+        pick(["graphIdentifier"]),
       ),
-      payload: Schemas_CreatePrivateGraphEndpointInput.mapFields(
-        FxStruct_pick(["vpcSecurityGroupIds", "vpcId", "subnetIds"]),
+      payload: CreatePrivateGraphEndpointInput.mapFields(
+        pick(["vpcSecurityGroupIds", "vpcId", "subnetIds"]),
       ),
     },
-    input: Schemas_CreatePrivateGraphEndpointInput,
-    output: Schemas_CreatePrivateGraphEndpointResponseContent,
+    input: CreatePrivateGraphEndpointInput,
+    output: CreatePrivateGraphEndpointResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -750,15 +742,11 @@ const deleteGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteGraphInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
-      query: Schemas_DeleteGraphInput.mapFields(
-        FxStruct_pick(["skipSnapshot"]),
-      ),
+      params: DeleteGraphInput.mapFields(pick(["graphIdentifier"])),
+      query: DeleteGraphInput.mapFields(pick(["skipSnapshot"])),
     },
-    input: Schemas_DeleteGraphInput,
-    output: Schemas_DeleteGraphResponseContent,
+    input: DeleteGraphInput,
+    output: DeleteGraphResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -777,12 +765,10 @@ const deleteGraphSnapshotOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteGraphSnapshotInput.mapFields(
-        FxStruct_pick(["snapshotIdentifier"]),
-      ),
+      params: DeleteGraphSnapshotInput.mapFields(pick(["snapshotIdentifier"])),
     },
-    input: Schemas_DeleteGraphSnapshotInput,
-    output: Schemas_DeleteGraphSnapshotResponseContent,
+    input: DeleteGraphSnapshotInput,
+    output: DeleteGraphSnapshotResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -801,12 +787,12 @@ const deletePrivateGraphEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeletePrivateGraphEndpointInput.mapFields(
-        FxStruct_pick(["vpcId", "graphIdentifier"]),
+      params: DeletePrivateGraphEndpointInput.mapFields(
+        pick(["vpcId", "graphIdentifier"]),
       ),
     },
-    input: Schemas_DeletePrivateGraphEndpointInput,
-    output: Schemas_DeletePrivateGraphEndpointResponseContent,
+    input: DeletePrivateGraphEndpointInput,
+    output: DeletePrivateGraphEndpointResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -826,11 +812,9 @@ const executeQueryOperation = () =>
       status: 200,
     },
     requestFields: {
-      headers: Schemas_ExecuteQueryInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
-      payload: Schemas_ExecuteQueryInput.mapFields(
-        FxStruct_pick([
+      headers: ExecuteQueryInput.mapFields(pick(["graphIdentifier"])),
+      payload: ExecuteQueryInput.mapFields(
+        pick([
           "planCache",
           "explain",
           "language",
@@ -840,8 +824,8 @@ const executeQueryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ExecuteQueryInput,
-    output: HttpApiSchema_StreamUint8Array({
+    input: ExecuteQueryInput,
+    output: StreamUint8Array({
       contentType: "application/octet-stream",
     }),
     errors: [
@@ -863,12 +847,10 @@ const getExportTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetExportTaskInput.mapFields(
-        FxStruct_pick(["taskIdentifier"]),
-      ),
+      params: GetExportTaskInput.mapFields(pick(["taskIdentifier"])),
     },
-    input: Schemas_GetExportTaskInput,
-    output: Schemas_GetExportTaskResponseContent,
+    input: GetExportTaskInput,
+    output: GetExportTaskResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -886,12 +868,10 @@ const getGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGraphInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      params: GetGraphInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_GetGraphInput,
-    output: Schemas_GetGraphResponseContent,
+    input: GetGraphInput,
+    output: GetGraphResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -909,12 +889,10 @@ const getGraphSnapshotOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGraphSnapshotInput.mapFields(
-        FxStruct_pick(["snapshotIdentifier"]),
-      ),
+      params: GetGraphSnapshotInput.mapFields(pick(["snapshotIdentifier"])),
     },
-    input: Schemas_GetGraphSnapshotInput,
-    output: Schemas_GetGraphSnapshotResponseContent,
+    input: GetGraphSnapshotInput,
+    output: GetGraphSnapshotResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -933,13 +911,11 @@ const getGraphSummaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetGraphSummaryInput.mapFields(FxStruct_pick(["mode"])),
-      headers: Schemas_GetGraphSummaryInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      query: GetGraphSummaryInput.mapFields(pick(["mode"])),
+      headers: GetGraphSummaryInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_GetGraphSummaryInput,
-    output: Schemas_GetGraphSummaryResponseContent,
+    input: GetGraphSummaryInput,
+    output: GetGraphSummaryResponseContent,
     errors: [
       neptuneGraphErrorAccessDeniedException,
       neptuneGraphErrorInternalServerException,
@@ -958,12 +934,10 @@ const getImportTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetImportTaskInput.mapFields(
-        FxStruct_pick(["taskIdentifier"]),
-      ),
+      params: GetImportTaskInput.mapFields(pick(["taskIdentifier"])),
     },
-    input: Schemas_GetImportTaskInput,
-    output: Schemas_GetImportTaskResponseContent,
+    input: GetImportTaskInput,
+    output: GetImportTaskResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -981,12 +955,12 @@ const getPrivateGraphEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPrivateGraphEndpointInput.mapFields(
-        FxStruct_pick(["vpcId", "graphIdentifier"]),
+      params: GetPrivateGraphEndpointInput.mapFields(
+        pick(["vpcId", "graphIdentifier"]),
       ),
     },
-    input: Schemas_GetPrivateGraphEndpointInput,
-    output: Schemas_GetPrivateGraphEndpointResponseContent,
+    input: GetPrivateGraphEndpointInput,
+    output: GetPrivateGraphEndpointResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1005,13 +979,11 @@ const getQueryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetQueryInput.mapFields(FxStruct_pick(["queryId"])),
-      headers: Schemas_GetQueryInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      params: GetQueryInput.mapFields(pick(["queryId"])),
+      headers: GetQueryInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_GetQueryInput,
-    output: Schemas_GetQueryResponseContent,
+    input: GetQueryInput,
+    output: GetQueryResponseContent,
     errors: [
       neptuneGraphErrorAccessDeniedException,
       neptuneGraphErrorInternalServerException,
@@ -1034,12 +1006,12 @@ const listExportTasksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListExportTasksInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "graphIdentifier"]),
+      query: ListExportTasksInput.mapFields(
+        pick(["nextToken", "maxResults", "graphIdentifier"]),
       ),
     },
-    input: Schemas_ListExportTasksInput,
-    output: Schemas_ListExportTasksResponseContent,
+    input: ListExportTasksInput,
+    output: ListExportTasksResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1061,12 +1033,12 @@ const listGraphSnapshotsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListGraphSnapshotsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "graphIdentifier"]),
+      query: ListGraphSnapshotsInput.mapFields(
+        pick(["nextToken", "maxResults", "graphIdentifier"]),
       ),
     },
-    input: Schemas_ListGraphSnapshotsInput,
-    output: Schemas_ListGraphSnapshotsResponseContent,
+    input: ListGraphSnapshotsInput,
+    output: ListGraphSnapshotsResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1088,12 +1060,10 @@ const listGraphsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListGraphsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      query: ListGraphsInput.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListGraphsInput,
-    output: Schemas_ListGraphsResponseContent,
+    input: ListGraphsInput,
+    output: ListGraphsResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1114,12 +1084,12 @@ const listImportTasksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListImportTasksInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "graphIdentifier"]),
+      query: ListImportTasksInput.mapFields(
+        pick(["nextToken", "maxResults", "graphIdentifier"]),
       ),
     },
-    input: Schemas_ListImportTasksInput,
-    output: Schemas_ListImportTasksResponseContent,
+    input: ListImportTasksInput,
+    output: ListImportTasksResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1141,15 +1111,15 @@ const listPrivateGraphEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPrivateGraphEndpointsInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
+      params: ListPrivateGraphEndpointsInput.mapFields(
+        pick(["graphIdentifier"]),
       ),
-      query: Schemas_ListPrivateGraphEndpointsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListPrivateGraphEndpointsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPrivateGraphEndpointsInput,
-    output: Schemas_ListPrivateGraphEndpointsResponseContent,
+    input: ListPrivateGraphEndpointsInput,
+    output: ListPrivateGraphEndpointsResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1168,15 +1138,11 @@ const listQueriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListQueriesInput.mapFields(
-        FxStruct_pick(["maxResults", "state"]),
-      ),
-      headers: Schemas_ListQueriesInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      query: ListQueriesInput.mapFields(pick(["maxResults", "state"])),
+      headers: ListQueriesInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_ListQueriesInput,
-    output: Schemas_ListQueriesResponseContent,
+    input: ListQueriesInput,
+    output: ListQueriesResponseContent,
     errors: [
       neptuneGraphErrorAccessDeniedException,
       neptuneGraphErrorInternalServerException,
@@ -1194,12 +1160,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1217,15 +1181,11 @@ const resetGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ResetGraphInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
-      payload: Schemas_ResetGraphInput.mapFields(
-        FxStruct_pick(["skipSnapshot"]),
-      ),
+      params: ResetGraphInput.mapFields(pick(["graphIdentifier"])),
+      payload: ResetGraphInput.mapFields(pick(["skipSnapshot"])),
     },
-    input: Schemas_ResetGraphInput,
-    output: Schemas_ResetGraphResponseContent,
+    input: ResetGraphInput,
+    output: ResetGraphResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1244,12 +1204,13 @@ const restoreGraphFromSnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_RestoreGraphFromSnapshotInput.mapFields(
-        FxStruct_pick(["snapshotIdentifier"]),
+      params: RestoreGraphFromSnapshotInput.mapFields(
+        pick(["snapshotIdentifier"]),
       ),
-      payload: Schemas_RestoreGraphFromSnapshotInput.mapFields(
-        FxStruct_pick([
+      payload: RestoreGraphFromSnapshotInput.mapFields(
+        pick([
           "graphName",
+          "computeConfiguration",
           "replicaCount",
           "provisionedMemory",
           "deletionProtection",
@@ -1258,8 +1219,8 @@ const restoreGraphFromSnapshotOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RestoreGraphFromSnapshotInput,
-    output: Schemas_RestoreGraphFromSnapshotResponseContent,
+    input: RestoreGraphFromSnapshotInput,
+    output: RestoreGraphFromSnapshotResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1279,8 +1240,8 @@ const startExportTaskOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_StartExportTaskInput.mapFields(
-        FxStruct_pick([
+      payload: StartExportTaskInput.mapFields(
+        pick([
           "exportFilter",
           "parquetType",
           "roleArn",
@@ -1292,8 +1253,8 @@ const startExportTaskOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartExportTaskInput,
-    output: Schemas_StartExportTaskResponseContent,
+    input: StartExportTaskInput,
+    output: StartExportTaskResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1312,12 +1273,10 @@ const startGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartGraphInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      params: StartGraphInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_StartGraphInput,
-    output: Schemas_StartGraphResponseContent,
+    input: StartGraphInput,
+    output: StartGraphResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1336,11 +1295,9 @@ const startImportTaskOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_StartImportTaskInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
-      payload: Schemas_StartImportTaskInput.mapFields(
-        FxStruct_pick([
+      params: StartImportTaskInput.mapFields(pick(["graphIdentifier"])),
+      payload: StartImportTaskInput.mapFields(
+        pick([
           "importOptions",
           "parquetType",
           "blankNodeHandling",
@@ -1351,8 +1308,8 @@ const startImportTaskOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartImportTaskInput,
-    output: Schemas_StartImportTaskResponseContent,
+    input: StartImportTaskInput,
+    output: StartImportTaskResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1371,12 +1328,10 @@ const stopGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopGraphInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
+      params: StopGraphInput.mapFields(pick(["graphIdentifier"])),
     },
-    input: Schemas_StopGraphInput,
-    output: Schemas_StopGraphResponseContent,
+    input: StopGraphInput,
+    output: StopGraphResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1395,13 +1350,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1419,13 +1372,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       neptuneGraphErrorInternalServerException,
       neptuneGraphErrorResourceNotFoundException,
@@ -1443,19 +1394,18 @@ const updateGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGraphInput.mapFields(
-        FxStruct_pick(["graphIdentifier"]),
-      ),
-      payload: Schemas_UpdateGraphInput.mapFields(
-        FxStruct_pick([
+      params: UpdateGraphInput.mapFields(pick(["graphIdentifier"])),
+      payload: UpdateGraphInput.mapFields(
+        pick([
+          "computeConfiguration",
           "provisionedMemory",
           "publicConnectivity",
           "deletionProtection",
         ]),
       ),
     },
-    input: Schemas_UpdateGraphInput,
-    output: Schemas_UpdateGraphResponseContent,
+    input: UpdateGraphInput,
+    output: UpdateGraphResponseContent,
     errors: [
       neptuneGraphErrorConflictException,
       neptuneGraphErrorInternalServerException,
@@ -1467,37 +1417,37 @@ const updateGraphOperation = () =>
 
 /** Cancel the specified export task. */
 export const makeCancelExportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(cancelExportTaskOperation()),
   );
 
 /** Deletes the specified import task. */
 export const makeCancelImportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(cancelImportTaskOperation()),
   );
 
 /** Cancels a specified query. Success means AWS accepted the request. */
 export const makeCancelQuery = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(cancelQueryOperation()),
   );
 
 /** Creates a new Neptune Analytics graph. */
 export const makeCreateGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(createGraphOperation()),
   );
 
 /** Creates a snapshot of the specific graph. */
 export const makeCreateGraphSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(createGraphSnapshotOperation()),
   );
 
 /** Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. */
 export const makeCreateGraphUsingImportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(
       createGraphUsingImportTaskOperation(),
     ),
@@ -1505,7 +1455,7 @@ export const makeCreateGraphUsingImportTask = () =>
 
 /** Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint. */
 export const makeCreatePrivateGraphEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(
       createPrivateGraphEndpointOperation(),
     ),
@@ -1513,19 +1463,19 @@ export const makeCreatePrivateGraphEndpoint = () =>
 
 /** Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled. */
 export const makeDeleteGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(deleteGraphOperation()),
   );
 
 /** Deletes the specified graph snapshot. */
 export const makeDeleteGraphSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(deleteGraphSnapshotOperation()),
   );
 
 /** Deletes a private graph endpoint. */
 export const makeDeletePrivateGraphEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(
       deletePrivateGraphEndpointOperation(),
     ),
@@ -1533,82 +1483,82 @@ export const makeDeletePrivateGraphEndpoint = () =>
 
 /** Execute an openCypher query. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeExecuteQuery = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindStreamingOperation(neptuneGraphService)(executeQueryOperation()),
-      FxEffect_map((response) => ({ payload: response })),
+      map((response) => ({ payload: response })),
     ),
   );
 
 /** Retrieves a specified export task. */
 export const makeGetExportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getExportTaskOperation()),
   );
 
 /** Gets information about a specified graph. */
 export const makeGetGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getGraphOperation()),
   );
 
 /** Retrieves a specified graph snapshot. */
 export const makeGetGraphSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getGraphSnapshotOperation()),
   );
 
 /** Gets a graph summary for a property graph. */
 export const makeGetGraphSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getGraphSummaryOperation()),
   );
 
 /** Retrieves a specified import task. */
 export const makeGetImportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getImportTaskOperation()),
   );
 
 /** Retrieves information about a specified private endpoint. */
 export const makeGetPrivateGraphEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getPrivateGraphEndpointOperation()),
   );
 
 /** Retrieves the status of a specified query. */
 export const makeGetQuery = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(getQueryOperation()),
   );
 
 /** Retrieves a list of export tasks. This call returns one page. Use listExportTasksPages to read subsequent pages. */
 export const makeListExportTasks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(listExportTasksOperation()),
   );
 
 /** Lists available snapshots of a specified Neptune Analytics graph. This call returns one page. Use listGraphSnapshotsPages to read subsequent pages. */
 export const makeListGraphSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(listGraphSnapshotsOperation()),
   );
 
 /** Lists available Neptune Analytics graphs. This call returns one page. Use listGraphsPages to read subsequent pages. */
 export const makeListGraphs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(listGraphsOperation()),
   );
 
 /** Lists import tasks. This call returns one page. Use listImportTasksPages to read subsequent pages. */
 export const makeListImportTasks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(listImportTasksOperation()),
   );
 
 /** Lists private endpoints for a specified Neptune Analytics graph. This call returns one page. Use listPrivateGraphEndpointsPages to read subsequent pages. */
 export const makeListPrivateGraphEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(
       listPrivateGraphEndpointsOperation(),
     ),
@@ -1616,186 +1566,181 @@ export const makeListPrivateGraphEndpoints = () =>
 
 /** Lists active openCypher queries. */
 export const makeListQueries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(listQueriesOperation()),
   );
 
 /** Lists tags associated with a specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(listTagsForResourceOperation()),
   );
 
 /** Empties the data from a specified Neptune Analytics graph. */
 export const makeResetGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(resetGraphOperation()),
   );
 
 /** Restores a graph from a snapshot. */
 export const makeRestoreGraphFromSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(restoreGraphFromSnapshotOperation()),
   );
 
 /** Export data from an existing Neptune Analytics graph to Amazon S3. The graph state should be AVAILABLE. */
 export const makeStartExportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(startExportTaskOperation()),
   );
 
 /** Starts the specific graph. */
 export const makeStartGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(startGraphOperation()),
   );
 
 /** Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state. */
 export const makeStartImportTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(startImportTaskOperation()),
   );
 
 /** Stops the specific graph. */
 export const makeStopGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(stopGraphOperation()),
   );
 
 /** Adds tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(untagResourceOperation()),
   );
 
 /** Updates the configuration of a specified Neptune Analytics graph */
 export const makeUpdateGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(neptuneGraphService)(updateGraphOperation()),
   );
 
 /** The makeNeptuneGraphClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeNeptuneGraphClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(neptuneGraphService);
-    const bindStreamingOperation =
-      aws.bindStreamingOperation(neptuneGraphService);
-    const bindOperationPages = aws.bindOperationPages(neptuneGraphService);
-    const listExportTasksOperationDefinition = listExportTasksOperation();
-    const listGraphSnapshotsOperationDefinition = listGraphSnapshotsOperation();
-    const listGraphsOperationDefinition = listGraphsOperation();
-    const listImportTasksOperationDefinition = listImportTasksOperation();
-    const listPrivateGraphEndpointsOperationDefinition =
-      listPrivateGraphEndpointsOperation();
-    return {
-      /** Cancel the specified export task. */
-      cancelExportTask: bindOperation(cancelExportTaskOperation()),
-      /** Deletes the specified import task. */
-      cancelImportTask: bindOperation(cancelImportTaskOperation()),
-      /** Cancels a specified query. Success means AWS accepted the request. */
-      cancelQuery: bindOperation(cancelQueryOperation()),
-      /** Creates a new Neptune Analytics graph. */
-      createGraph: bindOperation(createGraphOperation()),
-      /** Creates a snapshot of the specific graph. */
-      createGraphSnapshot: bindOperation(createGraphSnapshotOperation()),
-      /** Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. */
-      createGraphUsingImportTask: bindOperation(
-        createGraphUsingImportTaskOperation(),
-      ),
-      /** Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint. */
-      createPrivateGraphEndpoint: bindOperation(
-        createPrivateGraphEndpointOperation(),
-      ),
-      /** Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled. */
-      deleteGraph: bindOperation(deleteGraphOperation()),
-      /** Deletes the specified graph snapshot. */
-      deleteGraphSnapshot: bindOperation(deleteGraphSnapshotOperation()),
-      /** Deletes a private graph endpoint. */
-      deletePrivateGraphEndpoint: bindOperation(
-        deletePrivateGraphEndpointOperation(),
-      ),
-      /** Execute an openCypher query. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      executeQuery: FxFunction_flow(
-        bindStreamingOperation(executeQueryOperation()),
-        FxEffect_map((response) => ({ payload: response })),
-      ),
-      /** Retrieves a specified export task. */
-      getExportTask: bindOperation(getExportTaskOperation()),
-      /** Gets information about a specified graph. */
-      getGraph: bindOperation(getGraphOperation()),
-      /** Retrieves a specified graph snapshot. */
-      getGraphSnapshot: bindOperation(getGraphSnapshotOperation()),
-      /** Gets a graph summary for a property graph. */
-      getGraphSummary: bindOperation(getGraphSummaryOperation()),
-      /** Retrieves a specified import task. */
-      getImportTask: bindOperation(getImportTaskOperation()),
-      /** Retrieves information about a specified private endpoint. */
-      getPrivateGraphEndpoint: bindOperation(
-        getPrivateGraphEndpointOperation(),
-      ),
-      /** Retrieves the status of a specified query. */
-      getQuery: bindOperation(getQueryOperation()),
-      /** Retrieves a list of export tasks. This call returns one page. Use listExportTasksPages to read subsequent pages. */
-      listExportTasks: bindOperation(listExportTasksOperationDefinition),
-      /** Lists available snapshots of a specified Neptune Analytics graph. This call returns one page. Use listGraphSnapshotsPages to read subsequent pages. */
-      listGraphSnapshots: bindOperation(listGraphSnapshotsOperationDefinition),
-      /** Lists available Neptune Analytics graphs. This call returns one page. Use listGraphsPages to read subsequent pages. */
-      listGraphs: bindOperation(listGraphsOperationDefinition),
-      /** Lists import tasks. This call returns one page. Use listImportTasksPages to read subsequent pages. */
-      listImportTasks: bindOperation(listImportTasksOperationDefinition),
-      /** Lists private endpoints for a specified Neptune Analytics graph. This call returns one page. Use listPrivateGraphEndpointsPages to read subsequent pages. */
-      listPrivateGraphEndpoints: bindOperation(
-        listPrivateGraphEndpointsOperationDefinition,
-      ),
-      /** Lists active openCypher queries. */
-      listQueries: bindOperation(listQueriesOperation()),
-      /** Lists tags associated with a specified resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Empties the data from a specified Neptune Analytics graph. */
-      resetGraph: bindOperation(resetGraphOperation()),
-      /** Restores a graph from a snapshot. */
-      restoreGraphFromSnapshot: bindOperation(
-        restoreGraphFromSnapshotOperation(),
-      ),
-      /** Export data from an existing Neptune Analytics graph to Amazon S3. The graph state should be AVAILABLE. */
-      startExportTask: bindOperation(startExportTaskOperation()),
-      /** Starts the specific graph. */
-      startGraph: bindOperation(startGraphOperation()),
-      /** Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state. */
-      startImportTask: bindOperation(startImportTaskOperation()),
-      /** Stops the specific graph. */
-      stopGraph: bindOperation(stopGraphOperation()),
-      /** Adds tags to the specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the configuration of a specified Neptune Analytics graph */
-      updateGraph: bindOperation(updateGraphOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listExportTasksPages: bindOperationPages(
-        listExportTasksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGraphSnapshotsPages: bindOperationPages(
-        listGraphSnapshotsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGraphsPages: bindOperationPages(listGraphsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listImportTasksPages: bindOperationPages(
-        listImportTasksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPrivateGraphEndpointsPages: bindOperationPages(
-        listPrivateGraphEndpointsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeNeptuneGraphClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(neptuneGraphService);
+  const bindStreamingOperation =
+    aws.bindStreamingOperation(neptuneGraphService);
+  const bindOperationPages = aws.bindOperationPages(neptuneGraphService);
+  const listExportTasksOperationDefinition = listExportTasksOperation();
+  const listGraphSnapshotsOperationDefinition = listGraphSnapshotsOperation();
+  const listGraphsOperationDefinition = listGraphsOperation();
+  const listImportTasksOperationDefinition = listImportTasksOperation();
+  const listPrivateGraphEndpointsOperationDefinition =
+    listPrivateGraphEndpointsOperation();
+  return {
+    /** Cancel the specified export task. */
+    cancelExportTask: bindOperation(cancelExportTaskOperation()),
+    /** Deletes the specified import task. */
+    cancelImportTask: bindOperation(cancelImportTaskOperation()),
+    /** Cancels a specified query. Success means AWS accepted the request. */
+    cancelQuery: bindOperation(cancelQueryOperation()),
+    /** Creates a new Neptune Analytics graph. */
+    createGraph: bindOperation(createGraphOperation()),
+    /** Creates a snapshot of the specific graph. */
+    createGraphSnapshot: bindOperation(createGraphSnapshotOperation()),
+    /** Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. */
+    createGraphUsingImportTask: bindOperation(
+      createGraphUsingImportTaskOperation(),
+    ),
+    /** Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint. */
+    createPrivateGraphEndpoint: bindOperation(
+      createPrivateGraphEndpointOperation(),
+    ),
+    /** Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled. */
+    deleteGraph: bindOperation(deleteGraphOperation()),
+    /** Deletes the specified graph snapshot. */
+    deleteGraphSnapshot: bindOperation(deleteGraphSnapshotOperation()),
+    /** Deletes a private graph endpoint. */
+    deletePrivateGraphEndpoint: bindOperation(
+      deletePrivateGraphEndpointOperation(),
+    ),
+    /** Execute an openCypher query. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
+    executeQuery: flow(
+      bindStreamingOperation(executeQueryOperation()),
+      map((response) => ({ payload: response })),
+    ),
+    /** Retrieves a specified export task. */
+    getExportTask: bindOperation(getExportTaskOperation()),
+    /** Gets information about a specified graph. */
+    getGraph: bindOperation(getGraphOperation()),
+    /** Retrieves a specified graph snapshot. */
+    getGraphSnapshot: bindOperation(getGraphSnapshotOperation()),
+    /** Gets a graph summary for a property graph. */
+    getGraphSummary: bindOperation(getGraphSummaryOperation()),
+    /** Retrieves a specified import task. */
+    getImportTask: bindOperation(getImportTaskOperation()),
+    /** Retrieves information about a specified private endpoint. */
+    getPrivateGraphEndpoint: bindOperation(getPrivateGraphEndpointOperation()),
+    /** Retrieves the status of a specified query. */
+    getQuery: bindOperation(getQueryOperation()),
+    /** Retrieves a list of export tasks. This call returns one page. Use listExportTasksPages to read subsequent pages. */
+    listExportTasks: bindOperation(listExportTasksOperationDefinition),
+    /** Lists available snapshots of a specified Neptune Analytics graph. This call returns one page. Use listGraphSnapshotsPages to read subsequent pages. */
+    listGraphSnapshots: bindOperation(listGraphSnapshotsOperationDefinition),
+    /** Lists available Neptune Analytics graphs. This call returns one page. Use listGraphsPages to read subsequent pages. */
+    listGraphs: bindOperation(listGraphsOperationDefinition),
+    /** Lists import tasks. This call returns one page. Use listImportTasksPages to read subsequent pages. */
+    listImportTasks: bindOperation(listImportTasksOperationDefinition),
+    /** Lists private endpoints for a specified Neptune Analytics graph. This call returns one page. Use listPrivateGraphEndpointsPages to read subsequent pages. */
+    listPrivateGraphEndpoints: bindOperation(
+      listPrivateGraphEndpointsOperationDefinition,
+    ),
+    /** Lists active openCypher queries. */
+    listQueries: bindOperation(listQueriesOperation()),
+    /** Lists tags associated with a specified resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Empties the data from a specified Neptune Analytics graph. */
+    resetGraph: bindOperation(resetGraphOperation()),
+    /** Restores a graph from a snapshot. */
+    restoreGraphFromSnapshot: bindOperation(
+      restoreGraphFromSnapshotOperation(),
+    ),
+    /** Export data from an existing Neptune Analytics graph to Amazon S3. The graph state should be AVAILABLE. */
+    startExportTask: bindOperation(startExportTaskOperation()),
+    /** Starts the specific graph. */
+    startGraph: bindOperation(startGraphOperation()),
+    /** Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state. */
+    startImportTask: bindOperation(startImportTaskOperation()),
+    /** Stops the specific graph. */
+    stopGraph: bindOperation(stopGraphOperation()),
+    /** Adds tags to the specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the configuration of a specified Neptune Analytics graph */
+    updateGraph: bindOperation(updateGraphOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listExportTasksPages: bindOperationPages(
+      listExportTasksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGraphSnapshotsPages: bindOperationPages(
+      listGraphSnapshotsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGraphsPages: bindOperationPages(listGraphsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listImportTasksPages: bindOperationPages(
+      listImportTasksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPrivateGraphEndpointsPages: bindOperationPages(
+      listPrivateGraphEndpointsOperationDefinition,
+    ),
+  };
+});

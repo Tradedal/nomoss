@@ -4,180 +4,243 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptAccountLinkInvitationRequest as Schemas_AcceptAccountLinkInvitationRequest,
-  AcceptAccountLinkInvitationResult as Schemas_AcceptAccountLinkInvitationResult,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ApplicationNotSupportedException as Schemas_ApplicationNotSupportedException,
-  AssociateConnectionAliasRequest as Schemas_AssociateConnectionAliasRequest,
-  AssociateConnectionAliasResult as Schemas_AssociateConnectionAliasResult,
-  AssociateIpGroupsRequest as Schemas_AssociateIpGroupsRequest,
-  AssociateWorkspaceApplicationRequest as Schemas_AssociateWorkspaceApplicationRequest,
-  AssociateWorkspaceApplicationResult as Schemas_AssociateWorkspaceApplicationResult,
-  AuthorizeIpRulesRequest as Schemas_AuthorizeIpRulesRequest,
-  ComputeNotCompatibleException as Schemas_ComputeNotCompatibleException,
-  ConflictException as Schemas_ConflictException,
-  CopyWorkspaceImageRequest as Schemas_CopyWorkspaceImageRequest,
-  CopyWorkspaceImageResult as Schemas_CopyWorkspaceImageResult,
-  CreateAccountLinkInvitationRequest as Schemas_CreateAccountLinkInvitationRequest,
-  CreateAccountLinkInvitationResult as Schemas_CreateAccountLinkInvitationResult,
-  CreateConnectClientAddInRequest as Schemas_CreateConnectClientAddInRequest,
-  CreateConnectClientAddInResult as Schemas_CreateConnectClientAddInResult,
-  CreateConnectionAliasRequest as Schemas_CreateConnectionAliasRequest,
-  CreateConnectionAliasResult as Schemas_CreateConnectionAliasResult,
-  CreateIpGroupRequest as Schemas_CreateIpGroupRequest,
-  CreateIpGroupResult as Schemas_CreateIpGroupResult,
-  CreateStandbyWorkspacesRequest as Schemas_CreateStandbyWorkspacesRequest,
-  CreateStandbyWorkspacesResult as Schemas_CreateStandbyWorkspacesResult,
-  CreateTagsRequest as Schemas_CreateTagsRequest,
-  CreateUpdatedWorkspaceImageRequest as Schemas_CreateUpdatedWorkspaceImageRequest,
-  CreateUpdatedWorkspaceImageResult as Schemas_CreateUpdatedWorkspaceImageResult,
-  CreateWorkspaceBundleRequest as Schemas_CreateWorkspaceBundleRequest,
-  CreateWorkspaceBundleResult as Schemas_CreateWorkspaceBundleResult,
-  CreateWorkspaceImageRequest as Schemas_CreateWorkspaceImageRequest,
-  CreateWorkspaceImageResult as Schemas_CreateWorkspaceImageResult,
-  CreateWorkspacesPoolRequest as Schemas_CreateWorkspacesPoolRequest,
-  CreateWorkspacesPoolResult as Schemas_CreateWorkspacesPoolResult,
-  CreateWorkspacesRequest as Schemas_CreateWorkspacesRequest,
-  CreateWorkspacesResult as Schemas_CreateWorkspacesResult,
-  DeleteAccountLinkInvitationRequest as Schemas_DeleteAccountLinkInvitationRequest,
-  DeleteAccountLinkInvitationResult as Schemas_DeleteAccountLinkInvitationResult,
-  DeleteClientBrandingRequest as Schemas_DeleteClientBrandingRequest,
-  DeleteConnectClientAddInRequest as Schemas_DeleteConnectClientAddInRequest,
-  DeleteConnectionAliasRequest as Schemas_DeleteConnectionAliasRequest,
-  DeleteIpGroupRequest as Schemas_DeleteIpGroupRequest,
-  DeleteTagsRequest as Schemas_DeleteTagsRequest,
-  DeleteWorkspaceBundleRequest as Schemas_DeleteWorkspaceBundleRequest,
-  DeleteWorkspaceImageRequest as Schemas_DeleteWorkspaceImageRequest,
-  DeployWorkspaceApplicationsRequest as Schemas_DeployWorkspaceApplicationsRequest,
-  DeployWorkspaceApplicationsResult as Schemas_DeployWorkspaceApplicationsResult,
-  DeregisterWorkspaceDirectoryRequest as Schemas_DeregisterWorkspaceDirectoryRequest,
-  DescribeAccountModificationsRequest as Schemas_DescribeAccountModificationsRequest,
-  DescribeAccountModificationsResult as Schemas_DescribeAccountModificationsResult,
-  DescribeAccountRequest as Schemas_DescribeAccountRequest,
-  DescribeAccountResult as Schemas_DescribeAccountResult,
-  DescribeApplicationAssociationsRequest as Schemas_DescribeApplicationAssociationsRequest,
-  DescribeApplicationAssociationsResult as Schemas_DescribeApplicationAssociationsResult,
-  DescribeApplicationsRequest as Schemas_DescribeApplicationsRequest,
-  DescribeApplicationsResult as Schemas_DescribeApplicationsResult,
-  DescribeBundleAssociationsRequest as Schemas_DescribeBundleAssociationsRequest,
-  DescribeBundleAssociationsResult as Schemas_DescribeBundleAssociationsResult,
-  DescribeClientBrandingRequest as Schemas_DescribeClientBrandingRequest,
-  DescribeClientBrandingResult as Schemas_DescribeClientBrandingResult,
-  DescribeClientPropertiesRequest as Schemas_DescribeClientPropertiesRequest,
-  DescribeClientPropertiesResult as Schemas_DescribeClientPropertiesResult,
-  DescribeConnectClientAddInsRequest as Schemas_DescribeConnectClientAddInsRequest,
-  DescribeConnectClientAddInsResult as Schemas_DescribeConnectClientAddInsResult,
-  DescribeConnectionAliasesRequest as Schemas_DescribeConnectionAliasesRequest,
-  DescribeConnectionAliasesResult as Schemas_DescribeConnectionAliasesResult,
-  DescribeConnectionAliasPermissionsRequest as Schemas_DescribeConnectionAliasPermissionsRequest,
-  DescribeConnectionAliasPermissionsResult as Schemas_DescribeConnectionAliasPermissionsResult,
-  DescribeCustomWorkspaceImageImportRequest as Schemas_DescribeCustomWorkspaceImageImportRequest,
-  DescribeCustomWorkspaceImageImportResult as Schemas_DescribeCustomWorkspaceImageImportResult,
-  DescribeImageAssociationsRequest as Schemas_DescribeImageAssociationsRequest,
-  DescribeImageAssociationsResult as Schemas_DescribeImageAssociationsResult,
-  DescribeIpGroupsRequest as Schemas_DescribeIpGroupsRequest,
-  DescribeIpGroupsResult as Schemas_DescribeIpGroupsResult,
-  DescribeTagsRequest as Schemas_DescribeTagsRequest,
-  DescribeTagsResult as Schemas_DescribeTagsResult,
-  DescribeWorkspaceAssociationsRequest as Schemas_DescribeWorkspaceAssociationsRequest,
-  DescribeWorkspaceAssociationsResult as Schemas_DescribeWorkspaceAssociationsResult,
-  DescribeWorkspaceBundlesRequest as Schemas_DescribeWorkspaceBundlesRequest,
-  DescribeWorkspaceBundlesResult as Schemas_DescribeWorkspaceBundlesResult,
-  DescribeWorkspaceDirectoriesRequest as Schemas_DescribeWorkspaceDirectoriesRequest,
-  DescribeWorkspaceDirectoriesResult as Schemas_DescribeWorkspaceDirectoriesResult,
-  DescribeWorkspaceImagePermissionsRequest as Schemas_DescribeWorkspaceImagePermissionsRequest,
-  DescribeWorkspaceImagePermissionsResult as Schemas_DescribeWorkspaceImagePermissionsResult,
-  DescribeWorkspaceImagesRequest as Schemas_DescribeWorkspaceImagesRequest,
-  DescribeWorkspaceImagesResult as Schemas_DescribeWorkspaceImagesResult,
-  DescribeWorkspaceSnapshotsRequest as Schemas_DescribeWorkspaceSnapshotsRequest,
-  DescribeWorkspaceSnapshotsResult as Schemas_DescribeWorkspaceSnapshotsResult,
-  DescribeWorkspacesConnectionStatusRequest as Schemas_DescribeWorkspacesConnectionStatusRequest,
-  DescribeWorkspacesConnectionStatusResult as Schemas_DescribeWorkspacesConnectionStatusResult,
-  DescribeWorkspacesPoolSessionsRequest as Schemas_DescribeWorkspacesPoolSessionsRequest,
-  DescribeWorkspacesPoolSessionsResult as Schemas_DescribeWorkspacesPoolSessionsResult,
-  DescribeWorkspacesPoolsRequest as Schemas_DescribeWorkspacesPoolsRequest,
-  DescribeWorkspacesPoolsResult as Schemas_DescribeWorkspacesPoolsResult,
-  DescribeWorkspacesRequest as Schemas_DescribeWorkspacesRequest,
-  DescribeWorkspacesResult as Schemas_DescribeWorkspacesResult,
-  DisassociateConnectionAliasRequest as Schemas_DisassociateConnectionAliasRequest,
-  DisassociateIpGroupsRequest as Schemas_DisassociateIpGroupsRequest,
-  DisassociateWorkspaceApplicationRequest as Schemas_DisassociateWorkspaceApplicationRequest,
-  DisassociateWorkspaceApplicationResult as Schemas_DisassociateWorkspaceApplicationResult,
-  GetAccountLinkRequest as Schemas_GetAccountLinkRequest,
-  GetAccountLinkResult as Schemas_GetAccountLinkResult,
-  ImportClientBrandingRequest as Schemas_ImportClientBrandingRequest,
-  ImportClientBrandingResult as Schemas_ImportClientBrandingResult,
-  ImportCustomWorkspaceImageRequest as Schemas_ImportCustomWorkspaceImageRequest,
-  ImportCustomWorkspaceImageResult as Schemas_ImportCustomWorkspaceImageResult,
-  ImportWorkspaceImageRequest as Schemas_ImportWorkspaceImageRequest,
-  ImportWorkspaceImageResult as Schemas_ImportWorkspaceImageResult,
-  IncompatibleApplicationsException as Schemas_IncompatibleApplicationsException,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidParameterCombinationException as Schemas_InvalidParameterCombinationException,
-  InvalidParameterValuesException as Schemas_InvalidParameterValuesException,
-  InvalidResourceStateException as Schemas_InvalidResourceStateException,
-  ListAccountLinksRequest as Schemas_ListAccountLinksRequest,
-  ListAccountLinksResult as Schemas_ListAccountLinksResult,
-  ListAvailableManagementCidrRangesRequest as Schemas_ListAvailableManagementCidrRangesRequest,
-  ListAvailableManagementCidrRangesResult as Schemas_ListAvailableManagementCidrRangesResult,
-  MigrateWorkspaceRequest as Schemas_MigrateWorkspaceRequest,
-  MigrateWorkspaceResult as Schemas_MigrateWorkspaceResult,
-  ModifyAccountRequest as Schemas_ModifyAccountRequest,
-  ModifyAccountResult as Schemas_ModifyAccountResult,
-  ModifyCertificateBasedAuthPropertiesRequest as Schemas_ModifyCertificateBasedAuthPropertiesRequest,
-  ModifyClientPropertiesRequest as Schemas_ModifyClientPropertiesRequest,
-  ModifyEndpointEncryptionModeRequest as Schemas_ModifyEndpointEncryptionModeRequest,
-  ModifySamlPropertiesRequest as Schemas_ModifySamlPropertiesRequest,
-  ModifySelfservicePermissionsRequest as Schemas_ModifySelfservicePermissionsRequest,
-  ModifyStreamingPropertiesRequest as Schemas_ModifyStreamingPropertiesRequest,
-  ModifyWorkspaceAccessPropertiesRequest as Schemas_ModifyWorkspaceAccessPropertiesRequest,
-  ModifyWorkspaceCreationPropertiesRequest as Schemas_ModifyWorkspaceCreationPropertiesRequest,
-  ModifyWorkspacePropertiesRequest as Schemas_ModifyWorkspacePropertiesRequest,
-  ModifyWorkspaceStateRequest as Schemas_ModifyWorkspaceStateRequest,
-  OperatingSystemNotCompatibleException as Schemas_OperatingSystemNotCompatibleException,
-  OperationInProgressException as Schemas_OperationInProgressException,
-  OperationNotSupportedException as Schemas_OperationNotSupportedException,
-  RebootWorkspacesRequest as Schemas_RebootWorkspacesRequest,
-  RebootWorkspacesResult as Schemas_RebootWorkspacesResult,
-  RebuildWorkspacesRequest as Schemas_RebuildWorkspacesRequest,
-  RebuildWorkspacesResult as Schemas_RebuildWorkspacesResult,
-  RegisterWorkspaceDirectoryRequest as Schemas_RegisterWorkspaceDirectoryRequest,
-  RegisterWorkspaceDirectoryResult as Schemas_RegisterWorkspaceDirectoryResult,
-  RejectAccountLinkInvitationRequest as Schemas_RejectAccountLinkInvitationRequest,
-  RejectAccountLinkInvitationResult as Schemas_RejectAccountLinkInvitationResult,
-  ResourceAlreadyExistsException as Schemas_ResourceAlreadyExistsException,
-  ResourceAssociatedException as Schemas_ResourceAssociatedException,
-  ResourceCreationFailedException as Schemas_ResourceCreationFailedException,
-  ResourceInUseException as Schemas_ResourceInUseException,
-  ResourceLimitExceededException as Schemas_ResourceLimitExceededException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceUnavailableException as Schemas_ResourceUnavailableException,
-  RestoreWorkspaceRequest as Schemas_RestoreWorkspaceRequest,
-  RevokeIpRulesRequest as Schemas_RevokeIpRulesRequest,
-  StartWorkspacesPoolRequest as Schemas_StartWorkspacesPoolRequest,
-  StartWorkspacesRequest as Schemas_StartWorkspacesRequest,
-  StartWorkspacesResult as Schemas_StartWorkspacesResult,
-  StopWorkspacesPoolRequest as Schemas_StopWorkspacesPoolRequest,
-  StopWorkspacesRequest as Schemas_StopWorkspacesRequest,
-  StopWorkspacesResult as Schemas_StopWorkspacesResult,
-  TerminateWorkspacesPoolRequest as Schemas_TerminateWorkspacesPoolRequest,
-  TerminateWorkspacesPoolSessionRequest as Schemas_TerminateWorkspacesPoolSessionRequest,
-  TerminateWorkspacesRequest as Schemas_TerminateWorkspacesRequest,
-  TerminateWorkspacesResult as Schemas_TerminateWorkspacesResult,
-  UnsupportedNetworkConfigurationException as Schemas_UnsupportedNetworkConfigurationException,
-  UnsupportedWorkspaceConfigurationException as Schemas_UnsupportedWorkspaceConfigurationException,
-  UpdateConnectClientAddInRequest as Schemas_UpdateConnectClientAddInRequest,
-  UpdateConnectionAliasPermissionRequest as Schemas_UpdateConnectionAliasPermissionRequest,
-  UpdateRulesOfIpGroupRequest as Schemas_UpdateRulesOfIpGroupRequest,
-  UpdateWorkspaceBundleRequest as Schemas_UpdateWorkspaceBundleRequest,
-  UpdateWorkspaceImagePermissionRequest as Schemas_UpdateWorkspaceImagePermissionRequest,
-  UpdateWorkspacesPoolRequest as Schemas_UpdateWorkspacesPoolRequest,
-  UpdateWorkspacesPoolResult as Schemas_UpdateWorkspacesPoolResult,
-  ValidationException as Schemas_ValidationException,
-  WorkspacesDefaultRoleNotFoundException as Schemas_WorkspacesDefaultRoleNotFoundException,
+  AcceptAccountLinkInvitationRequest,
+  AcceptAccountLinkInvitationResult,
+  AccessDeniedException,
+  ApplicationNotSupportedException,
+  AssociateAccountModelsRequest,
+  AssociateAgentEnforcedPolicyRequest,
+  AssociateConnectionAliasRequest,
+  AssociateConnectionAliasResult,
+  AssociateIpGroupsRequest,
+  AssociateWorkspaceAgenticConnectorsRequest,
+  AssociateWorkspaceAgenticContextsRequest,
+  AssociateWorkspaceApplicationRequest,
+  AssociateWorkspaceApplicationResult,
+  AssociateWorkspaceEnforcedPolicyRequest,
+  AssociateWorkspaceModelsRequest,
+  AuthorizeIpRulesRequest,
+  BatchGetAgentEnforcedPolicyRequest,
+  BatchGetAgentEnforcedPolicyResult,
+  BatchGetAgenticConnectorRequest,
+  BatchGetAgenticConnectorResult,
+  BatchGetAgenticContextMetadataRequest,
+  BatchGetAgenticContextMetadataResult,
+  BatchGetAgenticPersonaConfigurationRequest,
+  BatchGetAgenticPersonaConfigurationResult,
+  BatchGetAgentRuntimeRequest,
+  BatchGetAgentRuntimeResult,
+  BatchGetModelRequest,
+  BatchGetModelResult,
+  BatchGetWorkspaceEnforcedPolicyRequest,
+  BatchGetWorkspaceEnforcedPolicyResult,
+  ComputeNotCompatibleException,
+  ConflictException,
+  CopyWorkspaceImageRequest,
+  CopyWorkspaceImageResult,
+  CreateAccountLinkInvitationRequest,
+  CreateAccountLinkInvitationResult,
+  CreateAgentEnforcedPolicyRequest,
+  CreateAgentEnforcedPolicyResult,
+  CreateAgenticContextRequest,
+  CreateAgenticContextResult,
+  CreateAgenticPersonaConfigurationRequest,
+  CreateAgenticPersonaConfigurationResult,
+  CreateConnectClientAddInRequest,
+  CreateConnectClientAddInResult,
+  CreateConnectionAliasRequest,
+  CreateConnectionAliasResult,
+  CreateIpGroupRequest,
+  CreateIpGroupResult,
+  CreateStandbyWorkspacesRequest,
+  CreateStandbyWorkspacesResult,
+  CreateTagsRequest,
+  CreateUpdatedWorkspaceImageRequest,
+  CreateUpdatedWorkspaceImageResult,
+  CreateWorkspaceBundleRequest,
+  CreateWorkspaceBundleResult,
+  CreateWorkspaceEnforcedPolicyRequest,
+  CreateWorkspaceEnforcedPolicyResult,
+  CreateWorkspaceImageRequest,
+  CreateWorkspaceImageResult,
+  CreateWorkspacesPoolRequest,
+  CreateWorkspacesPoolResult,
+  CreateWorkspacesRequest,
+  CreateWorkspacesResult,
+  DeleteAccountLinkInvitationRequest,
+  DeleteAccountLinkInvitationResult,
+  DeleteAgentEnforcedPolicyRequest,
+  DeleteAgenticContextRequest,
+  DeleteAgenticPersonaConfigurationRequest,
+  DeleteClientBrandingRequest,
+  DeleteConnectClientAddInRequest,
+  DeleteConnectionAliasRequest,
+  DeleteIpGroupRequest,
+  DeleteTagsRequest,
+  DeleteWorkspaceBundleRequest,
+  DeleteWorkspaceEnforcedPolicyRequest,
+  DeleteWorkspaceImageRequest,
+  DeployWorkspaceApplicationsRequest,
+  DeployWorkspaceApplicationsResult,
+  DeregisterWorkspaceDirectoryRequest,
+  DescribeAccountModificationsRequest,
+  DescribeAccountModificationsResult,
+  DescribeAccountRequest,
+  DescribeAccountResult,
+  DescribeApplicationAssociationsRequest,
+  DescribeApplicationAssociationsResult,
+  DescribeApplicationsRequest,
+  DescribeApplicationsResult,
+  DescribeBundleAssociationsRequest,
+  DescribeBundleAssociationsResult,
+  DescribeClientBrandingRequest,
+  DescribeClientBrandingResult,
+  DescribeClientPropertiesRequest,
+  DescribeClientPropertiesResult,
+  DescribeConnectClientAddInsRequest,
+  DescribeConnectClientAddInsResult,
+  DescribeConnectionAliasesRequest,
+  DescribeConnectionAliasesResult,
+  DescribeConnectionAliasPermissionsRequest,
+  DescribeConnectionAliasPermissionsResult,
+  DescribeCustomWorkspaceImageImportRequest,
+  DescribeCustomWorkspaceImageImportResult,
+  DescribeImageAssociationsRequest,
+  DescribeImageAssociationsResult,
+  DescribeIpGroupsRequest,
+  DescribeIpGroupsResult,
+  DescribeTagsRequest,
+  DescribeTagsResult,
+  DescribeWorkspaceAssociationsRequest,
+  DescribeWorkspaceAssociationsResult,
+  DescribeWorkspaceBundlesRequest,
+  DescribeWorkspaceBundlesResult,
+  DescribeWorkspaceDirectoriesRequest,
+  DescribeWorkspaceDirectoriesResult,
+  DescribeWorkspaceImagePermissionsRequest,
+  DescribeWorkspaceImagePermissionsResult,
+  DescribeWorkspaceImagesRequest,
+  DescribeWorkspaceImagesResult,
+  DescribeWorkspaceSnapshotsRequest,
+  DescribeWorkspaceSnapshotsResult,
+  DescribeWorkspacesConnectionStatusRequest,
+  DescribeWorkspacesConnectionStatusResult,
+  DescribeWorkspacesPoolSessionsRequest,
+  DescribeWorkspacesPoolSessionsResult,
+  DescribeWorkspacesPoolsRequest,
+  DescribeWorkspacesPoolsResult,
+  DescribeWorkspacesRequest,
+  DescribeWorkspacesResult,
+  DisassociateAccountModelsRequest,
+  DisassociateConnectionAliasRequest,
+  DisassociateIpGroupsRequest,
+  DisassociateWorkspaceAgenticConnectorsRequest,
+  DisassociateWorkspaceAgenticContextsRequest,
+  DisassociateWorkspaceApplicationRequest,
+  DisassociateWorkspaceApplicationResult,
+  DisassociateWorkspaceModelsRequest,
+  GetAccountLinkRequest,
+  GetAccountLinkResult,
+  GetAgenticAccountSetupRequest,
+  GetAgenticAccountSetupResult,
+  GetAgenticContextRequest,
+  GetAgenticContextResult,
+  GetAgenticWorkspaceConfigurationRequest,
+  GetAgenticWorkspaceConfigurationResult,
+  ImportClientBrandingRequest,
+  ImportClientBrandingResult,
+  ImportCustomWorkspaceImageRequest,
+  ImportCustomWorkspaceImageResult,
+  ImportWorkspaceImageRequest,
+  ImportWorkspaceImageResult,
+  IncompatibleApplicationsException,
+  InternalServerException,
+  InvalidParameterCombinationException,
+  InvalidParameterValuesException,
+  InvalidResourceStateException,
+  ListAccountLinksRequest,
+  ListAccountLinksResult,
+  ListAccountModelsRequest,
+  ListAccountModelsResult,
+  ListAgentEnforcedPoliciesRequest,
+  ListAgentEnforcedPoliciesResult,
+  ListAgenticConnectorsRequest,
+  ListAgenticConnectorsResult,
+  ListAgenticContextsRequest,
+  ListAgenticContextsResult,
+  ListAgenticPersonaConfigurationsRequest,
+  ListAgenticPersonaConfigurationsResult,
+  ListAvailableManagementCidrRangesRequest,
+  ListAvailableManagementCidrRangesResult,
+  ListSupportedModelsRequest,
+  ListSupportedModelsResult,
+  ListWorkspaceEnforcedPoliciesRequest,
+  ListWorkspaceEnforcedPoliciesResult,
+  MigrateWorkspaceRequest,
+  MigrateWorkspaceResult,
+  ModifyAccountRequest,
+  ModifyAccountResult,
+  ModifyCertificateBasedAuthPropertiesRequest,
+  ModifyClientPropertiesRequest,
+  ModifyEndpointEncryptionModeRequest,
+  ModifySamlPropertiesRequest,
+  ModifySelfservicePermissionsRequest,
+  ModifyStreamingPropertiesRequest,
+  ModifyWorkspaceAccessPropertiesRequest,
+  ModifyWorkspaceCreationPropertiesRequest,
+  ModifyWorkspacePropertiesRequest,
+  ModifyWorkspaceStateRequest,
+  OperatingSystemNotCompatibleException,
+  OperationInProgressException,
+  OperationNotSupportedException,
+  PolicyApplyFailedException,
+  RebootWorkspacesRequest,
+  RebootWorkspacesResult,
+  RebuildWorkspacesRequest,
+  RebuildWorkspacesResult,
+  RegisterWorkspaceDirectoryRequest,
+  RegisterWorkspaceDirectoryResult,
+  RejectAccountLinkInvitationRequest,
+  RejectAccountLinkInvitationResult,
+  ResourceAlreadyExistsException,
+  ResourceAssociatedException,
+  ResourceCreationFailedException,
+  ResourceInUseException,
+  ResourceLimitExceededException,
+  ResourceNotFoundException,
+  ResourceUnavailableException,
+  RestoreWorkspaceRequest,
+  RevokeIpRulesRequest,
+  ServiceQuotaExceededException,
+  StartAgenticAccountSetupRequest,
+  StartAgenticAccountSetupResult,
+  StartWorkspacesPoolRequest,
+  StartWorkspacesRequest,
+  StartWorkspacesResult,
+  StopWorkspacesPoolRequest,
+  StopWorkspacesRequest,
+  StopWorkspacesResult,
+  TerminateWorkspacesPoolRequest,
+  TerminateWorkspacesPoolSessionRequest,
+  TerminateWorkspacesRequest,
+  TerminateWorkspacesResult,
+  ThrottlingException,
+  UnsupportedNetworkConfigurationException,
+  UnsupportedWorkspaceConfigurationException,
+  UpdateAgenticConnectorActivationStatusRequest,
+  UpdateAgenticConnectorActivationStatusResult,
+  UpdateConnectClientAddInRequest,
+  UpdateConnectionAliasPermissionRequest,
+  UpdateRulesOfIpGroupRequest,
+  UpdateWorkspaceBundleRequest,
+  UpdateWorkspaceImagePermissionRequest,
+  UpdateWorkspacesPoolRequest,
+  UpdateWorkspacesPoolResult,
+  ValidationException,
+  WorkspacesDefaultRoleNotFoundException,
 } from "./schemas.js";
 
 export const workSpacesService: AwsServiceDefinition = {
@@ -310,139 +373,157 @@ export const workSpacesService: AwsServiceDefinition = {
 const workSpacesErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const workSpacesErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const workSpacesErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const workSpacesErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const workSpacesErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
+};
+
+const workSpacesErrorServiceQuotaExceededException = {
+  name: "ServiceQuotaExceededException",
+  retryable: null,
+  schema: ServiceQuotaExceededException,
+};
+
+const workSpacesErrorThrottlingException = {
+  name: "ThrottlingException",
+  retryable: null,
+  schema: ThrottlingException,
+};
+
+const workSpacesErrorPolicyApplyFailedException = {
+  name: "PolicyApplyFailedException",
+  retryable: null,
+  schema: PolicyApplyFailedException,
 };
 
 const workSpacesErrorInvalidParameterValuesException = {
   name: "InvalidParameterValuesException",
   retryable: null,
-  schema: Schemas_InvalidParameterValuesException,
+  schema: InvalidParameterValuesException,
 };
 
 const workSpacesErrorInvalidResourceStateException = {
   name: "InvalidResourceStateException",
   retryable: null,
-  schema: Schemas_InvalidResourceStateException,
+  schema: InvalidResourceStateException,
 };
 
 const workSpacesErrorOperationNotSupportedException = {
   name: "OperationNotSupportedException",
   retryable: null,
-  schema: Schemas_OperationNotSupportedException,
+  schema: OperationNotSupportedException,
 };
 
 const workSpacesErrorResourceAssociatedException = {
   name: "ResourceAssociatedException",
   retryable: null,
-  schema: Schemas_ResourceAssociatedException,
+  schema: ResourceAssociatedException,
 };
 
 const workSpacesErrorResourceLimitExceededException = {
   name: "ResourceLimitExceededException",
   retryable: null,
-  schema: Schemas_ResourceLimitExceededException,
+  schema: ResourceLimitExceededException,
 };
 
 const workSpacesErrorApplicationNotSupportedException = {
   name: "ApplicationNotSupportedException",
   retryable: null,
-  schema: Schemas_ApplicationNotSupportedException,
+  schema: ApplicationNotSupportedException,
 };
 
 const workSpacesErrorComputeNotCompatibleException = {
   name: "ComputeNotCompatibleException",
   retryable: null,
-  schema: Schemas_ComputeNotCompatibleException,
+  schema: ComputeNotCompatibleException,
 };
 
 const workSpacesErrorIncompatibleApplicationsException = {
   name: "IncompatibleApplicationsException",
   retryable: null,
-  schema: Schemas_IncompatibleApplicationsException,
+  schema: IncompatibleApplicationsException,
 };
 
 const workSpacesErrorOperatingSystemNotCompatibleException = {
   name: "OperatingSystemNotCompatibleException",
   retryable: null,
-  schema: Schemas_OperatingSystemNotCompatibleException,
+  schema: OperatingSystemNotCompatibleException,
 };
 
 const workSpacesErrorResourceAlreadyExistsException = {
   name: "ResourceAlreadyExistsException",
   retryable: null,
-  schema: Schemas_ResourceAlreadyExistsException,
+  schema: ResourceAlreadyExistsException,
 };
 
 const workSpacesErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas_ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const workSpacesErrorResourceUnavailableException = {
   name: "ResourceUnavailableException",
   retryable: null,
-  schema: Schemas_ResourceUnavailableException,
+  schema: ResourceUnavailableException,
 };
 
 const workSpacesErrorResourceCreationFailedException = {
   name: "ResourceCreationFailedException",
   retryable: null,
-  schema: Schemas_ResourceCreationFailedException,
+  schema: ResourceCreationFailedException,
 };
 
 const workSpacesErrorOperationInProgressException = {
   name: "OperationInProgressException",
   retryable: null,
-  schema: Schemas_OperationInProgressException,
+  schema: OperationInProgressException,
 };
 
 const workSpacesErrorInvalidParameterCombinationException = {
   name: "InvalidParameterCombinationException",
   retryable: null,
-  schema: Schemas_InvalidParameterCombinationException,
+  schema: InvalidParameterCombinationException,
 };
 
 const workSpacesErrorUnsupportedWorkspaceConfigurationException = {
   name: "UnsupportedWorkspaceConfigurationException",
   retryable: null,
-  schema: Schemas_UnsupportedWorkspaceConfigurationException,
+  schema: UnsupportedWorkspaceConfigurationException,
 };
 
 const workSpacesErrorUnsupportedNetworkConfigurationException = {
   name: "UnsupportedNetworkConfigurationException",
   retryable: null,
-  schema: Schemas_UnsupportedNetworkConfigurationException,
+  schema: UnsupportedNetworkConfigurationException,
 };
 
 const workSpacesErrorWorkspacesDefaultRoleNotFoundException = {
   name: "WorkspacesDefaultRoleNotFoundException",
   retryable: null,
-  schema: Schemas_WorkspacesDefaultRoleNotFoundException,
+  schema: WorkspacesDefaultRoleNotFoundException,
 };
 
 const acceptAccountLinkInvitationOperation = () =>
@@ -455,19 +536,75 @@ const acceptAccountLinkInvitationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AcceptAccountLinkInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptAccountLinkInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AcceptAccountLinkInvitationRequest,
-    output: Schemas_AcceptAccountLinkInvitationResult,
+    input: AcceptAccountLinkInvitationRequest,
+    output: AcceptAccountLinkInvitationResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorConflictException,
       workSpacesErrorInternalServerException,
       workSpacesErrorResourceNotFoundException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const associateAccountModelsOperation = () =>
+  ({
+    name: "AssociateAccountModels",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.AssociateAccountModels",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateAccountModelsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateAccountModelsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const associateAgentEnforcedPolicyOperation = () =>
+  ({
+    name: "AssociateAgentEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.AssociateAgentEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateAgentEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateAgentEnforcedPolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorPolicyApplyFailedException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
       workSpacesErrorValidationException,
     ],
   }) as const;
@@ -482,14 +619,14 @@ const associateConnectionAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociateConnectionAliasRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateConnectionAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateConnectionAliasRequest,
-    output: Schemas_AssociateConnectionAliasResult,
+    input: AssociateConnectionAliasRequest,
+    output: AssociateConnectionAliasResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -510,13 +647,13 @@ const associateIpGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociateIpGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateIpGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateIpGroupsRequest,
+    input: AssociateIpGroupsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -525,6 +662,62 @@ const associateIpGroupsOperation = () =>
       workSpacesErrorOperationNotSupportedException,
       workSpacesErrorResourceLimitExceededException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const associateWorkspaceAgenticConnectorsOperation = () =>
+  ({
+    name: "AssociateWorkspaceAgenticConnectors",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.AssociateWorkspaceAgenticConnectors",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateWorkspaceAgenticConnectorsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateWorkspaceAgenticConnectorsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const associateWorkspaceAgenticContextsOperation = () =>
+  ({
+    name: "AssociateWorkspaceAgenticContexts",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.AssociateWorkspaceAgenticContexts",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateWorkspaceAgenticContextsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateWorkspaceAgenticContextsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -538,14 +731,14 @@ const associateWorkspaceApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociateWorkspaceApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateWorkspaceApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateWorkspaceApplicationRequest,
-    output: Schemas_AssociateWorkspaceApplicationResult,
+    input: AssociateWorkspaceApplicationRequest,
+    output: AssociateWorkspaceApplicationResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorApplicationNotSupportedException,
@@ -560,6 +753,62 @@ const associateWorkspaceApplicationOperation = () =>
     ],
   }) as const;
 
+const associateWorkspaceEnforcedPolicyOperation = () =>
+  ({
+    name: "AssociateWorkspaceEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.AssociateWorkspaceEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateWorkspaceEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateWorkspaceEnforcedPolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorPolicyApplyFailedException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const associateWorkspaceModelsOperation = () =>
+  ({
+    name: "AssociateWorkspaceModels",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.AssociateWorkspaceModels",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateWorkspaceModelsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateWorkspaceModelsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
 const authorizeIpRulesOperation = () =>
   ({
     name: "AuthorizeIpRules",
@@ -570,13 +819,13 @@ const authorizeIpRulesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AuthorizeIpRulesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AuthorizeIpRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AuthorizeIpRulesRequest,
+    input: AuthorizeIpRulesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -584,6 +833,181 @@ const authorizeIpRulesOperation = () =>
       workSpacesErrorInvalidResourceStateException,
       workSpacesErrorResourceLimitExceededException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const batchGetAgentEnforcedPolicyOperation = () =>
+  ({
+    name: "BatchGetAgentEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetAgentEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetAgentEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetAgentEnforcedPolicyRequest,
+    output: BatchGetAgentEnforcedPolicyResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetAgentRuntimeOperation = () =>
+  ({
+    name: "BatchGetAgentRuntime",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetAgentRuntime",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetAgentRuntimeRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetAgentRuntimeRequest,
+    output: BatchGetAgentRuntimeResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetAgenticConnectorOperation = () =>
+  ({
+    name: "BatchGetAgenticConnector",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetAgenticConnector",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetAgenticConnectorRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetAgenticConnectorRequest,
+    output: BatchGetAgenticConnectorResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetAgenticContextMetadataOperation = () =>
+  ({
+    name: "BatchGetAgenticContextMetadata",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetAgenticContextMetadata",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetAgenticContextMetadataRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetAgenticContextMetadataRequest,
+    output: BatchGetAgenticContextMetadataResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetAgenticPersonaConfigurationOperation = () =>
+  ({
+    name: "BatchGetAgenticPersonaConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetAgenticPersonaConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetAgenticPersonaConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetAgenticPersonaConfigurationRequest,
+    output: BatchGetAgenticPersonaConfigurationResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetModelOperation = () =>
+  ({
+    name: "BatchGetModel",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetModel",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetModelRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetModelRequest,
+    output: BatchGetModelResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetWorkspaceEnforcedPolicyOperation = () =>
+  ({
+    name: "BatchGetWorkspaceEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.BatchGetWorkspaceEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: BatchGetWorkspaceEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: BatchGetWorkspaceEnforcedPolicyRequest,
+    output: BatchGetWorkspaceEnforcedPolicyResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -597,14 +1021,14 @@ const copyWorkspaceImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CopyWorkspaceImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CopyWorkspaceImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CopyWorkspaceImageRequest,
-    output: Schemas_CopyWorkspaceImageResult,
+    input: CopyWorkspaceImageRequest,
+    output: CopyWorkspaceImageResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -626,18 +1050,104 @@ const createAccountLinkInvitationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateAccountLinkInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAccountLinkInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAccountLinkInvitationRequest,
-    output: Schemas_CreateAccountLinkInvitationResult,
+    input: CreateAccountLinkInvitationRequest,
+    output: CreateAccountLinkInvitationResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorConflictException,
       workSpacesErrorInternalServerException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const createAgentEnforcedPolicyOperation = () =>
+  ({
+    name: "CreateAgentEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.CreateAgentEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CreateAgentEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateAgentEnforcedPolicyRequest,
+    output: CreateAgentEnforcedPolicyResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const createAgenticContextOperation = () =>
+  ({
+    name: "CreateAgenticContext",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.CreateAgenticContext",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CreateAgenticContextRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateAgenticContextRequest,
+    output: CreateAgenticContextResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const createAgenticPersonaConfigurationOperation = () =>
+  ({
+    name: "CreateAgenticPersonaConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.CreateAgenticPersonaConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CreateAgenticPersonaConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateAgenticPersonaConfigurationRequest,
+    output: CreateAgenticPersonaConfigurationResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
       workSpacesErrorValidationException,
     ],
   }) as const;
@@ -652,14 +1162,14 @@ const createConnectClientAddInOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateConnectClientAddInRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConnectClientAddInRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateConnectClientAddInRequest,
-    output: Schemas_CreateConnectClientAddInResult,
+    input: CreateConnectClientAddInRequest,
+    output: CreateConnectClientAddInResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -679,14 +1189,14 @@ const createConnectionAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateConnectionAliasRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConnectionAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateConnectionAliasRequest,
-    output: Schemas_CreateConnectionAliasResult,
+    input: CreateConnectionAliasRequest,
+    output: CreateConnectionAliasResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -707,14 +1217,14 @@ const createIpGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateIpGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateIpGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateIpGroupRequest,
-    output: Schemas_CreateIpGroupResult,
+    input: CreateIpGroupRequest,
+    output: CreateIpGroupResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -734,14 +1244,14 @@ const createStandbyWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateStandbyWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateStandbyWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateStandbyWorkspacesRequest,
-    output: Schemas_CreateStandbyWorkspacesResult,
+    input: CreateStandbyWorkspacesRequest,
+    output: CreateStandbyWorkspacesResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -761,13 +1271,13 @@ const createTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateTagsRequest,
+    input: CreateTagsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorInvalidParameterValuesException,
@@ -786,14 +1296,14 @@ const createUpdatedWorkspaceImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateUpdatedWorkspaceImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateUpdatedWorkspaceImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateUpdatedWorkspaceImageRequest,
-    output: Schemas_CreateUpdatedWorkspaceImageResult,
+    input: CreateUpdatedWorkspaceImageRequest,
+    output: CreateUpdatedWorkspaceImageResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -815,14 +1325,14 @@ const createWorkspaceBundleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateWorkspaceBundleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateWorkspaceBundleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateWorkspaceBundleRequest,
-    output: Schemas_CreateWorkspaceBundleResult,
+    input: CreateWorkspaceBundleRequest,
+    output: CreateWorkspaceBundleResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -830,6 +1340,34 @@ const createWorkspaceBundleOperation = () =>
       workSpacesErrorResourceLimitExceededException,
       workSpacesErrorResourceNotFoundException,
       workSpacesErrorResourceUnavailableException,
+    ],
+  }) as const;
+
+const createWorkspaceEnforcedPolicyOperation = () =>
+  ({
+    name: "CreateWorkspaceEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.CreateWorkspaceEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CreateWorkspaceEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateWorkspaceEnforcedPolicyRequest,
+    output: CreateWorkspaceEnforcedPolicyResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -843,14 +1381,14 @@ const createWorkspaceImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateWorkspaceImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateWorkspaceImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateWorkspaceImageRequest,
-    output: Schemas_CreateWorkspaceImageResult,
+    input: CreateWorkspaceImageRequest,
+    output: CreateWorkspaceImageResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -872,14 +1410,14 @@ const createWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateWorkspacesRequest,
-    output: Schemas_CreateWorkspacesResult,
+    input: CreateWorkspacesRequest,
+    output: CreateWorkspacesResult,
     errors: [
       workSpacesErrorInvalidParameterValuesException,
       workSpacesErrorResourceLimitExceededException,
@@ -896,14 +1434,14 @@ const createWorkspacesPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateWorkspacesPoolRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateWorkspacesPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateWorkspacesPoolRequest,
-    output: Schemas_CreateWorkspacesPoolResult,
+    input: CreateWorkspacesPoolRequest,
+    output: CreateWorkspacesPoolResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -924,19 +1462,100 @@ const deleteAccountLinkInvitationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAccountLinkInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAccountLinkInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAccountLinkInvitationRequest,
-    output: Schemas_DeleteAccountLinkInvitationResult,
+    input: DeleteAccountLinkInvitationRequest,
+    output: DeleteAccountLinkInvitationResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorConflictException,
       workSpacesErrorInternalServerException,
       workSpacesErrorResourceNotFoundException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgentEnforcedPolicyOperation = () =>
+  ({
+    name: "DeleteAgentEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DeleteAgentEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteAgentEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteAgentEnforcedPolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgenticContextOperation = () =>
+  ({
+    name: "DeleteAgenticContext",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DeleteAgenticContext",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteAgenticContextRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteAgenticContextRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgenticPersonaConfigurationOperation = () =>
+  ({
+    name: "DeleteAgenticPersonaConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DeleteAgenticPersonaConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteAgenticPersonaConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteAgenticPersonaConfigurationRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
       workSpacesErrorValidationException,
     ],
   }) as const;
@@ -951,13 +1570,13 @@ const deleteClientBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteClientBrandingRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteClientBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteClientBrandingRequest,
+    input: DeleteClientBrandingRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -976,13 +1595,13 @@ const deleteConnectClientAddInOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteConnectClientAddInRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteConnectClientAddInRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteConnectClientAddInRequest,
+    input: DeleteConnectClientAddInRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1001,13 +1620,13 @@ const deleteConnectionAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteConnectionAliasRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteConnectionAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteConnectionAliasRequest,
+    input: DeleteConnectionAliasRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1029,13 +1648,13 @@ const deleteIpGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteIpGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteIpGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteIpGroupRequest,
+    input: DeleteIpGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1055,13 +1674,13 @@ const deleteTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteTagsRequest,
+    input: DeleteTagsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorInvalidParameterValuesException,
@@ -1079,19 +1698,46 @@ const deleteWorkspaceBundleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteWorkspaceBundleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteWorkspaceBundleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteWorkspaceBundleRequest,
+    input: DeleteWorkspaceBundleRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
       workSpacesErrorResourceAssociatedException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const deleteWorkspaceEnforcedPolicyOperation = () =>
+  ({
+    name: "DeleteWorkspaceEnforcedPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DeleteWorkspaceEnforcedPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteWorkspaceEnforcedPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteWorkspaceEnforcedPolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -1105,13 +1751,13 @@ const deleteWorkspaceImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteWorkspaceImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteWorkspaceImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteWorkspaceImageRequest,
+    input: DeleteWorkspaceImageRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1130,14 +1776,14 @@ const deployWorkspaceApplicationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeployWorkspaceApplicationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeployWorkspaceApplicationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeployWorkspaceApplicationsRequest,
-    output: Schemas_DeployWorkspaceApplicationsResult,
+    input: DeployWorkspaceApplicationsRequest,
+    output: DeployWorkspaceApplicationsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorIncompatibleApplicationsException,
@@ -1158,13 +1804,13 @@ const deregisterWorkspaceDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeregisterWorkspaceDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterWorkspaceDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeregisterWorkspaceDirectoryRequest,
+    input: DeregisterWorkspaceDirectoryRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1185,14 +1831,14 @@ const describeAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeAccountRequest,
-    output: Schemas_DescribeAccountResult,
+    input: DescribeAccountRequest,
+    output: DescribeAccountResult,
     errors: [workSpacesErrorAccessDeniedException],
   }) as const;
 
@@ -1206,14 +1852,14 @@ const describeAccountModificationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeAccountModificationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeAccountModificationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeAccountModificationsRequest,
-    output: Schemas_DescribeAccountModificationsResult,
+    input: DescribeAccountModificationsRequest,
+    output: DescribeAccountModificationsResult,
     errors: [workSpacesErrorAccessDeniedException],
   }) as const;
 
@@ -1231,14 +1877,14 @@ const describeApplicationAssociationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeApplicationAssociationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeApplicationAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeApplicationAssociationsRequest,
-    output: Schemas_DescribeApplicationAssociationsResult,
+    input: DescribeApplicationAssociationsRequest,
+    output: DescribeApplicationAssociationsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1261,14 +1907,14 @@ const describeApplicationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeApplicationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeApplicationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeApplicationsRequest,
-    output: Schemas_DescribeApplicationsResult,
+    input: DescribeApplicationsRequest,
+    output: DescribeApplicationsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1287,14 +1933,14 @@ const describeBundleAssociationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeBundleAssociationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBundleAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBundleAssociationsRequest,
-    output: Schemas_DescribeBundleAssociationsResult,
+    input: DescribeBundleAssociationsRequest,
+    output: DescribeBundleAssociationsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1313,14 +1959,14 @@ const describeClientBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeClientBrandingRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeClientBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeClientBrandingRequest,
-    output: Schemas_DescribeClientBrandingResult,
+    input: DescribeClientBrandingRequest,
+    output: DescribeClientBrandingResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1338,14 +1984,14 @@ const describeClientPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeClientPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeClientPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeClientPropertiesRequest,
-    output: Schemas_DescribeClientPropertiesResult,
+    input: DescribeClientPropertiesRequest,
+    output: DescribeClientPropertiesResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1363,14 +2009,14 @@ const describeConnectClientAddInsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeConnectClientAddInsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeConnectClientAddInsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeConnectClientAddInsRequest,
-    output: Schemas_DescribeConnectClientAddInsResult,
+    input: DescribeConnectClientAddInsRequest,
+    output: DescribeConnectClientAddInsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1388,14 +2034,14 @@ const describeConnectionAliasPermissionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeConnectionAliasPermissionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeConnectionAliasPermissionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeConnectionAliasPermissionsRequest,
-    output: Schemas_DescribeConnectionAliasPermissionsResult,
+    input: DescribeConnectionAliasPermissionsRequest,
+    output: DescribeConnectionAliasPermissionsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1414,14 +2060,14 @@ const describeConnectionAliasesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeConnectionAliasesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeConnectionAliasesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeConnectionAliasesRequest,
-    output: Schemas_DescribeConnectionAliasesResult,
+    input: DescribeConnectionAliasesRequest,
+    output: DescribeConnectionAliasesResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1439,14 +2085,14 @@ const describeCustomWorkspaceImageImportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCustomWorkspaceImageImportRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCustomWorkspaceImageImportRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCustomWorkspaceImageImportRequest,
-    output: Schemas_DescribeCustomWorkspaceImageImportResult,
+    input: DescribeCustomWorkspaceImageImportRequest,
+    output: DescribeCustomWorkspaceImageImportResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorResourceNotFoundException,
@@ -1463,14 +2109,14 @@ const describeImageAssociationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeImageAssociationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeImageAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeImageAssociationsRequest,
-    output: Schemas_DescribeImageAssociationsResult,
+    input: DescribeImageAssociationsRequest,
+    output: DescribeImageAssociationsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1489,14 +2135,14 @@ const describeIpGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeIpGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeIpGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeIpGroupsRequest,
-    output: Schemas_DescribeIpGroupsResult,
+    input: DescribeIpGroupsRequest,
+    output: DescribeIpGroupsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1513,14 +2159,14 @@ const describeTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeTagsRequest,
-    output: Schemas_DescribeTagsResult,
+    input: DescribeTagsRequest,
+    output: DescribeTagsResult,
     errors: [workSpacesErrorResourceNotFoundException],
   }) as const;
 
@@ -1534,14 +2180,14 @@ const describeWorkspaceAssociationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspaceAssociationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspaceAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspaceAssociationsRequest,
-    output: Schemas_DescribeWorkspaceAssociationsResult,
+    input: DescribeWorkspaceAssociationsRequest,
+    output: DescribeWorkspaceAssociationsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1564,14 +2210,14 @@ const describeWorkspaceBundlesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspaceBundlesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspaceBundlesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspaceBundlesRequest,
-    output: Schemas_DescribeWorkspaceBundlesResult,
+    input: DescribeWorkspaceBundlesRequest,
+    output: DescribeWorkspaceBundlesResult,
     errors: [workSpacesErrorInvalidParameterValuesException],
   }) as const;
 
@@ -1589,14 +2235,14 @@ const describeWorkspaceDirectoriesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspaceDirectoriesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspaceDirectoriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspaceDirectoriesRequest,
-    output: Schemas_DescribeWorkspaceDirectoriesResult,
+    input: DescribeWorkspaceDirectoriesRequest,
+    output: DescribeWorkspaceDirectoriesResult,
     errors: [workSpacesErrorInvalidParameterValuesException],
   }) as const;
 
@@ -1610,14 +2256,14 @@ const describeWorkspaceImagePermissionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspaceImagePermissionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspaceImagePermissionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspaceImagePermissionsRequest,
-    output: Schemas_DescribeWorkspaceImagePermissionsResult,
+    input: DescribeWorkspaceImagePermissionsRequest,
+    output: DescribeWorkspaceImagePermissionsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1635,14 +2281,14 @@ const describeWorkspaceImagesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspaceImagesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspaceImagesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspaceImagesRequest,
-    output: Schemas_DescribeWorkspaceImagesResult,
+    input: DescribeWorkspaceImagesRequest,
+    output: DescribeWorkspaceImagesResult,
     errors: [workSpacesErrorAccessDeniedException],
   }) as const;
 
@@ -1656,14 +2302,14 @@ const describeWorkspaceSnapshotsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspaceSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspaceSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspaceSnapshotsRequest,
-    output: Schemas_DescribeWorkspaceSnapshotsResult,
+    input: DescribeWorkspaceSnapshotsRequest,
+    output: DescribeWorkspaceSnapshotsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1685,14 +2331,14 @@ const describeWorkspacesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspacesRequest,
-    output: Schemas_DescribeWorkspacesResult,
+    input: DescribeWorkspacesRequest,
+    output: DescribeWorkspacesResult,
     errors: [
       workSpacesErrorInvalidParameterValuesException,
       workSpacesErrorResourceUnavailableException,
@@ -1709,14 +2355,14 @@ const describeWorkspacesConnectionStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspacesConnectionStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspacesConnectionStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspacesConnectionStatusRequest,
-    output: Schemas_DescribeWorkspacesConnectionStatusResult,
+    input: DescribeWorkspacesConnectionStatusRequest,
+    output: DescribeWorkspacesConnectionStatusResult,
     errors: [workSpacesErrorInvalidParameterValuesException],
   }) as const;
 
@@ -1730,14 +2376,14 @@ const describeWorkspacesPoolSessionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspacesPoolSessionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspacesPoolSessionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspacesPoolSessionsRequest,
-    output: Schemas_DescribeWorkspacesPoolSessionsResult,
+    input: DescribeWorkspacesPoolSessionsRequest,
+    output: DescribeWorkspacesPoolSessionsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1755,18 +2401,44 @@ const describeWorkspacesPoolsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeWorkspacesPoolsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeWorkspacesPoolsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeWorkspacesPoolsRequest,
-    output: Schemas_DescribeWorkspacesPoolsResult,
+    input: DescribeWorkspacesPoolsRequest,
+    output: DescribeWorkspacesPoolsResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const disassociateAccountModelsOperation = () =>
+  ({
+    name: "DisassociateAccountModels",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DisassociateAccountModels",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateAccountModelsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateAccountModelsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -1780,13 +2452,13 @@ const disassociateConnectionAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociateConnectionAliasRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateConnectionAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociateConnectionAliasRequest,
+    input: DisassociateConnectionAliasRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1807,13 +2479,13 @@ const disassociateIpGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociateIpGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateIpGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociateIpGroupsRequest,
+    input: DisassociateIpGroupsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -1821,6 +2493,61 @@ const disassociateIpGroupsOperation = () =>
       workSpacesErrorInvalidResourceStateException,
       workSpacesErrorOperationNotSupportedException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const disassociateWorkspaceAgenticConnectorsOperation = () =>
+  ({
+    name: "DisassociateWorkspaceAgenticConnectors",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "WorkspacesService.DisassociateWorkspaceAgenticConnectors",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateWorkspaceAgenticConnectorsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateWorkspaceAgenticConnectorsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const disassociateWorkspaceAgenticContextsOperation = () =>
+  ({
+    name: "DisassociateWorkspaceAgenticContexts",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DisassociateWorkspaceAgenticContexts",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateWorkspaceAgenticContextsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateWorkspaceAgenticContextsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -1834,20 +2561,47 @@ const disassociateWorkspaceApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociateWorkspaceApplicationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateWorkspaceApplicationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociateWorkspaceApplicationRequest,
-    output: Schemas_DisassociateWorkspaceApplicationResult,
+    input: DisassociateWorkspaceApplicationRequest,
+    output: DisassociateWorkspaceApplicationResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
       workSpacesErrorOperationNotSupportedException,
       workSpacesErrorResourceInUseException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const disassociateWorkspaceModelsOperation = () =>
+  ({
+    name: "DisassociateWorkspaceModels",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.DisassociateWorkspaceModels",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateWorkspaceModelsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateWorkspaceModelsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -1861,18 +2615,94 @@ const getAccountLinkOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAccountLinkRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAccountLinkRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAccountLinkRequest,
-    output: Schemas_GetAccountLinkResult,
+    input: GetAccountLinkRequest,
+    output: GetAccountLinkResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInternalServerException,
       workSpacesErrorResourceNotFoundException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const getAgenticAccountSetupOperation = () =>
+  ({
+    name: "GetAgenticAccountSetup",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.GetAgenticAccountSetup",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetAgenticAccountSetupRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetAgenticAccountSetupRequest,
+    output: GetAgenticAccountSetupResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+    ],
+  }) as const;
+
+const getAgenticContextOperation = () =>
+  ({
+    name: "GetAgenticContext",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.GetAgenticContext",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetAgenticContextRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetAgenticContextRequest,
+    output: GetAgenticContextResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const getAgenticWorkspaceConfigurationOperation = () =>
+  ({
+    name: "GetAgenticWorkspaceConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.GetAgenticWorkspaceConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetAgenticWorkspaceConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetAgenticWorkspaceConfigurationRequest,
+    output: GetAgenticWorkspaceConfigurationResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorThrottlingException,
       workSpacesErrorValidationException,
     ],
   }) as const;
@@ -1887,14 +2717,14 @@ const importClientBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ImportClientBrandingRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportClientBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportClientBrandingRequest,
-    output: Schemas_ImportClientBrandingResult,
+    input: ImportClientBrandingRequest,
+    output: ImportClientBrandingResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1913,14 +2743,14 @@ const importCustomWorkspaceImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ImportCustomWorkspaceImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportCustomWorkspaceImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportCustomWorkspaceImageRequest,
-    output: Schemas_ImportCustomWorkspaceImageResult,
+    input: ImportCustomWorkspaceImageRequest,
+    output: ImportCustomWorkspaceImageResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1941,14 +2771,14 @@ const importWorkspaceImageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ImportWorkspaceImageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportWorkspaceImageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportWorkspaceImageRequest,
-    output: Schemas_ImportWorkspaceImageResult,
+    input: ImportWorkspaceImageRequest,
+    output: ImportWorkspaceImageResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -1973,17 +2803,162 @@ const listAccountLinksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAccountLinksRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAccountLinksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAccountLinksRequest,
-    output: Schemas_ListAccountLinksResult,
+    input: ListAccountLinksRequest,
+    output: ListAccountLinksResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInternalServerException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const listAccountModelsOperation = () =>
+  ({
+    name: "ListAccountModels",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListAccountModels",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListAccountModelsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListAccountModelsRequest,
+    output: ListAccountModelsResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const listAgentEnforcedPoliciesOperation = () =>
+  ({
+    name: "ListAgentEnforcedPolicies",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListAgentEnforcedPolicies",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListAgentEnforcedPoliciesRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListAgentEnforcedPoliciesRequest,
+    output: ListAgentEnforcedPoliciesResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const listAgenticConnectorsOperation = () =>
+  ({
+    name: "ListAgenticConnectors",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListAgenticConnectors",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListAgenticConnectorsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListAgenticConnectorsRequest,
+    output: ListAgenticConnectorsResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const listAgenticContextsOperation = () =>
+  ({
+    name: "ListAgenticContexts",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListAgenticContexts",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListAgenticContextsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListAgenticContextsRequest,
+    output: ListAgenticContextsResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const listAgenticPersonaConfigurationsOperation = () =>
+  ({
+    name: "ListAgenticPersonaConfigurations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListAgenticPersonaConfigurations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListAgenticPersonaConfigurationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListAgenticPersonaConfigurationsRequest,
+    output: ListAgenticPersonaConfigurationsResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
       workSpacesErrorValidationException,
     ],
   }) as const;
@@ -1998,17 +2973,75 @@ const listAvailableManagementCidrRangesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListAvailableManagementCidrRangesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAvailableManagementCidrRangesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAvailableManagementCidrRangesRequest,
-    output: Schemas_ListAvailableManagementCidrRangesResult,
+    input: ListAvailableManagementCidrRangesRequest,
+    output: ListAvailableManagementCidrRangesResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
+    ],
+  }) as const;
+
+const listSupportedModelsOperation = () =>
+  ({
+    name: "ListSupportedModels",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListSupportedModels",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListSupportedModelsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListSupportedModelsRequest,
+    output: ListSupportedModelsResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
+    ],
+  }) as const;
+
+const listWorkspaceEnforcedPoliciesOperation = () =>
+  ({
+    name: "ListWorkspaceEnforcedPolicies",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.ListWorkspaceEnforcedPolicies",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListWorkspaceEnforcedPoliciesRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListWorkspaceEnforcedPoliciesRequest,
+    output: ListWorkspaceEnforcedPoliciesResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -2022,14 +3055,14 @@ const migrateWorkspaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_MigrateWorkspaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: MigrateWorkspaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_MigrateWorkspaceRequest,
-    output: Schemas_MigrateWorkspaceResult,
+    input: MigrateWorkspaceRequest,
+    output: MigrateWorkspaceResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -2050,14 +3083,14 @@ const modifyAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyAccountRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyAccountRequest,
-    output: Schemas_ModifyAccountResult,
+    input: ModifyAccountRequest,
+    output: ModifyAccountResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -2077,13 +3110,13 @@ const modifyCertificateBasedAuthPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyCertificateBasedAuthPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyCertificateBasedAuthPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyCertificateBasedAuthPropertiesRequest,
+    input: ModifyCertificateBasedAuthPropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2103,13 +3136,13 @@ const modifyClientPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyClientPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyClientPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyClientPropertiesRequest,
+    input: ModifyClientPropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2129,13 +3162,13 @@ const modifyEndpointEncryptionModeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyEndpointEncryptionModeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyEndpointEncryptionModeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyEndpointEncryptionModeRequest,
+    input: ModifyEndpointEncryptionModeRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2154,13 +3187,13 @@ const modifySamlPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifySamlPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifySamlPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifySamlPropertiesRequest,
+    input: ModifySamlPropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2180,13 +3213,13 @@ const modifySelfservicePermissionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifySelfservicePermissionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifySelfservicePermissionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifySelfservicePermissionsRequest,
+    input: ModifySelfservicePermissionsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2206,13 +3239,13 @@ const modifyStreamingPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyStreamingPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyStreamingPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyStreamingPropertiesRequest,
+    input: ModifyStreamingPropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2232,13 +3265,13 @@ const modifyWorkspaceAccessPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyWorkspaceAccessPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyWorkspaceAccessPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyWorkspaceAccessPropertiesRequest,
+    input: ModifyWorkspaceAccessPropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2259,13 +3292,13 @@ const modifyWorkspaceCreationPropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyWorkspaceCreationPropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyWorkspaceCreationPropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyWorkspaceCreationPropertiesRequest,
+    input: ModifyWorkspaceCreationPropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2285,13 +3318,13 @@ const modifyWorkspacePropertiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyWorkspacePropertiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyWorkspacePropertiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyWorkspacePropertiesRequest,
+    input: ModifyWorkspacePropertiesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2314,13 +3347,13 @@ const modifyWorkspaceStateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ModifyWorkspaceStateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ModifyWorkspaceStateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ModifyWorkspaceStateRequest,
+    input: ModifyWorkspaceStateRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorInvalidParameterValuesException,
@@ -2340,14 +3373,14 @@ const rebootWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RebootWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RebootWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RebootWorkspacesRequest,
-    output: Schemas_RebootWorkspacesResult,
+    input: RebootWorkspacesRequest,
+    output: RebootWorkspacesResult,
     errors: [workSpacesErrorOperationNotSupportedException],
   }) as const;
 
@@ -2361,15 +3394,18 @@ const rebuildWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RebuildWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RebuildWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RebuildWorkspacesRequest,
-    output: Schemas_RebuildWorkspacesResult,
-    errors: [workSpacesErrorOperationNotSupportedException],
+    input: RebuildWorkspacesRequest,
+    output: RebuildWorkspacesResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorOperationNotSupportedException,
+    ],
   }) as const;
 
 const registerWorkspaceDirectoryOperation = () =>
@@ -2382,14 +3418,14 @@ const registerWorkspaceDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterWorkspaceDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterWorkspaceDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterWorkspaceDirectoryRequest,
-    output: Schemas_RegisterWorkspaceDirectoryResult,
+    input: RegisterWorkspaceDirectoryRequest,
+    output: RegisterWorkspaceDirectoryResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -2413,14 +3449,14 @@ const rejectAccountLinkInvitationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RejectAccountLinkInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RejectAccountLinkInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RejectAccountLinkInvitationRequest,
-    output: Schemas_RejectAccountLinkInvitationResult,
+    input: RejectAccountLinkInvitationRequest,
+    output: RejectAccountLinkInvitationResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorConflictException,
@@ -2440,13 +3476,13 @@ const restoreWorkspaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreWorkspaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreWorkspaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreWorkspaceRequest,
+    input: RestoreWorkspaceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2466,19 +3502,45 @@ const revokeIpRulesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RevokeIpRulesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RevokeIpRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RevokeIpRulesRequest,
+    input: RevokeIpRulesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
       workSpacesErrorInvalidResourceStateException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const startAgenticAccountSetupOperation = () =>
+  ({
+    name: "StartAgenticAccountSetup",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "WorkspacesService.StartAgenticAccountSetup",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: StartAgenticAccountSetupRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: StartAgenticAccountSetupRequest,
+    output: StartAgenticAccountSetupResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -2492,14 +3554,14 @@ const startWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartWorkspacesRequest,
-    output: Schemas_StartWorkspacesResult,
+    input: StartWorkspacesRequest,
+    output: StartWorkspacesResult,
     errors: [],
   }) as const;
 
@@ -2513,13 +3575,13 @@ const startWorkspacesPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartWorkspacesPoolRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartWorkspacesPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartWorkspacesPoolRequest,
+    input: StartWorkspacesPoolRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2542,14 +3604,14 @@ const stopWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopWorkspacesRequest,
-    output: Schemas_StopWorkspacesResult,
+    input: StopWorkspacesRequest,
+    output: StopWorkspacesResult,
     errors: [],
   }) as const;
 
@@ -2563,13 +3625,13 @@ const stopWorkspacesPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopWorkspacesPoolRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopWorkspacesPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopWorkspacesPoolRequest,
+    input: StopWorkspacesPoolRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2590,14 +3652,14 @@ const terminateWorkspacesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TerminateWorkspacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateWorkspacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateWorkspacesRequest,
-    output: Schemas_TerminateWorkspacesResult,
+    input: TerminateWorkspacesRequest,
+    output: TerminateWorkspacesResult,
     errors: [],
   }) as const;
 
@@ -2611,13 +3673,13 @@ const terminateWorkspacesPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TerminateWorkspacesPoolRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateWorkspacesPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateWorkspacesPoolRequest,
+    input: TerminateWorkspacesPoolRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2638,13 +3700,13 @@ const terminateWorkspacesPoolSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TerminateWorkspacesPoolSessionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateWorkspacesPoolSessionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateWorkspacesPoolSessionRequest,
+    input: TerminateWorkspacesPoolSessionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2652,6 +3714,35 @@ const terminateWorkspacesPoolSessionOperation = () =>
       workSpacesErrorOperationInProgressException,
       workSpacesErrorOperationNotSupportedException,
       workSpacesErrorResourceNotFoundException,
+    ],
+  }) as const;
+
+const updateAgenticConnectorActivationStatusOperation = () =>
+  ({
+    name: "UpdateAgenticConnectorActivationStatus",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "WorkspacesService.UpdateAgenticConnectorActivationStatus",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateAgenticConnectorActivationStatusRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateAgenticConnectorActivationStatusRequest,
+    output: UpdateAgenticConnectorActivationStatusResult,
+    errors: [
+      workSpacesErrorAccessDeniedException,
+      workSpacesErrorConflictException,
+      workSpacesErrorResourceNotFoundException,
+      workSpacesErrorServiceQuotaExceededException,
+      workSpacesErrorThrottlingException,
+      workSpacesErrorValidationException,
     ],
   }) as const;
 
@@ -2665,13 +3756,13 @@ const updateConnectClientAddInOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateConnectClientAddInRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateConnectClientAddInRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateConnectClientAddInRequest,
+    input: UpdateConnectClientAddInRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2690,13 +3781,13 @@ const updateConnectionAliasPermissionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateConnectionAliasPermissionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateConnectionAliasPermissionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateConnectionAliasPermissionRequest,
+    input: UpdateConnectionAliasPermissionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2719,13 +3810,13 @@ const updateRulesOfIpGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateRulesOfIpGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRulesOfIpGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateRulesOfIpGroupRequest,
+    input: UpdateRulesOfIpGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2746,13 +3837,13 @@ const updateWorkspaceBundleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateWorkspaceBundleRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateWorkspaceBundleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateWorkspaceBundleRequest,
+    input: UpdateWorkspaceBundleRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2773,13 +3864,13 @@ const updateWorkspaceImagePermissionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateWorkspaceImagePermissionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateWorkspaceImagePermissionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateWorkspaceImagePermissionRequest,
+    input: UpdateWorkspaceImagePermissionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       workSpacesErrorAccessDeniedException,
@@ -2800,14 +3891,14 @@ const updateWorkspacesPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateWorkspacesPoolRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateWorkspacesPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateWorkspacesPoolRequest,
-    output: Schemas_UpdateWorkspacesPoolResult,
+    input: UpdateWorkspacesPoolRequest,
+    output: UpdateWorkspacesPoolResult,
     errors: [
       workSpacesErrorAccessDeniedException,
       workSpacesErrorInvalidParameterValuesException,
@@ -2821,85 +3912,199 @@ const updateWorkspacesPoolOperation = () =>
 
 /** Accepts the account link invitation. */
 export const makeAcceptAccountLinkInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       acceptAccountLinkInvitationOperation(),
     ),
   );
 
+/** Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+export const makeAssociateAccountModels = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(associateAccountModelsOperation()),
+  );
+
+/** Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns ConflictException. Success means AWS accepted the request. */
+export const makeAssociateAgentEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      associateAgentEnforcedPolicyOperation(),
+    ),
+  );
+
 /** Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
 export const makeAssociateConnectionAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(associateConnectionAliasOperation()),
   );
 
 /** Associates the specified IP access control group with the specified directory. Success means AWS accepted the request. */
 export const makeAssociateIpGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(associateIpGroupsOperation()),
+  );
+
+/** Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call UpdateAgenticConnectorActivationStatus. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+export const makeAssociateWorkspaceAgenticConnectors = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      associateWorkspaceAgenticConnectorsOperation(),
+    ),
+  );
+
+/** Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+export const makeAssociateWorkspaceAgenticContexts = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      associateWorkspaceAgenticContextsOperation(),
+    ),
   );
 
 /** Associates the specified application to the specified WorkSpace. */
 export const makeAssociateWorkspaceApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       associateWorkspaceApplicationOperation(),
     ),
   );
 
+/** Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns ConflictException. Success means AWS accepted the request. */
+export const makeAssociateWorkspaceEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      associateWorkspaceEnforcedPolicyOperation(),
+    ),
+  );
+
+/** Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+export const makeAssociateWorkspaceModels = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(associateWorkspaceModelsOperation()),
+  );
+
 /** Adds one or more rules to the specified IP access control group. Success means AWS accepted the request. */
 export const makeAuthorizeIpRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(authorizeIpRulesOperation()),
+  );
+
+/** Describes the specified agent-enforced policies. */
+export const makeBatchGetAgentEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      batchGetAgentEnforcedPolicyOperation(),
+    ),
+  );
+
+/** Describes the specified agent runtimes. */
+export const makeBatchGetAgentRuntime = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(batchGetAgentRuntimeOperation()),
+  );
+
+/** Describes the specified agentic connectors. */
+export const makeBatchGetAgenticConnector = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(batchGetAgenticConnectorOperation()),
+  );
+
+/** Describes the specified agentic contexts, without their bodies. To get the body of a context, call GetAgenticContext. If you don't have permission to describe any one of the specified contexts, the operation returns AccessDeniedException and no results. */
+export const makeBatchGetAgenticContextMetadata = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      batchGetAgenticContextMetadataOperation(),
+    ),
+  );
+
+/** Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns AccessDeniedException and no results. */
+export const makeBatchGetAgenticPersonaConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      batchGetAgenticPersonaConfigurationOperation(),
+    ),
+  );
+
+/** Describes the specified models from the supported model catalog. */
+export const makeBatchGetModel = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(batchGetModelOperation()),
+  );
+
+/** Describes the specified WorkSpace-enforced policies. */
+export const makeBatchGetWorkspaceEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      batchGetWorkspaceEnforcedPolicyOperation(),
+    ),
   );
 
 /** Copies the specified image from the specified Region to the current Region. For more information about copying images, see Copy a Custom WorkSpaces Image. */
 export const makeCopyWorkspaceImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(copyWorkspaceImageOperation()),
   );
 
 /** Creates the account link invitation. */
 export const makeCreateAccountLinkInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       createAccountLinkInvitationOperation(),
     ),
   );
 
+/** Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns ServiceQuotaExceededException. */
+export const makeCreateAgentEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(createAgentEnforcedPolicyOperation()),
+  );
+
+/** Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns ServiceQuotaExceededException. */
+export const makeCreateAgenticContext = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(createAgenticContextOperation()),
+  );
+
+/** Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account. */
+export const makeCreateAgenticPersonaConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      createAgenticPersonaConfigurationOperation(),
+    ),
+  );
+
 /** Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory. */
 export const makeCreateConnectClientAddIn = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createConnectClientAddInOperation()),
   );
 
 /** Creates the specified connection alias for use with cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
 export const makeCreateConnectionAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createConnectionAliasOperation()),
   );
 
 /** Creates an IP access control group. */
 export const makeCreateIpGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createIpGroupOperation()),
   );
 
 /** Creates a standby WorkSpace in a secondary Region. */
 export const makeCreateStandbyWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createStandbyWorkspacesOperation()),
   );
 
 /** Creates the specified tags for the specified WorkSpaces resource. Success means AWS accepted the request. */
 export const makeCreateTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createTagsOperation()),
   );
 
 /** Creates a new updated WorkSpace image based on the specified source image. The new updated WorkSpace image has the latest drivers and other updates required by the Amazon WorkSpaces components. */
 export const makeCreateUpdatedWorkspaceImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       createUpdatedWorkspaceImageOperation(),
     ),
@@ -2907,81 +4112,117 @@ export const makeCreateUpdatedWorkspaceImage = () =>
 
 /** Creates the specified WorkSpace bundle. For more information about creating WorkSpace bundles, see Create a Custom WorkSpaces Image and Bundle. */
 export const makeCreateWorkspaceBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createWorkspaceBundleOperation()),
+  );
+
+/** Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns ServiceQuotaExceededException. */
+export const makeCreateWorkspaceEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      createWorkspaceEnforcedPolicyOperation(),
+    ),
   );
 
 /** Creates a new WorkSpace image from an existing WorkSpace. */
 export const makeCreateWorkspaceImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createWorkspaceImageOperation()),
   );
 
 /** Creates one or more WorkSpaces. */
 export const makeCreateWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createWorkspacesOperation()),
   );
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
 export const makeCreateWorkspacesPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(createWorkspacesPoolOperation()),
   );
 
 /** Deletes the account link invitation. */
 export const makeDeleteAccountLinkInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       deleteAccountLinkInvitationOperation(),
     ),
   );
 
+/** Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy. Success means AWS accepted the request. */
+export const makeDeleteAgentEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(deleteAgentEnforcedPolicyOperation()),
+  );
+
+/** Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the context. Success means AWS accepted the request. */
+export const makeDeleteAgenticContext = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(deleteAgenticContextOperation()),
+  );
+
+/** Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns ConflictException. Success means AWS accepted the request. */
+export const makeDeleteAgenticPersonaConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      deleteAgenticPersonaConfigurationOperation(),
+    ),
+  );
+
 /** Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. Success means AWS accepted the request. */
 export const makeDeleteClientBranding = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteClientBrandingOperation()),
   );
 
 /** Deletes a client-add-in for Connect Customer that is configured within a directory. Success means AWS accepted the request. */
 export const makeDeleteConnectClientAddIn = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteConnectClientAddInOperation()),
   );
 
 /** Deletes the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
 export const makeDeleteConnectionAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteConnectionAliasOperation()),
   );
 
 /** Deletes the specified IP access control group. Success means AWS accepted the request. */
 export const makeDeleteIpGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteIpGroupOperation()),
   );
 
 /** Deletes the specified tags from the specified WorkSpaces resource. Success means AWS accepted the request. */
 export const makeDeleteTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteTagsOperation()),
   );
 
 /** Deletes the specified WorkSpace bundle. For more information about deleting WorkSpace bundles, see Delete a Custom WorkSpaces Bundle or Image. Success means AWS accepted the request. */
 export const makeDeleteWorkspaceBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteWorkspaceBundleOperation()),
+  );
+
+/** Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy. Success means AWS accepted the request. */
+export const makeDeleteWorkspaceEnforcedPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      deleteWorkspaceEnforcedPolicyOperation(),
+    ),
   );
 
 /** Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts. Success means AWS accepted the request. */
 export const makeDeleteWorkspaceImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(deleteWorkspaceImageOperation()),
   );
 
 /** Deploys associated applications to the specified WorkSpace */
 export const makeDeployWorkspaceApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       deployWorkspaceApplicationsOperation(),
     ),
@@ -2989,7 +4230,7 @@ export const makeDeployWorkspaceApplications = () =>
 
 /** Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory. Success means AWS accepted the request. */
 export const makeDeregisterWorkspaceDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       deregisterWorkspaceDirectoryOperation(),
     ),
@@ -2997,13 +4238,13 @@ export const makeDeregisterWorkspaceDirectory = () =>
 
 /** Retrieves a list that describes the configuration of Bring Your Own License (BYOL) for the specified account. */
 export const makeDescribeAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeAccountOperation()),
   );
 
 /** Retrieves a list that describes modifications to the configuration of Bring Your Own License (BYOL) for the specified account. */
 export const makeDescribeAccountModifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeAccountModificationsOperation(),
     ),
@@ -3011,7 +4252,7 @@ export const makeDescribeAccountModifications = () =>
 
 /** Describes the associations between the application and the specified associated resources. This call returns one page. Use describeApplicationAssociationsPages to read subsequent pages. */
 export const makeDescribeApplicationAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeApplicationAssociationsOperation(),
     ),
@@ -3019,31 +4260,31 @@ export const makeDescribeApplicationAssociations = () =>
 
 /** Describes the specified applications by filtering based on their compute types, license availability, operating systems, and owners. This call returns one page. Use describeApplicationsPages to read subsequent pages. */
 export const makeDescribeApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeApplicationsOperation()),
   );
 
 /** Describes the associations between the applications and the specified bundle. */
 export const makeDescribeBundleAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeBundleAssociationsOperation()),
   );
 
 /** Describes the specified client branding. Client branding allows you to customize the log in page of various device types for your users. You can add your company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. */
 export const makeDescribeClientBranding = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeClientBrandingOperation()),
   );
 
 /** Retrieves a list that describes one or more specified Amazon WorkSpaces clients. */
 export const makeDescribeClientProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeClientPropertiesOperation()),
   );
 
 /** Retrieves a list of Connect Customer client add-ins that have been created. */
 export const makeDescribeConnectClientAddIns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeConnectClientAddInsOperation(),
     ),
@@ -3051,7 +4292,7 @@ export const makeDescribeConnectClientAddIns = () =>
 
 /** Describes the permissions that the owner of a connection alias has granted to another Amazon Web Services account for the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
 export const makeDescribeConnectionAliasPermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeConnectionAliasPermissionsOperation(),
     ),
@@ -3059,13 +4300,13 @@ export const makeDescribeConnectionAliasPermissions = () =>
 
 /** Retrieves a list that describes the connection aliases used for cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
 export const makeDescribeConnectionAliases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeConnectionAliasesOperation()),
   );
 
 /** Retrieves information about a WorkSpace BYOL image being imported via ImportCustomWorkspaceImage. */
 export const makeDescribeCustomWorkspaceImageImport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeCustomWorkspaceImageImportOperation(),
     ),
@@ -3073,25 +4314,25 @@ export const makeDescribeCustomWorkspaceImageImport = () =>
 
 /** Describes the associations between the applications and the specified image. */
 export const makeDescribeImageAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeImageAssociationsOperation()),
   );
 
 /** Describes one or more of your IP access control groups. */
 export const makeDescribeIpGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeIpGroupsOperation()),
   );
 
 /** Describes the specified tags for the specified WorkSpaces resource. */
 export const makeDescribeTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeTagsOperation()),
   );
 
 /** Describes the associations betweens applications and the specified WorkSpace. */
 export const makeDescribeWorkspaceAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeWorkspaceAssociationsOperation(),
     ),
@@ -3099,13 +4340,13 @@ export const makeDescribeWorkspaceAssociations = () =>
 
 /** Retrieves a list that describes the available WorkSpace bundles. This call returns one page. Use describeWorkspaceBundlesPages to read subsequent pages. */
 export const makeDescribeWorkspaceBundles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeWorkspaceBundlesOperation()),
   );
 
 /** Describes the available directories that are registered with Amazon WorkSpaces. This call returns one page. Use describeWorkspaceDirectoriesPages to read subsequent pages. */
 export const makeDescribeWorkspaceDirectories = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeWorkspaceDirectoriesOperation(),
     ),
@@ -3113,7 +4354,7 @@ export const makeDescribeWorkspaceDirectories = () =>
 
 /** Describes the permissions that the owner of an image has granted to other Amazon Web Services accounts for an image. */
 export const makeDescribeWorkspaceImagePermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeWorkspaceImagePermissionsOperation(),
     ),
@@ -3121,25 +4362,25 @@ export const makeDescribeWorkspaceImagePermissions = () =>
 
 /** Retrieves a list that describes one or more specified images, if the image identifiers are provided. Otherwise, all images in the account are described. */
 export const makeDescribeWorkspaceImages = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeWorkspaceImagesOperation()),
   );
 
 /** Describes the snapshots for the specified WorkSpace. */
 export const makeDescribeWorkspaceSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeWorkspaceSnapshotsOperation()),
   );
 
 /** Describes the specified WorkSpaces. This call returns one page. Use describeWorkspacesPages to read subsequent pages. */
 export const makeDescribeWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeWorkspacesOperation()),
   );
 
 /** Describes the connection status of the specified WorkSpaces. */
 export const makeDescribeWorkspacesConnectionStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeWorkspacesConnectionStatusOperation(),
     ),
@@ -3147,7 +4388,7 @@ export const makeDescribeWorkspacesConnectionStatus = () =>
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
 export const makeDescribeWorkspacesPoolSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       describeWorkspacesPoolSessionsOperation(),
     ),
@@ -3155,13 +4396,19 @@ export const makeDescribeWorkspacesPoolSessions = () =>
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
 export const makeDescribeWorkspacesPools = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(describeWorkspacesPoolsOperation()),
+  );
+
+/** Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns ValidationException. Success means AWS accepted the request. */
+export const makeDisassociateAccountModels = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(disassociateAccountModelsOperation()),
   );
 
 /** Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
 export const makeDisassociateConnectionAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       disassociateConnectionAliasOperation(),
     ),
@@ -3169,71 +4416,161 @@ export const makeDisassociateConnectionAlias = () =>
 
 /** Disassociates the specified IP access control group from the specified directory. Success means AWS accepted the request. */
 export const makeDisassociateIpGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(disassociateIpGroupsOperation()),
+  );
+
+/** Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException. Success means AWS accepted the request. */
+export const makeDisassociateWorkspaceAgenticConnectors = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      disassociateWorkspaceAgenticConnectorsOperation(),
+    ),
+  );
+
+/** Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException. Success means AWS accepted the request. */
+export const makeDisassociateWorkspaceAgenticContexts = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      disassociateWorkspaceAgenticContextsOperation(),
+    ),
   );
 
 /** Disassociates the specified application from a WorkSpace. */
 export const makeDisassociateWorkspaceApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       disassociateWorkspaceApplicationOperation(),
     ),
   );
 
+/** Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns ValidationException. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException. Success means AWS accepted the request. */
+export const makeDisassociateWorkspaceModels = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      disassociateWorkspaceModelsOperation(),
+    ),
+  );
+
 /** Retrieves account link information. */
 export const makeGetAccountLink = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(getAccountLinkOperation()),
+  );
+
+/** Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is NOT_SET_UP. */
+export const makeGetAgenticAccountSetup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(getAgenticAccountSetupOperation()),
+  );
+
+/** Describes an agentic context, including its body. */
+export const makeGetAgenticContext = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(getAgenticContextOperation()),
+  );
+
+/** Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health. */
+export const makeGetAgenticWorkspaceConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      getAgenticWorkspaceConfigurationOperation(),
+    ),
   );
 
 /** Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. */
 export const makeImportClientBranding = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(importClientBrandingOperation()),
   );
 
 /** Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces using EC2 Image Builder. The image must be an already licensed image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see Bring Your Own Windows Desktop Licenses. */
 export const makeImportCustomWorkspaceImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(importCustomWorkspaceImageOperation()),
   );
 
 /** Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces. The image must be an already licensed Amazon EC2 image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see Bring Your Own Windows Desktop Licenses. */
 export const makeImportWorkspaceImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(importWorkspaceImageOperation()),
   );
 
 /** Lists all account links. This call returns one page. Use listAccountLinksPages to read subsequent pages. */
 export const makeListAccountLinks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(listAccountLinksOperation()),
+  );
+
+/** Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAccountModelsPages to read subsequent pages. */
+export const makeListAccountModels = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(listAccountModelsOperation()),
+  );
+
+/** Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgentEnforcedPoliciesPages to read subsequent pages. */
+export const makeListAgentEnforcedPolicies = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(listAgentEnforcedPoliciesOperation()),
+  );
+
+/** Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgenticConnectorsPages to read subsequent pages. */
+export const makeListAgenticConnectors = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(listAgenticConnectorsOperation()),
+  );
+
+/** Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgenticContextsPages to read subsequent pages. */
+export const makeListAgenticContexts = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(listAgenticContextsOperation()),
+  );
+
+/** Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgenticPersonaConfigurationsPages to read subsequent pages. */
+export const makeListAgenticPersonaConfigurations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      listAgenticPersonaConfigurationsOperation(),
+    ),
   );
 
 /** Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL). */
 export const makeListAvailableManagementCidrRanges = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       listAvailableManagementCidrRangesOperation(),
     ),
   );
 
+/** Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listSupportedModelsPages to read subsequent pages. */
+export const makeListSupportedModels = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(listSupportedModelsOperation()),
+  );
+
+/** Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listWorkspaceEnforcedPoliciesPages to read subsequent pages. */
+export const makeListWorkspaceEnforcedPolicies = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      listWorkspaceEnforcedPoliciesOperation(),
+    ),
+  );
+
 /** Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume. */
 export const makeMigrateWorkspace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(migrateWorkspaceOperation()),
   );
 
 /** Modifies the configuration of Bring Your Own License (BYOL) for the specified account. */
 export const makeModifyAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(modifyAccountOperation()),
   );
 
 /** Modifies the properties of the certificate-based authentication you want to use with your WorkSpaces. Success means AWS accepted the request. */
 export const makeModifyCertificateBasedAuthProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       modifyCertificateBasedAuthPropertiesOperation(),
     ),
@@ -3241,13 +4578,13 @@ export const makeModifyCertificateBasedAuthProperties = () =>
 
 /** Modifies the properties of the specified Amazon WorkSpaces clients. Success means AWS accepted the request. */
 export const makeModifyClientProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(modifyClientPropertiesOperation()),
   );
 
 /** Modifies the endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode. Success means AWS accepted the request. */
 export const makeModifyEndpointEncryptionMode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       modifyEndpointEncryptionModeOperation(),
     ),
@@ -3255,13 +4592,13 @@ export const makeModifyEndpointEncryptionMode = () =>
 
 /** Modifies multiple properties related to SAML 2.0 authentication, including the enablement status, user access URL, and relay state parameter name that are used for configuring federation with an SAML 2.0 identity provider. Success means AWS accepted the request. */
 export const makeModifySamlProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(modifySamlPropertiesOperation()),
   );
 
 /** Modifies the self-service WorkSpace management capabilities for your users. For more information, see Enable Self-Service WorkSpace Management Capabilities for Your Users. Success means AWS accepted the request. */
 export const makeModifySelfservicePermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       modifySelfservicePermissionsOperation(),
     ),
@@ -3269,13 +4606,13 @@ export const makeModifySelfservicePermissions = () =>
 
 /** Modifies the specified streaming properties. Success means AWS accepted the request. */
 export const makeModifyStreamingProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(modifyStreamingPropertiesOperation()),
   );
 
 /** Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see Control Device Access. Success means AWS accepted the request. */
 export const makeModifyWorkspaceAccessProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       modifyWorkspaceAccessPropertiesOperation(),
     ),
@@ -3283,7 +4620,7 @@ export const makeModifyWorkspaceAccessProperties = () =>
 
 /** Modify the default properties used to create WorkSpaces. Success means AWS accepted the request. */
 export const makeModifyWorkspaceCreationProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       modifyWorkspaceCreationPropertiesOperation(),
     ),
@@ -3291,37 +4628,37 @@ export const makeModifyWorkspaceCreationProperties = () =>
 
 /** Modifies the specified WorkSpace properties. For important information about how to modify the size of the root and user volumes, see Modify a WorkSpace. Success means AWS accepted the request. */
 export const makeModifyWorkspaceProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(modifyWorkspacePropertiesOperation()),
   );
 
 /** Sets the state of the specified WorkSpace. Success means AWS accepted the request. */
 export const makeModifyWorkspaceState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(modifyWorkspaceStateOperation()),
   );
 
 /** Reboots the specified WorkSpaces. */
 export const makeRebootWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(rebootWorkspacesOperation()),
   );
 
 /** Rebuilds the specified WorkSpace. */
 export const makeRebuildWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(rebuildWorkspacesOperation()),
   );
 
 /** Registers the specified directory. This operation is asynchronous and returns before the WorkSpace directory is registered. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see Creating the workspaces_DefaultRole Role. */
 export const makeRegisterWorkspaceDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(registerWorkspaceDirectoryOperation()),
   );
 
 /** Rejects the account link invitation. */
 export const makeRejectAccountLinkInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       rejectAccountLinkInvitationOperation(),
     ),
@@ -3329,69 +4666,83 @@ export const makeRejectAccountLinkInvitation = () =>
 
 /** Restores the specified WorkSpace to its last known healthy state. Success means AWS accepted the request. */
 export const makeRestoreWorkspace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(restoreWorkspaceOperation()),
   );
 
 /** Removes one or more rules from the specified IP access control group. Success means AWS accepted the request. */
 export const makeRevokeIpRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(revokeIpRulesOperation()),
+  );
+
+/** Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call GetAgenticAccountSetup. If setup fails, this operation doesn't return an error. Instead, GetAgenticAccountSetup returns the SETUP_FAILED status. */
+export const makeStartAgenticAccountSetup = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(startAgenticAccountSetupOperation()),
   );
 
 /** Starts the specified WorkSpaces. */
 export const makeStartWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(startWorkspacesOperation()),
   );
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
 export const makeStartWorkspacesPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(startWorkspacesPoolOperation()),
   );
 
 /** Stops the specified WorkSpaces. */
 export const makeStopWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(stopWorkspacesOperation()),
   );
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
 export const makeStopWorkspacesPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(stopWorkspacesPoolOperation()),
   );
 
 /** Terminates the specified WorkSpaces. */
 export const makeTerminateWorkspaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(terminateWorkspacesOperation()),
   );
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
 export const makeTerminateWorkspacesPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(terminateWorkspacesPoolOperation()),
   );
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
 export const makeTerminateWorkspacesPoolSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       terminateWorkspacesPoolSessionOperation(),
     ),
   );
 
+/** Activates or deactivates an agentic connector for your account. Your account setup must be READY first. The change is asynchronous. To track it, check the connector's ActivationStatus. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns ServiceQuotaExceededException. */
+export const makeUpdateAgenticConnectorActivationStatus = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(workSpacesService)(
+      updateAgenticConnectorActivationStatusOperation(),
+    ),
+  );
+
 /** Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in. Success means AWS accepted the request. */
 export const makeUpdateConnectClientAddIn = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(updateConnectClientAddInOperation()),
   );
 
 /** Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
 export const makeUpdateConnectionAliasPermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       updateConnectionAliasPermissionOperation(),
     ),
@@ -3399,19 +4750,19 @@ export const makeUpdateConnectionAliasPermission = () =>
 
 /** Replaces the current rules of the specified IP access control group with the specified rules. Success means AWS accepted the request. */
 export const makeUpdateRulesOfIpGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(updateRulesOfIpGroupOperation()),
   );
 
 /** Updates a WorkSpace bundle with a new image. For more information about updating WorkSpace bundles, see Update a Custom WorkSpaces Bundle. Success means AWS accepted the request. */
 export const makeUpdateWorkspaceBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(updateWorkspaceBundleOperation()),
   );
 
 /** Shares or unshares an image with one account in the same Amazon Web Services Region by specifying whether that account has permission to copy the image. If the copy image permission is granted, the image is shared with that account. If the copy image permission is revoked, the image is unshared with the account. Success means AWS accepted the request. */
 export const makeUpdateWorkspaceImagePermission = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(
       updateWorkspaceImagePermissionOperation(),
     ),
@@ -3419,329 +4770,485 @@ export const makeUpdateWorkspaceImagePermission = () =>
 
 /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
 export const makeUpdateWorkspacesPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(workSpacesService)(updateWorkspacesPoolOperation()),
   );
 
 /** The makeWorkSpacesClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeWorkSpacesClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(workSpacesService);
-    const bindOperationPages = aws.bindOperationPages(workSpacesService);
-    const describeApplicationAssociationsOperationDefinition =
-      describeApplicationAssociationsOperation();
-    const describeApplicationsOperationDefinition =
-      describeApplicationsOperation();
-    const describeWorkspaceBundlesOperationDefinition =
-      describeWorkspaceBundlesOperation();
-    const describeWorkspaceDirectoriesOperationDefinition =
-      describeWorkspaceDirectoriesOperation();
-    const describeWorkspacesOperationDefinition = describeWorkspacesOperation();
-    const listAccountLinksOperationDefinition = listAccountLinksOperation();
-    return {
-      /** Accepts the account link invitation. */
-      acceptAccountLinkInvitation: bindOperation(
-        acceptAccountLinkInvitationOperation(),
-      ),
-      /** Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
-      associateConnectionAlias: bindOperation(
-        associateConnectionAliasOperation(),
-      ),
-      /** Associates the specified IP access control group with the specified directory. Success means AWS accepted the request. */
-      associateIpGroups: bindOperation(associateIpGroupsOperation()),
-      /** Associates the specified application to the specified WorkSpace. */
-      associateWorkspaceApplication: bindOperation(
-        associateWorkspaceApplicationOperation(),
-      ),
-      /** Adds one or more rules to the specified IP access control group. Success means AWS accepted the request. */
-      authorizeIpRules: bindOperation(authorizeIpRulesOperation()),
-      /** Copies the specified image from the specified Region to the current Region. For more information about copying images, see Copy a Custom WorkSpaces Image. */
-      copyWorkspaceImage: bindOperation(copyWorkspaceImageOperation()),
-      /** Creates the account link invitation. */
-      createAccountLinkInvitation: bindOperation(
-        createAccountLinkInvitationOperation(),
-      ),
-      /** Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory. */
-      createConnectClientAddIn: bindOperation(
-        createConnectClientAddInOperation(),
-      ),
-      /** Creates the specified connection alias for use with cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
-      createConnectionAlias: bindOperation(createConnectionAliasOperation()),
-      /** Creates an IP access control group. */
-      createIpGroup: bindOperation(createIpGroupOperation()),
-      /** Creates a standby WorkSpace in a secondary Region. */
-      createStandbyWorkspaces: bindOperation(
-        createStandbyWorkspacesOperation(),
-      ),
-      /** Creates the specified tags for the specified WorkSpaces resource. Success means AWS accepted the request. */
-      createTags: bindOperation(createTagsOperation()),
-      /** Creates a new updated WorkSpace image based on the specified source image. The new updated WorkSpace image has the latest drivers and other updates required by the Amazon WorkSpaces components. */
-      createUpdatedWorkspaceImage: bindOperation(
-        createUpdatedWorkspaceImageOperation(),
-      ),
-      /** Creates the specified WorkSpace bundle. For more information about creating WorkSpace bundles, see Create a Custom WorkSpaces Image and Bundle. */
-      createWorkspaceBundle: bindOperation(createWorkspaceBundleOperation()),
-      /** Creates a new WorkSpace image from an existing WorkSpace. */
-      createWorkspaceImage: bindOperation(createWorkspaceImageOperation()),
-      /** Creates one or more WorkSpaces. */
-      createWorkspaces: bindOperation(createWorkspacesOperation()),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
-      createWorkspacesPool: bindOperation(createWorkspacesPoolOperation()),
-      /** Deletes the account link invitation. */
-      deleteAccountLinkInvitation: bindOperation(
-        deleteAccountLinkInvitationOperation(),
-      ),
-      /** Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. Success means AWS accepted the request. */
-      deleteClientBranding: bindOperation(deleteClientBrandingOperation()),
-      /** Deletes a client-add-in for Connect Customer that is configured within a directory. Success means AWS accepted the request. */
-      deleteConnectClientAddIn: bindOperation(
-        deleteConnectClientAddInOperation(),
-      ),
-      /** Deletes the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
-      deleteConnectionAlias: bindOperation(deleteConnectionAliasOperation()),
-      /** Deletes the specified IP access control group. Success means AWS accepted the request. */
-      deleteIpGroup: bindOperation(deleteIpGroupOperation()),
-      /** Deletes the specified tags from the specified WorkSpaces resource. Success means AWS accepted the request. */
-      deleteTags: bindOperation(deleteTagsOperation()),
-      /** Deletes the specified WorkSpace bundle. For more information about deleting WorkSpace bundles, see Delete a Custom WorkSpaces Bundle or Image. Success means AWS accepted the request. */
-      deleteWorkspaceBundle: bindOperation(deleteWorkspaceBundleOperation()),
-      /** Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts. Success means AWS accepted the request. */
-      deleteWorkspaceImage: bindOperation(deleteWorkspaceImageOperation()),
-      /** Deploys associated applications to the specified WorkSpace */
-      deployWorkspaceApplications: bindOperation(
-        deployWorkspaceApplicationsOperation(),
-      ),
-      /** Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory. Success means AWS accepted the request. */
-      deregisterWorkspaceDirectory: bindOperation(
-        deregisterWorkspaceDirectoryOperation(),
-      ),
-      /** Retrieves a list that describes the configuration of Bring Your Own License (BYOL) for the specified account. */
-      describeAccount: bindOperation(describeAccountOperation()),
-      /** Retrieves a list that describes modifications to the configuration of Bring Your Own License (BYOL) for the specified account. */
-      describeAccountModifications: bindOperation(
-        describeAccountModificationsOperation(),
-      ),
-      /** Describes the associations between the application and the specified associated resources. This call returns one page. Use describeApplicationAssociationsPages to read subsequent pages. */
-      describeApplicationAssociations: bindOperation(
-        describeApplicationAssociationsOperationDefinition,
-      ),
-      /** Describes the specified applications by filtering based on their compute types, license availability, operating systems, and owners. This call returns one page. Use describeApplicationsPages to read subsequent pages. */
-      describeApplications: bindOperation(
-        describeApplicationsOperationDefinition,
-      ),
-      /** Describes the associations between the applications and the specified bundle. */
-      describeBundleAssociations: bindOperation(
-        describeBundleAssociationsOperation(),
-      ),
-      /** Describes the specified client branding. Client branding allows you to customize the log in page of various device types for your users. You can add your company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. */
-      describeClientBranding: bindOperation(describeClientBrandingOperation()),
-      /** Retrieves a list that describes one or more specified Amazon WorkSpaces clients. */
-      describeClientProperties: bindOperation(
-        describeClientPropertiesOperation(),
-      ),
-      /** Retrieves a list of Connect Customer client add-ins that have been created. */
-      describeConnectClientAddIns: bindOperation(
-        describeConnectClientAddInsOperation(),
-      ),
-      /** Describes the permissions that the owner of a connection alias has granted to another Amazon Web Services account for the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
-      describeConnectionAliasPermissions: bindOperation(
-        describeConnectionAliasPermissionsOperation(),
-      ),
-      /** Retrieves a list that describes the connection aliases used for cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
-      describeConnectionAliases: bindOperation(
-        describeConnectionAliasesOperation(),
-      ),
-      /** Retrieves information about a WorkSpace BYOL image being imported via ImportCustomWorkspaceImage. */
-      describeCustomWorkspaceImageImport: bindOperation(
-        describeCustomWorkspaceImageImportOperation(),
-      ),
-      /** Describes the associations between the applications and the specified image. */
-      describeImageAssociations: bindOperation(
-        describeImageAssociationsOperation(),
-      ),
-      /** Describes one or more of your IP access control groups. */
-      describeIpGroups: bindOperation(describeIpGroupsOperation()),
-      /** Describes the specified tags for the specified WorkSpaces resource. */
-      describeTags: bindOperation(describeTagsOperation()),
-      /** Describes the associations betweens applications and the specified WorkSpace. */
-      describeWorkspaceAssociations: bindOperation(
-        describeWorkspaceAssociationsOperation(),
-      ),
-      /** Retrieves a list that describes the available WorkSpace bundles. This call returns one page. Use describeWorkspaceBundlesPages to read subsequent pages. */
-      describeWorkspaceBundles: bindOperation(
-        describeWorkspaceBundlesOperationDefinition,
-      ),
-      /** Describes the available directories that are registered with Amazon WorkSpaces. This call returns one page. Use describeWorkspaceDirectoriesPages to read subsequent pages. */
-      describeWorkspaceDirectories: bindOperation(
-        describeWorkspaceDirectoriesOperationDefinition,
-      ),
-      /** Describes the permissions that the owner of an image has granted to other Amazon Web Services accounts for an image. */
-      describeWorkspaceImagePermissions: bindOperation(
-        describeWorkspaceImagePermissionsOperation(),
-      ),
-      /** Retrieves a list that describes one or more specified images, if the image identifiers are provided. Otherwise, all images in the account are described. */
-      describeWorkspaceImages: bindOperation(
-        describeWorkspaceImagesOperation(),
-      ),
-      /** Describes the snapshots for the specified WorkSpace. */
-      describeWorkspaceSnapshots: bindOperation(
-        describeWorkspaceSnapshotsOperation(),
-      ),
-      /** Describes the specified WorkSpaces. This call returns one page. Use describeWorkspacesPages to read subsequent pages. */
-      describeWorkspaces: bindOperation(describeWorkspacesOperationDefinition),
-      /** Describes the connection status of the specified WorkSpaces. */
-      describeWorkspacesConnectionStatus: bindOperation(
-        describeWorkspacesConnectionStatusOperation(),
-      ),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
-      describeWorkspacesPoolSessions: bindOperation(
-        describeWorkspacesPoolSessionsOperation(),
-      ),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
-      describeWorkspacesPools: bindOperation(
-        describeWorkspacesPoolsOperation(),
-      ),
-      /** Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
-      disassociateConnectionAlias: bindOperation(
-        disassociateConnectionAliasOperation(),
-      ),
-      /** Disassociates the specified IP access control group from the specified directory. Success means AWS accepted the request. */
-      disassociateIpGroups: bindOperation(disassociateIpGroupsOperation()),
-      /** Disassociates the specified application from a WorkSpace. */
-      disassociateWorkspaceApplication: bindOperation(
-        disassociateWorkspaceApplicationOperation(),
-      ),
-      /** Retrieves account link information. */
-      getAccountLink: bindOperation(getAccountLinkOperation()),
-      /** Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. */
-      importClientBranding: bindOperation(importClientBrandingOperation()),
-      /** Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces using EC2 Image Builder. The image must be an already licensed image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see Bring Your Own Windows Desktop Licenses. */
-      importCustomWorkspaceImage: bindOperation(
-        importCustomWorkspaceImageOperation(),
-      ),
-      /** Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces. The image must be an already licensed Amazon EC2 image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see Bring Your Own Windows Desktop Licenses. */
-      importWorkspaceImage: bindOperation(importWorkspaceImageOperation()),
-      /** Lists all account links. This call returns one page. Use listAccountLinksPages to read subsequent pages. */
-      listAccountLinks: bindOperation(listAccountLinksOperationDefinition),
-      /** Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL). */
-      listAvailableManagementCidrRanges: bindOperation(
-        listAvailableManagementCidrRangesOperation(),
-      ),
-      /** Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume. */
-      migrateWorkspace: bindOperation(migrateWorkspaceOperation()),
-      /** Modifies the configuration of Bring Your Own License (BYOL) for the specified account. */
-      modifyAccount: bindOperation(modifyAccountOperation()),
-      /** Modifies the properties of the certificate-based authentication you want to use with your WorkSpaces. Success means AWS accepted the request. */
-      modifyCertificateBasedAuthProperties: bindOperation(
-        modifyCertificateBasedAuthPropertiesOperation(),
-      ),
-      /** Modifies the properties of the specified Amazon WorkSpaces clients. Success means AWS accepted the request. */
-      modifyClientProperties: bindOperation(modifyClientPropertiesOperation()),
-      /** Modifies the endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode. Success means AWS accepted the request. */
-      modifyEndpointEncryptionMode: bindOperation(
-        modifyEndpointEncryptionModeOperation(),
-      ),
-      /** Modifies multiple properties related to SAML 2.0 authentication, including the enablement status, user access URL, and relay state parameter name that are used for configuring federation with an SAML 2.0 identity provider. Success means AWS accepted the request. */
-      modifySamlProperties: bindOperation(modifySamlPropertiesOperation()),
-      /** Modifies the self-service WorkSpace management capabilities for your users. For more information, see Enable Self-Service WorkSpace Management Capabilities for Your Users. Success means AWS accepted the request. */
-      modifySelfservicePermissions: bindOperation(
-        modifySelfservicePermissionsOperation(),
-      ),
-      /** Modifies the specified streaming properties. Success means AWS accepted the request. */
-      modifyStreamingProperties: bindOperation(
-        modifyStreamingPropertiesOperation(),
-      ),
-      /** Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see Control Device Access. Success means AWS accepted the request. */
-      modifyWorkspaceAccessProperties: bindOperation(
-        modifyWorkspaceAccessPropertiesOperation(),
-      ),
-      /** Modify the default properties used to create WorkSpaces. Success means AWS accepted the request. */
-      modifyWorkspaceCreationProperties: bindOperation(
-        modifyWorkspaceCreationPropertiesOperation(),
-      ),
-      /** Modifies the specified WorkSpace properties. For important information about how to modify the size of the root and user volumes, see Modify a WorkSpace. Success means AWS accepted the request. */
-      modifyWorkspaceProperties: bindOperation(
-        modifyWorkspacePropertiesOperation(),
-      ),
-      /** Sets the state of the specified WorkSpace. Success means AWS accepted the request. */
-      modifyWorkspaceState: bindOperation(modifyWorkspaceStateOperation()),
-      /** Reboots the specified WorkSpaces. */
-      rebootWorkspaces: bindOperation(rebootWorkspacesOperation()),
-      /** Rebuilds the specified WorkSpace. */
-      rebuildWorkspaces: bindOperation(rebuildWorkspacesOperation()),
-      /** Registers the specified directory. This operation is asynchronous and returns before the WorkSpace directory is registered. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see Creating the workspaces_DefaultRole Role. */
-      registerWorkspaceDirectory: bindOperation(
-        registerWorkspaceDirectoryOperation(),
-      ),
-      /** Rejects the account link invitation. */
-      rejectAccountLinkInvitation: bindOperation(
-        rejectAccountLinkInvitationOperation(),
-      ),
-      /** Restores the specified WorkSpace to its last known healthy state. Success means AWS accepted the request. */
-      restoreWorkspace: bindOperation(restoreWorkspaceOperation()),
-      /** Removes one or more rules from the specified IP access control group. Success means AWS accepted the request. */
-      revokeIpRules: bindOperation(revokeIpRulesOperation()),
-      /** Starts the specified WorkSpaces. */
-      startWorkspaces: bindOperation(startWorkspacesOperation()),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
-      startWorkspacesPool: bindOperation(startWorkspacesPoolOperation()),
-      /** Stops the specified WorkSpaces. */
-      stopWorkspaces: bindOperation(stopWorkspacesOperation()),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
-      stopWorkspacesPool: bindOperation(stopWorkspacesPoolOperation()),
-      /** Terminates the specified WorkSpaces. */
-      terminateWorkspaces: bindOperation(terminateWorkspacesOperation()),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
-      terminateWorkspacesPool: bindOperation(
-        terminateWorkspacesPoolOperation(),
-      ),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
-      terminateWorkspacesPoolSession: bindOperation(
-        terminateWorkspacesPoolSessionOperation(),
-      ),
-      /** Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in. Success means AWS accepted the request. */
-      updateConnectClientAddIn: bindOperation(
-        updateConnectClientAddInOperation(),
-      ),
-      /** Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
-      updateConnectionAliasPermission: bindOperation(
-        updateConnectionAliasPermissionOperation(),
-      ),
-      /** Replaces the current rules of the specified IP access control group with the specified rules. Success means AWS accepted the request. */
-      updateRulesOfIpGroup: bindOperation(updateRulesOfIpGroupOperation()),
-      /** Updates a WorkSpace bundle with a new image. For more information about updating WorkSpace bundles, see Update a Custom WorkSpaces Bundle. Success means AWS accepted the request. */
-      updateWorkspaceBundle: bindOperation(updateWorkspaceBundleOperation()),
-      /** Shares or unshares an image with one account in the same Amazon Web Services Region by specifying whether that account has permission to copy the image. If the copy image permission is granted, the image is shared with that account. If the copy image permission is revoked, the image is unshared with the account. Success means AWS accepted the request. */
-      updateWorkspaceImagePermission: bindOperation(
-        updateWorkspaceImagePermissionOperation(),
-      ),
-      /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
-      updateWorkspacesPool: bindOperation(updateWorkspacesPoolOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeApplicationAssociationsPages: bindOperationPages(
-        describeApplicationAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeApplicationsPages: bindOperationPages(
-        describeApplicationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeWorkspaceBundlesPages: bindOperationPages(
-        describeWorkspaceBundlesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeWorkspaceDirectoriesPages: bindOperationPages(
-        describeWorkspaceDirectoriesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeWorkspacesPages: bindOperationPages(
-        describeWorkspacesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountLinksPages: bindOperationPages(
-        listAccountLinksOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeWorkSpacesClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(workSpacesService);
+  const bindOperationPages = aws.bindOperationPages(workSpacesService);
+  const describeApplicationAssociationsOperationDefinition =
+    describeApplicationAssociationsOperation();
+  const describeApplicationsOperationDefinition =
+    describeApplicationsOperation();
+  const describeWorkspaceBundlesOperationDefinition =
+    describeWorkspaceBundlesOperation();
+  const describeWorkspaceDirectoriesOperationDefinition =
+    describeWorkspaceDirectoriesOperation();
+  const describeWorkspacesOperationDefinition = describeWorkspacesOperation();
+  const listAccountLinksOperationDefinition = listAccountLinksOperation();
+  const listAccountModelsOperationDefinition = listAccountModelsOperation();
+  const listAgentEnforcedPoliciesOperationDefinition =
+    listAgentEnforcedPoliciesOperation();
+  const listAgenticConnectorsOperationDefinition =
+    listAgenticConnectorsOperation();
+  const listAgenticContextsOperationDefinition = listAgenticContextsOperation();
+  const listAgenticPersonaConfigurationsOperationDefinition =
+    listAgenticPersonaConfigurationsOperation();
+  const listSupportedModelsOperationDefinition = listSupportedModelsOperation();
+  const listWorkspaceEnforcedPoliciesOperationDefinition =
+    listWorkspaceEnforcedPoliciesOperation();
+  return {
+    /** Accepts the account link invitation. */
+    acceptAccountLinkInvitation: bindOperation(
+      acceptAccountLinkInvitationOperation(),
+    ),
+    /** Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+    associateAccountModels: bindOperation(associateAccountModelsOperation()),
+    /** Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns ConflictException. Success means AWS accepted the request. */
+    associateAgentEnforcedPolicy: bindOperation(
+      associateAgentEnforcedPolicyOperation(),
+    ),
+    /** Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
+    associateConnectionAlias: bindOperation(
+      associateConnectionAliasOperation(),
+    ),
+    /** Associates the specified IP access control group with the specified directory. Success means AWS accepted the request. */
+    associateIpGroups: bindOperation(associateIpGroupsOperation()),
+    /** Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call UpdateAgenticConnectorActivationStatus. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+    associateWorkspaceAgenticConnectors: bindOperation(
+      associateWorkspaceAgenticConnectorsOperation(),
+    ),
+    /** Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+    associateWorkspaceAgenticContexts: bindOperation(
+      associateWorkspaceAgenticContextsOperation(),
+    ),
+    /** Associates the specified application to the specified WorkSpace. */
+    associateWorkspaceApplication: bindOperation(
+      associateWorkspaceApplicationOperation(),
+    ),
+    /** Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns ConflictException. Success means AWS accepted the request. */
+    associateWorkspaceEnforcedPolicy: bindOperation(
+      associateWorkspaceEnforcedPolicyOperation(),
+    ),
+    /** Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns ServiceQuotaExceededException. Success means AWS accepted the request. */
+    associateWorkspaceModels: bindOperation(
+      associateWorkspaceModelsOperation(),
+    ),
+    /** Adds one or more rules to the specified IP access control group. Success means AWS accepted the request. */
+    authorizeIpRules: bindOperation(authorizeIpRulesOperation()),
+    /** Describes the specified agent-enforced policies. */
+    batchGetAgentEnforcedPolicy: bindOperation(
+      batchGetAgentEnforcedPolicyOperation(),
+    ),
+    /** Describes the specified agent runtimes. */
+    batchGetAgentRuntime: bindOperation(batchGetAgentRuntimeOperation()),
+    /** Describes the specified agentic connectors. */
+    batchGetAgenticConnector: bindOperation(
+      batchGetAgenticConnectorOperation(),
+    ),
+    /** Describes the specified agentic contexts, without their bodies. To get the body of a context, call GetAgenticContext. If you don't have permission to describe any one of the specified contexts, the operation returns AccessDeniedException and no results. */
+    batchGetAgenticContextMetadata: bindOperation(
+      batchGetAgenticContextMetadataOperation(),
+    ),
+    /** Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns AccessDeniedException and no results. */
+    batchGetAgenticPersonaConfiguration: bindOperation(
+      batchGetAgenticPersonaConfigurationOperation(),
+    ),
+    /** Describes the specified models from the supported model catalog. */
+    batchGetModel: bindOperation(batchGetModelOperation()),
+    /** Describes the specified WorkSpace-enforced policies. */
+    batchGetWorkspaceEnforcedPolicy: bindOperation(
+      batchGetWorkspaceEnforcedPolicyOperation(),
+    ),
+    /** Copies the specified image from the specified Region to the current Region. For more information about copying images, see Copy a Custom WorkSpaces Image. */
+    copyWorkspaceImage: bindOperation(copyWorkspaceImageOperation()),
+    /** Creates the account link invitation. */
+    createAccountLinkInvitation: bindOperation(
+      createAccountLinkInvitationOperation(),
+    ),
+    /** Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns ServiceQuotaExceededException. */
+    createAgentEnforcedPolicy: bindOperation(
+      createAgentEnforcedPolicyOperation(),
+    ),
+    /** Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns ServiceQuotaExceededException. */
+    createAgenticContext: bindOperation(createAgenticContextOperation()),
+    /** Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account. */
+    createAgenticPersonaConfiguration: bindOperation(
+      createAgenticPersonaConfigurationOperation(),
+    ),
+    /** Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory. */
+    createConnectClientAddIn: bindOperation(
+      createConnectClientAddInOperation(),
+    ),
+    /** Creates the specified connection alias for use with cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
+    createConnectionAlias: bindOperation(createConnectionAliasOperation()),
+    /** Creates an IP access control group. */
+    createIpGroup: bindOperation(createIpGroupOperation()),
+    /** Creates a standby WorkSpace in a secondary Region. */
+    createStandbyWorkspaces: bindOperation(createStandbyWorkspacesOperation()),
+    /** Creates the specified tags for the specified WorkSpaces resource. Success means AWS accepted the request. */
+    createTags: bindOperation(createTagsOperation()),
+    /** Creates a new updated WorkSpace image based on the specified source image. The new updated WorkSpace image has the latest drivers and other updates required by the Amazon WorkSpaces components. */
+    createUpdatedWorkspaceImage: bindOperation(
+      createUpdatedWorkspaceImageOperation(),
+    ),
+    /** Creates the specified WorkSpace bundle. For more information about creating WorkSpace bundles, see Create a Custom WorkSpaces Image and Bundle. */
+    createWorkspaceBundle: bindOperation(createWorkspaceBundleOperation()),
+    /** Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns ServiceQuotaExceededException. */
+    createWorkspaceEnforcedPolicy: bindOperation(
+      createWorkspaceEnforcedPolicyOperation(),
+    ),
+    /** Creates a new WorkSpace image from an existing WorkSpace. */
+    createWorkspaceImage: bindOperation(createWorkspaceImageOperation()),
+    /** Creates one or more WorkSpaces. */
+    createWorkspaces: bindOperation(createWorkspacesOperation()),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
+    createWorkspacesPool: bindOperation(createWorkspacesPoolOperation()),
+    /** Deletes the account link invitation. */
+    deleteAccountLinkInvitation: bindOperation(
+      deleteAccountLinkInvitationOperation(),
+    ),
+    /** Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy. Success means AWS accepted the request. */
+    deleteAgentEnforcedPolicy: bindOperation(
+      deleteAgentEnforcedPolicyOperation(),
+    ),
+    /** Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the context. Success means AWS accepted the request. */
+    deleteAgenticContext: bindOperation(deleteAgenticContextOperation()),
+    /** Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns ConflictException. Success means AWS accepted the request. */
+    deleteAgenticPersonaConfiguration: bindOperation(
+      deleteAgenticPersonaConfigurationOperation(),
+    ),
+    /** Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. Success means AWS accepted the request. */
+    deleteClientBranding: bindOperation(deleteClientBrandingOperation()),
+    /** Deletes a client-add-in for Connect Customer that is configured within a directory. Success means AWS accepted the request. */
+    deleteConnectClientAddIn: bindOperation(
+      deleteConnectClientAddInOperation(),
+    ),
+    /** Deletes the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
+    deleteConnectionAlias: bindOperation(deleteConnectionAliasOperation()),
+    /** Deletes the specified IP access control group. Success means AWS accepted the request. */
+    deleteIpGroup: bindOperation(deleteIpGroupOperation()),
+    /** Deletes the specified tags from the specified WorkSpaces resource. Success means AWS accepted the request. */
+    deleteTags: bindOperation(deleteTagsOperation()),
+    /** Deletes the specified WorkSpace bundle. For more information about deleting WorkSpace bundles, see Delete a Custom WorkSpaces Bundle or Image. Success means AWS accepted the request. */
+    deleteWorkspaceBundle: bindOperation(deleteWorkspaceBundleOperation()),
+    /** Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy. Success means AWS accepted the request. */
+    deleteWorkspaceEnforcedPolicy: bindOperation(
+      deleteWorkspaceEnforcedPolicyOperation(),
+    ),
+    /** Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts. Success means AWS accepted the request. */
+    deleteWorkspaceImage: bindOperation(deleteWorkspaceImageOperation()),
+    /** Deploys associated applications to the specified WorkSpace */
+    deployWorkspaceApplications: bindOperation(
+      deployWorkspaceApplicationsOperation(),
+    ),
+    /** Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory. Success means AWS accepted the request. */
+    deregisterWorkspaceDirectory: bindOperation(
+      deregisterWorkspaceDirectoryOperation(),
+    ),
+    /** Retrieves a list that describes the configuration of Bring Your Own License (BYOL) for the specified account. */
+    describeAccount: bindOperation(describeAccountOperation()),
+    /** Retrieves a list that describes modifications to the configuration of Bring Your Own License (BYOL) for the specified account. */
+    describeAccountModifications: bindOperation(
+      describeAccountModificationsOperation(),
+    ),
+    /** Describes the associations between the application and the specified associated resources. This call returns one page. Use describeApplicationAssociationsPages to read subsequent pages. */
+    describeApplicationAssociations: bindOperation(
+      describeApplicationAssociationsOperationDefinition,
+    ),
+    /** Describes the specified applications by filtering based on their compute types, license availability, operating systems, and owners. This call returns one page. Use describeApplicationsPages to read subsequent pages. */
+    describeApplications: bindOperation(
+      describeApplicationsOperationDefinition,
+    ),
+    /** Describes the associations between the applications and the specified bundle. */
+    describeBundleAssociations: bindOperation(
+      describeBundleAssociationsOperation(),
+    ),
+    /** Describes the specified client branding. Client branding allows you to customize the log in page of various device types for your users. You can add your company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. */
+    describeClientBranding: bindOperation(describeClientBrandingOperation()),
+    /** Retrieves a list that describes one or more specified Amazon WorkSpaces clients. */
+    describeClientProperties: bindOperation(
+      describeClientPropertiesOperation(),
+    ),
+    /** Retrieves a list of Connect Customer client add-ins that have been created. */
+    describeConnectClientAddIns: bindOperation(
+      describeConnectClientAddInsOperation(),
+    ),
+    /** Describes the permissions that the owner of a connection alias has granted to another Amazon Web Services account for the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
+    describeConnectionAliasPermissions: bindOperation(
+      describeConnectionAliasPermissionsOperation(),
+    ),
+    /** Retrieves a list that describes the connection aliases used for cross-Region redirection. For more information, see Cross-Region Redirection for Amazon WorkSpaces. */
+    describeConnectionAliases: bindOperation(
+      describeConnectionAliasesOperation(),
+    ),
+    /** Retrieves information about a WorkSpace BYOL image being imported via ImportCustomWorkspaceImage. */
+    describeCustomWorkspaceImageImport: bindOperation(
+      describeCustomWorkspaceImageImportOperation(),
+    ),
+    /** Describes the associations between the applications and the specified image. */
+    describeImageAssociations: bindOperation(
+      describeImageAssociationsOperation(),
+    ),
+    /** Describes one or more of your IP access control groups. */
+    describeIpGroups: bindOperation(describeIpGroupsOperation()),
+    /** Describes the specified tags for the specified WorkSpaces resource. */
+    describeTags: bindOperation(describeTagsOperation()),
+    /** Describes the associations betweens applications and the specified WorkSpace. */
+    describeWorkspaceAssociations: bindOperation(
+      describeWorkspaceAssociationsOperation(),
+    ),
+    /** Retrieves a list that describes the available WorkSpace bundles. This call returns one page. Use describeWorkspaceBundlesPages to read subsequent pages. */
+    describeWorkspaceBundles: bindOperation(
+      describeWorkspaceBundlesOperationDefinition,
+    ),
+    /** Describes the available directories that are registered with Amazon WorkSpaces. This call returns one page. Use describeWorkspaceDirectoriesPages to read subsequent pages. */
+    describeWorkspaceDirectories: bindOperation(
+      describeWorkspaceDirectoriesOperationDefinition,
+    ),
+    /** Describes the permissions that the owner of an image has granted to other Amazon Web Services accounts for an image. */
+    describeWorkspaceImagePermissions: bindOperation(
+      describeWorkspaceImagePermissionsOperation(),
+    ),
+    /** Retrieves a list that describes one or more specified images, if the image identifiers are provided. Otherwise, all images in the account are described. */
+    describeWorkspaceImages: bindOperation(describeWorkspaceImagesOperation()),
+    /** Describes the snapshots for the specified WorkSpace. */
+    describeWorkspaceSnapshots: bindOperation(
+      describeWorkspaceSnapshotsOperation(),
+    ),
+    /** Describes the specified WorkSpaces. This call returns one page. Use describeWorkspacesPages to read subsequent pages. */
+    describeWorkspaces: bindOperation(describeWorkspacesOperationDefinition),
+    /** Describes the connection status of the specified WorkSpaces. */
+    describeWorkspacesConnectionStatus: bindOperation(
+      describeWorkspacesConnectionStatusOperation(),
+    ),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
+    describeWorkspacesPoolSessions: bindOperation(
+      describeWorkspacesPoolSessionsOperation(),
+    ),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
+    describeWorkspacesPools: bindOperation(describeWorkspacesPoolsOperation()),
+    /** Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns ValidationException. Success means AWS accepted the request. */
+    disassociateAccountModels: bindOperation(
+      disassociateAccountModelsOperation(),
+    ),
+    /** Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
+    disassociateConnectionAlias: bindOperation(
+      disassociateConnectionAliasOperation(),
+    ),
+    /** Disassociates the specified IP access control group from the specified directory. Success means AWS accepted the request. */
+    disassociateIpGroups: bindOperation(disassociateIpGroupsOperation()),
+    /** Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException. Success means AWS accepted the request. */
+    disassociateWorkspaceAgenticConnectors: bindOperation(
+      disassociateWorkspaceAgenticConnectorsOperation(),
+    ),
+    /** Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException. Success means AWS accepted the request. */
+    disassociateWorkspaceAgenticContexts: bindOperation(
+      disassociateWorkspaceAgenticContextsOperation(),
+    ),
+    /** Disassociates the specified application from a WorkSpace. */
+    disassociateWorkspaceApplication: bindOperation(
+      disassociateWorkspaceApplicationOperation(),
+    ),
+    /** Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns ValidationException. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException. Success means AWS accepted the request. */
+    disassociateWorkspaceModels: bindOperation(
+      disassociateWorkspaceModelsOperation(),
+    ),
+    /** Retrieves account link information. */
+    getAccountLink: bindOperation(getAccountLinkOperation()),
+    /** Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is NOT_SET_UP. */
+    getAgenticAccountSetup: bindOperation(getAgenticAccountSetupOperation()),
+    /** Describes an agentic context, including its body. */
+    getAgenticContext: bindOperation(getAgenticContextOperation()),
+    /** Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health. */
+    getAgenticWorkspaceConfiguration: bindOperation(
+      getAgenticWorkspaceConfigurationOperation(),
+    ),
+    /** Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. */
+    importClientBranding: bindOperation(importClientBrandingOperation()),
+    /** Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces using EC2 Image Builder. The image must be an already licensed image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see Bring Your Own Windows Desktop Licenses. */
+    importCustomWorkspaceImage: bindOperation(
+      importCustomWorkspaceImageOperation(),
+    ),
+    /** Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces. The image must be an already licensed Amazon EC2 image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see Bring Your Own Windows Desktop Licenses. */
+    importWorkspaceImage: bindOperation(importWorkspaceImageOperation()),
+    /** Lists all account links. This call returns one page. Use listAccountLinksPages to read subsequent pages. */
+    listAccountLinks: bindOperation(listAccountLinksOperationDefinition),
+    /** Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAccountModelsPages to read subsequent pages. */
+    listAccountModels: bindOperation(listAccountModelsOperationDefinition),
+    /** Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgentEnforcedPoliciesPages to read subsequent pages. */
+    listAgentEnforcedPolicies: bindOperation(
+      listAgentEnforcedPoliciesOperationDefinition,
+    ),
+    /** Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgenticConnectorsPages to read subsequent pages. */
+    listAgenticConnectors: bindOperation(
+      listAgenticConnectorsOperationDefinition,
+    ),
+    /** Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgenticContextsPages to read subsequent pages. */
+    listAgenticContexts: bindOperation(listAgenticContextsOperationDefinition),
+    /** Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listAgenticPersonaConfigurationsPages to read subsequent pages. */
+    listAgenticPersonaConfigurations: bindOperation(
+      listAgenticPersonaConfigurationsOperationDefinition,
+    ),
+    /** Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL). */
+    listAvailableManagementCidrRanges: bindOperation(
+      listAvailableManagementCidrRangesOperation(),
+    ),
+    /** Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listSupportedModelsPages to read subsequent pages. */
+    listSupportedModels: bindOperation(listSupportedModelsOperationDefinition),
+    /** Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response. This call returns one page. Use listWorkspaceEnforcedPoliciesPages to read subsequent pages. */
+    listWorkspaceEnforcedPolicies: bindOperation(
+      listWorkspaceEnforcedPoliciesOperationDefinition,
+    ),
+    /** Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume. */
+    migrateWorkspace: bindOperation(migrateWorkspaceOperation()),
+    /** Modifies the configuration of Bring Your Own License (BYOL) for the specified account. */
+    modifyAccount: bindOperation(modifyAccountOperation()),
+    /** Modifies the properties of the certificate-based authentication you want to use with your WorkSpaces. Success means AWS accepted the request. */
+    modifyCertificateBasedAuthProperties: bindOperation(
+      modifyCertificateBasedAuthPropertiesOperation(),
+    ),
+    /** Modifies the properties of the specified Amazon WorkSpaces clients. Success means AWS accepted the request. */
+    modifyClientProperties: bindOperation(modifyClientPropertiesOperation()),
+    /** Modifies the endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode. Success means AWS accepted the request. */
+    modifyEndpointEncryptionMode: bindOperation(
+      modifyEndpointEncryptionModeOperation(),
+    ),
+    /** Modifies multiple properties related to SAML 2.0 authentication, including the enablement status, user access URL, and relay state parameter name that are used for configuring federation with an SAML 2.0 identity provider. Success means AWS accepted the request. */
+    modifySamlProperties: bindOperation(modifySamlPropertiesOperation()),
+    /** Modifies the self-service WorkSpace management capabilities for your users. For more information, see Enable Self-Service WorkSpace Management Capabilities for Your Users. Success means AWS accepted the request. */
+    modifySelfservicePermissions: bindOperation(
+      modifySelfservicePermissionsOperation(),
+    ),
+    /** Modifies the specified streaming properties. Success means AWS accepted the request. */
+    modifyStreamingProperties: bindOperation(
+      modifyStreamingPropertiesOperation(),
+    ),
+    /** Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see Control Device Access. Success means AWS accepted the request. */
+    modifyWorkspaceAccessProperties: bindOperation(
+      modifyWorkspaceAccessPropertiesOperation(),
+    ),
+    /** Modify the default properties used to create WorkSpaces. Success means AWS accepted the request. */
+    modifyWorkspaceCreationProperties: bindOperation(
+      modifyWorkspaceCreationPropertiesOperation(),
+    ),
+    /** Modifies the specified WorkSpace properties. For important information about how to modify the size of the root and user volumes, see Modify a WorkSpace. Success means AWS accepted the request. */
+    modifyWorkspaceProperties: bindOperation(
+      modifyWorkspacePropertiesOperation(),
+    ),
+    /** Sets the state of the specified WorkSpace. Success means AWS accepted the request. */
+    modifyWorkspaceState: bindOperation(modifyWorkspaceStateOperation()),
+    /** Reboots the specified WorkSpaces. */
+    rebootWorkspaces: bindOperation(rebootWorkspacesOperation()),
+    /** Rebuilds the specified WorkSpace. */
+    rebuildWorkspaces: bindOperation(rebuildWorkspacesOperation()),
+    /** Registers the specified directory. This operation is asynchronous and returns before the WorkSpace directory is registered. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see Creating the workspaces_DefaultRole Role. */
+    registerWorkspaceDirectory: bindOperation(
+      registerWorkspaceDirectoryOperation(),
+    ),
+    /** Rejects the account link invitation. */
+    rejectAccountLinkInvitation: bindOperation(
+      rejectAccountLinkInvitationOperation(),
+    ),
+    /** Restores the specified WorkSpace to its last known healthy state. Success means AWS accepted the request. */
+    restoreWorkspace: bindOperation(restoreWorkspaceOperation()),
+    /** Removes one or more rules from the specified IP access control group. Success means AWS accepted the request. */
+    revokeIpRules: bindOperation(revokeIpRulesOperation()),
+    /** Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call GetAgenticAccountSetup. If setup fails, this operation doesn't return an error. Instead, GetAgenticAccountSetup returns the SETUP_FAILED status. */
+    startAgenticAccountSetup: bindOperation(
+      startAgenticAccountSetupOperation(),
+    ),
+    /** Starts the specified WorkSpaces. */
+    startWorkspaces: bindOperation(startWorkspacesOperation()),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
+    startWorkspacesPool: bindOperation(startWorkspacesPoolOperation()),
+    /** Stops the specified WorkSpaces. */
+    stopWorkspaces: bindOperation(stopWorkspacesOperation()),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
+    stopWorkspacesPool: bindOperation(stopWorkspacesPoolOperation()),
+    /** Terminates the specified WorkSpaces. */
+    terminateWorkspaces: bindOperation(terminateWorkspacesOperation()),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
+    terminateWorkspacesPool: bindOperation(terminateWorkspacesPoolOperation()),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. Success means AWS accepted the request. */
+    terminateWorkspacesPoolSession: bindOperation(
+      terminateWorkspacesPoolSessionOperation(),
+    ),
+    /** Activates or deactivates an agentic connector for your account. Your account setup must be READY first. The change is asynchronous. To track it, check the connector's ActivationStatus. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns ServiceQuotaExceededException. */
+    updateAgenticConnectorActivationStatus: bindOperation(
+      updateAgenticConnectorActivationStatusOperation(),
+    ),
+    /** Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in. Success means AWS accepted the request. */
+    updateConnectClientAddIn: bindOperation(
+      updateConnectClientAddInOperation(),
+    ),
+    /** Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see Cross-Region Redirection for Amazon WorkSpaces. Success means AWS accepted the request. */
+    updateConnectionAliasPermission: bindOperation(
+      updateConnectionAliasPermissionOperation(),
+    ),
+    /** Replaces the current rules of the specified IP access control group with the specified rules. Success means AWS accepted the request. */
+    updateRulesOfIpGroup: bindOperation(updateRulesOfIpGroupOperation()),
+    /** Updates a WorkSpace bundle with a new image. For more information about updating WorkSpace bundles, see Update a Custom WorkSpaces Bundle. Success means AWS accepted the request. */
+    updateWorkspaceBundle: bindOperation(updateWorkspaceBundleOperation()),
+    /** Shares or unshares an image with one account in the same Amazon Web Services Region by specifying whether that account has permission to copy the image. If the copy image permission is granted, the image is shared with that account. If the copy image permission is revoked, the image is unshared with the account. Success means AWS accepted the request. */
+    updateWorkspaceImagePermission: bindOperation(
+      updateWorkspaceImagePermissionOperation(),
+    ),
+    /** End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see Amazon WorkSpaces Pools end of support. */
+    updateWorkspacesPool: bindOperation(updateWorkspacesPoolOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeApplicationAssociationsPages: bindOperationPages(
+      describeApplicationAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeApplicationsPages: bindOperationPages(
+      describeApplicationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeWorkspaceBundlesPages: bindOperationPages(
+      describeWorkspaceBundlesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeWorkspaceDirectoriesPages: bindOperationPages(
+      describeWorkspaceDirectoriesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeWorkspacesPages: bindOperationPages(
+      describeWorkspacesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountLinksPages: bindOperationPages(
+      listAccountLinksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountModelsPages: bindOperationPages(
+      listAccountModelsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAgentEnforcedPoliciesPages: bindOperationPages(
+      listAgentEnforcedPoliciesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAgenticConnectorsPages: bindOperationPages(
+      listAgenticConnectorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAgenticContextsPages: bindOperationPages(
+      listAgenticContextsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAgenticPersonaConfigurationsPages: bindOperationPages(
+      listAgenticPersonaConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSupportedModelsPages: bindOperationPages(
+      listSupportedModelsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listWorkspaceEnforcedPoliciesPages: bindOperationPages(
+      listWorkspaceEnforcedPoliciesOperationDefinition,
+    ),
+  };
+});

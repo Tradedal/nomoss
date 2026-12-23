@@ -1,0 +1,9 @@
+{
+  "serviceName": "AppConfigCloudExtension",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/appconfigcloudextension/service/2024-10-09/appconfigcloudextension-2024-10-09.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "b3b3ee7596c2a55cf349b5aac2134d84d9e895eb48397bbe31b9edf44cb02e7e",
+    "serviceId": "com.amazonaws.appconfigcloudextension#AppConfig"
+  }
+}

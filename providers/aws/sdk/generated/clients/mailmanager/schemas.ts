@@ -3,56 +3,57 @@
 
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isUnique as Schema_isUnique,
-  Json as Schema_Json,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^as-[a-zA-Z0-9]{1,64}$", "u")),
+  isPattern(new globalThis.RegExp("^as-[a-zA-Z0-9]{1,64}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^ai-[a-zA-Z0-9]{1,64}$", "u")),
+  isPattern(new globalThis.RegExp("^ai-[a-zA-Z0-9]{1,64}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]+$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^[a-zA-Z0-9][a-zA-Z0-9_-]*[a-zA-Z0-9]$", "u"),
   ),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(|-cn|-us-gov|-eusc):kms:[a-z0-9-]{1,20}:[0-9]{12}:(key|alias)\\/.+$",
       "u",
@@ -61,23 +62,23 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9_\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9_\\-]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-\\.]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-\\.]+$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^a-[\\w]{1,64}$", "u")),
+  isPattern(new globalThis.RegExp("^a-[\\w]{1,64}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(|-cn|-us-gov|-eusc):ses:[a-z0-9-]{1,20}:[0-9]{12}:(mailmanager-|addon-).+$",
       "u",
@@ -86,21 +87,13 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9/_\\+=\\.:@\\-]+$", "u")),
-);
-
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9/_\\+=\\.:@\\-]*$", "u")),
-);
-
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^[A-Za-z0-9!@#$%^&*()_+\\-=\\[\\]{}|.,?]+$", "u"),
   ),
 );
 
-const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws|aws-cn|aws-us-gov|aws-eusc):secretsmanager:[a-z0-9-]+:\\d{12}:secret:[a-zA-Z0-9/_+=,.@-]+$",
       "u",
@@ -108,12 +101,12 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^vpce-[a-zA-Z0-9]{17}$", "u")),
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^vpce-[a-zA-Z0-9]{17}$", "u")),
 );
 
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^s3:\\/\\/[a-zA-Z0-9.-]{3,63}(\\/[a-zA-Z0-9!_.*'()/-]*)*$",
       "u",
@@ -121,46 +114,44 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[\\P{C}\\s]*$", "u")),
+);
+
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(([0-9]|.|:|\\/)*)$", "u")),
+);
+
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\P{C}\\s]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9:_/+=,@.#-]+$", "u")),
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(([0-9]|.|:|\\/)*)$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9.-]+$", "u")),
 );
 
 const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9:_/+=,@.#-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9!_.*'()/-]+$", "u")),
 );
 
 const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-:/]+$", "u")),
 );
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9!_.*'()/-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[xX]-[a-zA-Z0-9\\-]+$", "u")),
 );
 
 const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-:/]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+$", "u")),
 );
 
 const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[xX]-[a-zA-Z0-9\\-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-z0-9-]+$", "u")),
 );
 
 const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+$", "u"),
-  ),
-);
-
-const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-z0-9-]+$", "u")),
-);
-
-const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws|aws-cn|aws-us-gov|aws-eusc):sns:[a-z0-9-]+:\\d{12}:[\\w\\-]{1,256}$",
       "u",
@@ -168,26 +159,32 @@ const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[45]\\.[0-9]{1,3}\\.[0-9]{1,3}$", "u")),
+);
+
+const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[45][0-9][0-9]$", "u")),
+);
+
 const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[45]\\.[0-9]{1,3}\\.[0-9]{1,3}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[\\x20-\\x7e]+$", "u")),
 );
 
 const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[45][0-9][0-9]$", "u")),
+  isPattern(new globalThis.RegExp("^[\\r\\n\\x20-\\x7e]+$", "u")),
 );
 
 const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\x20-\\x7e]+$", "u")),
+  isPattern(new globalThis.RegExp("^[^\\r\\n]*$", "u")),
 );
 
 const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\r\\n\\x20-\\x7e]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\/([0-9]|[12][0-9]|3[0-2])$",
       "u",
@@ -196,7 +193,7 @@ const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\\/(12[0-8]|1[0-1][0-9]|[1-9][0-9]|[0-9])$",
       "u",
@@ -205,48 +202,65 @@ const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_34 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^X-[a-zA-Z0-9-]{1,256}$", "u")),
+  isPattern(new globalThis.RegExp("^X-[a-zA-Z0-9-]{1,256}$", "u")),
 );
 
 const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(addon\\.)?[\\sa-zA-Z0-9_]+$", "u")),
+  isPattern(new globalThis.RegExp("^(addon\\.)?[\\sa-zA-Z0-9_]+$", "u")),
 );
 
-export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
-  }),
+const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime\\/[a-zA-Z0-9_-]+$",
+      "u",
+    ),
+  ),
 );
 
-export type ValidationException = {
-  readonly Message?: typeof Schema_String.Type;
-};
+const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness\\/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$",
+      "u",
+    ),
+  ),
+);
 
-export const ServiceQuotaExceededException = ValidationException;
+const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z][a-zA-Z0-9_]{0,47}$", "u")),
+);
+
+export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Message: optionalKey(Schema_String),
+    }),
+);
 
 export type ServiceQuotaExceededException = {
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const ResourceNotFoundException = ValidationException;
+export const ResourceNotFoundException = ServiceQuotaExceededException;
 
 export type ResourceNotFoundException = {
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const ConflictException = ValidationException;
+export const ConflictException = ServiceQuotaExceededException;
 
 export type ConflictException = {
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const ThrottlingException = ValidationException;
+export const ThrottlingException = ServiceQuotaExceededException;
 
 export type ThrottlingException = {
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const AccessDeniedException = ValidationException;
+export const AccessDeniedException = ServiceQuotaExceededException;
 
 export type AccessDeniedException = {
   readonly Message?: typeof Schema_String.Type;
@@ -254,10 +268,10 @@ export type AccessDeniedException = {
 
 export const GetAddonSubscriptionResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AddonName: Schema_optionalKey(Schema_String),
-      AddonSubscriptionArn: Schema_optionalKey(Schema_String),
-      CreatedTimestamp: Schema_optionalKey(
+    Struct({
+      AddonName: optionalKey(Schema_String),
+      AddonSubscriptionArn: optionalKey(Schema_String),
+      CreatedTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
@@ -270,7 +284,7 @@ export type GetAddonSubscriptionResponse = {
 };
 
 export const GetArchiveMessageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchivedMessageId: Schema_String,
   }),
 );
@@ -287,8 +301,8 @@ export type GetArchiveMessageContentRequest = {
 
 export const IdempotencyToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "IdempotencyToken" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "IdempotencyToken" }),
   ),
 );
 
@@ -296,8 +310,8 @@ export type IdempotencyToken = typeof Schema_String.Type;
 
 export const AddonSubscriptionId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(67),
+    isMinCodePoints(4),
+    isMaxCodePoints(67),
     schemaPattern.annotate({ identifier: "AddonSubscriptionId" }),
   ),
 );
@@ -306,18 +320,33 @@ export type AddonSubscriptionId = typeof Schema_String.Type;
 
 export const AddonInstanceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(67),
+    isMinCodePoints(4),
+    isMaxCodePoints(67),
     schemaPattern_2.annotate({ identifier: "AddonInstanceId" }),
   ),
 );
 
 export type AddonInstanceId = typeof Schema_String.Type;
 
+export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("SECRET_NOT_FOUND"),
+    Literal("CANNOT_ACCESS_SECRET"),
+    Literal("CANNOT_DECRYPT_SECRET"),
+    Literal("SECRET_HAS_INCORRECT_FORMAT"),
+  ]).annotate({ identifier: "ValidationExceptionReason" }),
+);
+
+export type ValidationExceptionReason =
+  | "SECRET_NOT_FOUND"
+  | "CANNOT_ACCESS_SECRET"
+  | "CANNOT_DECRYPT_SECRET"
+  | "SECRET_HAS_INCORRECT_FORMAT";
+
 export const AddressListName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_3.annotate({ identifier: "AddressListName" }),
   ),
 );
@@ -326,8 +355,8 @@ export type AddressListName = typeof Schema_String.Type;
 
 export const AddressListId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_4.annotate({ identifier: "AddressListId" }),
   ),
 );
@@ -336,8 +365,8 @@ export type AddressListId = typeof Schema_String.Type;
 
 export const JobName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_3.annotate({ identifier: "JobName" }),
   ),
 );
@@ -346,8 +375,8 @@ export type JobName = typeof Schema_String.Type;
 
 export const JobId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_4.annotate({ identifier: "JobId" }),
   ),
 );
@@ -356,8 +385,8 @@ export type JobId = typeof Schema_String.Type;
 
 export const ArchiveNameString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64),
+    isMinLength(1),
+    isMaxCodePoints(64),
     schemaPattern_5.annotate({ identifier: "ArchiveNameString" }),
   ),
 );
@@ -372,8 +401,8 @@ export type KmsKeyArn = typeof Schema_String.Type;
 
 export const ArchiveIdString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(66).annotate({ identifier: "ArchiveIdString" }),
+    isMinLength(1),
+    isMaxCodePoints(66).annotate({ identifier: "ArchiveIdString" }),
   ),
 );
 
@@ -381,8 +410,8 @@ export type ArchiveIdString = typeof Schema_String.Type;
 
 export const IngressPointName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(63),
+    isMinCodePoints(3),
+    isMaxCodePoints(63),
     schemaPattern_7.annotate({ identifier: "IngressPointName" }),
   ),
 );
@@ -390,19 +419,17 @@ export const IngressPointName = /* @__PURE__ */ initializeSchema(() =>
 export type IngressPointName = typeof Schema_String.Type;
 
 export const IngressPointType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OPEN"),
-    Schema_Literal("AUTH"),
-    Schema_Literal("MTLS"),
-  ]).annotate({ identifier: "IngressPointType" }),
+  Union([Literal("OPEN"), Literal("AUTH"), Literal("MTLS")]).annotate({
+    identifier: "IngressPointType",
+  }),
 );
 
 export type IngressPointType = "OPEN" | "AUTH" | "MTLS";
 
 export const RuleSetId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "RuleSetId" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "RuleSetId" }),
   ),
 );
 
@@ -410,27 +437,25 @@ export type RuleSetId = typeof Schema_String.Type;
 
 export const TrafficPolicyId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "TrafficPolicyId" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "TrafficPolicyId" }),
   ),
 );
 
 export type TrafficPolicyId = typeof Schema_String.Type;
 
 export const TlsPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("REQUIRED"),
-    Schema_Literal("OPTIONAL"),
-    Schema_Literal("FIPS"),
-  ]).annotate({ identifier: "TlsPolicy" }),
+  Union([Literal("REQUIRED"), Literal("OPTIONAL"), Literal("FIPS")]).annotate({
+    identifier: "TlsPolicy",
+  }),
 );
 
 export type TlsPolicy = "REQUIRED" | "OPTIONAL" | "FIPS";
 
 export const IngressPointId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "IngressPointId" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "IngressPointId" }),
   ),
 );
 
@@ -438,8 +463,8 @@ export type IngressPointId = typeof Schema_String.Type;
 
 export const RelayName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_8.annotate({ identifier: "RelayName" }),
   ),
 );
@@ -448,8 +473,8 @@ export type RelayName = typeof Schema_String.Type;
 
 export const RelayServerName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_9.annotate({ identifier: "RelayServerName" }),
   ),
 );
@@ -458,8 +483,8 @@ export type RelayServerName = typeof Schema_String.Type;
 
 export const RelayId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_4.annotate({ identifier: "RelayId" }),
   ),
 );
@@ -468,8 +493,8 @@ export type RelayId = typeof Schema_String.Type;
 
 export const RuleSetName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_3.annotate({ identifier: "RuleSetName" }),
   ),
 );
@@ -478,8 +503,8 @@ export type RuleSetName = typeof Schema_String.Type;
 
 export const TrafficPolicyName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(63),
+    isMinCodePoints(3),
+    isMaxCodePoints(63),
     schemaPattern_7.annotate({ identifier: "TrafficPolicyName" }),
   ),
 );
@@ -487,7 +512,7 @@ export const TrafficPolicyName = /* @__PURE__ */ initializeSchema(() =>
 export type TrafficPolicyName = typeof Schema_String.Type;
 
 export const AcceptAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("ALLOW"), Schema_Literal("DENY")]).annotate({
+  Union([Literal("ALLOW"), Literal("DENY")]).annotate({
     identifier: "AcceptAction",
   }),
 );
@@ -496,20 +521,20 @@ export type AcceptAction = "ALLOW" | "DENY";
 
 export const Address = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(320).annotate({ identifier: "Address" }),
+    isMinCodePoints(3),
+    isMaxCodePoints(320).annotate({ identifier: "Address" }),
   ),
 );
 
 export type Address = typeof Schema_String.Type;
 
 export const ImportJobStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATED"),
-    Schema_Literal("PROCESSING"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("STOPPED"),
+  Union([
+    Literal("CREATED"),
+    Literal("PROCESSING"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
+    Literal("STOPPED"),
   ]).annotate({ identifier: "ImportJobStatus" }),
 );
 
@@ -521,18 +546,17 @@ export type ImportJobStatus =
   | "STOPPED";
 
 export const ArchiveState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("PENDING_DELETION"),
-  ]).annotate({ identifier: "ArchiveState" }),
+  Union([Literal("ACTIVE"), Literal("PENDING_DELETION")]).annotate({
+    identifier: "ArchiveState",
+  }),
 );
 
 export type ArchiveState = "ACTIVE" | "PENDING_DELETION";
 
 export const ExportId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64).annotate({ identifier: "ExportId" }),
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "ExportId" }),
   ),
 );
 
@@ -540,8 +564,8 @@ export type ExportId = typeof Schema_String.Type;
 
 export const ArchiveId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(66),
+    isMinCodePoints(3),
+    isMaxCodePoints(66),
     schemaPattern_10.annotate({ identifier: "ArchiveId" }),
   ),
 );
@@ -549,10 +573,10 @@ export const ArchiveId = /* @__PURE__ */ initializeSchema(() =>
 export type ArchiveId = typeof Schema_String.Type;
 
 export const Envelope = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Helo: Schema_optionalKey(Schema_String),
-    From: Schema_optionalKey(Schema_String),
-    To: Schema_optionalKey(Schema_Array(Schema_String)),
+  Struct({
+    Helo: optionalKey(Schema_String),
+    From: optionalKey(Schema_String),
+    To: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "Envelope" }),
 );
 
@@ -563,10 +587,10 @@ export type Envelope = {
 };
 
 export const MessageBody = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Text: Schema_optionalKey(Schema_String),
-    Html: Schema_optionalKey(Schema_String),
-    MessageMalformed: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    Text: optionalKey(Schema_String),
+    Html: optionalKey(Schema_String),
+    MessageMalformed: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "MessageBody" }),
 );
 
@@ -578,30 +602,30 @@ export type MessageBody = {
 
 export const SearchId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64).annotate({ identifier: "SearchId" }),
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "SearchId" }),
   ),
 );
 
 export type SearchId = typeof Schema_String.Type;
 
 export const TrustStoreResponseOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("EXCLUDE"), Schema_Literal("INCLUDE")]).annotate(
-    { identifier: "TrustStoreResponseOption" },
-  ),
+  Union([Literal("EXCLUDE"), Literal("INCLUDE")]).annotate({
+    identifier: "TrustStoreResponseOption",
+  }),
 );
 
 export type TrustStoreResponseOption = "EXCLUDE" | "INCLUDE";
 
 export const IngressPointStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PROVISIONING"),
-    Schema_Literal("DEPROVISIONING"),
-    Schema_Literal("UPDATING"),
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("CLOSED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST"),
+  Union([
+    Literal("PROVISIONING"),
+    Literal("DEPROVISIONING"),
+    Literal("UPDATING"),
+    Literal("ACTIVE"),
+    Literal("CLOSED"),
+    Literal("FAILED"),
+    Literal("ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST"),
   ]).annotate({ identifier: "IngressPointStatus" }),
 );
 
@@ -616,8 +640,8 @@ export type IngressPointStatus =
 
 export const PaginationToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048).annotate({ identifier: "PaginationToken" }),
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "PaginationToken" }),
   ),
 );
 
@@ -625,8 +649,8 @@ export type PaginationToken = typeof Schema_String.Type;
 
 export const TaggableResourceArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(1011),
+    isMinCodePoints(20),
+    isMaxCodePoints(1011),
     schemaPattern_11.annotate({ identifier: "TaggableResourceArn" }),
   ),
 );
@@ -635,16 +659,15 @@ export type TaggableResourceArn = typeof Schema_String.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
-    schemaPattern_12.annotate({ identifier: "TagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
   ),
 );
 
 export type TagKey = typeof Schema_String.Type;
 
 export const IngressPointStatusToUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("ACTIVE"), Schema_Literal("CLOSED")]).annotate({
+  Union([Literal("ACTIVE"), Literal("CLOSED")]).annotate({
     identifier: "IngressPointStatusToUpdate",
   }),
 );
@@ -653,16 +676,15 @@ export type IngressPointStatusToUpdate = "ACTIVE" | "CLOSED";
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_13.annotate({ identifier: "TagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
   ),
 );
 
 export type TagValue = typeof Schema_String.Type;
 
 export const ImportDataType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("CSV"), Schema_Literal("JSON")]).annotate({
+  Union([Literal("CSV"), Literal("JSON")]).annotate({
     identifier: "ImportDataType",
   }),
 );
@@ -670,23 +692,23 @@ export const ImportDataType = /* @__PURE__ */ initializeSchema(() =>
 export type ImportDataType = "CSV" | "JSON";
 
 export const RetentionPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("THREE_MONTHS"),
-    Schema_Literal("SIX_MONTHS"),
-    Schema_Literal("NINE_MONTHS"),
-    Schema_Literal("ONE_YEAR"),
-    Schema_Literal("EIGHTEEN_MONTHS"),
-    Schema_Literal("TWO_YEARS"),
-    Schema_Literal("THIRTY_MONTHS"),
-    Schema_Literal("THREE_YEARS"),
-    Schema_Literal("FOUR_YEARS"),
-    Schema_Literal("FIVE_YEARS"),
-    Schema_Literal("SIX_YEARS"),
-    Schema_Literal("SEVEN_YEARS"),
-    Schema_Literal("EIGHT_YEARS"),
-    Schema_Literal("NINE_YEARS"),
-    Schema_Literal("TEN_YEARS"),
-    Schema_Literal("PERMANENT"),
+  Union([
+    Literal("THREE_MONTHS"),
+    Literal("SIX_MONTHS"),
+    Literal("NINE_MONTHS"),
+    Literal("ONE_YEAR"),
+    Literal("EIGHTEEN_MONTHS"),
+    Literal("TWO_YEARS"),
+    Literal("THIRTY_MONTHS"),
+    Literal("THREE_YEARS"),
+    Literal("FOUR_YEARS"),
+    Literal("FIVE_YEARS"),
+    Literal("SIX_YEARS"),
+    Literal("SEVEN_YEARS"),
+    Literal("EIGHT_YEARS"),
+    Literal("NINE_YEARS"),
+    Literal("TEN_YEARS"),
+    Literal("PERMANENT"),
   ]).annotate({ identifier: "RetentionPeriod" }),
 );
 
@@ -710,25 +732,23 @@ export type RetentionPeriod =
 
 export const SmtpPassword = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinCodePoints(8),
-    Schema_isMaxCodePoints(64),
-    schemaPattern_14.annotate({ identifier: "SmtpPassword" }),
+    isMinCodePoints(8),
+    isMaxCodePoints(64),
+    schemaPattern_12.annotate({ identifier: "SmtpPassword" }),
   ),
 );
 
 export type SmtpPassword = typeof Schema_String.Type;
 
 export const SecretArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(schemaPattern_15.annotate({ identifier: "SecretArn" })),
+  Schema_String.check(schemaPattern_13.annotate({ identifier: "SecretArn" })),
 );
 
 export type SecretArn = typeof Schema_String.Type;
 
 export const PublicNetworkConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IpType: Schema_suspend((): Schema_Codec<IpType> => IpType).annotate({
-      default: "IPV4",
-    }),
+  Struct({
+    IpType: suspend((): Codec<IpType> => IpType).annotate({ default: "IPV4" }),
   }).annotate({ identifier: "PublicNetworkConfiguration" }),
 );
 
@@ -739,18 +759,18 @@ export type PublicNetworkConfiguration = {
 export const NoAuthentication = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "NoAuthentication" }),
 );
 
 export type NoAuthentication = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const RuleName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(32),
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_3.annotate({ identifier: "RuleName" }),
   ),
 );
@@ -758,13 +778,13 @@ export const RuleName = /* @__PURE__ */ initializeSchema(() =>
 export type RuleName = typeof Schema_String.Type;
 
 export const ExportState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("QUEUED"),
-    Schema_Literal("PREPROCESSING"),
-    Schema_Literal("PROCESSING"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("CANCELLED"),
+  Union([
+    Literal("QUEUED"),
+    Literal("PREPROCESSING"),
+    Literal("PROCESSING"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
+    Literal("CANCELLED"),
   ]).annotate({ identifier: "ExportState" }),
 );
 
@@ -776,13 +796,21 @@ export type ExportState =
   | "FAILED"
   | "CANCELLED";
 
+export const ArchiveThreadStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("COMPLETE"), Literal("TRUNCATED")]).annotate({
+    identifier: "ArchiveThreadStatus",
+  }),
+);
+
+export type ArchiveThreadStatus = "COMPLETE" | "TRUNCATED";
+
 export const SearchState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("QUEUED"),
-    Schema_Literal("RUNNING"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("CANCELLED"),
+  Union([
+    Literal("QUEUED"),
+    Literal("RUNNING"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
+    Literal("CANCELLED"),
   ]).annotate({ identifier: "SearchState" }),
 );
 
@@ -795,10 +823,10 @@ export type SearchState =
 
 export const IngressPointPasswordConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SmtpPasswordVersion: Schema_optionalKey(Schema_String),
-      PreviousSmtpPasswordVersion: Schema_optionalKey(Schema_String),
-      PreviousSmtpPasswordExpiryTimestamp: Schema_optionalKey(
+    Struct({
+      SmtpPasswordVersion: optionalKey(Schema_String),
+      PreviousSmtpPasswordVersion: optionalKey(Schema_String),
+      PreviousSmtpPasswordExpiryTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "IngressPointPasswordConfiguration" }),
@@ -812,26 +840,33 @@ export type IngressPointPasswordConfiguration = {
 
 export const AddressPrefix = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(320).annotate({ identifier: "AddressPrefix" }),
+    isMinLength(1),
+    isMaxCodePoints(320).annotate({ identifier: "AddressPrefix" }),
   ),
 );
 
 export type AddressPrefix = typeof Schema_String.Type;
 
-export const IpType: Schema_Codec<IpType> = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Union([
-      Schema_Literal("IPV4"),
-      Schema_Literal("DUAL_STACK"),
-    ]).annotate({ identifier: "IpType" }),
+export const RuleSetFilterValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "RuleSetFilterValue" }),
+  ),
+);
+
+export type RuleSetFilterValue = typeof Schema_String.Type;
+
+export const IpType: Codec<IpType> = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("IPV4"), Literal("DUAL_STACK")]).annotate({
+    identifier: "IpType",
+  }),
 );
 
 export type IpType = "IPV4" | "DUAL_STACK";
 
 export const VpcEndpointId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    schemaPattern_16.annotate({ identifier: "VpcEndpointId" }),
+    schemaPattern_14.annotate({ identifier: "VpcEndpointId" }),
   ),
 );
 
@@ -840,25 +875,40 @@ export type VpcEndpointId = typeof Schema_String.Type;
 export const DropAction = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "DropAction" }),
 );
 
 export type DropAction = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const S3Location = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(schemaPattern_17.annotate({ identifier: "S3Location" })),
+  Schema_String.check(schemaPattern_15.annotate({ identifier: "S3Location" })),
 );
 
 export type S3Location = typeof Schema_String.Type;
 
+export const ArchiveThreadLinkState = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ROOT"),
+    Literal("LINKED"),
+    Literal("UNLINKED"),
+    Literal("CONFLICT"),
+  ]).annotate({ identifier: "ArchiveThreadLinkState" }),
+);
+
+export type ArchiveThreadLinkState =
+  | "ROOT"
+  | "LINKED"
+  | "UNLINKED"
+  | "CONFLICT";
+
 export const CAContent = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(500000),
-    schemaPattern_18.annotate({ identifier: "CAContent" }),
+    isMinLength(1),
+    isMaxCodePoints(500000),
+    schemaPattern_16.annotate({ identifier: "CAContent" }),
   ),
 );
 
@@ -866,30 +916,29 @@ export type CAContent = typeof Schema_String.Type;
 
 export const CrlContent = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(500000),
-    schemaPattern_18.annotate({ identifier: "CrlContent" }),
+    isMinLength(1),
+    isMaxCodePoints(500000),
+    schemaPattern_16.annotate({ identifier: "CrlContent" }),
   ),
 );
 
 export type CrlContent = typeof Schema_String.Type;
 
 export const RuleBooleanOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("IS_TRUE"),
-    Schema_Literal("IS_FALSE"),
-  ]).annotate({ identifier: "RuleBooleanOperator" }),
+  Union([Literal("IS_TRUE"), Literal("IS_FALSE")]).annotate({
+    identifier: "RuleBooleanOperator",
+  }),
 );
 
 export type RuleBooleanOperator = "IS_TRUE" | "IS_FALSE";
 
 export const RuleStringOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("NOT_EQUALS"),
-    Schema_Literal("STARTS_WITH"),
-    Schema_Literal("ENDS_WITH"),
-    Schema_Literal("CONTAINS"),
+  Union([
+    Literal("EQUALS"),
+    Literal("NOT_EQUALS"),
+    Literal("STARTS_WITH"),
+    Literal("ENDS_WITH"),
+    Literal("CONTAINS"),
   ]).annotate({ identifier: "RuleStringOperator" }),
 );
 
@@ -902,21 +951,21 @@ export type RuleStringOperator =
 
 export const RuleStringValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(4096).annotate({ identifier: "RuleStringValue" }),
+    isMinLength(1),
+    isMaxCodePoints(4096).annotate({ identifier: "RuleStringValue" }),
   ),
 );
 
 export type RuleStringValue = typeof Schema_String.Type;
 
 export const RuleNumberOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("NOT_EQUALS"),
-    Schema_Literal("LESS_THAN"),
-    Schema_Literal("GREATER_THAN"),
-    Schema_Literal("LESS_THAN_OR_EQUAL"),
-    Schema_Literal("GREATER_THAN_OR_EQUAL"),
+  Union([
+    Literal("EQUALS"),
+    Literal("NOT_EQUALS"),
+    Literal("LESS_THAN"),
+    Literal("GREATER_THAN"),
+    Literal("LESS_THAN_OR_EQUAL"),
+    Literal("GREATER_THAN_OR_EQUAL"),
   ]).annotate({ identifier: "RuleNumberOperator" }),
 );
 
@@ -929,65 +978,60 @@ export type RuleNumberOperator =
   | "GREATER_THAN_OR_EQUAL";
 
 export const RuleIpOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CIDR_MATCHES"),
-    Schema_Literal("NOT_CIDR_MATCHES"),
-  ]).annotate({ identifier: "RuleIpOperator" }),
+  Union([Literal("CIDR_MATCHES"), Literal("NOT_CIDR_MATCHES")]).annotate({
+    identifier: "RuleIpOperator",
+  }),
 );
 
 export type RuleIpOperator = "CIDR_MATCHES" | "NOT_CIDR_MATCHES";
 
 export const RuleIpStringValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(43),
-    schemaPattern_19.annotate({ identifier: "RuleIpStringValue" }),
+    isMinLength(1),
+    isMaxCodePoints(43),
+    schemaPattern_17.annotate({ identifier: "RuleIpStringValue" }),
   ),
 );
 
 export type RuleIpStringValue = typeof Schema_String.Type;
 
 export const RuleVerdictOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("NOT_EQUALS"),
-  ]).annotate({ identifier: "RuleVerdictOperator" }),
+  Union([Literal("EQUALS"), Literal("NOT_EQUALS")]).annotate({
+    identifier: "RuleVerdictOperator",
+  }),
 );
 
 export type RuleVerdictOperator = "EQUALS" | "NOT_EQUALS";
 
 export const RuleVerdict = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PASS"),
-    Schema_Literal("FAIL"),
-    Schema_Literal("GRAY"),
-    Schema_Literal("PROCESSING_FAILED"),
+  Union([
+    Literal("PASS"),
+    Literal("FAIL"),
+    Literal("GRAY"),
+    Literal("PROCESSING_FAILED"),
   ]).annotate({ identifier: "RuleVerdict" }),
 );
 
 export type RuleVerdict = "PASS" | "FAIL" | "GRAY" | "PROCESSING_FAILED";
 
 export const RuleDmarcOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("NOT_EQUALS"),
-  ]).annotate({ identifier: "RuleDmarcOperator" }),
+  Union([Literal("EQUALS"), Literal("NOT_EQUALS")]).annotate({
+    identifier: "RuleDmarcOperator",
+  }),
 );
 
 export type RuleDmarcOperator = "EQUALS" | "NOT_EQUALS";
 
 export const RuleDmarcPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NONE"),
-    Schema_Literal("QUARANTINE"),
-    Schema_Literal("REJECT"),
-  ]).annotate({ identifier: "RuleDmarcPolicy" }),
+  Union([Literal("NONE"), Literal("QUARANTINE"), Literal("REJECT")]).annotate({
+    identifier: "RuleDmarcPolicy",
+  }),
 );
 
 export type RuleDmarcPolicy = "NONE" | "QUARANTINE" | "REJECT";
 
 export const ActionFailurePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("CONTINUE"), Schema_Literal("DROP")]).annotate({
+  Union([Literal("CONTINUE"), Literal("DROP")]).annotate({
     identifier: "ActionFailurePolicy",
   }),
 );
@@ -996,28 +1040,27 @@ export type ActionFailurePolicy = "CONTINUE" | "DROP";
 
 export const IdOrArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_20.annotate({ identifier: "IdOrArn" }),
+    isMinLength(1),
+    isMaxCodePoints(2048),
+    schemaPattern_18.annotate({ identifier: "IdOrArn" }),
   ),
 );
 
 export type IdOrArn = typeof Schema_String.Type;
 
 export const MailFrom = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("REPLACE"),
-    Schema_Literal("PRESERVE"),
-  ]).annotate({ identifier: "MailFrom" }),
+  Union([Literal("REPLACE"), Literal("PRESERVE")]).annotate({
+    identifier: "MailFrom",
+  }),
 );
 
 export type MailFrom = "REPLACE" | "PRESERVE";
 
 export const NameOrArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_20.annotate({ identifier: "NameOrArn" }),
+    isMinLength(1),
+    isMaxCodePoints(2048),
+    schemaPattern_18.annotate({ identifier: "NameOrArn" }),
   ),
 );
 
@@ -1025,9 +1068,9 @@ export type NameOrArn = typeof Schema_String.Type;
 
 export const IamRoleArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_20.annotate({ identifier: "IamRoleArn" }),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_18.annotate({ identifier: "IamRoleArn" }),
   ),
 );
 
@@ -1035,9 +1078,9 @@ export type IamRoleArn = typeof Schema_String.Type;
 
 export const S3Bucket = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(62),
-    schemaPattern_21.annotate({ identifier: "S3Bucket" }),
+    isMinLength(1),
+    isMaxCodePoints(63),
+    schemaPattern_19.annotate({ identifier: "S3Bucket" }),
   ),
 );
 
@@ -1045,9 +1088,9 @@ export type S3Bucket = typeof Schema_String.Type;
 
 export const S3Prefix = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(62),
-    schemaPattern_22.annotate({ identifier: "S3Prefix" }),
+    isMinLength(1),
+    isMaxCodePoints(62),
+    schemaPattern_20.annotate({ identifier: "S3Prefix" }),
   ),
 );
 
@@ -1055,9 +1098,9 @@ export type S3Prefix = typeof Schema_String.Type;
 
 export const KmsKeyId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_23.annotate({ identifier: "KmsKeyId" }),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_21.annotate({ identifier: "KmsKeyId" }),
   ),
 );
 
@@ -1065,9 +1108,9 @@ export type KmsKeyId = typeof Schema_String.Type;
 
 export const HeaderName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64),
-    schemaPattern_24.annotate({ identifier: "HeaderName" }),
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_22.annotate({ identifier: "HeaderName" }),
   ),
 );
 
@@ -1075,8 +1118,8 @@ export type HeaderName = typeof Schema_String.Type;
 
 export const HeaderValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "HeaderValue" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "HeaderValue" }),
   ),
 );
 
@@ -1084,9 +1127,9 @@ export type HeaderValue = typeof Schema_String.Type;
 
 export const EmailAddress = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(254),
-    schemaPattern_25.annotate({ identifier: "EmailAddress" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(254),
+    schemaPattern_23.annotate({ identifier: "EmailAddress" }),
   ),
 );
 
@@ -1094,9 +1137,9 @@ export type EmailAddress = typeof Schema_String.Type;
 
 export const QBusinessApplicationId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
-    schemaPattern_26.annotate({ identifier: "QBusinessApplicationId" }),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
+    schemaPattern_24.annotate({ identifier: "QBusinessApplicationId" }),
   ),
 );
 
@@ -1104,9 +1147,9 @@ export type QBusinessApplicationId = typeof Schema_String.Type;
 
 export const QBusinessIndexId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
-    schemaPattern_26.annotate({ identifier: "QBusinessIndexId" }),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
+    schemaPattern_24.annotate({ identifier: "QBusinessIndexId" }),
   ),
 );
 
@@ -1114,38 +1157,37 @@ export type QBusinessIndexId = typeof Schema_String.Type;
 
 export const SnsTopicArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_27.annotate({ identifier: "SnsTopicArn" }),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_25.annotate({ identifier: "SnsTopicArn" }),
   ),
 );
 
 export type SnsTopicArn = typeof Schema_String.Type;
 
-export const SnsNotificationEncoding: Schema_Codec<SnsNotificationEncoding> =
+export const SnsNotificationEncoding: Codec<SnsNotificationEncoding> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([Schema_Literal("UTF-8"), Schema_Literal("BASE64")]).annotate({
+    Union([Literal("UTF-8"), Literal("BASE64")]).annotate({
       identifier: "SnsNotificationEncoding",
     }),
   );
 
 export type SnsNotificationEncoding = "UTF-8" | "BASE64";
 
-export const SnsNotificationPayloadType: Schema_Codec<SnsNotificationPayloadType> =
+export const SnsNotificationPayloadType: Codec<SnsNotificationPayloadType> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("HEADERS"),
-      Schema_Literal("CONTENT"),
-    ]).annotate({ identifier: "SnsNotificationPayloadType" }),
+    Union([Literal("HEADERS"), Literal("CONTENT")]).annotate({
+      identifier: "SnsNotificationPayloadType",
+    }),
   );
 
 export type SnsNotificationPayloadType = "HEADERS" | "CONTENT";
 
 export const StatusCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(5),
-    Schema_isMaxCodePoints(9),
-    schemaPattern_28.annotate({ identifier: "StatusCode" }),
+    isMinCodePoints(5),
+    isMaxCodePoints(9),
+    schemaPattern_26.annotate({ identifier: "StatusCode" }),
   ),
 );
 
@@ -1153,9 +1195,9 @@ export type StatusCode = typeof Schema_String.Type;
 
 export const SmtpReplyCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(3),
-    schemaPattern_29.annotate({ identifier: "SmtpReplyCode" }),
+    isMinCodePoints(3),
+    isMaxCodePoints(3),
+    schemaPattern_27.annotate({ identifier: "SmtpReplyCode" }),
   ),
 );
 
@@ -1163,9 +1205,9 @@ export type SmtpReplyCode = typeof Schema_String.Type;
 
 export const DiagnosticMessage = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_30.annotate({ identifier: "DiagnosticMessage" }),
+    isMinLength(1),
+    isMaxCodePoints(256),
+    schemaPattern_28.annotate({ identifier: "DiagnosticMessage" }),
   ),
 );
 
@@ -1173,9 +1215,9 @@ export type DiagnosticMessage = typeof Schema_String.Type;
 
 export const BounceMessage = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(500),
-    schemaPattern_31.annotate({ identifier: "BounceMessage" }),
+    isMinLength(1),
+    isMaxCodePoints(500),
+    schemaPattern_29.annotate({ identifier: "BounceMessage" }),
   ),
 );
 
@@ -1183,30 +1225,49 @@ export type BounceMessage = typeof Schema_String.Type;
 
 export const LambdaFunctionArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_20.annotate({ identifier: "LambdaFunctionArn" }),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_18.annotate({ identifier: "LambdaFunctionArn" }),
   ),
 );
 
 export type LambdaFunctionArn = typeof Schema_String.Type;
 
 export const LambdaInvocationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EVENT"),
-    Schema_Literal("REQUEST_RESPONSE"),
-  ]).annotate({ identifier: "LambdaInvocationType" }),
+  Union([Literal("EVENT"), Literal("REQUEST_RESPONSE")]).annotate({
+    identifier: "LambdaInvocationType",
+  }),
 );
 
 export type LambdaInvocationType = "EVENT" | "REQUEST_RESPONSE";
 
+export const ReplyFromEmailAddress = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(998),
+    schemaPattern_30.annotate({ identifier: "ReplyFromEmailAddress" }),
+  ),
+);
+
+export type ReplyFromEmailAddress = typeof Schema_String.Type;
+
+export const ConfigurationSetName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_31.annotate({ identifier: "ConfigurationSetName" }),
+  ),
+);
+
+export type ConfigurationSetName = typeof Schema_String.Type;
+
 export const IngressStringOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("NOT_EQUALS"),
-    Schema_Literal("STARTS_WITH"),
-    Schema_Literal("ENDS_WITH"),
-    Schema_Literal("CONTAINS"),
+  Union([
+    Literal("EQUALS"),
+    Literal("NOT_EQUALS"),
+    Literal("STARTS_WITH"),
+    Literal("ENDS_WITH"),
+    Literal("CONTAINS"),
   ]).annotate({ identifier: "IngressStringOperator" }),
 );
 
@@ -1218,10 +1279,9 @@ export type IngressStringOperator =
   | "CONTAINS";
 
 export const IngressIpOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CIDR_MATCHES"),
-    Schema_Literal("NOT_CIDR_MATCHES"),
-  ]).annotate({ identifier: "IngressIpOperator" }),
+  Union([Literal("CIDR_MATCHES"), Literal("NOT_CIDR_MATCHES")]).annotate({
+    identifier: "IngressIpOperator",
+  }),
 );
 
 export type IngressIpOperator = "CIDR_MATCHES" | "NOT_CIDR_MATCHES";
@@ -1234,7 +1294,7 @@ export type Ipv4Cidr = typeof Schema_String.Type;
 
 export const Ipv6Cidr = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(49),
+    isMaxCodePoints(49),
     schemaPattern_33.annotate({ identifier: "Ipv6Cidr" }),
   ),
 );
@@ -1242,61 +1302,58 @@ export const Ipv6Cidr = /* @__PURE__ */ initializeSchema(() =>
 export type Ipv6Cidr = typeof Schema_String.Type;
 
 export const IngressTlsProtocolOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("MINIMUM_TLS_VERSION"),
-    Schema_Literal("IS"),
-  ]).annotate({ identifier: "IngressTlsProtocolOperator" }),
+  Union([Literal("MINIMUM_TLS_VERSION"), Literal("IS")]).annotate({
+    identifier: "IngressTlsProtocolOperator",
+  }),
 );
 
 export type IngressTlsProtocolOperator = "MINIMUM_TLS_VERSION" | "IS";
 
 export const IngressTlsProtocolAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([Schema_Literal("TLS1_2"), Schema_Literal("TLS1_3")]).annotate(
-      { identifier: "IngressTlsProtocolAttribute" },
-    ),
+    Union([Literal("TLS1_2"), Literal("TLS1_3")]).annotate({
+      identifier: "IngressTlsProtocolAttribute",
+    }),
 );
 
 export type IngressTlsProtocolAttribute = "TLS1_2" | "TLS1_3";
 
 export const IngressBooleanOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("IS_TRUE"),
-    Schema_Literal("IS_FALSE"),
-  ]).annotate({ identifier: "IngressBooleanOperator" }),
+  Union([Literal("IS_TRUE"), Literal("IS_FALSE")]).annotate({
+    identifier: "IngressBooleanOperator",
+  }),
 );
 
 export type IngressBooleanOperator = "IS_TRUE" | "IS_FALSE";
 
 export const ArchiveStringOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CONTAINS").annotate({ identifier: "ArchiveStringOperator" }),
+  Literal("CONTAINS").annotate({ identifier: "ArchiveStringOperator" }),
 );
 
 export type ArchiveStringOperator = "CONTAINS";
 
 export const StringValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048).annotate({ identifier: "StringValue" }),
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "StringValue" }),
   ),
 );
 
 export type StringValue = typeof Schema_String.Type;
 
 export const ArchiveBooleanOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("IS_TRUE"),
-    Schema_Literal("IS_FALSE"),
-  ]).annotate({ identifier: "ArchiveBooleanOperator" }),
+  Union([Literal("IS_TRUE"), Literal("IS_FALSE")]).annotate({
+    identifier: "ArchiveBooleanOperator",
+  }),
 );
 
 export type ArchiveBooleanOperator = "IS_TRUE" | "IS_FALSE";
 
 export const RuleBooleanEmailAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("READ_RECEIPT_REQUESTED"),
-    Schema_Literal("TLS"),
-    Schema_Literal("TLS_WRAPPED"),
+  Union([
+    Literal("READ_RECEIPT_REQUESTED"),
+    Literal("TLS"),
+    Literal("TLS_WRAPPED"),
   ]).annotate({ identifier: "RuleBooleanEmailAttribute" }),
 );
 
@@ -1306,15 +1363,15 @@ export type RuleBooleanEmailAttribute =
   | "TLS_WRAPPED";
 
 export const RuleStringEmailAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("MAIL_FROM"),
-    Schema_Literal("HELO"),
-    Schema_Literal("RECIPIENT"),
-    Schema_Literal("SENDER"),
-    Schema_Literal("FROM"),
-    Schema_Literal("SUBJECT"),
-    Schema_Literal("TO"),
-    Schema_Literal("CC"),
+  Union([
+    Literal("MAIL_FROM"),
+    Literal("HELO"),
+    Literal("RECIPIENT"),
+    Literal("SENDER"),
+    Literal("FROM"),
+    Literal("SUBJECT"),
+    Literal("TO"),
+    Literal("CC"),
   ]).annotate({ identifier: "RuleStringEmailAttribute" }),
 );
 
@@ -1338,15 +1395,15 @@ export type MimeHeaderAttribute = typeof Schema_String.Type;
 
 export const RuleClientCertificateAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("CN"),
-      Schema_Literal("SAN_RFC822_NAME"),
-      Schema_Literal("SAN_DNS_NAME"),
-      Schema_Literal("SAN_DIRECTORY_NAME"),
-      Schema_Literal("SAN_UNIFORM_RESOURCE_IDENTIFIER"),
-      Schema_Literal("SAN_IP_ADDRESS"),
-      Schema_Literal("SAN_REGISTERED_ID"),
-      Schema_Literal("SERIAL_NUMBER"),
+    Union([
+      Literal("CN"),
+      Literal("SAN_RFC822_NAME"),
+      Literal("SAN_DNS_NAME"),
+      Literal("SAN_DIRECTORY_NAME"),
+      Literal("SAN_UNIFORM_RESOURCE_IDENTIFIER"),
+      Literal("SAN_IP_ADDRESS"),
+      Literal("SAN_REGISTERED_ID"),
+      Literal("SERIAL_NUMBER"),
     ]).annotate({ identifier: "RuleClientCertificateAttribute" }),
 );
 
@@ -1361,21 +1418,19 @@ export type RuleClientCertificateAttribute =
   | "SERIAL_NUMBER";
 
 export const RuleNumberEmailAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("MESSAGE_SIZE").annotate({
-    identifier: "RuleNumberEmailAttribute",
-  }),
+  Literal("MESSAGE_SIZE").annotate({ identifier: "RuleNumberEmailAttribute" }),
 );
 
 export type RuleNumberEmailAttribute = "MESSAGE_SIZE";
 
 export const RuleIpEmailAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("SOURCE_IP").annotate({ identifier: "RuleIpEmailAttribute" }),
+  Literal("SOURCE_IP").annotate({ identifier: "RuleIpEmailAttribute" }),
 );
 
 export type RuleIpEmailAttribute = "SOURCE_IP";
 
 export const RuleVerdictAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("SPF"), Schema_Literal("DKIM")]).annotate({
+  Union([Literal("SPF"), Literal("DKIM")]).annotate({
     identifier: "RuleVerdictAttribute",
   }),
 );
@@ -1384,7 +1439,7 @@ export type RuleVerdictAttribute = "SPF" | "DKIM";
 
 export const IngressStringEmailAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Literal("RECIPIENT").annotate({
+    Literal("RECIPIENT").annotate({
       identifier: "IngressStringEmailAttribute",
     }),
 );
@@ -1392,36 +1447,36 @@ export const IngressStringEmailAttribute = /* @__PURE__ */ initializeSchema(
 export type IngressStringEmailAttribute = "RECIPIENT";
 
 export const IngressIpv4Attribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("SENDER_IP").annotate({ identifier: "IngressIpv4Attribute" }),
+  Literal("SENDER_IP").annotate({ identifier: "IngressIpv4Attribute" }),
 );
 
 export type IngressIpv4Attribute = "SENDER_IP";
 
 export const IngressIpv6Attribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("SENDER_IPV6").annotate({
-    identifier: "IngressIpv6Attribute",
-  }),
+  Literal("SENDER_IPV6").annotate({ identifier: "IngressIpv6Attribute" }),
 );
 
 export type IngressIpv6Attribute = "SENDER_IPV6";
 
 export const IngressTlsAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("TLS_PROTOCOL").annotate({
-    identifier: "IngressTlsAttribute",
-  }),
+  Literal("TLS_PROTOCOL").annotate({ identifier: "IngressTlsAttribute" }),
 );
 
 export type IngressTlsAttribute = "TLS_PROTOCOL";
 
 export const ArchiveStringEmailAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("TO"),
-      Schema_Literal("FROM"),
-      Schema_Literal("CC"),
-      Schema_Literal("SUBJECT"),
-      Schema_Literal("ENVELOPE_TO"),
-      Schema_Literal("ENVELOPE_FROM"),
+    Union([
+      Literal("TO"),
+      Literal("FROM"),
+      Literal("CC"),
+      Literal("SUBJECT"),
+      Literal("MESSAGE_ID"),
+      Literal("IN_REPLY_TO"),
+      Literal("REFERENCES"),
+      Literal("REPLY_TO"),
+      Literal("ENVELOPE_TO"),
+      Literal("ENVELOPE_FROM"),
     ]).annotate({ identifier: "ArchiveStringEmailAttribute" }),
 );
 
@@ -1430,12 +1485,16 @@ export type ArchiveStringEmailAttribute =
   | "FROM"
   | "CC"
   | "SUBJECT"
+  | "MESSAGE_ID"
+  | "IN_REPLY_TO"
+  | "REFERENCES"
+  | "REPLY_TO"
   | "ENVELOPE_TO"
   | "ENVELOPE_FROM";
 
 export const ArchiveBooleanEmailAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Literal("HAS_ATTACHMENTS").annotate({
+    Literal("HAS_ATTACHMENTS").annotate({
       identifier: "ArchiveBooleanEmailAttribute",
     }),
 );
@@ -1443,15 +1502,15 @@ export const ArchiveBooleanEmailAttribute = /* @__PURE__ */ initializeSchema(
 export type ArchiveBooleanEmailAttribute = "HAS_ATTACHMENTS";
 
 export const AnalyzerArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(schemaPattern_20.annotate({ identifier: "AnalyzerArn" })),
+  Schema_String.check(schemaPattern_18.annotate({ identifier: "AnalyzerArn" })),
 );
 
 export type AnalyzerArn = typeof Schema_String.Type;
 
 export const ResultField = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_35.annotate({ identifier: "ResultField" }),
   ),
 );
@@ -1460,13 +1519,13 @@ export type ResultField = typeof Schema_String.Type;
 
 export const RuleAddressListEmailAttribute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("RECIPIENT"),
-      Schema_Literal("MAIL_FROM"),
-      Schema_Literal("SENDER"),
-      Schema_Literal("FROM"),
-      Schema_Literal("TO"),
-      Schema_Literal("CC"),
+    Union([
+      Literal("RECIPIENT"),
+      Literal("MAIL_FROM"),
+      Literal("SENDER"),
+      Literal("FROM"),
+      Literal("TO"),
+      Literal("CC"),
     ]).annotate({ identifier: "RuleAddressListEmailAttribute" }),
 );
 
@@ -1478,9 +1537,49 @@ export type RuleAddressListEmailAttribute =
   | "TO"
   | "CC";
 
+export const AgentRuntimeArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_36.annotate({ identifier: "AgentRuntimeArn" }),
+  ),
+);
+
+export type AgentRuntimeArn = typeof Schema_String.Type;
+
+export const AgentRuntimeQualifier = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(100),
+    schemaPattern_31.annotate({ identifier: "AgentRuntimeQualifier" }),
+  ),
+);
+
+export type AgentRuntimeQualifier = typeof Schema_String.Type;
+
+export const AgentHarnessArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_37.annotate({ identifier: "AgentHarnessArn" }),
+  ),
+);
+
+export type AgentHarnessArn = typeof Schema_String.Type;
+
+export const AgentHarnessQualifier = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(48),
+    schemaPattern_38.annotate({ identifier: "AgentHarnessQualifier" }),
+  ),
+);
+
+export type AgentHarnessQualifier = typeof Schema_String.Type;
+
 export const IngressAddressListEmailAttribute =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Literal("RECIPIENT").annotate({
+    Literal("RECIPIENT").annotate({
       identifier: "IngressAddressListEmailAttribute",
     }),
   );
@@ -1489,7 +1588,7 @@ export type IngressAddressListEmailAttribute = "RECIPIENT";
 
 export const CreateAddonSubscriptionResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AddonSubscriptionId: AddonSubscriptionId,
     }),
 );
@@ -1505,11 +1604,11 @@ export type DeleteAddonSubscriptionRequest = {
 };
 
 export const GetAddonInstanceResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddonSubscriptionId: Schema_optionalKey(AddonSubscriptionId),
-    AddonName: Schema_optionalKey(Schema_String),
-    AddonInstanceArn: Schema_optionalKey(Schema_String),
-    CreatedTimestamp: Schema_optionalKey(
+  Struct({
+    AddonSubscriptionId: optionalKey(AddonSubscriptionId),
+    AddonName: optionalKey(Schema_String),
+    AddonInstanceArn: optionalKey(Schema_String),
+    CreatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -1529,11 +1628,11 @@ export type GetAddonSubscriptionRequest = {
 };
 
 export const AddonSubscription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddonSubscriptionId: Schema_optionalKey(AddonSubscriptionId),
-    AddonName: Schema_optionalKey(Schema_String),
-    AddonSubscriptionArn: Schema_optionalKey(Schema_String),
-    CreatedTimestamp: Schema_optionalKey(
+  Struct({
+    AddonSubscriptionId: optionalKey(AddonSubscriptionId),
+    AddonName: optionalKey(Schema_String),
+    AddonSubscriptionArn: optionalKey(Schema_String),
+    CreatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AddonSubscription" }),
@@ -1548,7 +1647,7 @@ export type AddonSubscription = {
 
 export const CreateAddonInstanceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AddonInstanceId: AddonInstanceId,
     }),
 );
@@ -1570,12 +1669,12 @@ export type GetAddonInstanceRequest = {
 };
 
 export const AddonInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddonInstanceId: Schema_optionalKey(AddonInstanceId),
-    AddonSubscriptionId: Schema_optionalKey(AddonSubscriptionId),
-    AddonName: Schema_optionalKey(Schema_String),
-    AddonInstanceArn: Schema_optionalKey(Schema_String),
-    CreatedTimestamp: Schema_optionalKey(
+  Struct({
+    AddonInstanceId: optionalKey(AddonInstanceId),
+    AddonSubscriptionId: optionalKey(AddonSubscriptionId),
+    AddonName: optionalKey(Schema_String),
+    AddonInstanceArn: optionalKey(Schema_String),
+    CreatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AddonInstance" }),
@@ -1589,8 +1688,20 @@ export type AddonInstance = {
   readonly CreatedTimestamp?: typeof Schema_Number.Type;
 };
 
+export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Message: optionalKey(Schema_String),
+    Reason: optionalKey(ValidationExceptionReason),
+  }),
+);
+
+export type ValidationException = {
+  readonly Message?: typeof Schema_String.Type;
+  readonly Reason?: ValidationExceptionReason;
+};
+
 export const CreateAddressListResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AddressListId: AddressListId,
   }),
 );
@@ -1612,7 +1723,7 @@ export type GetAddressListRequest = {
 };
 
 export const GetAddressListResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AddressListId: AddressListId,
     AddressListArn: Schema_String,
     AddressListName: AddressListName,
@@ -1634,7 +1745,7 @@ export type GetAddressListResponse = {
 };
 
 export const AddressList = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AddressListId: AddressListId,
     AddressListArn: Schema_String,
     AddressListName: AddressListName,
@@ -1657,7 +1768,7 @@ export type AddressList = {
 
 export const CreateAddressListImportJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       JobId: JobId,
       PreSignedUrl: Schema_String.annotate({ format: "password" }),
     }),
@@ -1670,7 +1781,7 @@ export type CreateAddressListImportJobResponse = {
 
 export const GetAddressListImportJobRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       JobId: JobId,
     }),
 );
@@ -1692,7 +1803,7 @@ export type StopAddressListImportJobRequest = {
 };
 
 export const CreateArchiveResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveIdString,
   }),
 );
@@ -1714,7 +1825,7 @@ export type GetArchiveRequest = {
 };
 
 export const CreateRuleSetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RuleSetId: RuleSetId,
   }),
 );
@@ -1737,7 +1848,7 @@ export type GetRuleSetRequest = {
 
 export const CreateTrafficPolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       TrafficPolicyId: TrafficPolicyId,
     }),
 );
@@ -1759,7 +1870,7 @@ export type GetTrafficPolicyRequest = {
 };
 
 export const CreateIngressPointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     IngressPointId: IngressPointId,
   }),
 );
@@ -1775,24 +1886,24 @@ export type DeleteIngressPointRequest = {
 };
 
 export const Metadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Timestamp: Schema_optionalKey(
+  Struct({
+    Timestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    IngressPointId: Schema_optionalKey(IngressPointId),
-    TrafficPolicyId: Schema_optionalKey(TrafficPolicyId),
-    RuleSetId: Schema_optionalKey(RuleSetId),
-    SenderHostname: Schema_optionalKey(Schema_String),
-    SenderIpAddress: Schema_optionalKey(
+    IngressPointId: optionalKey(IngressPointId),
+    TrafficPolicyId: optionalKey(TrafficPolicyId),
+    RuleSetId: optionalKey(RuleSetId),
+    SenderHostname: optionalKey(Schema_String),
+    SenderIpAddress: optionalKey(
       Schema_String.annotate({ format: "password" }),
     ),
-    TlsCipherSuite: Schema_optionalKey(Schema_String),
-    TlsProtocol: Schema_optionalKey(Schema_String),
-    SendingMethod: Schema_optionalKey(Schema_String),
-    SourceIdentity: Schema_optionalKey(Schema_String),
-    SendingPool: Schema_optionalKey(Schema_String),
-    ConfigurationSet: Schema_optionalKey(Schema_String),
-    SourceArn: Schema_optionalKey(Schema_String),
+    TlsCipherSuite: optionalKey(Schema_String),
+    TlsProtocol: optionalKey(Schema_String),
+    SendingMethod: optionalKey(Schema_String),
+    SourceIdentity: optionalKey(Schema_String),
+    SendingPool: optionalKey(Schema_String),
+    ConfigurationSet: optionalKey(Schema_String),
+    SourceArn: optionalKey(Schema_String),
   }).annotate({ identifier: "Metadata" }),
 );
 
@@ -1813,7 +1924,7 @@ export type Metadata = {
 };
 
 export const CreateRelayResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RelayId: RelayId,
   }),
 );
@@ -1835,10 +1946,10 @@ export type GetRelayRequest = {
 };
 
 export const Relay = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RelayId: Schema_optionalKey(RelayId),
-    RelayName: Schema_optionalKey(RelayName),
-    LastModifiedTimestamp: Schema_optionalKey(
+  Struct({
+    RelayId: optionalKey(RelayId),
+    RelayName: optionalKey(RelayName),
+    LastModifiedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Relay" }),
@@ -1851,10 +1962,10 @@ export type Relay = {
 };
 
 export const RuleSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RuleSetId: Schema_optionalKey(RuleSetId),
-    RuleSetName: Schema_optionalKey(RuleSetName),
-    LastModificationDate: Schema_optionalKey(
+  Struct({
+    RuleSetId: optionalKey(RuleSetId),
+    RuleSetName: optionalKey(RuleSetName),
+    LastModificationDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RuleSet" }),
@@ -1867,7 +1978,7 @@ export type RuleSet = {
 };
 
 export const TrafficPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TrafficPolicyName: TrafficPolicyName,
     TrafficPolicyId: TrafficPolicyId,
     DefaultAction: AcceptAction,
@@ -1882,7 +1993,7 @@ export type TrafficPolicy = {
 
 export const DeregisterMemberFromAddressListRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AddressListId: AddressListId,
       Address: Address,
     }),
@@ -1903,7 +2014,7 @@ export type GetMemberOfAddressListRequest = {
 
 export const GetMemberOfAddressListResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Address: Address,
       CreatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
@@ -1925,7 +2036,7 @@ export type RegisterMemberToAddressListRequest = {
 };
 
 export const SavedAddress = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Address: Address,
     CreatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
@@ -1939,11 +2050,11 @@ export type SavedAddress = {
 };
 
 export const Archive = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveIdString,
-    ArchiveName: Schema_optionalKey(ArchiveNameString),
-    ArchiveState: Schema_optionalKey(ArchiveState),
-    LastUpdatedTimestamp: Schema_optionalKey(
+    ArchiveName: optionalKey(ArchiveNameString),
+    ArchiveState: optionalKey(ArchiveState),
+    LastUpdatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Archive" }),
@@ -1957,7 +2068,7 @@ export type Archive = {
 };
 
 export const GetArchiveExportRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ExportId: ExportId,
   }),
 );
@@ -1967,8 +2078,8 @@ export type GetArchiveExportRequest = {
 };
 
 export const StartArchiveExportResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ExportId: Schema_optionalKey(ExportId),
+  Struct({
+    ExportId: optionalKey(ExportId),
   }),
 );
 
@@ -1983,30 +2094,34 @@ export type StopArchiveExportRequest = {
 };
 
 export const Row = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ArchivedMessageId: Schema_optionalKey(Schema_String),
-    ReceivedTimestamp: Schema_optionalKey(
+  Struct({
+    ArchivedMessageId: optionalKey(Schema_String),
+    ReceivedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Date: Schema_optionalKey(Schema_String),
-    To: Schema_optionalKey(Schema_String),
-    From: Schema_optionalKey(Schema_String),
-    Cc: Schema_optionalKey(Schema_String),
-    Subject: Schema_optionalKey(Schema_String),
-    MessageId: Schema_optionalKey(Schema_String),
-    HasAttachments: Schema_optionalKey(Schema_Boolean),
-    ReceivedHeaders: Schema_optionalKey(Schema_Array(Schema_String)),
-    InReplyTo: Schema_optionalKey(Schema_String),
-    XMailer: Schema_optionalKey(Schema_String),
-    XOriginalMailer: Schema_optionalKey(Schema_String),
-    XPriority: Schema_optionalKey(Schema_String),
-    IngressPointId: Schema_optionalKey(IngressPointId),
-    SenderHostname: Schema_optionalKey(Schema_String),
-    SenderIpAddress: Schema_optionalKey(
+    Date: optionalKey(Schema_String),
+    To: optionalKey(Schema_String),
+    From: optionalKey(Schema_String),
+    Cc: optionalKey(Schema_String),
+    Subject: optionalKey(Schema_String),
+    MessageId: optionalKey(Schema_String),
+    HasAttachments: optionalKey(Schema_Boolean),
+    ReceivedHeaders: optionalKey(Schema_Array(Schema_String)),
+    InReplyTo: optionalKey(Schema_String),
+    ReplyTo: optionalKey(Schema_Array(Schema_String).check(isMaxLength(100))),
+    References: optionalKey(
+      Schema_Array(Schema_String).check(isMaxLength(100)),
+    ),
+    XMailer: optionalKey(Schema_String),
+    XOriginalMailer: optionalKey(Schema_String),
+    XPriority: optionalKey(Schema_String),
+    IngressPointId: optionalKey(IngressPointId),
+    SenderHostname: optionalKey(Schema_String),
+    SenderIpAddress: optionalKey(
       Schema_String.annotate({ format: "password" }),
     ),
-    Envelope: Schema_optionalKey(Envelope),
-    SourceArn: Schema_optionalKey(Schema_String),
+    Envelope: optionalKey(Envelope),
+    SourceArn: optionalKey(Schema_String),
   }).annotate({ identifier: "Row" }),
 );
 
@@ -2022,6 +2137,8 @@ export type Row = {
   readonly HasAttachments?: typeof Schema_Boolean.Type;
   readonly ReceivedHeaders?: ReadonlyArray<typeof Schema_String.Type>;
   readonly InReplyTo?: typeof Schema_String.Type;
+  readonly ReplyTo?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly References?: ReadonlyArray<typeof Schema_String.Type>;
   readonly XMailer?: typeof Schema_String.Type;
   readonly XOriginalMailer?: typeof Schema_String.Type;
   readonly XPriority?: typeof Schema_String.Type;
@@ -2034,8 +2151,8 @@ export type Row = {
 
 export const GetArchiveMessageContentResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Body: Schema_optionalKey(MessageBody),
+    Struct({
+      Body: optionalKey(MessageBody),
     }),
   );
 
@@ -2044,7 +2161,7 @@ export type GetArchiveMessageContentResponse = {
 };
 
 export const GetArchiveSearchRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SearchId: SearchId,
   }),
 );
@@ -2060,8 +2177,8 @@ export type GetArchiveSearchResultsRequest = {
 };
 
 export const StartArchiveSearchResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SearchId: Schema_optionalKey(SearchId),
+  Struct({
+    SearchId: optionalKey(SearchId),
   }),
 );
 
@@ -2076,9 +2193,9 @@ export type StopArchiveSearchRequest = {
 };
 
 export const GetIngressPointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     IngressPointId: IngressPointId,
-    IncludeTrustStoreContents: Schema_optionalKey(TrustStoreResponseOption),
+    IncludeTrustStoreContents: optionalKey(TrustStoreResponseOption),
   }),
 );
 
@@ -2088,12 +2205,14 @@ export type GetIngressPointRequest = {
 };
 
 export const IngressPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     IngressPointName: IngressPointName,
     IngressPointId: IngressPointId,
     Status: IngressPointStatus,
     Type: IngressPointType,
-    ARecord: Schema_optionalKey(Schema_String),
+    ARecord: optionalKey(Schema_String),
+    RuleSetId: optionalKey(RuleSetId),
+    TrafficPolicyId: optionalKey(TrafficPolicyId),
   }).annotate({ identifier: "IngressPoint" }),
 );
 
@@ -2103,18 +2222,20 @@ export type IngressPoint = {
   readonly Status: IngressPointStatus;
   readonly Type: IngressPointType;
   readonly ARecord?: typeof Schema_String.Type;
+  readonly RuleSetId?: RuleSetId;
+  readonly TrafficPolicyId?: TrafficPolicyId;
 };
 
 export const ListAddonInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(PaginationToken),
-    PageSize: Schema_optionalKey(
+  Struct({
+    NextToken: optionalKey(PaginationToken),
+    PageSize: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(50).annotate({
+        isLessThanOrEqualTo(50).annotate({
           expected: "a value less than or equal to 50",
         }),
       ),
@@ -2136,16 +2257,16 @@ export type ListAddonSubscriptionsRequest = {
 
 export const ListAddressListImportJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AddressListId: AddressListId,
-      NextToken: Schema_optionalKey(PaginationToken),
-      PageSize: Schema_optionalKey(
+      NextToken: optionalKey(PaginationToken),
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
@@ -2167,16 +2288,16 @@ export type ListAddressListsRequest = {
 };
 
 export const ListArchiveExportsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveId,
-    NextToken: Schema_optionalKey(PaginationToken),
-    PageSize: Schema_optionalKey(
+    NextToken: optionalKey(PaginationToken),
+    PageSize: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(50).annotate({
+        isLessThanOrEqualTo(50).annotate({
           expected: "a value less than or equal to 50",
         }),
       ),
@@ -2206,19 +2327,19 @@ export type ListArchivesRequest = {
 };
 
 export const ListIngressPointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PageSize: Schema_optionalKey(
+  Struct({
+    PageSize: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(50).annotate({
+        isLessThanOrEqualTo(50).annotate({
           expected: "a value less than or equal to 50",
         }),
       ),
     ),
-    NextToken: Schema_optionalKey(PaginationToken),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2228,24 +2349,17 @@ export type ListIngressPointsRequest = {
 };
 
 export const ListRelaysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PageSize: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    PageSize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    NextToken: Schema_optionalKey(PaginationToken),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
 export type ListRelaysRequest = {
   readonly PageSize?: typeof Schema_Number.Type;
   readonly NextToken?: PaginationToken;
-};
-
-export const ListRuleSetsRequest = ListAddonInstancesRequest;
-
-export type ListRuleSetsRequest = {
-  readonly NextToken?: PaginationToken;
-  readonly PageSize?: typeof Schema_Number.Type;
 };
 
 export const ListTrafficPoliciesRequest = ListIngressPointsRequest;
@@ -2256,7 +2370,7 @@ export type ListTrafficPoliciesRequest = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: TaggableResourceArn,
   }),
 );
@@ -2266,12 +2380,9 @@ export type ListTagsForResourceRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: TaggableResourceArn,
-    TagKeys: Schema_Array(TagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
-    ),
+    TagKeys: Schema_Array(TagKey).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
@@ -2281,7 +2392,7 @@ export type UntagResourceRequest = {
 };
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: TagKey,
     Value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -2293,7 +2404,7 @@ export type Tag = {
 };
 
 export const ImportDataFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ImportDataType: ImportDataType,
   }).annotate({ identifier: "ImportDataFormat" }),
 );
@@ -2303,9 +2414,9 @@ export type ImportDataFormat = {
 };
 
 export const ArchiveRetention = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         RetentionPeriod: RetentionPeriod,
       }).annotate({ title: "RetentionPeriod" }),
     ],
@@ -2320,12 +2431,12 @@ export type ArchiveRetention = {
 };
 
 export const RelayAuthentication = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         SecretArn: SecretArn,
       }).annotate({ title: "SecretArn" }),
-      Schema_Struct({
+      Struct({
         NoAuthentication: NoAuthentication,
       }).annotate({ title: "NoAuthentication" }),
     ],
@@ -2344,15 +2455,15 @@ export type RelayAuthentication =
     };
 
 export const ExportStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SubmissionTimestamp: Schema_optionalKey(
+  Struct({
+    SubmissionTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CompletionTimestamp: Schema_optionalKey(
+    CompletionTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    State: Schema_optionalKey(ExportState),
-    ErrorMessage: Schema_optionalKey(Schema_String),
+    State: optionalKey(ExportState),
+    ErrorMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "ExportStatus" }),
 );
 
@@ -2364,15 +2475,15 @@ export type ExportStatus = {
 };
 
 export const SearchStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SubmissionTimestamp: Schema_optionalKey(
+  Struct({
+    SubmissionTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CompletionTimestamp: Schema_optionalKey(
+    CompletionTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    State: Schema_optionalKey(SearchState),
-    ErrorMessage: Schema_optionalKey(Schema_String),
+    State: optionalKey(SearchState),
+    ErrorMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "SearchStatus" }),
 );
 
@@ -2384,8 +2495,8 @@ export type SearchStatus = {
 };
 
 export const AddressFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddressPrefix: Schema_optionalKey(AddressPrefix),
+  Struct({
+    AddressPrefix: optionalKey(AddressPrefix),
   }).annotate({ identifier: "AddressFilter" }),
 );
 
@@ -2393,9 +2504,22 @@ export type AddressFilter = {
   readonly AddressPrefix?: AddressPrefix;
 };
 
+export const RuleSetFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, RuleSetFilterValue).check(
+    isPropertyNames(Literal("CONTAINS_ACTION_TYPE")).annotate({
+      identifier: "RuleSetFilter",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type RuleSetFilter = Readonly<
+  Record<typeof Schema_String.Type, RuleSetFilterValue>
+>;
+
 export const PrivateNetworkConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       VpcEndpointId: VpcEndpointId,
     }).annotate({ identifier: "PrivateNetworkConfiguration" }),
 );
@@ -2406,8 +2530,8 @@ export type PrivateNetworkConfiguration = {
 
 export const S3ExportDestinationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      S3Location: Schema_optionalKey(S3Location),
+    Struct({
+      S3Location: optionalKey(S3Location),
     }).annotate({ identifier: "S3ExportDestinationConfiguration" }),
   );
 
@@ -2415,11 +2539,29 @@ export type S3ExportDestinationConfiguration = {
   readonly S3Location?: S3Location;
 };
 
+export const ArchiveThreadMessage = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ArchivedMessageId: Schema_String,
+    ParentArchivedMessageId: optionalKey(Schema_String),
+    ReceivedTimestamp: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    LinkState: ArchiveThreadLinkState,
+  }).annotate({ identifier: "ArchiveThreadMessage" }),
+);
+
+export type ArchiveThreadMessage = {
+  readonly ArchivedMessageId: typeof Schema_String.Type;
+  readonly ParentArchivedMessageId?: typeof Schema_String.Type;
+  readonly ReceivedTimestamp: typeof Schema_Number.Type;
+  readonly LinkState: ArchiveThreadLinkState;
+};
+
 export const TrustStore = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CAContent: CAContent,
-    CrlContent: Schema_optionalKey(CrlContent),
-    KmsKeyArn: Schema_optionalKey(KmsKeyArn),
+    CrlContent: optionalKey(CrlContent),
+    KmsKeyArn: optionalKey(KmsKeyArn),
   }).annotate({ identifier: "TrustStore" }),
 );
 
@@ -2430,11 +2572,11 @@ export type TrustStore = {
 };
 
 export const RuleDmarcExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Operator: RuleDmarcOperator,
     Values: Schema_Array(RuleDmarcPolicy).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
+      isMinLength(1),
+      isMaxLength(10),
     ),
   }).annotate({ identifier: "RuleDmarcExpression" }),
 );
@@ -2445,10 +2587,10 @@ export type RuleDmarcExpression = {
 };
 
 export const RelayAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     Relay: IdOrArn,
-    MailFrom: Schema_optionalKey(MailFrom),
+    MailFrom: optionalKey(MailFrom),
   }).annotate({ identifier: "RelayAction" }),
 );
 
@@ -2459,8 +2601,8 @@ export type RelayAction = {
 };
 
 export const ArchiveAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     TargetArchive: NameOrArn,
   }).annotate({ identifier: "ArchiveAction" }),
 );
@@ -2471,8 +2613,8 @@ export type ArchiveAction = {
 };
 
 export const SendAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     RoleArn: IamRoleArn,
   }).annotate({ identifier: "SendAction" }),
 );
@@ -2483,8 +2625,8 @@ export type SendAction = {
 };
 
 export const DeliverToMailboxAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     MailboxArn: NameOrArn,
     RoleArn: IamRoleArn,
   }).annotate({ identifier: "DeliverToMailboxAction" }),
@@ -2497,12 +2639,12 @@ export type DeliverToMailboxAction = {
 };
 
 export const S3Action = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     RoleArn: IamRoleArn,
     S3Bucket: S3Bucket,
-    S3Prefix: Schema_optionalKey(S3Prefix),
-    S3SseKmsKeyId: Schema_optionalKey(KmsKeyId),
+    S3Prefix: optionalKey(S3Prefix),
+    S3SseKmsKeyId: optionalKey(KmsKeyId),
   }).annotate({ identifier: "S3Action" }),
 );
 
@@ -2515,7 +2657,7 @@ export type S3Action = {
 };
 
 export const AddHeaderAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     HeaderName: HeaderName,
     HeaderValue: HeaderValue,
   }).annotate({ identifier: "AddHeaderAction" }),
@@ -2527,12 +2669,12 @@ export type AddHeaderAction = {
 };
 
 export const ReplaceRecipientAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ReplaceWith: Schema_optionalKey(
+  Struct({
+    ReplaceWith: optionalKey(
       Schema_Array(EmailAddress).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(100),
-        Schema_isUnique().annotate({ expected: "an array with unique items" }),
+        isMinLength(1),
+        isMaxLength(100),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
     ),
   }).annotate({ identifier: "ReplaceRecipientAction" }),
@@ -2543,8 +2685,8 @@ export type ReplaceRecipientAction = {
 };
 
 export const DeliverToQBusinessAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     ApplicationId: QBusinessApplicationId,
     IndexId: QBusinessIndexId,
     RoleArn: IamRoleArn,
@@ -2559,19 +2701,18 @@ export type DeliverToQBusinessAction = {
 };
 
 export const SnsAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     TopicArn: SnsTopicArn,
     RoleArn: IamRoleArn,
-    Encoding: Schema_optionalKey(
-      Schema_suspend(
-        (): Schema_Codec<SnsNotificationEncoding> => SnsNotificationEncoding,
+    Encoding: optionalKey(
+      suspend(
+        (): Codec<SnsNotificationEncoding> => SnsNotificationEncoding,
       ).annotate({ default: "UTF-8" }),
     ),
-    PayloadType: Schema_optionalKey(
-      Schema_suspend(
-        (): Schema_Codec<SnsNotificationPayloadType> =>
-          SnsNotificationPayloadType,
+    PayloadType: optionalKey(
+      suspend(
+        (): Codec<SnsNotificationPayloadType> => SnsNotificationPayloadType,
       ).annotate({ default: "CONTENT" }),
     ),
   }).annotate({ identifier: "SnsAction" }),
@@ -2586,14 +2727,14 @@ export type SnsAction = {
 };
 
 export const BounceAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     RoleArn: IamRoleArn,
     Sender: EmailAddress,
     StatusCode: StatusCode,
     SmtpReplyCode: SmtpReplyCode,
     DiagnosticMessage: DiagnosticMessage,
-    Message: Schema_optionalKey(BounceMessage),
+    Message: optionalKey(BounceMessage),
   }).annotate({ identifier: "BounceAction" }),
 );
 
@@ -2607,19 +2748,29 @@ export type BounceAction = {
   readonly Message?: BounceMessage;
 };
 
+export const LambdaReplyEngine = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    FunctionArn: LambdaFunctionArn,
+  }).annotate({ identifier: "LambdaReplyEngine" }),
+);
+
+export type LambdaReplyEngine = {
+  readonly FunctionArn: LambdaFunctionArn;
+};
+
 export const InvokeLambdaAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ActionFailurePolicy: Schema_optionalKey(ActionFailurePolicy),
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
     FunctionArn: LambdaFunctionArn,
     InvocationType: LambdaInvocationType,
     RoleArn: IamRoleArn,
-    RetryTimeMinutes: Schema_optionalKey(
+    RetryTimeMinutes: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(2160).annotate({
+        isLessThanOrEqualTo(2160).annotate({
           expected: "a value less than or equal to 2160",
         }),
       ),
@@ -2636,9 +2787,9 @@ export type InvokeLambdaAction = {
 };
 
 export const RuleNumberToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Attribute: RuleNumberEmailAttribute,
       }).annotate({ title: "Attribute" }),
     ],
@@ -2653,9 +2804,9 @@ export type RuleNumberToEvaluate = {
 };
 
 export const RuleIpToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Attribute: RuleIpEmailAttribute,
       }).annotate({ title: "Attribute" }),
     ],
@@ -2670,9 +2821,9 @@ export type RuleIpToEvaluate = {
 };
 
 export const IngressIpToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Attribute: IngressIpv4Attribute,
       }).annotate({ title: "Attribute" }),
     ],
@@ -2687,9 +2838,9 @@ export type IngressIpToEvaluate = {
 };
 
 export const IngressIpv6ToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Attribute: IngressIpv6Attribute,
       }).annotate({ title: "Attribute" }),
     ],
@@ -2705,9 +2856,9 @@ export type IngressIpv6ToEvaluate = {
 
 export const IngressTlsProtocolToEvaluate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           Attribute: IngressTlsAttribute,
         }).annotate({ title: "Attribute" }),
       ],
@@ -2722,9 +2873,9 @@ export type IngressTlsProtocolToEvaluate = {
 };
 
 export const ArchiveStringToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Attribute: ArchiveStringEmailAttribute,
       }).annotate({ title: "Attribute" }),
     ],
@@ -2739,9 +2890,9 @@ export type ArchiveStringToEvaluate = {
 };
 
 export const ArchiveBooleanToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         Attribute: ArchiveBooleanEmailAttribute,
       }).annotate({ title: "Attribute" }),
     ],
@@ -2756,7 +2907,7 @@ export type ArchiveBooleanToEvaluate = {
 };
 
 export const Analysis = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Analyzer: AnalyzerArn,
     ResultField: ResultField,
   }).annotate({ identifier: "Analysis" }),
@@ -2768,7 +2919,7 @@ export type Analysis = {
 };
 
 export const IngressAnalysis = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Analyzer: AnalyzerArn,
     ResultField: ResultField,
   }).annotate({ identifier: "IngressAnalysis" }),
@@ -2780,12 +2931,12 @@ export type IngressAnalysis = {
 };
 
 export const RuleIsInAddressList = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Attribute: RuleAddressListEmailAttribute,
     AddressLists: Schema_Array(Schema_String).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(1),
-      Schema_isUnique().annotate({ expected: "an array with unique items" }),
+      isMinLength(1),
+      isMaxLength(1),
+      isUnique().annotate({ expected: "an array with unique items" }),
     ),
   }).annotate({ identifier: "RuleIsInAddressList" }),
 );
@@ -2795,13 +2946,39 @@ export type RuleIsInAddressList = {
   readonly AddressLists: ReadonlyArray<typeof Schema_String.Type>;
 };
 
+export const AgentCoreRuntimeReplyEngine = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AgentRuntimeArn: AgentRuntimeArn,
+      RuntimeQualifier: optionalKey(AgentRuntimeQualifier),
+    }).annotate({ identifier: "AgentCoreRuntimeReplyEngine" }),
+);
+
+export type AgentCoreRuntimeReplyEngine = {
+  readonly AgentRuntimeArn: AgentRuntimeArn;
+  readonly RuntimeQualifier?: AgentRuntimeQualifier;
+};
+
+export const AgentCoreHarnessReplyEngine = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AgentHarnessArn: AgentHarnessArn,
+      HarnessQualifier: optionalKey(AgentHarnessQualifier),
+    }).annotate({ identifier: "AgentCoreHarnessReplyEngine" }),
+);
+
+export type AgentCoreHarnessReplyEngine = {
+  readonly AgentHarnessArn: AgentHarnessArn;
+  readonly HarnessQualifier?: AgentHarnessQualifier;
+};
+
 export const IngressIsInAddressList = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Attribute: IngressAddressListEmailAttribute,
     AddressLists: Schema_Array(Schema_String).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(1),
-      Schema_isUnique().annotate({ expected: "an array with unique items" }),
+      isMinLength(1),
+      isMaxLength(1),
+      isUnique().annotate({ expected: "an array with unique items" }),
     ),
   }).annotate({ identifier: "IngressIsInAddressList" }),
 );
@@ -2813,9 +2990,9 @@ export type IngressIsInAddressList = {
 
 export const ListAddonSubscriptionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AddonSubscriptions: Schema_optionalKey(Schema_Array(AddonSubscription)),
-      NextToken: Schema_optionalKey(PaginationToken),
+    Struct({
+      AddonSubscriptions: optionalKey(Schema_Array(AddonSubscription)),
+      NextToken: optionalKey(PaginationToken),
     }),
 );
 
@@ -2825,9 +3002,9 @@ export type ListAddonSubscriptionsResponse = {
 };
 
 export const ListAddonInstancesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddonInstances: Schema_optionalKey(Schema_Array(AddonInstance)),
-    NextToken: Schema_optionalKey(PaginationToken),
+  Struct({
+    AddonInstances: optionalKey(Schema_Array(AddonInstance)),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2837,9 +3014,9 @@ export type ListAddonInstancesResponse = {
 };
 
 export const ListAddressListsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AddressLists: Schema_Array(AddressList),
-    NextToken: Schema_optionalKey(PaginationToken),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2848,24 +3025,10 @@ export type ListAddressListsResponse = {
   readonly NextToken?: PaginationToken;
 };
 
-export const GetArchiveMessageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MessageDownloadLink: Schema_optionalKey(Schema_String),
-    Metadata: Schema_optionalKey(Metadata),
-    Envelope: Schema_optionalKey(Envelope),
-  }),
-);
-
-export type GetArchiveMessageResponse = {
-  readonly MessageDownloadLink?: typeof Schema_String.Type;
-  readonly Metadata?: Metadata;
-  readonly Envelope?: Envelope;
-};
-
 export const ListRelaysResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Relays: Schema_Array(Relay),
-    NextToken: Schema_optionalKey(PaginationToken),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2875,9 +3038,9 @@ export type ListRelaysResponse = {
 };
 
 export const ListRuleSetsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RuleSets: Schema_Array(RuleSet),
-    NextToken: Schema_optionalKey(PaginationToken),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2888,9 +3051,9 @@ export type ListRuleSetsResponse = {
 
 export const ListTrafficPoliciesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      TrafficPolicies: Schema_optionalKey(Schema_Array(TrafficPolicy)),
-      NextToken: Schema_optionalKey(PaginationToken),
+    Struct({
+      TrafficPolicies: optionalKey(Schema_Array(TrafficPolicy)),
+      NextToken: optionalKey(PaginationToken),
     }),
 );
 
@@ -2901,9 +3064,9 @@ export type ListTrafficPoliciesResponse = {
 
 export const ListMembersOfAddressListResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Addresses: Schema_Array(SavedAddress),
-      NextToken: Schema_optionalKey(PaginationToken),
+      NextToken: optionalKey(PaginationToken),
     }),
   );
 
@@ -2913,9 +3076,9 @@ export type ListMembersOfAddressListResponse = {
 };
 
 export const ListArchivesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Archives: Schema_Array(Archive),
-    NextToken: Schema_optionalKey(PaginationToken),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2926,8 +3089,8 @@ export type ListArchivesResponse = {
 
 export const GetArchiveSearchResultsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Rows: Schema_optionalKey(Schema_Array(Row)),
+    Struct({
+      Rows: optionalKey(Schema_Array(Row)),
     }),
 );
 
@@ -2936,9 +3099,9 @@ export type GetArchiveSearchResultsResponse = {
 };
 
 export const ListIngressPointsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IngressPoints: Schema_optionalKey(Schema_Array(IngressPoint)),
-    NextToken: Schema_optionalKey(PaginationToken),
+  Struct({
+    IngressPoints: optionalKey(Schema_Array(IngressPoint)),
+    NextToken: optionalKey(PaginationToken),
   }),
 );
 
@@ -2948,11 +3111,11 @@ export type ListIngressPointsResponse = {
 };
 
 export const CreateAddonInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
     AddonSubscriptionId: AddonSubscriptionId,
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -2965,11 +3128,11 @@ export type CreateAddonInstanceRequest = {
 
 export const CreateAddonSubscriptionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ClientToken: Schema_optionalKey(IdempotencyToken),
+    Struct({
+      ClientToken: optionalKey(IdempotencyToken),
       AddonName: Schema_String,
-      Tags: Schema_optionalKey(
-        Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
 );
@@ -2981,11 +3144,11 @@ export type CreateAddonSubscriptionRequest = {
 };
 
 export const CreateAddressListRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
     AddressListName: AddressListName,
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -2998,11 +3161,8 @@ export type CreateAddressListRequest = {
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Tags: Schema_Array(Tag).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(200),
-      ),
+    Struct({
+      Tags: Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     }),
 );
 
@@ -3011,12 +3171,9 @@ export type ListTagsForResourceResponse = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: TaggableResourceArn,
-    Tags: Schema_Array(Tag).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
-    ),
+    Tags: Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
@@ -3027,8 +3184,8 @@ export type TagResourceRequest = {
 
 export const CreateAddressListImportJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ClientToken: Schema_optionalKey(IdempotencyToken),
+    Struct({
+      ClientToken: optionalKey(IdempotencyToken),
       AddressListId: AddressListId,
       Name: JobName,
       ImportDataFormat: ImportDataFormat,
@@ -3044,29 +3201,29 @@ export type CreateAddressListImportJobRequest = {
 
 export const GetAddressListImportJobResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       JobId: JobId,
       Name: JobName,
       Status: ImportJobStatus,
       PreSignedUrl: Schema_String.annotate({ format: "password" }),
-      ImportedItemsCount: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      ImportedItemsCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      FailedItemsCount: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      FailedItemsCount: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
       ImportDataFormat: ImportDataFormat,
       AddressListId: AddressListId,
       CreatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      StartTimestamp: Schema_optionalKey(
+      StartTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      CompletedTimestamp: Schema_optionalKey(
+      CompletedTimestamp: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Error: Schema_optionalKey(Schema_String),
+      Error: optionalKey(Schema_String),
     }),
 );
 
@@ -3086,29 +3243,29 @@ export type GetAddressListImportJobResponse = {
 };
 
 export const ImportJob = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     JobId: JobId,
     Name: JobName,
     Status: ImportJobStatus,
     PreSignedUrl: Schema_String.annotate({ format: "password" }),
-    ImportedItemsCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    ImportedItemsCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    FailedItemsCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    FailedItemsCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
     ImportDataFormat: ImportDataFormat,
     AddressListId: AddressListId,
     CreatedTimestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    StartTimestamp: Schema_optionalKey(
+    StartTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CompletedTimestamp: Schema_optionalKey(
+    CompletedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Error: Schema_optionalKey(Schema_String),
+    Error: optionalKey(Schema_String),
   }).annotate({ identifier: "ImportJob" }),
 );
 
@@ -3128,13 +3285,13 @@ export type ImportJob = {
 };
 
 export const CreateArchiveRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
     ArchiveName: ArchiveNameString,
-    Retention: Schema_optionalKey(ArchiveRetention),
-    KmsKeyArn: Schema_optionalKey(KmsKeyArn),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Retention: optionalKey(ArchiveRetention),
+    KmsKeyArn: optionalKey(KmsKeyArn),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -3148,19 +3305,19 @@ export type CreateArchiveRequest = {
 };
 
 export const GetArchiveResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveIdString,
     ArchiveName: ArchiveNameString,
     ArchiveArn: Schema_String,
     ArchiveState: ArchiveState,
     Retention: ArchiveRetention,
-    CreatedTimestamp: Schema_optionalKey(
+    CreatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdatedTimestamp: Schema_optionalKey(
+    LastUpdatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    KmsKeyArn: Schema_optionalKey(KmsKeyArn),
+    KmsKeyArn: optionalKey(KmsKeyArn),
   }),
 );
 
@@ -3176,10 +3333,10 @@ export type GetArchiveResponse = {
 };
 
 export const UpdateArchiveRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveIdString,
-    ArchiveName: Schema_optionalKey(ArchiveNameString),
-    Retention: Schema_optionalKey(ArchiveRetention),
+    ArchiveName: optionalKey(ArchiveNameString),
+    Retention: optionalKey(ArchiveRetention),
   }),
 );
 
@@ -3190,22 +3347,22 @@ export type UpdateArchiveRequest = {
 };
 
 export const CreateRelayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
     RelayName: RelayName,
     ServerName: RelayServerName,
     ServerPort: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
     Authentication: RelayAuthentication,
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -3220,27 +3377,27 @@ export type CreateRelayRequest = {
 };
 
 export const GetRelayResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RelayId: RelayId,
-    RelayArn: Schema_optionalKey(Schema_String),
-    RelayName: Schema_optionalKey(RelayName),
-    ServerName: Schema_optionalKey(RelayServerName),
-    ServerPort: Schema_optionalKey(
+    RelayArn: optionalKey(Schema_String),
+    RelayName: optionalKey(RelayName),
+    ServerName: optionalKey(RelayServerName),
+    ServerPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    Authentication: Schema_optionalKey(RelayAuthentication),
-    CreatedTimestamp: Schema_optionalKey(
+    Authentication: optionalKey(RelayAuthentication),
+    CreatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastModifiedTimestamp: Schema_optionalKey(
+    LastModifiedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -3258,22 +3415,22 @@ export type GetRelayResponse = {
 };
 
 export const UpdateRelayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RelayId: RelayId,
-    RelayName: Schema_optionalKey(RelayName),
-    ServerName: Schema_optionalKey(RelayServerName),
-    ServerPort: Schema_optionalKey(
+    RelayName: optionalKey(RelayName),
+    ServerName: optionalKey(RelayServerName),
+    ServerPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    Authentication: Schema_optionalKey(RelayAuthentication),
+    Authentication: optionalKey(RelayAuthentication),
   }),
 );
 
@@ -3286,9 +3443,9 @@ export type UpdateRelayRequest = {
 };
 
 export const ExportSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ExportId: Schema_optionalKey(ExportId),
-    Status: Schema_optionalKey(ExportStatus),
+  Struct({
+    ExportId: optionalKey(ExportId),
+    Status: optionalKey(ExportStatus),
   }).annotate({ identifier: "ExportSummary" }),
 );
 
@@ -3298,9 +3455,9 @@ export type ExportSummary = {
 };
 
 export const SearchSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SearchId: Schema_optionalKey(SearchId),
-    Status: Schema_optionalKey(SearchStatus),
+  Struct({
+    SearchId: optionalKey(SearchId),
+    Status: optionalKey(SearchStatus),
   }).annotate({ identifier: "SearchSummary" }),
 );
 
@@ -3311,17 +3468,17 @@ export type SearchSummary = {
 
 export const ListMembersOfAddressListRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AddressListId: AddressListId,
-      Filter: Schema_optionalKey(AddressFilter),
-      NextToken: Schema_optionalKey(PaginationToken),
-      PageSize: Schema_optionalKey(
+      Filter: optionalKey(AddressFilter),
+      NextToken: optionalKey(PaginationToken),
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -3336,13 +3493,37 @@ export type ListMembersOfAddressListRequest = {
   readonly PageSize?: typeof Schema_Number.Type;
 };
 
+export const ListRuleSetsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Filter: optionalKey(RuleSetFilter),
+    NextToken: optionalKey(PaginationToken),
+    PageSize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(50).annotate({
+          expected: "a value less than or equal to 50",
+        }),
+      ),
+    ),
+  }),
+);
+
+export type ListRuleSetsRequest = {
+  readonly Filter?: RuleSetFilter;
+  readonly NextToken?: PaginationToken;
+  readonly PageSize?: typeof Schema_Number.Type;
+};
+
 export const NetworkConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         PublicNetworkConfiguration: PublicNetworkConfiguration,
       }).annotate({ title: "PublicNetworkConfiguration" }),
-      Schema_Struct({
+      Struct({
         PrivateNetworkConfiguration: PrivateNetworkConfiguration,
       }).annotate({ title: "PrivateNetworkConfiguration" }),
     ],
@@ -3362,9 +3543,9 @@ export type NetworkConfiguration =
 
 export const ExportDestinationConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           S3: S3ExportDestinationConfiguration,
         }).annotate({ title: "S3" }),
       ],
@@ -3378,9 +3559,21 @@ export type ExportDestinationConfiguration = {
   readonly S3: S3ExportDestinationConfiguration;
 };
 
+export const ArchiveMessageThread = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Status: ArchiveThreadStatus,
+    Messages: Schema_Array(ArchiveThreadMessage).check(isMaxLength(100)),
+  }).annotate({ identifier: "ArchiveMessageThread" }),
+);
+
+export type ArchiveMessageThread = {
+  readonly Status: ArchiveThreadStatus;
+  readonly Messages: ReadonlyArray<ArchiveThreadMessage>;
+};
+
 export const TlsAuthConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TrustStore: Schema_optionalKey(TrustStore),
+  Struct({
+    TrustStore: optionalKey(TrustStore),
   }).annotate({ identifier: "TlsAuthConfiguration" }),
 );
 
@@ -3388,45 +3581,700 @@ export type TlsAuthConfiguration = {
   readonly TrustStore?: TrustStore;
 };
 
-export const RuleAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+export const RuleNumberExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: RuleNumberToEvaluate,
+    Operator: RuleNumberOperator,
+    Value: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "RuleNumberExpression" }),
+);
+
+export type RuleNumberExpression = {
+  readonly Evaluate: RuleNumberToEvaluate;
+  readonly Operator: RuleNumberOperator;
+  readonly Value: typeof Schema_Number.Type;
+};
+
+export const RuleIpExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: RuleIpToEvaluate,
+    Operator: RuleIpOperator,
+    Values: Schema_Array(RuleIpStringValue).check(
+      isMinLength(1),
+      isMaxLength(10),
+    ),
+  }).annotate({ identifier: "RuleIpExpression" }),
+);
+
+export type RuleIpExpression = {
+  readonly Evaluate: RuleIpToEvaluate;
+  readonly Operator: RuleIpOperator;
+  readonly Values: ReadonlyArray<RuleIpStringValue>;
+};
+
+export const IngressIpv4Expression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: IngressIpToEvaluate,
+    Operator: IngressIpOperator,
+    Values: Schema_Array(Ipv4Cidr),
+  }).annotate({ identifier: "IngressIpv4Expression" }),
+);
+
+export type IngressIpv4Expression = {
+  readonly Evaluate: IngressIpToEvaluate;
+  readonly Operator: IngressIpOperator;
+  readonly Values: ReadonlyArray<Ipv4Cidr>;
+};
+
+export const IngressIpv6Expression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: IngressIpv6ToEvaluate,
+    Operator: IngressIpOperator,
+    Values: Schema_Array(Ipv6Cidr),
+  }).annotate({ identifier: "IngressIpv6Expression" }),
+);
+
+export type IngressIpv6Expression = {
+  readonly Evaluate: IngressIpv6ToEvaluate;
+  readonly Operator: IngressIpOperator;
+  readonly Values: ReadonlyArray<Ipv6Cidr>;
+};
+
+export const IngressTlsProtocolExpression = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Evaluate: IngressTlsProtocolToEvaluate,
+      Operator: IngressTlsProtocolOperator,
+      Value: IngressTlsProtocolAttribute,
+    }).annotate({ identifier: "IngressTlsProtocolExpression" }),
+);
+
+export type IngressTlsProtocolExpression = {
+  readonly Evaluate: IngressTlsProtocolToEvaluate;
+  readonly Operator: IngressTlsProtocolOperator;
+  readonly Value: IngressTlsProtocolAttribute;
+};
+
+export const ArchiveStringExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: ArchiveStringToEvaluate,
+    Operator: ArchiveStringOperator,
+    Values: Schema_Array(StringValue).check(isMinLength(1), isMaxLength(10)),
+  }).annotate({ identifier: "ArchiveStringExpression" }),
+);
+
+export type ArchiveStringExpression = {
+  readonly Evaluate: ArchiveStringToEvaluate;
+  readonly Operator: ArchiveStringOperator;
+  readonly Values: ReadonlyArray<StringValue>;
+};
+
+export const ArchiveBooleanExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: ArchiveBooleanToEvaluate,
+    Operator: ArchiveBooleanOperator,
+  }).annotate({ identifier: "ArchiveBooleanExpression" }),
+);
+
+export type ArchiveBooleanExpression = {
+  readonly Evaluate: ArchiveBooleanToEvaluate;
+  readonly Operator: ArchiveBooleanOperator;
+};
+
+export const RuleStringToEvaluate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
     [
-      Schema_Struct({
+      Struct({
+        Attribute: RuleStringEmailAttribute,
+      }).annotate({ title: "Attribute" }),
+      Struct({
+        MimeHeaderAttribute: MimeHeaderAttribute,
+      }).annotate({ title: "MimeHeaderAttribute" }),
+      Struct({
+        Analysis: Analysis,
+      }).annotate({ title: "Analysis" }),
+      Struct({
+        ClientCertificateAttribute: RuleClientCertificateAttribute,
+      }).annotate({ title: "ClientCertificateAttribute" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "RuleStringToEvaluate" }),
+);
+
+export type RuleStringToEvaluate =
+  | {
+      readonly Attribute: RuleStringEmailAttribute;
+    }
+  | {
+      readonly MimeHeaderAttribute: MimeHeaderAttribute;
+    }
+  | {
+      readonly Analysis: Analysis;
+    }
+  | {
+      readonly ClientCertificateAttribute: RuleClientCertificateAttribute;
+    };
+
+export const RuleVerdictToEvaluate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Attribute: RuleVerdictAttribute,
+      }).annotate({ title: "Attribute" }),
+      Struct({
+        Analysis: Analysis,
+      }).annotate({ title: "Analysis" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "RuleVerdictToEvaluate" }),
+);
+
+export type RuleVerdictToEvaluate =
+  | {
+      readonly Attribute: RuleVerdictAttribute;
+    }
+  | {
+      readonly Analysis: Analysis;
+    };
+
+export const IngressStringToEvaluate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Attribute: IngressStringEmailAttribute,
+      }).annotate({ title: "Attribute" }),
+      Struct({
+        Analysis: IngressAnalysis,
+      }).annotate({ title: "Analysis" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "IngressStringToEvaluate" }),
+);
+
+export type IngressStringToEvaluate =
+  | {
+      readonly Attribute: IngressStringEmailAttribute;
+    }
+  | {
+      readonly Analysis: IngressAnalysis;
+    };
+
+export const RuleBooleanToEvaluate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Attribute: RuleBooleanEmailAttribute,
+      }).annotate({ title: "Attribute" }),
+      Struct({
+        Analysis: Analysis,
+      }).annotate({ title: "Analysis" }),
+      Struct({
+        IsInAddressList: RuleIsInAddressList,
+      }).annotate({ title: "IsInAddressList" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "RuleBooleanToEvaluate" }),
+);
+
+export type RuleBooleanToEvaluate =
+  | {
+      readonly Attribute: RuleBooleanEmailAttribute;
+    }
+  | {
+      readonly Analysis: Analysis;
+    }
+  | {
+      readonly IsInAddressList: RuleIsInAddressList;
+    };
+
+export const ReplyEngine = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Lambda: LambdaReplyEngine,
+      }).annotate({ title: "Lambda" }),
+      Struct({
+        AgentCoreRuntime: AgentCoreRuntimeReplyEngine,
+      }).annotate({ title: "AgentCoreRuntime" }),
+      Struct({
+        AgentCoreHarness: AgentCoreHarnessReplyEngine,
+      }).annotate({ title: "AgentCoreHarness" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ReplyEngine" }),
+);
+
+export type ReplyEngine =
+  | {
+      readonly Lambda: LambdaReplyEngine;
+    }
+  | {
+      readonly AgentCoreRuntime: AgentCoreRuntimeReplyEngine;
+    }
+  | {
+      readonly AgentCoreHarness: AgentCoreHarnessReplyEngine;
+    };
+
+export const IngressBooleanToEvaluate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Analysis: IngressAnalysis,
+      }).annotate({ title: "Analysis" }),
+      Struct({
+        IsInAddressList: IngressIsInAddressList,
+      }).annotate({ title: "IsInAddressList" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "IngressBooleanToEvaluate" }),
+);
+
+export type IngressBooleanToEvaluate =
+  | {
+      readonly Analysis: IngressAnalysis;
+    }
+  | {
+      readonly IsInAddressList: IngressIsInAddressList;
+    };
+
+export const ListAddressListImportJobsResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ImportJobs: Schema_Array(ImportJob),
+      NextToken: optionalKey(PaginationToken),
+    }),
+  );
+
+export type ListAddressListImportJobsResponse = {
+  readonly ImportJobs: ReadonlyArray<ImportJob>;
+  readonly NextToken?: PaginationToken;
+};
+
+export const ListArchiveExportsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Exports: optionalKey(Schema_Array(ExportSummary)),
+    NextToken: optionalKey(PaginationToken),
+  }),
+);
+
+export type ListArchiveExportsResponse = {
+  readonly Exports?: ReadonlyArray<ExportSummary>;
+  readonly NextToken?: PaginationToken;
+};
+
+export const ListArchiveSearchesResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Searches: optionalKey(Schema_Array(SearchSummary)),
+      NextToken: optionalKey(PaginationToken),
+    }),
+);
+
+export type ListArchiveSearchesResponse = {
+  readonly Searches?: ReadonlyArray<SearchSummary>;
+  readonly NextToken?: PaginationToken;
+};
+
+export const GetArchiveMessageResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    MessageDownloadLink: optionalKey(Schema_String),
+    Metadata: optionalKey(Metadata),
+    Envelope: optionalKey(Envelope),
+    Thread: optionalKey(ArchiveMessageThread),
+  }),
+);
+
+export type GetArchiveMessageResponse = {
+  readonly MessageDownloadLink?: typeof Schema_String.Type;
+  readonly Metadata?: Metadata;
+  readonly Envelope?: Envelope;
+  readonly Thread?: ArchiveMessageThread;
+};
+
+export const IngressPointConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        SmtpPassword: SmtpPassword,
+      }).annotate({ title: "SmtpPassword" }),
+      Struct({
+        SecretArn: SecretArn,
+      }).annotate({ title: "SecretArn" }),
+      Struct({
+        TlsAuthConfiguration: TlsAuthConfiguration,
+      }).annotate({ title: "TlsAuthConfiguration" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "IngressPointConfiguration" }),
+);
+
+export type IngressPointConfiguration =
+  | {
+      readonly SmtpPassword: SmtpPassword;
+    }
+  | {
+      readonly SecretArn: SecretArn;
+    }
+  | {
+      readonly TlsAuthConfiguration: TlsAuthConfiguration;
+    };
+
+export const IngressPointAuthConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      IngressPointPasswordConfiguration: optionalKey(
+        IngressPointPasswordConfiguration,
+      ),
+      SecretArn: optionalKey(SecretArn),
+      TlsAuthConfiguration: optionalKey(TlsAuthConfiguration),
+    }).annotate({ identifier: "IngressPointAuthConfiguration" }),
+);
+
+export type IngressPointAuthConfiguration = {
+  readonly IngressPointPasswordConfiguration?: IngressPointPasswordConfiguration;
+  readonly SecretArn?: SecretArn;
+  readonly TlsAuthConfiguration?: TlsAuthConfiguration;
+};
+
+export const ArchiveFilterCondition = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        StringExpression: ArchiveStringExpression,
+      }).annotate({ title: "StringExpression" }),
+      Struct({
+        BooleanExpression: ArchiveBooleanExpression,
+      }).annotate({ title: "BooleanExpression" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ArchiveFilterCondition" }),
+);
+
+export type ArchiveFilterCondition =
+  | {
+      readonly StringExpression: ArchiveStringExpression;
+    }
+  | {
+      readonly BooleanExpression: ArchiveBooleanExpression;
+    };
+
+export const RuleStringExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: RuleStringToEvaluate,
+    Operator: RuleStringOperator,
+    Values: Schema_Array(RuleStringValue).check(
+      isMinLength(1),
+      isMaxLength(10),
+    ),
+  }).annotate({ identifier: "RuleStringExpression" }),
+);
+
+export type RuleStringExpression = {
+  readonly Evaluate: RuleStringToEvaluate;
+  readonly Operator: RuleStringOperator;
+  readonly Values: ReadonlyArray<RuleStringValue>;
+};
+
+export const RuleVerdictExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: RuleVerdictToEvaluate,
+    Operator: RuleVerdictOperator,
+    Values: Schema_Array(RuleVerdict).check(isMinLength(1), isMaxLength(10)),
+  }).annotate({ identifier: "RuleVerdictExpression" }),
+);
+
+export type RuleVerdictExpression = {
+  readonly Evaluate: RuleVerdictToEvaluate;
+  readonly Operator: RuleVerdictOperator;
+  readonly Values: ReadonlyArray<RuleVerdict>;
+};
+
+export const IngressStringExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: IngressStringToEvaluate,
+    Operator: IngressStringOperator,
+    Values: Schema_Array(Schema_String),
+  }).annotate({ identifier: "IngressStringExpression" }),
+);
+
+export type IngressStringExpression = {
+  readonly Evaluate: IngressStringToEvaluate;
+  readonly Operator: IngressStringOperator;
+  readonly Values: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const RuleBooleanExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: RuleBooleanToEvaluate,
+    Operator: RuleBooleanOperator,
+  }).annotate({ identifier: "RuleBooleanExpression" }),
+);
+
+export type RuleBooleanExpression = {
+  readonly Evaluate: RuleBooleanToEvaluate;
+  readonly Operator: RuleBooleanOperator;
+};
+
+export const ReplyAction = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ActionFailurePolicy: optionalKey(ActionFailurePolicy),
+    RoleArn: IamRoleArn,
+    Engine: ReplyEngine,
+    FromEmailAddress: ReplyFromEmailAddress,
+    RetryTimeMinutes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        isLessThanOrEqualTo(2160).annotate({
+          expected: "a value less than or equal to 2160",
+        }),
+      ),
+    ),
+    ConfigurationSetName: optionalKey(ConfigurationSetName),
+  }).annotate({ identifier: "ReplyAction" }),
+);
+
+export type ReplyAction = {
+  readonly ActionFailurePolicy?: ActionFailurePolicy;
+  readonly RoleArn: IamRoleArn;
+  readonly Engine: ReplyEngine;
+  readonly FromEmailAddress: ReplyFromEmailAddress;
+  readonly RetryTimeMinutes?: typeof Schema_Number.Type;
+  readonly ConfigurationSetName?: ConfigurationSetName;
+};
+
+export const IngressBooleanExpression = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Evaluate: IngressBooleanToEvaluate,
+    Operator: IngressBooleanOperator,
+  }).annotate({ identifier: "IngressBooleanExpression" }),
+);
+
+export type IngressBooleanExpression = {
+  readonly Evaluate: IngressBooleanToEvaluate;
+  readonly Operator: IngressBooleanOperator;
+};
+
+export const CreateIngressPointRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
+    IngressPointName: IngressPointName,
+    Type: IngressPointType,
+    RuleSetId: RuleSetId,
+    TrafficPolicyId: TrafficPolicyId,
+    IngressPointConfiguration: optionalKey(IngressPointConfiguration),
+    NetworkConfiguration: optionalKey(NetworkConfiguration),
+    TlsPolicy: optionalKey(TlsPolicy),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
+    ),
+  }),
+);
+
+export type CreateIngressPointRequest = {
+  readonly ClientToken?: IdempotencyToken;
+  readonly IngressPointName: IngressPointName;
+  readonly Type: IngressPointType;
+  readonly RuleSetId: RuleSetId;
+  readonly TrafficPolicyId: TrafficPolicyId;
+  readonly IngressPointConfiguration?: IngressPointConfiguration;
+  readonly NetworkConfiguration?: NetworkConfiguration;
+  readonly TlsPolicy?: TlsPolicy;
+  readonly Tags?: ReadonlyArray<Tag>;
+};
+
+export const UpdateIngressPointRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    IngressPointId: IngressPointId,
+    IngressPointName: optionalKey(IngressPointName),
+    StatusToUpdate: optionalKey(IngressPointStatusToUpdate),
+    RuleSetId: optionalKey(RuleSetId),
+    TrafficPolicyId: optionalKey(TrafficPolicyId),
+    IngressPointConfiguration: optionalKey(IngressPointConfiguration),
+    TlsPolicy: optionalKey(TlsPolicy),
+  }),
+);
+
+export type UpdateIngressPointRequest = {
+  readonly IngressPointId: IngressPointId;
+  readonly IngressPointName?: IngressPointName;
+  readonly StatusToUpdate?: IngressPointStatusToUpdate;
+  readonly RuleSetId?: RuleSetId;
+  readonly TrafficPolicyId?: TrafficPolicyId;
+  readonly IngressPointConfiguration?: IngressPointConfiguration;
+  readonly TlsPolicy?: TlsPolicy;
+};
+
+export const GetIngressPointResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    IngressPointId: IngressPointId,
+    IngressPointName: IngressPointName,
+    IngressPointArn: optionalKey(Schema_String),
+    Status: optionalKey(IngressPointStatus),
+    Type: optionalKey(IngressPointType),
+    ARecord: optionalKey(Schema_String),
+    RuleSetId: optionalKey(RuleSetId),
+    TrafficPolicyId: optionalKey(TrafficPolicyId),
+    IngressPointAuthConfiguration: optionalKey(IngressPointAuthConfiguration),
+    NetworkConfiguration: optionalKey(NetworkConfiguration),
+    TlsPolicy: optionalKey(TlsPolicy),
+    CreatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    LastUpdatedTimestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }),
+);
+
+export type GetIngressPointResponse = {
+  readonly IngressPointId: IngressPointId;
+  readonly IngressPointName: IngressPointName;
+  readonly IngressPointArn?: typeof Schema_String.Type;
+  readonly Status?: IngressPointStatus;
+  readonly Type?: IngressPointType;
+  readonly ARecord?: typeof Schema_String.Type;
+  readonly RuleSetId?: RuleSetId;
+  readonly TrafficPolicyId?: TrafficPolicyId;
+  readonly IngressPointAuthConfiguration?: IngressPointAuthConfiguration;
+  readonly NetworkConfiguration?: NetworkConfiguration;
+  readonly TlsPolicy?: TlsPolicy;
+  readonly CreatedTimestamp?: typeof Schema_Number.Type;
+  readonly LastUpdatedTimestamp?: typeof Schema_Number.Type;
+};
+
+export const ArchiveFilters = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Include: optionalKey(
+      Schema_Array(ArchiveFilterCondition).check(
+        isMinLength(0),
+        isMaxLength(10),
+      ),
+    ),
+    Unless: optionalKey(
+      Schema_Array(ArchiveFilterCondition).check(
+        isMinLength(0),
+        isMaxLength(10),
+      ),
+    ),
+  }).annotate({ identifier: "ArchiveFilters" }),
+);
+
+export type ArchiveFilters = {
+  readonly Include?: ReadonlyArray<ArchiveFilterCondition>;
+  readonly Unless?: ReadonlyArray<ArchiveFilterCondition>;
+};
+
+export const RuleCondition = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        BooleanExpression: RuleBooleanExpression,
+      }).annotate({ title: "BooleanExpression" }),
+      Struct({
+        StringExpression: RuleStringExpression,
+      }).annotate({ title: "StringExpression" }),
+      Struct({
+        NumberExpression: RuleNumberExpression,
+      }).annotate({ title: "NumberExpression" }),
+      Struct({
+        IpExpression: RuleIpExpression,
+      }).annotate({ title: "IpExpression" }),
+      Struct({
+        VerdictExpression: RuleVerdictExpression,
+      }).annotate({ title: "VerdictExpression" }),
+      Struct({
+        DmarcExpression: RuleDmarcExpression,
+      }).annotate({ title: "DmarcExpression" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "RuleCondition" }),
+);
+
+export type RuleCondition =
+  | {
+      readonly BooleanExpression: RuleBooleanExpression;
+    }
+  | {
+      readonly StringExpression: RuleStringExpression;
+    }
+  | {
+      readonly NumberExpression: RuleNumberExpression;
+    }
+  | {
+      readonly IpExpression: RuleIpExpression;
+    }
+  | {
+      readonly VerdictExpression: RuleVerdictExpression;
+    }
+  | {
+      readonly DmarcExpression: RuleDmarcExpression;
+    };
+
+export const RuleAction = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
         Drop: DropAction,
       }).annotate({ title: "Drop" }),
-      Schema_Struct({
+      Struct({
         Relay: RelayAction,
       }).annotate({ title: "Relay" }),
-      Schema_Struct({
+      Struct({
         Archive: ArchiveAction,
       }).annotate({ title: "Archive" }),
-      Schema_Struct({
+      Struct({
         WriteToS3: S3Action,
       }).annotate({ title: "WriteToS3" }),
-      Schema_Struct({
+      Struct({
         Send: SendAction,
       }).annotate({ title: "Send" }),
-      Schema_Struct({
+      Struct({
         AddHeader: AddHeaderAction,
       }).annotate({ title: "AddHeader" }),
-      Schema_Struct({
+      Struct({
         ReplaceRecipient: ReplaceRecipientAction,
       }).annotate({ title: "ReplaceRecipient" }),
-      Schema_Struct({
+      Struct({
         DeliverToMailbox: DeliverToMailboxAction,
       }).annotate({ title: "DeliverToMailbox" }),
-      Schema_Struct({
+      Struct({
         DeliverToQBusiness: DeliverToQBusinessAction,
       }).annotate({ title: "DeliverToQBusiness" }),
-      Schema_Struct({
+      Struct({
         PublishToSns: SnsAction,
       }).annotate({ title: "PublishToSns" }),
-      Schema_Struct({
+      Struct({
         Bounce: BounceAction,
       }).annotate({ title: "Bounce" }),
-      Schema_Struct({
+      Struct({
         InvokeLambda: InvokeLambdaAction,
       }).annotate({ title: "InvokeLambda" }),
+      Struct({
+        Reply: ReplyAction,
+      }).annotate({ title: "Reply" }),
     ],
     {
       mode: "oneOf",
@@ -3470,608 +4318,27 @@ export type RuleAction =
     }
   | {
       readonly InvokeLambda: InvokeLambdaAction;
-    };
-
-export const RuleNumberExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: RuleNumberToEvaluate,
-    Operator: RuleNumberOperator,
-    Value: Schema_Number.annotate({ format: "double" }).check(
-      Schema_isFinite(),
-    ),
-  }).annotate({ identifier: "RuleNumberExpression" }),
-);
-
-export type RuleNumberExpression = {
-  readonly Evaluate: RuleNumberToEvaluate;
-  readonly Operator: RuleNumberOperator;
-  readonly Value: typeof Schema_Number.Type;
-};
-
-export const RuleIpExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: RuleIpToEvaluate,
-    Operator: RuleIpOperator,
-    Values: Schema_Array(RuleIpStringValue).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
-  }).annotate({ identifier: "RuleIpExpression" }),
-);
-
-export type RuleIpExpression = {
-  readonly Evaluate: RuleIpToEvaluate;
-  readonly Operator: RuleIpOperator;
-  readonly Values: ReadonlyArray<RuleIpStringValue>;
-};
-
-export const IngressIpv4Expression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: IngressIpToEvaluate,
-    Operator: IngressIpOperator,
-    Values: Schema_Array(Ipv4Cidr),
-  }).annotate({ identifier: "IngressIpv4Expression" }),
-);
-
-export type IngressIpv4Expression = {
-  readonly Evaluate: IngressIpToEvaluate;
-  readonly Operator: IngressIpOperator;
-  readonly Values: ReadonlyArray<Ipv4Cidr>;
-};
-
-export const IngressIpv6Expression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: IngressIpv6ToEvaluate,
-    Operator: IngressIpOperator,
-    Values: Schema_Array(Ipv6Cidr),
-  }).annotate({ identifier: "IngressIpv6Expression" }),
-);
-
-export type IngressIpv6Expression = {
-  readonly Evaluate: IngressIpv6ToEvaluate;
-  readonly Operator: IngressIpOperator;
-  readonly Values: ReadonlyArray<Ipv6Cidr>;
-};
-
-export const IngressTlsProtocolExpression = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Evaluate: IngressTlsProtocolToEvaluate,
-      Operator: IngressTlsProtocolOperator,
-      Value: IngressTlsProtocolAttribute,
-    }).annotate({ identifier: "IngressTlsProtocolExpression" }),
-);
-
-export type IngressTlsProtocolExpression = {
-  readonly Evaluate: IngressTlsProtocolToEvaluate;
-  readonly Operator: IngressTlsProtocolOperator;
-  readonly Value: IngressTlsProtocolAttribute;
-};
-
-export const ArchiveStringExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: ArchiveStringToEvaluate,
-    Operator: ArchiveStringOperator,
-    Values: Schema_Array(StringValue).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
-  }).annotate({ identifier: "ArchiveStringExpression" }),
-);
-
-export type ArchiveStringExpression = {
-  readonly Evaluate: ArchiveStringToEvaluate;
-  readonly Operator: ArchiveStringOperator;
-  readonly Values: ReadonlyArray<StringValue>;
-};
-
-export const ArchiveBooleanExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: ArchiveBooleanToEvaluate,
-    Operator: ArchiveBooleanOperator,
-  }).annotate({ identifier: "ArchiveBooleanExpression" }),
-);
-
-export type ArchiveBooleanExpression = {
-  readonly Evaluate: ArchiveBooleanToEvaluate;
-  readonly Operator: ArchiveBooleanOperator;
-};
-
-export const RuleStringToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        Attribute: RuleStringEmailAttribute,
-      }).annotate({ title: "Attribute" }),
-      Schema_Struct({
-        MimeHeaderAttribute: MimeHeaderAttribute,
-      }).annotate({ title: "MimeHeaderAttribute" }),
-      Schema_Struct({
-        Analysis: Analysis,
-      }).annotate({ title: "Analysis" }),
-      Schema_Struct({
-        ClientCertificateAttribute: RuleClientCertificateAttribute,
-      }).annotate({ title: "ClientCertificateAttribute" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "RuleStringToEvaluate" }),
-);
-
-export type RuleStringToEvaluate =
-  | {
-      readonly Attribute: RuleStringEmailAttribute;
     }
   | {
-      readonly MimeHeaderAttribute: MimeHeaderAttribute;
-    }
-  | {
-      readonly Analysis: Analysis;
-    }
-  | {
-      readonly ClientCertificateAttribute: RuleClientCertificateAttribute;
-    };
-
-export const RuleVerdictToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        Attribute: RuleVerdictAttribute,
-      }).annotate({ title: "Attribute" }),
-      Schema_Struct({
-        Analysis: Analysis,
-      }).annotate({ title: "Analysis" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "RuleVerdictToEvaluate" }),
-);
-
-export type RuleVerdictToEvaluate =
-  | {
-      readonly Attribute: RuleVerdictAttribute;
-    }
-  | {
-      readonly Analysis: Analysis;
-    };
-
-export const IngressStringToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        Attribute: IngressStringEmailAttribute,
-      }).annotate({ title: "Attribute" }),
-      Schema_Struct({
-        Analysis: IngressAnalysis,
-      }).annotate({ title: "Analysis" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "IngressStringToEvaluate" }),
-);
-
-export type IngressStringToEvaluate =
-  | {
-      readonly Attribute: IngressStringEmailAttribute;
-    }
-  | {
-      readonly Analysis: IngressAnalysis;
-    };
-
-export const RuleBooleanToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        Attribute: RuleBooleanEmailAttribute,
-      }).annotate({ title: "Attribute" }),
-      Schema_Struct({
-        Analysis: Analysis,
-      }).annotate({ title: "Analysis" }),
-      Schema_Struct({
-        IsInAddressList: RuleIsInAddressList,
-      }).annotate({ title: "IsInAddressList" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "RuleBooleanToEvaluate" }),
-);
-
-export type RuleBooleanToEvaluate =
-  | {
-      readonly Attribute: RuleBooleanEmailAttribute;
-    }
-  | {
-      readonly Analysis: Analysis;
-    }
-  | {
-      readonly IsInAddressList: RuleIsInAddressList;
-    };
-
-export const IngressBooleanToEvaluate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        Analysis: IngressAnalysis,
-      }).annotate({ title: "Analysis" }),
-      Schema_Struct({
-        IsInAddressList: IngressIsInAddressList,
-      }).annotate({ title: "IsInAddressList" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "IngressBooleanToEvaluate" }),
-);
-
-export type IngressBooleanToEvaluate =
-  | {
-      readonly Analysis: IngressAnalysis;
-    }
-  | {
-      readonly IsInAddressList: IngressIsInAddressList;
-    };
-
-export const ListAddressListImportJobsResponse =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ImportJobs: Schema_Array(ImportJob),
-      NextToken: Schema_optionalKey(PaginationToken),
-    }),
-  );
-
-export type ListAddressListImportJobsResponse = {
-  readonly ImportJobs: ReadonlyArray<ImportJob>;
-  readonly NextToken?: PaginationToken;
-};
-
-export const ListArchiveExportsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Exports: Schema_optionalKey(Schema_Array(ExportSummary)),
-    NextToken: Schema_optionalKey(PaginationToken),
-  }),
-);
-
-export type ListArchiveExportsResponse = {
-  readonly Exports?: ReadonlyArray<ExportSummary>;
-  readonly NextToken?: PaginationToken;
-};
-
-export const ListArchiveSearchesResponse = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Searches: Schema_optionalKey(Schema_Array(SearchSummary)),
-      NextToken: Schema_optionalKey(PaginationToken),
-    }),
-);
-
-export type ListArchiveSearchesResponse = {
-  readonly Searches?: ReadonlyArray<SearchSummary>;
-  readonly NextToken?: PaginationToken;
-};
-
-export const IngressPointConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        SmtpPassword: SmtpPassword,
-      }).annotate({ title: "SmtpPassword" }),
-      Schema_Struct({
-        SecretArn: SecretArn,
-      }).annotate({ title: "SecretArn" }),
-      Schema_Struct({
-        TlsAuthConfiguration: TlsAuthConfiguration,
-      }).annotate({ title: "TlsAuthConfiguration" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "IngressPointConfiguration" }),
-);
-
-export type IngressPointConfiguration =
-  | {
-      readonly SmtpPassword: SmtpPassword;
-    }
-  | {
-      readonly SecretArn: SecretArn;
-    }
-  | {
-      readonly TlsAuthConfiguration: TlsAuthConfiguration;
-    };
-
-export const IngressPointAuthConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      IngressPointPasswordConfiguration: Schema_optionalKey(
-        IngressPointPasswordConfiguration,
-      ),
-      SecretArn: Schema_optionalKey(SecretArn),
-      TlsAuthConfiguration: Schema_optionalKey(TlsAuthConfiguration),
-    }).annotate({ identifier: "IngressPointAuthConfiguration" }),
-);
-
-export type IngressPointAuthConfiguration = {
-  readonly IngressPointPasswordConfiguration?: IngressPointPasswordConfiguration;
-  readonly SecretArn?: SecretArn;
-  readonly TlsAuthConfiguration?: TlsAuthConfiguration;
-};
-
-export const ArchiveFilterCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        StringExpression: ArchiveStringExpression,
-      }).annotate({ title: "StringExpression" }),
-      Schema_Struct({
-        BooleanExpression: ArchiveBooleanExpression,
-      }).annotate({ title: "BooleanExpression" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "ArchiveFilterCondition" }),
-);
-
-export type ArchiveFilterCondition =
-  | {
-      readonly StringExpression: ArchiveStringExpression;
-    }
-  | {
-      readonly BooleanExpression: ArchiveBooleanExpression;
-    };
-
-export const RuleStringExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: RuleStringToEvaluate,
-    Operator: RuleStringOperator,
-    Values: Schema_Array(RuleStringValue).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
-  }).annotate({ identifier: "RuleStringExpression" }),
-);
-
-export type RuleStringExpression = {
-  readonly Evaluate: RuleStringToEvaluate;
-  readonly Operator: RuleStringOperator;
-  readonly Values: ReadonlyArray<RuleStringValue>;
-};
-
-export const RuleVerdictExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: RuleVerdictToEvaluate,
-    Operator: RuleVerdictOperator,
-    Values: Schema_Array(RuleVerdict).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
-  }).annotate({ identifier: "RuleVerdictExpression" }),
-);
-
-export type RuleVerdictExpression = {
-  readonly Evaluate: RuleVerdictToEvaluate;
-  readonly Operator: RuleVerdictOperator;
-  readonly Values: ReadonlyArray<RuleVerdict>;
-};
-
-export const IngressStringExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: IngressStringToEvaluate,
-    Operator: IngressStringOperator,
-    Values: Schema_Array(Schema_String),
-  }).annotate({ identifier: "IngressStringExpression" }),
-);
-
-export type IngressStringExpression = {
-  readonly Evaluate: IngressStringToEvaluate;
-  readonly Operator: IngressStringOperator;
-  readonly Values: ReadonlyArray<typeof Schema_String.Type>;
-};
-
-export const RuleBooleanExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: RuleBooleanToEvaluate,
-    Operator: RuleBooleanOperator,
-  }).annotate({ identifier: "RuleBooleanExpression" }),
-);
-
-export type RuleBooleanExpression = {
-  readonly Evaluate: RuleBooleanToEvaluate;
-  readonly Operator: RuleBooleanOperator;
-};
-
-export const IngressBooleanExpression = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Evaluate: IngressBooleanToEvaluate,
-    Operator: IngressBooleanOperator,
-  }).annotate({ identifier: "IngressBooleanExpression" }),
-);
-
-export type IngressBooleanExpression = {
-  readonly Evaluate: IngressBooleanToEvaluate;
-  readonly Operator: IngressBooleanOperator;
-};
-
-export const CreateIngressPointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
-    IngressPointName: IngressPointName,
-    Type: IngressPointType,
-    RuleSetId: RuleSetId,
-    TrafficPolicyId: TrafficPolicyId,
-    IngressPointConfiguration: Schema_optionalKey(IngressPointConfiguration),
-    NetworkConfiguration: Schema_optionalKey(NetworkConfiguration),
-    TlsPolicy: Schema_optionalKey(TlsPolicy),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
-    ),
-  }),
-);
-
-export type CreateIngressPointRequest = {
-  readonly ClientToken?: IdempotencyToken;
-  readonly IngressPointName: IngressPointName;
-  readonly Type: IngressPointType;
-  readonly RuleSetId: RuleSetId;
-  readonly TrafficPolicyId: TrafficPolicyId;
-  readonly IngressPointConfiguration?: IngressPointConfiguration;
-  readonly NetworkConfiguration?: NetworkConfiguration;
-  readonly TlsPolicy?: TlsPolicy;
-  readonly Tags?: ReadonlyArray<Tag>;
-};
-
-export const UpdateIngressPointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IngressPointId: IngressPointId,
-    IngressPointName: Schema_optionalKey(IngressPointName),
-    StatusToUpdate: Schema_optionalKey(IngressPointStatusToUpdate),
-    RuleSetId: Schema_optionalKey(RuleSetId),
-    TrafficPolicyId: Schema_optionalKey(TrafficPolicyId),
-    IngressPointConfiguration: Schema_optionalKey(IngressPointConfiguration),
-    TlsPolicy: Schema_optionalKey(TlsPolicy),
-  }),
-);
-
-export type UpdateIngressPointRequest = {
-  readonly IngressPointId: IngressPointId;
-  readonly IngressPointName?: IngressPointName;
-  readonly StatusToUpdate?: IngressPointStatusToUpdate;
-  readonly RuleSetId?: RuleSetId;
-  readonly TrafficPolicyId?: TrafficPolicyId;
-  readonly IngressPointConfiguration?: IngressPointConfiguration;
-  readonly TlsPolicy?: TlsPolicy;
-};
-
-export const GetIngressPointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IngressPointId: IngressPointId,
-    IngressPointName: IngressPointName,
-    IngressPointArn: Schema_optionalKey(Schema_String),
-    Status: Schema_optionalKey(IngressPointStatus),
-    Type: Schema_optionalKey(IngressPointType),
-    ARecord: Schema_optionalKey(Schema_String),
-    RuleSetId: Schema_optionalKey(RuleSetId),
-    TrafficPolicyId: Schema_optionalKey(TrafficPolicyId),
-    IngressPointAuthConfiguration: Schema_optionalKey(
-      IngressPointAuthConfiguration,
-    ),
-    NetworkConfiguration: Schema_optionalKey(NetworkConfiguration),
-    TlsPolicy: Schema_optionalKey(TlsPolicy),
-    CreatedTimestamp: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-    LastUpdatedTimestamp: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-  }),
-);
-
-export type GetIngressPointResponse = {
-  readonly IngressPointId: IngressPointId;
-  readonly IngressPointName: IngressPointName;
-  readonly IngressPointArn?: typeof Schema_String.Type;
-  readonly Status?: IngressPointStatus;
-  readonly Type?: IngressPointType;
-  readonly ARecord?: typeof Schema_String.Type;
-  readonly RuleSetId?: RuleSetId;
-  readonly TrafficPolicyId?: TrafficPolicyId;
-  readonly IngressPointAuthConfiguration?: IngressPointAuthConfiguration;
-  readonly NetworkConfiguration?: NetworkConfiguration;
-  readonly TlsPolicy?: TlsPolicy;
-  readonly CreatedTimestamp?: typeof Schema_Number.Type;
-  readonly LastUpdatedTimestamp?: typeof Schema_Number.Type;
-};
-
-export const ArchiveFilters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Include: Schema_optionalKey(
-      Schema_Array(ArchiveFilterCondition).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
-    ),
-    Unless: Schema_optionalKey(
-      Schema_Array(ArchiveFilterCondition).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
-    ),
-  }).annotate({ identifier: "ArchiveFilters" }),
-);
-
-export type ArchiveFilters = {
-  readonly Include?: ReadonlyArray<ArchiveFilterCondition>;
-  readonly Unless?: ReadonlyArray<ArchiveFilterCondition>;
-};
-
-export const RuleCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        BooleanExpression: RuleBooleanExpression,
-      }).annotate({ title: "BooleanExpression" }),
-      Schema_Struct({
-        StringExpression: RuleStringExpression,
-      }).annotate({ title: "StringExpression" }),
-      Schema_Struct({
-        NumberExpression: RuleNumberExpression,
-      }).annotate({ title: "NumberExpression" }),
-      Schema_Struct({
-        IpExpression: RuleIpExpression,
-      }).annotate({ title: "IpExpression" }),
-      Schema_Struct({
-        VerdictExpression: RuleVerdictExpression,
-      }).annotate({ title: "VerdictExpression" }),
-      Schema_Struct({
-        DmarcExpression: RuleDmarcExpression,
-      }).annotate({ title: "DmarcExpression" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "RuleCondition" }),
-);
-
-export type RuleCondition =
-  | {
-      readonly BooleanExpression: RuleBooleanExpression;
-    }
-  | {
-      readonly StringExpression: RuleStringExpression;
-    }
-  | {
-      readonly NumberExpression: RuleNumberExpression;
-    }
-  | {
-      readonly IpExpression: RuleIpExpression;
-    }
-  | {
-      readonly VerdictExpression: RuleVerdictExpression;
-    }
-  | {
-      readonly DmarcExpression: RuleDmarcExpression;
+      readonly Reply: ReplyAction;
     };
 
 export const PolicyCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         StringExpression: IngressStringExpression,
       }).annotate({ title: "StringExpression" }),
-      Schema_Struct({
+      Struct({
         IpExpression: IngressIpv4Expression,
       }).annotate({ title: "IpExpression" }),
-      Schema_Struct({
+      Struct({
         Ipv6Expression: IngressIpv6Expression,
       }).annotate({ title: "Ipv6Expression" }),
-      Schema_Struct({
+      Struct({
         TlsExpression: IngressTlsProtocolExpression,
       }).annotate({ title: "TlsExpression" }),
-      Schema_Struct({
+      Struct({
         BooleanExpression: IngressBooleanExpression,
       }).annotate({ title: "BooleanExpression" }),
     ],
@@ -4099,22 +4366,20 @@ export type PolicyCondition =
     };
 
 export const GetArchiveExportResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ArchiveId: Schema_optionalKey(ArchiveId),
-    Filters: Schema_optionalKey(ArchiveFilters),
-    FromTimestamp: Schema_optionalKey(
+  Struct({
+    ArchiveId: optionalKey(ArchiveId),
+    Filters: optionalKey(ArchiveFilters),
+    FromTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ToTimestamp: Schema_optionalKey(
+    ToTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ExportDestinationConfiguration: Schema_optionalKey(
-      ExportDestinationConfiguration,
-    ),
-    Status: Schema_optionalKey(ExportStatus),
+    ExportDestinationConfiguration: optionalKey(ExportDestinationConfiguration),
+    Status: optionalKey(ExportStatus),
   }),
 );
 
@@ -4129,27 +4394,27 @@ export type GetArchiveExportResponse = {
 };
 
 export const GetArchiveSearchResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ArchiveId: Schema_optionalKey(ArchiveId),
-    Filters: Schema_optionalKey(ArchiveFilters),
-    FromTimestamp: Schema_optionalKey(
+  Struct({
+    ArchiveId: optionalKey(ArchiveId),
+    Filters: optionalKey(ArchiveFilters),
+    FromTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ToTimestamp: Schema_optionalKey(
+    ToTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    Status: Schema_optionalKey(SearchStatus),
+    Status: optionalKey(SearchStatus),
   }),
 );
 
@@ -4163,20 +4428,20 @@ export type GetArchiveSearchResponse = {
 };
 
 export const StartArchiveExportRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveId,
-    Filters: Schema_optionalKey(ArchiveFilters),
+    Filters: optionalKey(ArchiveFilters),
     FromTimestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
     ToTimestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
     ExportDestinationConfiguration: ExportDestinationConfiguration,
-    IncludeMetadata: Schema_optionalKey(Schema_Boolean),
+    IncludeMetadata: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -4191,9 +4456,9 @@ export type StartArchiveExportRequest = {
 };
 
 export const StartArchiveSearchRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ArchiveId: ArchiveId,
-    Filters: Schema_optionalKey(ArchiveFilters),
+    Filters: optionalKey(ArchiveFilters),
     FromTimestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -4201,11 +4466,11 @@ export const StartArchiveSearchRequest = /* @__PURE__ */ initializeSchema(() =>
       Schema_isFinite(),
     ),
     MaxResults: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(1000).annotate({
+      isLessThanOrEqualTo(1000).annotate({
         expected: "a value less than or equal to 1000",
       }),
     ),
@@ -4221,24 +4486,15 @@ export type StartArchiveSearchRequest = {
 };
 
 export const Rule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(RuleName),
-    Conditions: Schema_optionalKey(
-      Schema_Array(RuleCondition).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+  Struct({
+    Name: optionalKey(RuleName),
+    Conditions: optionalKey(
+      Schema_Array(RuleCondition).check(isMinLength(0), isMaxLength(10)),
     ),
-    Unless: Schema_optionalKey(
-      Schema_Array(RuleCondition).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+    Unless: optionalKey(
+      Schema_Array(RuleCondition).check(isMinLength(0), isMaxLength(10)),
     ),
-    Actions: Schema_Array(RuleAction).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
+    Actions: Schema_Array(RuleAction).check(isMinLength(1), isMaxLength(10)),
   }).annotate({ identifier: "Rule" }),
 );
 
@@ -4250,8 +4506,8 @@ export type Rule = {
 };
 
 export const PolicyStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Conditions: Schema_Array(PolicyCondition).check(Schema_isMinLength(1)),
+  Struct({
+    Conditions: Schema_Array(PolicyCondition).check(isMinLength(1)),
     Action: AcceptAction,
   }).annotate({ identifier: "PolicyStatement" }),
 );
@@ -4262,15 +4518,12 @@ export type PolicyStatement = {
 };
 
 export const CreateRuleSetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
     RuleSetName: RuleSetName,
-    Rules: Schema_Array(Rule).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(40),
-    ),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Rules: Schema_Array(Rule).check(isMinLength(0), isMaxLength(40)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -4283,7 +4536,7 @@ export type CreateRuleSetRequest = {
 };
 
 export const GetRuleSetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RuleSetId: RuleSetId,
     RuleSetArn: Schema_String,
     RuleSetName: RuleSetName,
@@ -4293,10 +4546,7 @@ export const GetRuleSetResponse = /* @__PURE__ */ initializeSchema(() =>
     LastModificationDate: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    Rules: Schema_Array(Rule).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(40),
-    ),
+    Rules: Schema_Array(Rule).check(isMinLength(0), isMaxLength(40)),
   }),
 );
 
@@ -4310,11 +4560,11 @@ export type GetRuleSetResponse = {
 };
 
 export const UpdateRuleSetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RuleSetId: RuleSetId,
-    RuleSetName: Schema_optionalKey(RuleSetName),
-    Rules: Schema_optionalKey(
-      Schema_Array(Rule).check(Schema_isMinLength(0), Schema_isMaxLength(40)),
+    RuleSetName: optionalKey(RuleSetName),
+    Rules: optionalKey(
+      Schema_Array(Rule).check(isMinLength(0), isMaxLength(40)),
     ),
   }),
 );
@@ -4326,21 +4576,21 @@ export type UpdateRuleSetRequest = {
 };
 
 export const CreateTrafficPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientToken: Schema_optionalKey(IdempotencyToken),
+  Struct({
+    ClientToken: optionalKey(IdempotencyToken),
     TrafficPolicyName: TrafficPolicyName,
     PolicyStatements: Schema_Array(PolicyStatement),
     DefaultAction: AcceptAction,
-    MaxMessageSizeBytes: Schema_optionalKey(
+    MaxMessageSizeBytes: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -4355,24 +4605,24 @@ export type CreateTrafficPolicyRequest = {
 };
 
 export const GetTrafficPolicyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TrafficPolicyName: TrafficPolicyName,
     TrafficPolicyId: TrafficPolicyId,
-    TrafficPolicyArn: Schema_optionalKey(Schema_String),
-    PolicyStatements: Schema_optionalKey(Schema_Array(PolicyStatement)),
-    MaxMessageSizeBytes: Schema_optionalKey(
+    TrafficPolicyArn: optionalKey(Schema_String),
+    PolicyStatements: optionalKey(Schema_Array(PolicyStatement)),
+    MaxMessageSizeBytes: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    DefaultAction: Schema_optionalKey(AcceptAction),
-    CreatedTimestamp: Schema_optionalKey(
+    DefaultAction: optionalKey(AcceptAction),
+    CreatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdatedTimestamp: Schema_optionalKey(
+    LastUpdatedTimestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -4390,15 +4640,15 @@ export type GetTrafficPolicyResponse = {
 };
 
 export const UpdateTrafficPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TrafficPolicyId: TrafficPolicyId,
-    TrafficPolicyName: Schema_optionalKey(TrafficPolicyName),
-    PolicyStatements: Schema_optionalKey(Schema_Array(PolicyStatement)),
-    DefaultAction: Schema_optionalKey(AcceptAction),
-    MaxMessageSizeBytes: Schema_optionalKey(
+    TrafficPolicyName: optionalKey(TrafficPolicyName),
+    PolicyStatements: optionalKey(Schema_Array(PolicyStatement)),
+    DefaultAction: optionalKey(AcceptAction),
+    MaxMessageSizeBytes: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),

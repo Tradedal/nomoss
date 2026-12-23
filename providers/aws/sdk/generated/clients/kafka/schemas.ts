@@ -4,32 +4,32 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z][0-9A-Za-z-]{0,}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z][0-9A-Za-z-]{0,}$", "u")),
 );
 
 export const BatchAssociateScramSecretRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterArn: Schema_String,
       secretArnList: Schema_Array(Schema_String),
     }),
@@ -39,9 +39,9 @@ export type BatchAssociateScramSecretRequest =
   typeof BatchAssociateScramSecretRequest.Type;
 
 export const BadRequestException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    invalidParameter: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    invalidParameter: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -79,27 +79,25 @@ export const BatchDisassociateScramSecretRequest =
 export type BatchDisassociateScramSecretRequest =
   typeof BatchDisassociateScramSecretRequest.Type;
 
+export const ConflictException = BadRequestException;
+
+export type ConflictException = typeof ConflictException.Type;
+
 export const CreateChannelResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       channelArn: Schema_String,
-      clusterOperationArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      clusterOperationArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
 export type CreateChannelResponseContent =
   typeof CreateChannelResponseContent.Type;
 
-export const ConflictException = BadRequestException;
-
-export type ConflictException = typeof ConflictException.Type;
-
 export const CreateConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    kafkaVersions: Schema_optionalKey(
+  Struct({
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    kafkaVersions: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
     name: Schema_String,
@@ -110,22 +108,22 @@ export const CreateConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateConfigurationRequest = typeof CreateConfigurationRequest.Type;
 
 export const CreateTopicRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     topicName: Schema_String,
     partitionCount: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
     replicationFactor: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    configs: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    configs: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -171,8 +169,17 @@ export const UnknownTopicOrPartitionException = BadRequestException;
 export type UnknownTopicOrPartitionException =
   typeof UnknownTopicOrPartitionException.Type;
 
+export const DeleteAssessmentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AssessmentArn: Schema_String,
+    ClusterArn: Schema_String,
+  }),
+);
+
+export type DeleteAssessmentRequest = typeof DeleteAssessmentRequest.Type;
+
 export const DeleteChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelArn: Schema_String,
     ClusterArn: Schema_String,
   }),
@@ -186,16 +193,16 @@ export type DeleteChannelResponseContent =
   typeof DeleteChannelResponseContent.Type;
 
 export const DeleteClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
-    CurrentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    CurrentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type DeleteClusterRequest = typeof DeleteClusterRequest.Type;
 
 export const DeleteClusterPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
   }),
 );
@@ -203,7 +210,7 @@ export const DeleteClusterPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteClusterPolicyRequest = typeof DeleteClusterPolicyRequest.Type;
 
 export const DeleteConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String,
   }),
 );
@@ -211,8 +218,8 @@ export const DeleteConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteConfigurationRequest = typeof DeleteConfigurationRequest.Type;
 
 export const DeleteReplicatorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CurrentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    CurrentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
     ReplicatorArn: Schema_String,
   }),
 );
@@ -220,7 +227,7 @@ export const DeleteReplicatorRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteReplicatorRequest = typeof DeleteReplicatorRequest.Type;
 
 export const DeleteTopicRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     TopicName: Schema_String,
   }),
@@ -232,6 +239,10 @@ export const DeleteVpcConnectionRequest = DeleteConfigurationRequest;
 
 export type DeleteVpcConnectionRequest = typeof DeleteVpcConnectionRequest.Type;
 
+export const DescribeAssessmentRequest = DeleteAssessmentRequest;
+
+export type DescribeAssessmentRequest = typeof DescribeAssessmentRequest.Type;
+
 export const DescribeChannelRequest = DeleteChannelRequest;
 
 export type DescribeChannelRequest = typeof DescribeChannelRequest.Type;
@@ -242,7 +253,7 @@ export type DescribeClusterRequest = typeof DescribeClusterRequest.Type;
 
 export const DescribeClusterOperationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ClusterOperationArn: Schema_String,
     }),
 );
@@ -267,7 +278,7 @@ export type DescribeConfigurationRequest =
 
 export const DescribeConfigurationRevisionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String,
       Revision: Schema_Number.check(Schema_isFinite()),
     }),
@@ -278,18 +289,16 @@ export type DescribeConfigurationRevisionRequest =
 
 export const DescribeConfigurationRevisionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      creationTime: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      revision: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      revision: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      serverProperties: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      serverProperties: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -297,7 +306,7 @@ export type DescribeConfigurationRevisionResponseContent =
   typeof DescribeConfigurationRevisionResponseContent.Type;
 
 export const DescribeReplicatorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReplicatorArn: Schema_String,
   }),
 );
@@ -310,28 +319,39 @@ export type DescribeTopicRequest = typeof DescribeTopicRequest.Type;
 
 export const DescribeTopicPartitionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ClusterArn: Schema_String,
       TopicName: Schema_String,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
 export type DescribeTopicPartitionsRequest =
   typeof DescribeTopicPartitionsRequest.Type;
+
+export const DescribeTopicReassignmentRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ClusterArn: Schema_String,
+      TopicReassignmentOperationArn: Schema_String,
+    }),
+  );
+
+export type DescribeTopicReassignmentRequest =
+  typeof DescribeTopicReassignmentRequest.Type;
 
 export const DescribeVpcConnectionRequest = DeleteConfigurationRequest;
 
@@ -344,47 +364,45 @@ export type GetBootstrapBrokersRequest = typeof GetBootstrapBrokersRequest.Type;
 
 export const GetBootstrapBrokersResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bootstrapBrokerString: Schema_optionalKey(
+    Struct({
+      bootstrapBrokerString: optionalKey(optionalRestJsonMember(Schema_String)),
+      bootstrapBrokerStringTls: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringTls: Schema_optionalKey(
+      bootstrapBrokerStringSaslScram: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringSaslScram: Schema_optionalKey(
+      bootstrapBrokerStringSaslIam: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringSaslIam: Schema_optionalKey(
+      bootstrapBrokerStringPublicTls: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringPublicTls: Schema_optionalKey(
+      bootstrapBrokerStringPublicSaslScram: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringPublicSaslScram: Schema_optionalKey(
+      bootstrapBrokerStringPublicSaslIam: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringPublicSaslIam: Schema_optionalKey(
+      bootstrapBrokerStringVpcConnectivityTls: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringVpcConnectivityTls: Schema_optionalKey(
+      bootstrapBrokerStringVpcConnectivitySaslScram: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringVpcConnectivitySaslScram: Schema_optionalKey(
+      bootstrapBrokerStringVpcConnectivitySaslIam: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringVpcConnectivitySaslIam: Schema_optionalKey(
+      bootstrapBrokerStringIpv6: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringIpv6: Schema_optionalKey(
+      bootstrapBrokerStringTlsIpv6: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringTlsIpv6: Schema_optionalKey(
+      bootstrapBrokerStringSaslScramIpv6: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      bootstrapBrokerStringSaslScramIpv6: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      bootstrapBrokerStringSaslIamIpv6: Schema_optionalKey(
+      bootstrapBrokerStringSaslIamIpv6: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }),
@@ -399,9 +417,9 @@ export type GetClusterPolicyRequest = typeof GetClusterPolicyRequest.Type;
 
 export const GetClusterPolicyResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      policy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      policy: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -410,32 +428,82 @@ export type GetClusterPolicyResponseContent =
 
 export const GetCompatibleKafkaVersionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ClusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      ClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type GetCompatibleKafkaVersionsRequest =
   typeof GetCompatibleKafkaVersionsRequest.Type;
 
-export const ListChannelsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+export const ListAssessmentFindingsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AssessmentArn: Schema_String,
+      Category: optionalKey(optionalRestJsonMember(Schema_String)),
+      ClusterArn: Schema_String,
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(500).annotate({
+              expected: "a value less than or equal to 500",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      Severity: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type ListAssessmentFindingsRequest =
+  typeof ListAssessmentFindingsRequest.Type;
+
+export const ListAssessmentsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AssessmentType: optionalKey(optionalRestJsonMember(Schema_String)),
     ClusterArn: Schema_String,
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    TopicNameFilter: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
+);
+
+export type ListAssessmentsRequest = typeof ListAssessmentsRequest.Type;
+
+export const ListChannelsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClusterArn: Schema_String,
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+    ),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    TopicNameFilter: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -443,22 +511,22 @@ export type ListChannelsRequest = typeof ListChannelsRequest.Type;
 
 export const ListClientVpcConnectionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ClusterArn: Schema_String,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -476,51 +544,45 @@ export type ListClusterOperationsV2Request =
   typeof ListClusterOperationsV2Request.Type;
 
 export const ListClustersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClusterNameFilter: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    ClusterNameFilter: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListClustersRequest = typeof ListClustersRequest.Type;
 
 export const ListClustersV2Request = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClusterNameFilter: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    ClusterTypeFilter: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    ClusterNameFilter: optionalKey(optionalRestJsonMember(Schema_String)),
+    ClusterTypeFilter: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -528,22 +590,22 @@ export type ListClustersV2Request = typeof ListClustersV2Request.Type;
 
 export const ListConfigurationRevisionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -551,21 +613,21 @@ export type ListConfigurationRevisionsRequest =
   typeof ListConfigurationRevisionsRequest.Type;
 
 export const ListConfigurationsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -580,24 +642,22 @@ export const ListNodesRequest = ListClientVpcConnectionsRequest;
 export type ListNodesRequest = typeof ListNodesRequest.Type;
 
 export const ListReplicatorsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ReplicatorNameFilter: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    ReplicatorNameFilter: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -609,9 +669,9 @@ export type ListScramSecretsRequest = typeof ListScramSecretsRequest.Type;
 
 export const ListScramSecretsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      secretArnList: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      secretArnList: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }),
@@ -621,12 +681,37 @@ export type ListScramSecretsResponseContent =
   typeof ListScramSecretsResponseContent.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
   }),
 );
 
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
+
+export const ListTopicReassignmentsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClusterArn: Schema_String,
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      StatusFilter: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type ListTopicReassignmentsRequest =
+  typeof ListTopicReassignmentsRequest.Type;
 
 export const ListTopicsRequest = ListChannelsRequest;
 
@@ -637,9 +722,9 @@ export const ListVpcConnectionsRequest = ListConfigurationsRequest;
 export type ListVpcConnectionsRequest = typeof ListVpcConnectionsRequest.Type;
 
 export const PutClusterPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
-    currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
     policy: Schema_String,
   }),
 );
@@ -648,8 +733,8 @@ export type PutClusterPolicyRequest = typeof PutClusterPolicyRequest.Type;
 
 export const PutClusterPolicyResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -657,7 +742,7 @@ export type PutClusterPolicyResponseContent =
   typeof PutClusterPolicyResponseContent.Type;
 
 export const RebootBrokerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     brokerIds: Schema_Array(Schema_String),
     ClusterArn: Schema_String,
   }),
@@ -667,11 +752,9 @@ export type RebootBrokerRequest = typeof RebootBrokerRequest.Type;
 
 export const RebootBrokerResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      clusterOperationArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+    Struct({
+      clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      clusterOperationArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -680,7 +763,7 @@ export type RebootBrokerResponseContent =
 
 export const RejectClientVpcConnectionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterArn: Schema_String,
       vpcConnectionArn: Schema_String,
     }),
@@ -689,8 +772,42 @@ export const RejectClientVpcConnectionRequest =
 export type RejectClientVpcConnectionRequest =
   typeof RejectClientVpcConnectionRequest.Type;
 
+export const StartTopicReassignmentRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      clientToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+        ),
+      ),
+      ClusterArn: Schema_String,
+      targetInstanceType: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(256),
+      ),
+      topicsToExclude: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+          ),
+        ),
+      ),
+      topicsToInclude: Schema_Array(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    }),
+);
+
+export type StartTopicReassignmentRequest =
+  typeof StartTopicReassignmentRequest.Type;
+
+export const StopTopicReassignmentRequest = DescribeTopicReassignmentRequest;
+
+export type StopTopicReassignmentRequest =
+  typeof StopTopicReassignmentRequest.Type;
+
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     TagKeys: Schema_Array(Schema_String),
   }),
@@ -699,15 +816,15 @@ export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const UpdateBrokerCountRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     currentVersion: Schema_String,
     targetNumberOfBrokerNodes: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(15).annotate({
+      isLessThanOrEqualTo(15).annotate({
         expected: "a value less than or equal to 15",
       }),
     ),
@@ -725,16 +842,6 @@ export const UpdateBrokerStorageResponseContent = RebootBrokerResponseContent;
 
 export type UpdateBrokerStorageResponseContent =
   typeof UpdateBrokerStorageResponseContent.Type;
-
-export const UpdateBrokerTypeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClusterArn: Schema_String,
-    currentVersion: Schema_String,
-    targetInstanceType: Schema_String,
-  }),
-);
-
-export type UpdateBrokerTypeRequest = typeof UpdateBrokerTypeRequest.Type;
 
 export const UpdateBrokerTypeResponseContent = RebootBrokerResponseContent;
 
@@ -759,9 +866,9 @@ export type UpdateClusterKafkaVersionResponseContent =
   typeof UpdateClusterKafkaVersionResponseContent.Type;
 
 export const UpdateConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String,
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     serverProperties: Schema_String,
   }),
 );
@@ -794,11 +901,11 @@ export type UpdateStorageResponseContent =
   typeof UpdateStorageResponseContent.Type;
 
 export const UpdateTopicRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     TopicName: Schema_String,
-    configs: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    partitionCount: Schema_optionalKey(
+    configs: optionalKey(optionalRestJsonMember(Schema_String)),
+    partitionCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -807,26 +914,36 @@ export const UpdateTopicRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateTopicRequest = typeof UpdateTopicRequest.Type;
 
 export const UnprocessedScramSecret = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    errorCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    errorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    errorCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    errorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "UnprocessedScramSecret" }),
 );
 
 export type UnprocessedScramSecret = typeof UnprocessedScramSecret.Type;
 
-export const EncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    kmsKeyArn: Schema_String,
-  }).annotate({ identifier: "EncryptionConfiguration" }),
+export const AssessmentParameters = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    targetInstanceType: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      ),
+    ),
+  }).annotate({ identifier: "AssessmentParameters" }),
 );
 
-export type EncryptionConfiguration = typeof EncryptionConfiguration.Type;
+export type AssessmentParameters = typeof AssessmentParameters.Type;
+
+export const AssessmentType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AssessmentType" }),
+);
+
+export type AssessmentType = typeof AssessmentType.Type;
 
 export const __mapOf__string = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "__mapOf__string",
       expected: "an object with property names matching the schema",
     }),
@@ -835,8 +952,22 @@ export const __mapOf__string = /* @__PURE__ */ initializeSchema(() =>
 
 export type __mapOf__string = typeof __mapOf__string.Type;
 
+export const AssessmentStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AssessmentStatus" }),
+);
+
+export type AssessmentStatus = typeof AssessmentStatus.Type;
+
+export const EncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    kmsKeyArn: Schema_String,
+  }).annotate({ identifier: "EncryptionConfiguration" }),
+);
+
+export type EncryptionConfiguration = typeof EncryptionConfiguration.Type;
+
 export const ConfigurationInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
     revision: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "ConfigurationInfo" }),
@@ -869,9 +1000,9 @@ export const ClusterType = /* @__PURE__ */ initializeSchema(() =>
 export type ClusterType = typeof ClusterType.Type;
 
 export const ConfigurationRevision = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     creationTime: Schema_String.annotate({ format: "date-time" }),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     revision: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "ConfigurationRevision" }),
 );
@@ -915,37 +1046,37 @@ export const ChannelDestinationType = /* @__PURE__ */ initializeSchema(() =>
 export type ChannelDestinationType = typeof ChannelDestinationType.Type;
 
 export const ChannelStateInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ChannelStateInfo" }),
 );
 
 export type ChannelStateInfo = typeof ChannelStateInfo.Type;
 
 export const ReplicationStateInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ReplicationStateInfo" }),
 );
 
 export type ReplicationStateInfo = typeof ReplicationStateInfo.Type;
 
 export const TopicPartitionInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    partition: Schema_optionalKey(
+  Struct({
+    partition: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    leader: Schema_optionalKey(
+    leader: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    replicas: Schema_optionalKey(
+    replicas: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
     ),
-    isr: Schema_optionalKey(
+    isr: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
@@ -955,10 +1086,25 @@ export const TopicPartitionInfo = /* @__PURE__ */ initializeSchema(() =>
 
 export type TopicPartitionInfo = typeof TopicPartitionInfo.Type;
 
+export const ErrorInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    errorCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    errorString: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "ErrorInfo" }),
+);
+
+export type ErrorInfo = typeof ErrorInfo.Type;
+
+export const TopicReassignmentStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TopicReassignmentStatus" }),
+);
+
+export type TopicReassignmentStatus = typeof TopicReassignmentStatus.Type;
+
 export const CompatibleKafkaVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    targetVersions: Schema_optionalKey(
+  Struct({
+    sourceVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    targetVersions: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "CompatibleKafkaVersion" }),
@@ -967,25 +1113,36 @@ export const CompatibleKafkaVersion = /* @__PURE__ */ initializeSchema(() =>
 export type CompatibleKafkaVersion = typeof CompatibleKafkaVersion.Type;
 
 export const TopicInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    topicArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    topicName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    replicationFactor: Schema_optionalKey(
+  Struct({
+    topicArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    topicName: optionalKey(optionalRestJsonMember(Schema_String)),
+    replicationFactor: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    partitionCount: Schema_optionalKey(
+    partitionCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    outOfSyncReplicaCount: Schema_optionalKey(
+    outOfSyncReplicaCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    replicaIds: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(Schema_Number.check(Schema_isFinite())),
+      ),
     ),
   }).annotate({ identifier: "TopicInfo" }),
 );
 
 export type TopicInfo = typeof TopicInfo.Type;
 
+export const TopicReassignment = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TopicReassignment" }),
+);
+
+export type TopicReassignment = typeof TopicReassignment.Type;
+
 export const IcebergDestinationUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dataFreshnessInSeconds: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "IcebergDestinationUpdate" }),
 );
@@ -993,7 +1150,7 @@ export const IcebergDestinationUpdate = /* @__PURE__ */ initializeSchema(() =>
 export type IcebergDestinationUpdate = typeof IcebergDestinationUpdate.Type;
 
 export const S3DestinationUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dataFreshnessInSeconds: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "S3DestinationUpdate" }),
 );
@@ -1001,8 +1158,8 @@ export const S3DestinationUpdate = /* @__PURE__ */ initializeSchema(() =>
 export type S3DestinationUpdate = typeof S3DestinationUpdate.Type;
 
 export const ZookeeperAccess = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ZookeeperAccess" }),
 );
 
@@ -1010,18 +1167,12 @@ export type ZookeeperAccess = typeof ZookeeperAccess.Type;
 
 export const ConsumerGroupReplicationUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       consumerGroupsToExclude: Schema_Array(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
       consumerGroupsToReplicate: Schema_Array(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
       detectAndCopyNewConsumerGroups: Schema_Boolean,
       synchroniseConsumerGroupOffsets: Schema_Boolean,
@@ -1032,21 +1183,15 @@ export type ConsumerGroupReplicationUpdate =
   typeof ConsumerGroupReplicationUpdate.Type;
 
 export const TopicReplicationUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     copyAccessControlListsForTopics: Schema_Boolean,
     copyTopicConfigurations: Schema_Boolean,
     detectAndCopyNewTopics: Schema_Boolean,
     topicsToExclude: Schema_Array(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(249),
-      ),
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(249)),
     ),
     topicsToReplicate: Schema_Array(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(249),
-      ),
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(249)),
     ),
   }).annotate({ identifier: "TopicReplicationUpdate" }),
 );
@@ -1054,9 +1199,9 @@ export const TopicReplicationUpdate = /* @__PURE__ */ initializeSchema(() =>
 export type TopicReplicationUpdate = typeof TopicReplicationUpdate.Type;
 
 export const ProvisionedThroughput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    volumeThroughput: Schema_optionalKey(
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    volumeThroughput: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ProvisionedThroughput" }),
@@ -1065,45 +1210,35 @@ export const ProvisionedThroughput = /* @__PURE__ */ initializeSchema(() =>
 export type ProvisionedThroughput = typeof ProvisionedThroughput.Type;
 
 export const Catalog = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    catalogArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    warehouseLocation: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    catalogArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    warehouseLocation: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Catalog" }),
 );
 
 export type Catalog = typeof Catalog.Type;
 
 export const DeadLetterQueueS3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketArn: Schema_String,
-    errorOutputPrefix: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    expectedBucketOwner: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    errorOutputPrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+    expectedBucketOwner: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DeadLetterQueueS3" }),
 );
 
 export type DeadLetterQueueS3 = typeof DeadLetterQueueS3.Type;
 
 export const SchemaEvolution = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enableSchemaEvolution: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
+  Struct({
+    enableSchemaEvolution: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "SchemaEvolution" }),
 );
 
 export type SchemaEvolution = typeof SchemaEvolution.Type;
 
 export const TableCreation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enableTableCreation: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
+  Struct({
+    enableTableCreation: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "TableCreation" }),
 );
 
@@ -1116,7 +1251,7 @@ export const IcebergCompressionType = /* @__PURE__ */ initializeSchema(() =>
 export type IcebergCompressionType = typeof IcebergCompressionType.Type;
 
 export const RecordSchema = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     gsrArn: Schema_String,
   }).annotate({ identifier: "RecordSchema" }),
 );
@@ -1124,17 +1259,17 @@ export const RecordSchema = /* @__PURE__ */ initializeSchema(() =>
 export type RecordSchema = typeof RecordSchema.Type;
 
 export const CloudWatchLogs = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean,
-    logGroup: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    logGroup: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CloudWatchLogs" }),
 );
 
 export type CloudWatchLogs = typeof CloudWatchLogs.Type;
 
 export const Firehose = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    deliveryStream: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    deliveryStream: optionalKey(optionalRestJsonMember(Schema_String)),
     enabled: Schema_Boolean,
   }).annotate({ identifier: "Firehose" }),
 );
@@ -1142,10 +1277,10 @@ export const Firehose = /* @__PURE__ */ initializeSchema(() =>
 export type Firehose = typeof Firehose.Type;
 
 export const S3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bucket: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    bucket: optionalKey(optionalRestJsonMember(Schema_String)),
     enabled: Schema_Boolean,
-    prefix: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    prefix: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "S3" }),
 );
 
@@ -1164,26 +1299,26 @@ export const RebalancingStatus = /* @__PURE__ */ initializeSchema(() =>
 export type RebalancingStatus = typeof RebalancingStatus.Type;
 
 export const Tls = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateAuthorityArnList: Schema_optionalKey(
+  Struct({
+    certificateAuthorityArnList: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Tls" }),
 );
 
 export type Tls = typeof Tls.Type;
 
 export const Unauthenticated = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Unauthenticated" }),
 );
 
 export type Unauthenticated = typeof Unauthenticated.Type;
 
 export const EncryptionAtRest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dataVolumeKMSKeyId: Schema_String,
   }).annotate({ identifier: "EncryptionAtRest" }),
 );
@@ -1191,9 +1326,9 @@ export const EncryptionAtRest = /* @__PURE__ */ initializeSchema(() =>
 export type EncryptionAtRest = typeof EncryptionAtRest.Type;
 
 export const VpcConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     subnetIds: Schema_Array(Schema_String),
-    securityGroupIds: Schema_optionalKey(
+    securityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "VpcConfig" }),
@@ -1202,7 +1337,7 @@ export const VpcConfig = /* @__PURE__ */ initializeSchema(() =>
 export type VpcConfig = typeof VpcConfig.Type;
 
 export const AmazonMskCluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     mskClusterArn: Schema_String,
   }).annotate({ identifier: "AmazonMskCluster" }),
 );
@@ -1210,7 +1345,7 @@ export const AmazonMskCluster = /* @__PURE__ */ initializeSchema(() =>
 export type AmazonMskCluster = typeof AmazonMskCluster.Type;
 
 export const ApacheKafkaCluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     apacheKafkaClusterId: Schema_String,
     bootstrapBrokerString: Schema_String,
   }).annotate({ identifier: "ApacheKafkaCluster" }),
@@ -1220,8 +1355,8 @@ export type ApacheKafkaCluster = typeof ApacheKafkaCluster.Type;
 
 export const KafkaClusterClientVpcConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      securityGroupIds: Schema_optionalKey(
+    Struct({
+      securityGroupIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
       subnetIds: Schema_Array(Schema_String),
@@ -1237,22 +1372,33 @@ export const TargetCompressionType = /* @__PURE__ */ initializeSchema(() =>
 
 export type TargetCompressionType = typeof TargetCompressionType.Type;
 
+export const __mapOf__integer = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, Schema_Number.check(Schema_isFinite())).check(
+    isPropertyNames(Schema_String).annotate({
+      identifier: "__mapOf__integer",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type __mapOf__integer = typeof __mapOf__integer.Type;
+
 export const BrokerSoftwareInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    configurationArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    configurationRevision: Schema_optionalKey(
+  Struct({
+    configurationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    configurationRevision: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    kafkaVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    kafkaVersion: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BrokerSoftwareInfo" }),
 );
 
 export type BrokerSoftwareInfo = typeof BrokerSoftwareInfo.Type;
 
 export const StateInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    code: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "StateInfo" }),
 );
 
@@ -1264,14 +1410,30 @@ export const CustomerActionStatus = /* @__PURE__ */ initializeSchema(() =>
 
 export type CustomerActionStatus = typeof CustomerActionStatus.Type;
 
-export const ErrorInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    errorCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    errorString: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }).annotate({ identifier: "ErrorInfo" }),
+export const FindingCategory = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "FindingCategory" }),
 );
 
-export type ErrorInfo = typeof ErrorInfo.Type;
+export type FindingCategory = typeof FindingCategory.Type;
+
+export const FindingRemediation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    action: optionalKey(optionalRestJsonMember(Schema_String)),
+    documentationUrl: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+      ),
+    ),
+  }).annotate({ identifier: "FindingRemediation" }),
+);
+
+export type FindingRemediation = typeof FindingRemediation.Type;
+
+export const FindingSeverity = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "FindingSeverity" }),
+);
+
+export type FindingSeverity = typeof FindingSeverity.Type;
 
 export const KafkaVersionStatus = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "KafkaVersionStatus" }),
@@ -1280,10 +1442,8 @@ export const KafkaVersionStatus = /* @__PURE__ */ initializeSchema(() =>
 export type KafkaVersionStatus = typeof KafkaVersionStatus.Type;
 
 export const ControllerNodeInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    endpoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+  Struct({
+    endpoints: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "ControllerNodeInfo" }),
 );
 
@@ -1296,41 +1456,33 @@ export const NodeType = /* @__PURE__ */ initializeSchema(() =>
 export type NodeType = typeof NodeType.Type;
 
 export const ZookeeperNodeInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attachedENIId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clientVpcIpAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    endpoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    zookeeperId: Schema_optionalKey(
+  Struct({
+    attachedENIId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientVpcIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    endpoints: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    zookeeperId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    zookeeperVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    zookeeperVersion: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ZookeeperNodeInfo" }),
 );
 
 export type ZookeeperNodeInfo = typeof ZookeeperNodeInfo.Type;
 
 export const ReplicationInfoSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceKafkaClusterAlias: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    targetKafkaClusterAlias: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    sourceKafkaClusterAlias: optionalKey(optionalRestJsonMember(Schema_String)),
+    targetKafkaClusterAlias: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ReplicationInfoSummary" }),
 );
 
 export type ReplicationInfoSummary = typeof ReplicationInfoSummary.Type;
 
 export const PublicAccess = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PublicAccess" }),
 );
 
@@ -1361,16 +1513,16 @@ export const ValueConverter = /* @__PURE__ */ initializeSchema(() =>
 export type ValueConverter = typeof ValueConverter.Type;
 
 export const Scram = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Scram" }),
 );
 
 export type Scram = typeof Scram.Type;
 
 export const Iam = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Iam" }),
 );
 
@@ -1383,7 +1535,7 @@ export const ClientBroker = /* @__PURE__ */ initializeSchema(() =>
 export type ClientBroker = typeof ClientBroker.Type;
 
 export const JmxExporterInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabledInBroker: Schema_Boolean,
   }).annotate({ identifier: "JmxExporterInfo" }),
 );
@@ -1391,7 +1543,7 @@ export const JmxExporterInfo = /* @__PURE__ */ initializeSchema(() =>
 export type JmxExporterInfo = typeof JmxExporterInfo.Type;
 
 export const NodeExporterInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabledInBroker: Schema_Boolean,
   }).annotate({ identifier: "NodeExporterInfo" }),
 );
@@ -1400,7 +1552,7 @@ export type NodeExporterInfo = typeof NodeExporterInfo.Type;
 
 export const KafkaClusterMTLSAuthentication = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       secretArn: Schema_String,
     }).annotate({ identifier: "KafkaClusterMTLSAuthentication" }),
 );
@@ -1426,51 +1578,57 @@ export type ConsumerGroupOffsetSyncMode =
   typeof ConsumerGroupOffsetSyncMode.Type;
 
 export const ReplicatorCloudWatchLogs = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean,
-    logGroup: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    logGroup: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ReplicatorCloudWatchLogs" }),
 );
 
 export type ReplicatorCloudWatchLogs = typeof ReplicatorCloudWatchLogs.Type;
 
 export const ReplicatorFirehose = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean,
-    deliveryStream: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    deliveryStream: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ReplicatorFirehose" }),
 );
 
 export type ReplicatorFirehose = typeof ReplicatorFirehose.Type;
 
 export const ReplicatorS3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean,
-    bucket: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    prefix: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    bucket: optionalKey(optionalRestJsonMember(Schema_String)),
+    prefix: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ReplicatorS3" }),
 );
 
 export type ReplicatorS3 = typeof ReplicatorS3.Type;
 
+export const TopicReassignmentMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TopicReassignmentMode" }),
+);
+
+export type TopicReassignmentMode = typeof TopicReassignmentMode.Type;
+
 export const ClusterOperationStepInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    stepStatus: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    stepStatus: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ClusterOperationStepInfo" }),
 );
 
 export type ClusterOperationStepInfo = typeof ClusterOperationStepInfo.Type;
 
 export const BrokerCountUpdateInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    createdBrokerIds: Schema_optionalKey(
+  Struct({
+    createdBrokerIds: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     ),
-    deletedBrokerIds: Schema_optionalKey(
+    deletedBrokerIds: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
@@ -1482,6 +1640,12 @@ export const BrokerCountUpdateInfo = /* @__PURE__ */ initializeSchema(() =>
 
 export type BrokerCountUpdateInfo = typeof BrokerCountUpdateInfo.Type;
 
+export const BrokerNodeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "BrokerNodeType" }),
+);
+
+export type BrokerNodeType = typeof BrokerNodeType.Type;
+
 export const PartitionStrategy = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "PartitionStrategy" }),
 );
@@ -1489,8 +1653,8 @@ export const PartitionStrategy = /* @__PURE__ */ initializeSchema(() =>
 export type PartitionStrategy = typeof PartitionStrategy.Type;
 
 export const PartitionSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    sourceName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PartitionSource" }),
 );
 
@@ -1506,7 +1670,7 @@ export type KafkaClusterSaslScramMechanism =
 
 export const KafkaClusterOAuthClientCredentials =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       tokenRequestSecretArn: Schema_String,
     }).annotate({ identifier: "KafkaClusterOAuthClientCredentials" }),
   );
@@ -1541,7 +1705,7 @@ export type ReplicationTopicNameConfigurationType =
   typeof ReplicationTopicNameConfigurationType.Type;
 
 export const JmxExporter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabledInBroker: Schema_Boolean,
   }).annotate({ identifier: "JmxExporter" }),
 );
@@ -1549,7 +1713,7 @@ export const JmxExporter = /* @__PURE__ */ initializeSchema(() =>
 export type JmxExporter = typeof JmxExporter.Type;
 
 export const NodeExporter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabledInBroker: Schema_Boolean,
   }).annotate({ identifier: "NodeExporter" }),
 );
@@ -1563,8 +1727,8 @@ export const UserIdentityType = /* @__PURE__ */ initializeSchema(() =>
 export type UserIdentityType = typeof UserIdentityType.Type;
 
 export const VpcConnectivityTls = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "VpcConnectivityTls" }),
 );
 
@@ -1577,16 +1741,16 @@ export const JwtSigningAlgorithm = /* @__PURE__ */ initializeSchema(() =>
 export type JwtSigningAlgorithm = typeof JwtSigningAlgorithm.Type;
 
 export const VpcConnectivityScram = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "VpcConnectivityScram" }),
 );
 
 export type VpcConnectivityScram = typeof VpcConnectivityScram.Type;
 
 export const VpcConnectivityIam = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    enabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "VpcConnectivityIam" }),
 );
 
@@ -1594,9 +1758,9 @@ export type VpcConnectivityIam = typeof VpcConnectivityIam.Type;
 
 export const BatchAssociateScramSecretResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      unprocessedScramSecrets: Schema_optionalKey(
+    Struct({
+      clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      unprocessedScramSecrets: optionalKey(
         optionalRestJsonMember(Schema_Array(UnprocessedScramSecret)),
       ),
     }),
@@ -1611,14 +1775,27 @@ export const BatchDisassociateScramSecretResponseContent =
 export type BatchDisassociateScramSecretResponseContent =
   typeof BatchDisassociateScramSecretResponseContent.Type;
 
+export const CreateAssessmentRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    assessmentParameters: optionalKey(
+      optionalRestJsonMember(AssessmentParameters),
+    ),
+    assessmentType: AssessmentType,
+    ClusterArn: Schema_String,
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+  }),
+);
+
+export type CreateAssessmentRequest = typeof CreateAssessmentRequest.Type;
+
 export const CreateVpcConnectionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     targetClusterArn: Schema_String,
     authentication: Schema_String,
     vpcId: Schema_String,
     clientSubnets: Schema_Array(Schema_String),
     securityGroups: Schema_Array(Schema_String),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
   }),
 );
 
@@ -1626,8 +1803,8 @@ export type CreateVpcConnectionRequest = typeof CreateVpcConnectionRequest.Type;
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
     }),
   );
 
@@ -1635,7 +1812,7 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     tags: __mapOf__string,
   }),
@@ -1643,9 +1820,71 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
+export const CreateAssessmentResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      assessmentArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      assessmentType: optionalKey(optionalRestJsonMember(AssessmentType)),
+      clusterArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      creationTime: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      status: optionalKey(optionalRestJsonMember(AssessmentStatus)),
+    }),
+);
+
+export type CreateAssessmentResponseContent =
+  typeof CreateAssessmentResponseContent.Type;
+
+export const DeleteAssessmentResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      assessmentArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      status: optionalKey(optionalRestJsonMember(AssessmentStatus)),
+    }),
+);
+
+export type DeleteAssessmentResponseContent =
+  typeof DeleteAssessmentResponseContent.Type;
+
+export const AssessmentInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    assessmentArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+      ),
+    ),
+    assessmentType: optionalKey(optionalRestJsonMember(AssessmentType)),
+    clusterArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+      ),
+    ),
+    creationTime: optionalKey(
+      optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+    ),
+    status: optionalKey(optionalRestJsonMember(AssessmentStatus)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+  }).annotate({ identifier: "AssessmentInfo" }),
+);
+
+export type AssessmentInfo = typeof AssessmentInfo.Type;
+
 export const UpdateClusterConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterArn: Schema_String,
       configurationInfo: ConfigurationInfo,
       currentVersion: Schema_String,
@@ -1657,11 +1896,9 @@ export type UpdateClusterConfigurationRequest =
 
 export const UpdateClusterKafkaVersionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterArn: Schema_String,
-      configurationInfo: Schema_optionalKey(
-        optionalRestJsonMember(ConfigurationInfo),
-      ),
+      configurationInfo: optionalKey(optionalRestJsonMember(ConfigurationInfo)),
       currentVersion: Schema_String,
       targetKafkaVersion: Schema_String,
     }),
@@ -1672,10 +1909,10 @@ export type UpdateClusterKafkaVersionRequest =
 
 export const CreateClusterResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      clusterName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
+    Struct({
+      clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ClusterState)),
     }),
 );
 
@@ -1684,9 +1921,9 @@ export type CreateClusterResponseContent =
 
 export const DeleteClusterResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
+    Struct({
+      clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ClusterState)),
     }),
 );
 
@@ -1695,11 +1932,11 @@ export type DeleteClusterResponseContent =
 
 export const CreateClusterV2ResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      clusterName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
-      clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
+    Struct({
+      clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ClusterState)),
+      clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
     }),
 );
 
@@ -1707,18 +1944,18 @@ export type CreateClusterV2ResponseContent =
   typeof CreateClusterV2ResponseContent.Type;
 
 export const ClusterOperationV2Summary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-    startTime: Schema_optionalKey(
+  Struct({
+    clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+    startTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    operationArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationState: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    operationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationState: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationType: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ClusterOperationV2Summary" }),
 );
 
@@ -1726,9 +1963,9 @@ export type ClusterOperationV2Summary = typeof ClusterOperationV2Summary.Type;
 
 export const ListConfigurationRevisionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      revisions: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      revisions: optionalKey(
         optionalRestJsonMember(Schema_Array(ConfigurationRevision)),
       ),
     }),
@@ -1739,9 +1976,9 @@ export type ListConfigurationRevisionsResponseContent =
 
 export const UpdateConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      latestRevision: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      latestRevision: optionalKey(
         optionalRestJsonMember(ConfigurationRevision),
       ),
     }),
@@ -1752,16 +1989,16 @@ export type UpdateConfigurationResponseContent =
 
 export const CreateConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      creationTime: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      latestRevision: Schema_optionalKey(
+      latestRevision: optionalKey(
         optionalRestJsonMember(ConfigurationRevision),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ConfigurationState)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ConfigurationState)),
     }),
   );
 
@@ -1770,9 +2007,9 @@ export type CreateConfigurationResponseContent =
 
 export const DeleteConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ConfigurationState)),
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ConfigurationState)),
     }),
   );
 
@@ -1781,20 +2018,20 @@ export type DeleteConfigurationResponseContent =
 
 export const DescribeConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      creationTime: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      kafkaVersions: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      kafkaVersions: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      latestRevision: Schema_optionalKey(
+      latestRevision: optionalKey(
         optionalRestJsonMember(ConfigurationRevision),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ConfigurationState)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ConfigurationState)),
     }),
   );
 
@@ -1802,7 +2039,7 @@ export type DescribeConfigurationResponseContent =
   typeof DescribeConfigurationResponseContent.Type;
 
 export const Configuration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
     creationTime: Schema_String.annotate({ format: "date-time" }),
     description: Schema_String,
@@ -1817,12 +2054,10 @@ export type Configuration = typeof Configuration.Type;
 
 export const CreateReplicatorResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      replicatorArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicatorName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicatorState: Schema_optionalKey(
-        optionalRestJsonMember(ReplicatorState),
-      ),
+    Struct({
+      replicatorArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorName: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorState: optionalKey(optionalRestJsonMember(ReplicatorState)),
     }),
 );
 
@@ -1831,11 +2066,9 @@ export type CreateReplicatorResponseContent =
 
 export const DeleteReplicatorResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      replicatorArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicatorState: Schema_optionalKey(
-        optionalRestJsonMember(ReplicatorState),
-      ),
+    Struct({
+      replicatorArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorState: optionalKey(optionalRestJsonMember(ReplicatorState)),
     }),
 );
 
@@ -1849,10 +2082,10 @@ export type UpdateReplicationInfoResponseContent =
   typeof UpdateReplicationInfoResponseContent.Type;
 
 export const CreateTopicResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    topicArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    topicName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    status: Schema_optionalKey(optionalRestJsonMember(TopicState)),
+  Struct({
+    topicArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    topicName: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(TopicState)),
   }),
 );
 
@@ -1864,17 +2097,22 @@ export type DeleteTopicResponseContent = typeof DeleteTopicResponseContent.Type;
 
 export const DescribeTopicResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      topicArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      topicName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicationFactor: Schema_optionalKey(
+    Struct({
+      topicArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      topicName: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicationFactor: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      partitionCount: Schema_optionalKey(
+      partitionCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      configs: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      status: Schema_optionalKey(optionalRestJsonMember(TopicState)),
+      configs: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(TopicState)),
+      replicaIds: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_Number.check(Schema_isFinite())),
+        ),
+      ),
     }),
 );
 
@@ -1887,23 +2125,21 @@ export type UpdateTopicResponseContent = typeof UpdateTopicResponseContent.Type;
 
 export const CreateVpcConnectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      vpcConnectionArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      state: Schema_optionalKey(optionalRestJsonMember(VpcConnectionState)),
-      authentication: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      vpcId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      clientSubnets: Schema_optionalKey(
+    Struct({
+      vpcConnectionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(VpcConnectionState)),
+      authentication: optionalKey(optionalRestJsonMember(Schema_String)),
+      vpcId: optionalKey(optionalRestJsonMember(Schema_String)),
+      clientSubnets: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      securityGroups: Schema_optionalKey(
+      securityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      creationTime: Schema_optionalKey(
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+      tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
     }),
   );
 
@@ -1912,11 +2148,9 @@ export type CreateVpcConnectionResponseContent =
 
 export const DeleteVpcConnectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      vpcConnectionArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      state: Schema_optionalKey(optionalRestJsonMember(VpcConnectionState)),
+    Struct({
+      vpcConnectionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(VpcConnectionState)),
     }),
   );
 
@@ -1925,26 +2159,20 @@ export type DeleteVpcConnectionResponseContent =
 
 export const DescribeVpcConnectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      vpcConnectionArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      targetClusterArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      state: Schema_optionalKey(optionalRestJsonMember(VpcConnectionState)),
-      authentication: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      vpcId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      subnets: Schema_optionalKey(
+    Struct({
+      vpcConnectionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      targetClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(VpcConnectionState)),
+      authentication: optionalKey(optionalRestJsonMember(Schema_String)),
+      vpcId: optionalKey(optionalRestJsonMember(Schema_String)),
+      subnets: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      securityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      securityGroups: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
-      creationTime: Schema_optionalKey(
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+      tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
     }),
   );
 
@@ -1952,44 +2180,42 @@ export type DescribeVpcConnectionResponseContent =
   typeof DescribeVpcConnectionResponseContent.Type;
 
 export const ClientVpcConnection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    authentication: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    creationTime: Schema_optionalKey(
+  Struct({
+    authentication: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(VpcConnectionState)),
+    state: optionalKey(optionalRestJsonMember(VpcConnectionState)),
     vpcConnectionArn: Schema_String,
-    owner: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    owner: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ClientVpcConnection" }),
 );
 
 export type ClientVpcConnection = typeof ClientVpcConnection.Type;
 
 export const VpcConnection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vpcConnectionArn: Schema_String,
     targetClusterArn: Schema_String,
-    creationTime: Schema_optionalKey(
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    authentication: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vpcId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(VpcConnectionState)),
+    authentication: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcId: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(VpcConnectionState)),
   }).annotate({ identifier: "VpcConnection" }),
 );
 
 export type VpcConnection = typeof VpcConnection.Type;
 
 export const ChannelInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     channelArn: Schema_String,
     channelName: Schema_String,
     status: ChannelStatus,
     creationTime: Schema_String.annotate({ format: "date-time" }),
     destinationType: ChannelDestinationType,
-    clusterOperationArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    clusterOperationArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ChannelInfo" }),
 );
 
@@ -1997,21 +2223,125 @@ export type ChannelInfo = typeof ChannelInfo.Type;
 
 export const DescribeTopicPartitionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      partitions: Schema_optionalKey(
+    Struct({
+      partitions: optionalKey(
         optionalRestJsonMember(Schema_Array(TopicPartitionInfo)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type DescribeTopicPartitionsResponseContent =
   typeof DescribeTopicPartitionsResponseContent.Type;
 
+export const DescribeTopicReassignmentResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      clusterArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      completedTopics: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      creationTime: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      errorInfo: optionalKey(optionalRestJsonMember(ErrorInfo)),
+      lastUpdateTime: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      migratedPartitions: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      status: optionalKey(optionalRestJsonMember(TopicReassignmentStatus)),
+      targetInstanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      topicReassignmentOperationArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      topicsToExclude: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
+      ),
+      topicsToInclude: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
+      ),
+      totalPartitions: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      totalTopics: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+    }),
+  );
+
+export type DescribeTopicReassignmentResponseContent =
+  typeof DescribeTopicReassignmentResponseContent.Type;
+
+export const StartTopicReassignmentResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      clusterArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      status: optionalKey(optionalRestJsonMember(TopicReassignmentStatus)),
+      topicReassignmentOperationArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+    }),
+  );
+
+export type StartTopicReassignmentResponseContent =
+  typeof StartTopicReassignmentResponseContent.Type;
+
+export const StopTopicReassignmentResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      status: optionalKey(optionalRestJsonMember(TopicReassignmentStatus)),
+      topicReassignmentOperationArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+    }),
+  );
+
+export type StopTopicReassignmentResponseContent =
+  typeof StopTopicReassignmentResponseContent.Type;
+
+export const TopicReassignmentInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    completedTopics: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    creationTime: optionalKey(
+      optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+    ),
+    status: optionalKey(optionalRestJsonMember(TopicReassignmentStatus)),
+    targetInstanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    topicReassignmentOperationArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+      ),
+    ),
+    totalTopics: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+  }).annotate({ identifier: "TopicReassignmentInfo" }),
+);
+
+export type TopicReassignmentInfo = typeof TopicReassignmentInfo.Type;
+
 export const GetCompatibleKafkaVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      compatibleKafkaVersions: Schema_optionalKey(
+    Struct({
+      compatibleKafkaVersions: optionalKey(
         optionalRestJsonMember(Schema_Array(CompatibleKafkaVersion)),
       ),
     }),
@@ -2021,22 +2351,33 @@ export type GetCompatibleKafkaVersionsResponseContent =
   typeof GetCompatibleKafkaVersionsResponseContent.Type;
 
 export const ListTopicsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    topics: Schema_optionalKey(optionalRestJsonMember(Schema_Array(TopicInfo))),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    topics: optionalKey(optionalRestJsonMember(Schema_Array(TopicInfo))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListTopicsResponseContent = typeof ListTopicsResponseContent.Type;
 
+export const UpdateBrokerTypeRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClusterArn: Schema_String,
+    currentVersion: Schema_String,
+    targetInstanceType: Schema_String,
+    topicReassignment: optionalKey(optionalRestJsonMember(TopicReassignment)),
+  }),
+);
+
+export type UpdateBrokerTypeRequest = typeof UpdateBrokerTypeRequest.Type;
+
 export const UpdateChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelArn: Schema_String,
     ClusterArn: Schema_String,
-    icebergDestinationUpdate: Schema_optionalKey(
+    icebergDestinationUpdate: optionalKey(
       optionalRestJsonMember(IcebergDestinationUpdate),
     ),
-    s3DestinationUpdate: Schema_optionalKey(
+    s3DestinationUpdate: optionalKey(
       optionalRestJsonMember(S3DestinationUpdate),
     ),
   }),
@@ -2045,14 +2386,14 @@ export const UpdateChannelRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateChannelRequest = typeof UpdateChannelRequest.Type;
 
 export const UpdateStorageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     currentVersion: Schema_String,
-    provisionedThroughput: Schema_optionalKey(
+    provisionedThroughput: optionalKey(
       optionalRestJsonMember(ProvisionedThroughput),
     ),
-    storageMode: Schema_optionalKey(optionalRestJsonMember(StorageMode)),
-    volumeSizeGB: Schema_optionalKey(
+    storageMode: optionalKey(optionalRestJsonMember(StorageMode)),
+    volumeSizeGB: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -2061,12 +2402,12 @@ export const UpdateStorageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateStorageRequest = typeof UpdateStorageRequest.Type;
 
 export const BrokerEBSVolumeInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     kafkaBrokerNodeId: Schema_String,
-    provisionedThroughput: Schema_optionalKey(
+    provisionedThroughput: optionalKey(
       optionalRestJsonMember(ProvisionedThroughput),
     ),
-    volumeSizeGB: Schema_optionalKey(
+    volumeSizeGB: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "BrokerEBSVolumeInfo" }),
@@ -2075,18 +2416,18 @@ export const BrokerEBSVolumeInfo = /* @__PURE__ */ initializeSchema(() =>
 export type BrokerEBSVolumeInfo = typeof BrokerEBSVolumeInfo.Type;
 
 export const EBSStorageInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    provisionedThroughput: Schema_optionalKey(
+  Struct({
+    provisionedThroughput: optionalKey(
       optionalRestJsonMember(ProvisionedThroughput),
     ),
-    volumeSize: Schema_optionalKey(
+    volumeSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(16384).annotate({
+          isLessThanOrEqualTo(16384).annotate({
             expected: "a value less than or equal to 16384",
           }),
         ),
@@ -2098,118 +2439,112 @@ export const EBSStorageInfo = /* @__PURE__ */ initializeSchema(() =>
 export type EBSStorageInfo = typeof EBSStorageInfo.Type;
 
 export const ChannelLoggingInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cloudWatchLogs: Schema_optionalKey(optionalRestJsonMember(CloudWatchLogs)),
-    firehose: Schema_optionalKey(optionalRestJsonMember(Firehose)),
-    s3: Schema_optionalKey(optionalRestJsonMember(S3)),
+  Struct({
+    cloudWatchLogs: optionalKey(optionalRestJsonMember(CloudWatchLogs)),
+    firehose: optionalKey(optionalRestJsonMember(Firehose)),
+    s3: optionalKey(optionalRestJsonMember(S3)),
   }).annotate({ identifier: "ChannelLoggingInfo" }),
 );
 
 export type ChannelLoggingInfo = typeof ChannelLoggingInfo.Type;
 
 export const AuthorizerLogs = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cloudWatchLogs: Schema_optionalKey(optionalRestJsonMember(CloudWatchLogs)),
-    firehose: Schema_optionalKey(optionalRestJsonMember(Firehose)),
-    s3: Schema_optionalKey(optionalRestJsonMember(S3)),
+  Struct({
+    cloudWatchLogs: optionalKey(optionalRestJsonMember(CloudWatchLogs)),
+    firehose: optionalKey(optionalRestJsonMember(Firehose)),
+    s3: optionalKey(optionalRestJsonMember(S3)),
   }).annotate({ identifier: "AuthorizerLogs" }),
 );
 
 export type AuthorizerLogs = typeof AuthorizerLogs.Type;
 
 export const BrokerLogs = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cloudWatchLogs: Schema_optionalKey(optionalRestJsonMember(CloudWatchLogs)),
-    firehose: Schema_optionalKey(optionalRestJsonMember(Firehose)),
-    s3: Schema_optionalKey(optionalRestJsonMember(S3)),
+  Struct({
+    cloudWatchLogs: optionalKey(optionalRestJsonMember(CloudWatchLogs)),
+    firehose: optionalKey(optionalRestJsonMember(Firehose)),
+    s3: optionalKey(optionalRestJsonMember(S3)),
   }).annotate({ identifier: "BrokerLogs" }),
 );
 
 export type BrokerLogs = typeof BrokerLogs.Type;
 
 export const Rebalancing = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    status: Schema_optionalKey(optionalRestJsonMember(RebalancingStatus)),
+  Struct({
+    status: optionalKey(optionalRestJsonMember(RebalancingStatus)),
   }).annotate({ identifier: "Rebalancing" }),
 );
 
 export type Rebalancing = typeof Rebalancing.Type;
 
 export const KafkaClusterSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    amazonMskCluster: Schema_optionalKey(
-      optionalRestJsonMember(AmazonMskCluster),
-    ),
-    apacheKafkaCluster: Schema_optionalKey(
-      optionalRestJsonMember(ApacheKafkaCluster),
-    ),
-    kafkaClusterAlias: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    amazonMskCluster: optionalKey(optionalRestJsonMember(AmazonMskCluster)),
+    apacheKafkaCluster: optionalKey(optionalRestJsonMember(ApacheKafkaCluster)),
+    kafkaClusterAlias: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "KafkaClusterSummary" }),
 );
 
 export type KafkaClusterSummary = typeof KafkaClusterSummary.Type;
 
-export const BrokerNodeInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attachedENIId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    brokerId: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
+export const AssessmentSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    byCategory: optionalKey(optionalRestJsonMember(__mapOf__integer)),
+    bySeverity: optionalKey(optionalRestJsonMember(__mapOf__integer)),
+    findingsCapped: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    hasBlockingFindings: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    totalFindings: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    clientSubnet: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clientVpcIpAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    currentBrokerSoftwareInfo: Schema_optionalKey(
-      optionalRestJsonMember(BrokerSoftwareInfo),
-    ),
-    endpoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-  }).annotate({ identifier: "BrokerNodeInfo" }),
+  }).annotate({ identifier: "AssessmentSummary" }),
 );
 
-export type BrokerNodeInfo = typeof BrokerNodeInfo.Type;
+export type AssessmentSummary = typeof AssessmentSummary.Type;
+
+export const AssessmentFinding = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    category: FindingCategory,
+    findingId: Schema_String,
+    message: Schema_String,
+    remediation: optionalKey(optionalRestJsonMember(FindingRemediation)),
+    resource: optionalKey(optionalRestJsonMember(Schema_String)),
+    severity: FindingSeverity,
+  }).annotate({ identifier: "AssessmentFinding" }),
+);
+
+export type AssessmentFinding = typeof AssessmentFinding.Type;
 
 export const KafkaVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    status: Schema_optionalKey(optionalRestJsonMember(KafkaVersionStatus)),
+  Struct({
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(KafkaVersionStatus)),
   }).annotate({ identifier: "KafkaVersion" }),
 );
 
 export type KafkaVersion = typeof KafkaVersion.Type;
 
 export const ServerlessConnectivityInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    networkType: Schema_optionalKey(optionalRestJsonMember(NetworkType)),
+  Struct({
+    networkType: optionalKey(optionalRestJsonMember(NetworkType)),
   }).annotate({ identifier: "ServerlessConnectivityInfo" }),
 );
 
 export type ServerlessConnectivityInfo = typeof ServerlessConnectivityInfo.Type;
 
 export const S3Storage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketArn: Schema_String,
     compressionType: S3CompressionType,
-    outputPrefix: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    outputKeyTemplate: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    outputPrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+    outputKeyTemplate: optionalKey(optionalRestJsonMember(Schema_String)),
     storageClass: S3StorageClass,
-    expectedBucketOwner: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    expectedBucketOwner: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "S3Storage" }),
 );
 
 export type S3Storage = typeof S3Storage.Type;
 
 export const RecordConverter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     valueConverter: ValueConverter,
   }).annotate({ identifier: "RecordConverter" }),
 );
@@ -2217,35 +2552,35 @@ export const RecordConverter = /* @__PURE__ */ initializeSchema(() =>
 export type RecordConverter = typeof RecordConverter.Type;
 
 export const Sasl = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    scram: Schema_optionalKey(optionalRestJsonMember(Scram)),
-    iam: Schema_optionalKey(optionalRestJsonMember(Iam)),
+  Struct({
+    scram: optionalKey(optionalRestJsonMember(Scram)),
+    iam: optionalKey(optionalRestJsonMember(Iam)),
   }).annotate({ identifier: "Sasl" }),
 );
 
 export type Sasl = typeof Sasl.Type;
 
 export const ServerlessSasl = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    iam: Schema_optionalKey(optionalRestJsonMember(Iam)),
+  Struct({
+    iam: optionalKey(optionalRestJsonMember(Iam)),
   }).annotate({ identifier: "ServerlessSasl" }),
 );
 
 export type ServerlessSasl = typeof ServerlessSasl.Type;
 
 export const EncryptionInTransit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientBroker: Schema_optionalKey(optionalRestJsonMember(ClientBroker)),
-    inCluster: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    clientBroker: optionalKey(optionalRestJsonMember(ClientBroker)),
+    inCluster: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "EncryptionInTransit" }),
 );
 
 export type EncryptionInTransit = typeof EncryptionInTransit.Type;
 
 export const PrometheusInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jmxExporter: Schema_optionalKey(optionalRestJsonMember(JmxExporterInfo)),
-    nodeExporter: Schema_optionalKey(optionalRestJsonMember(NodeExporterInfo)),
+  Struct({
+    jmxExporter: optionalKey(optionalRestJsonMember(JmxExporterInfo)),
+    nodeExporter: optionalKey(optionalRestJsonMember(NodeExporterInfo)),
   }).annotate({ identifier: "PrometheusInfo" }),
 );
 
@@ -2253,11 +2588,9 @@ export type PrometheusInfo = typeof PrometheusInfo.Type;
 
 export const KafkaClusterEncryptionInTransit = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       encryptionType: KafkaClusterEncryptionInTransitType,
-      rootCaCertificate: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      rootCaCertificate: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "KafkaClusterEncryptionInTransit" }),
 );
 
@@ -2265,30 +2598,24 @@ export type KafkaClusterEncryptionInTransit =
   typeof KafkaClusterEncryptionInTransit.Type;
 
 export const ConsumerGroupReplication = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    consumerGroupsToExclude: Schema_optionalKey(
+  Struct({
+    consumerGroupsToExclude: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
     ),
     consumerGroupsToReplicate: Schema_Array(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
     ),
-    detectAndCopyNewConsumerGroups: Schema_optionalKey(
+    detectAndCopyNewConsumerGroups: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    synchroniseConsumerGroupOffsets: Schema_optionalKey(
+    synchroniseConsumerGroupOffsets: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    consumerGroupOffsetSyncMode: Schema_optionalKey(
+    consumerGroupOffsetSyncMode: optionalKey(
       optionalRestJsonMember(ConsumerGroupOffsetSyncMode),
     ),
   }).annotate({ identifier: "ConsumerGroupReplication" }),
@@ -2297,32 +2624,65 @@ export const ConsumerGroupReplication = /* @__PURE__ */ initializeSchema(() =>
 export type ConsumerGroupReplication = typeof ConsumerGroupReplication.Type;
 
 export const ReplicatorLogDelivery = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cloudWatchLogs: Schema_optionalKey(
+  Struct({
+    cloudWatchLogs: optionalKey(
       optionalRestJsonMember(ReplicatorCloudWatchLogs),
     ),
-    firehose: Schema_optionalKey(optionalRestJsonMember(ReplicatorFirehose)),
-    s3: Schema_optionalKey(optionalRestJsonMember(ReplicatorS3)),
+    firehose: optionalKey(optionalRestJsonMember(ReplicatorFirehose)),
+    s3: optionalKey(optionalRestJsonMember(ReplicatorS3)),
   }).annotate({ identifier: "ReplicatorLogDelivery" }),
 );
 
 export type ReplicatorLogDelivery = typeof ReplicatorLogDelivery.Type;
 
-export const ClusterOperationStep = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    stepInfo: Schema_optionalKey(
-      optionalRestJsonMember(ClusterOperationStepInfo),
+export const BrokerTypeUpgradeInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    topicReassignmentMode: optionalKey(
+      optionalRestJsonMember(TopicReassignmentMode),
     ),
-    stepName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    topicReassignmentOperationArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+      ),
+    ),
+  }).annotate({ identifier: "BrokerTypeUpgradeInfo" }),
+);
+
+export type BrokerTypeUpgradeInfo = typeof BrokerTypeUpgradeInfo.Type;
+
+export const ClusterOperationStep = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    stepInfo: optionalKey(optionalRestJsonMember(ClusterOperationStepInfo)),
+    stepName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ClusterOperationStep" }),
 );
 
 export type ClusterOperationStep = typeof ClusterOperationStep.Type;
 
+export const BrokerNodeInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    attachedENIId: optionalKey(optionalRestJsonMember(Schema_String)),
+    brokerId: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    brokerNodeType: optionalKey(optionalRestJsonMember(BrokerNodeType)),
+    clientSubnet: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientVpcIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    currentBrokerSoftwareInfo: optionalKey(
+      optionalRestJsonMember(BrokerSoftwareInfo),
+    ),
+    endpoints: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+  }).annotate({ identifier: "BrokerNodeInfo" }),
+);
+
+export type BrokerNodeInfo = typeof BrokerNodeInfo.Type;
+
 export const PartitionSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     partitionStrategy: PartitionStrategy,
-    sourceList: Schema_optionalKey(
+    sourceList: optionalKey(
       optionalRestJsonMember(Schema_Array(PartitionSource)),
     ),
   }).annotate({ identifier: "PartitionSpec" }),
@@ -2332,7 +2692,7 @@ export type PartitionSpec = typeof PartitionSpec.Type;
 
 export const KafkaClusterSaslScramAuthentication =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       mechanism: KafkaClusterSaslScramMechanism,
       secretArn: Schema_String,
     }).annotate({ identifier: "KafkaClusterSaslScramAuthentication" }),
@@ -2343,8 +2703,8 @@ export type KafkaClusterSaslScramAuthentication =
 
 export const ReplicationStartingPosition = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      type: Schema_optionalKey(
+    Struct({
+      type: optionalKey(
         optionalRestJsonMember(ReplicationStartingPositionType),
       ),
     }).annotate({ identifier: "ReplicationStartingPosition" }),
@@ -2355,8 +2715,8 @@ export type ReplicationStartingPosition =
 
 export const ReplicationTopicNameConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      type: Schema_optionalKey(
+    Struct({
+      type: optionalKey(
         optionalRestJsonMember(ReplicationTopicNameConfigurationType),
       ),
     }).annotate({ identifier: "ReplicationTopicNameConfiguration" }),
@@ -2366,18 +2726,18 @@ export type ReplicationTopicNameConfiguration =
   typeof ReplicationTopicNameConfiguration.Type;
 
 export const Prometheus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jmxExporter: Schema_optionalKey(optionalRestJsonMember(JmxExporter)),
-    nodeExporter: Schema_optionalKey(optionalRestJsonMember(NodeExporter)),
+  Struct({
+    jmxExporter: optionalKey(optionalRestJsonMember(JmxExporter)),
+    nodeExporter: optionalKey(optionalRestJsonMember(NodeExporter)),
   }).annotate({ identifier: "Prometheus" }),
 );
 
 export type Prometheus = typeof Prometheus.Type;
 
 export const UserIdentity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(optionalRestJsonMember(UserIdentityType)),
-    principalId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    type: optionalKey(optionalRestJsonMember(UserIdentityType)),
+    principalId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "UserIdentity" }),
 );
 
@@ -2385,12 +2745,10 @@ export type UserIdentity = typeof UserIdentity.Type;
 
 export const KafkaClusterOAuthIamJwtBearer = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       audience: Schema_String,
       signingAlgorithm: JwtSigningAlgorithm,
-      tokenRequestSecretArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      tokenRequestSecretArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "KafkaClusterOAuthIamJwtBearer" }),
 );
 
@@ -2399,12 +2757,10 @@ export type KafkaClusterOAuthIamJwtBearer =
 
 export const KafkaClusterOAuthClientCredentialsAssertion =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       audience: Schema_String,
       signingAlgorithm: JwtSigningAlgorithm,
-      tokenRequestSecretArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      tokenRequestSecretArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "KafkaClusterOAuthClientCredentialsAssertion" }),
   );
 
@@ -2412,21 +2768,34 @@ export type KafkaClusterOAuthClientCredentialsAssertion =
   typeof KafkaClusterOAuthClientCredentialsAssertion.Type;
 
 export const VpcConnectivitySasl = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    scram: Schema_optionalKey(optionalRestJsonMember(VpcConnectivityScram)),
-    iam: Schema_optionalKey(optionalRestJsonMember(VpcConnectivityIam)),
+  Struct({
+    scram: optionalKey(optionalRestJsonMember(VpcConnectivityScram)),
+    iam: optionalKey(optionalRestJsonMember(VpcConnectivityIam)),
   }).annotate({ identifier: "VpcConnectivitySasl" }),
 );
 
 export type VpcConnectivitySasl = typeof VpcConnectivitySasl.Type;
 
+export const ListAssessmentsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      assessments: optionalKey(
+        optionalRestJsonMember(Schema_Array(AssessmentInfo)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type ListAssessmentsResponseContent =
+  typeof ListAssessmentsResponseContent.Type;
+
 export const ListClusterOperationsV2ResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clusterOperationInfoList: Schema_optionalKey(
+    Struct({
+      clusterOperationInfoList: optionalKey(
         optionalRestJsonMember(Schema_Array(ClusterOperationV2Summary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2435,11 +2804,11 @@ export type ListClusterOperationsV2ResponseContent =
 
 export const ListConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      configurations: Schema_optionalKey(
+    Struct({
+      configurations: optionalKey(
         optionalRestJsonMember(Schema_Array(Configuration)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2448,11 +2817,11 @@ export type ListConfigurationsResponseContent =
 
 export const ListClientVpcConnectionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clientVpcConnections: Schema_optionalKey(
+    Struct({
+      clientVpcConnections: optionalKey(
         optionalRestJsonMember(Schema_Array(ClientVpcConnection)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2461,11 +2830,11 @@ export type ListClientVpcConnectionsResponseContent =
 
 export const ListVpcConnectionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      vpcConnections: Schema_optionalKey(
+    Struct({
+      vpcConnections: optionalKey(
         optionalRestJsonMember(Schema_Array(VpcConnection)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2474,19 +2843,30 @@ export type ListVpcConnectionsResponseContent =
 
 export const ListChannelsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      channels: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(ChannelInfo)),
-      ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      channels: optionalKey(optionalRestJsonMember(Schema_Array(ChannelInfo))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
 export type ListChannelsResponseContent =
   typeof ListChannelsResponseContent.Type;
 
+export const ListTopicReassignmentsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      reassignments: optionalKey(
+        optionalRestJsonMember(Schema_Array(TopicReassignmentInfo)),
+      ),
+    }),
+  );
+
+export type ListTopicReassignmentsResponseContent =
+  typeof ListTopicReassignmentsResponseContent.Type;
+
 export const UpdateBrokerStorageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     currentVersion: Schema_String,
     targetBrokerEBSVolumeInfo: Schema_Array(BrokerEBSVolumeInfo),
@@ -2496,16 +2876,16 @@ export const UpdateBrokerStorageRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateBrokerStorageRequest = typeof UpdateBrokerStorageRequest.Type;
 
 export const StorageInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ebsStorageInfo: Schema_optionalKey(optionalRestJsonMember(EBSStorageInfo)),
+  Struct({
+    ebsStorageInfo: optionalKey(optionalRestJsonMember(EBSStorageInfo)),
   }).annotate({ identifier: "StorageInfo" }),
 );
 
 export type StorageInfo = typeof StorageInfo.Type;
 
 export const LoggingInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    authorizerLogs: Schema_optionalKey(optionalRestJsonMember(AuthorizerLogs)),
+  Struct({
+    authorizerLogs: optionalKey(optionalRestJsonMember(AuthorizerLogs)),
     brokerLogs: BrokerLogs,
   }).annotate({ identifier: "LoggingInfo" }),
 );
@@ -2513,7 +2893,7 @@ export const LoggingInfo = /* @__PURE__ */ initializeSchema(() =>
 export type LoggingInfo = typeof LoggingInfo.Type;
 
 export const UpdateRebalancingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     currentVersion: Schema_String,
     rebalancing: Rebalancing,
@@ -2523,60 +2903,80 @@ export const UpdateRebalancingRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateRebalancingRequest = typeof UpdateRebalancingRequest.Type;
 
 export const ReplicatorSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    creationTime: Schema_optionalKey(
+  Struct({
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    isReplicatorReference: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    kafkaClustersSummary: Schema_optionalKey(
+    currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    isReplicatorReference: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    kafkaClustersSummary: optionalKey(
       optionalRestJsonMember(Schema_Array(KafkaClusterSummary)),
     ),
-    replicationInfoSummaryList: Schema_optionalKey(
+    replicationInfoSummaryList: optionalKey(
       optionalRestJsonMember(Schema_Array(ReplicationInfoSummary)),
     ),
-    replicatorArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    replicatorName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    replicatorResourceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    replicatorState: Schema_optionalKey(
-      optionalRestJsonMember(ReplicatorState),
-    ),
+    replicatorArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    replicatorName: optionalKey(optionalRestJsonMember(Schema_String)),
+    replicatorResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    replicatorState: optionalKey(optionalRestJsonMember(ReplicatorState)),
   }).annotate({ identifier: "ReplicatorSummary" }),
 );
 
 export type ReplicatorSummary = typeof ReplicatorSummary.Type;
 
-export const NodeInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    addedToClusterTime: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    brokerNodeInfo: Schema_optionalKey(optionalRestJsonMember(BrokerNodeInfo)),
-    controllerNodeInfo: Schema_optionalKey(
-      optionalRestJsonMember(ControllerNodeInfo),
-    ),
-    instanceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeARN: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeType: Schema_optionalKey(optionalRestJsonMember(NodeType)),
-    zookeeperNodeInfo: Schema_optionalKey(
-      optionalRestJsonMember(ZookeeperNodeInfo),
-    ),
-  }).annotate({ identifier: "NodeInfo" }),
-);
+export const DescribeAssessmentResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      assessmentArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      assessmentParameters: optionalKey(
+        optionalRestJsonMember(AssessmentParameters),
+      ),
+      assessmentType: optionalKey(optionalRestJsonMember(AssessmentType)),
+      clusterArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      completionTime: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      creationTime: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      status: optionalKey(optionalRestJsonMember(AssessmentStatus)),
+      statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      summary: optionalKey(optionalRestJsonMember(AssessmentSummary)),
+      tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    }),
+  );
 
-export type NodeInfo = typeof NodeInfo.Type;
+export type DescribeAssessmentResponseContent =
+  typeof DescribeAssessmentResponseContent.Type;
+
+export const ListAssessmentFindingsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      findings: optionalKey(
+        optionalRestJsonMember(Schema_Array(AssessmentFinding)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListAssessmentFindingsResponseContent =
+  typeof ListAssessmentFindingsResponseContent.Type;
 
 export const ListKafkaVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      kafkaVersions: Schema_optionalKey(
+    Struct({
+      kafkaVersions: optionalKey(
         optionalRestJsonMember(Schema_Array(KafkaVersion)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2584,8 +2984,8 @@ export type ListKafkaVersionsResponseContent =
   typeof ListKafkaVersionsResponseContent.Type;
 
 export const S3DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dataFreshnessInSeconds: Schema_optionalKey(
+  Struct({
+    dataFreshnessInSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     deadLetterQueueS3: DeadLetterQueueS3,
@@ -2597,9 +2997,9 @@ export const S3DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type S3DestinationConfiguration = typeof S3DestinationConfiguration.Type;
 
 export const TopicConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     recordConverter: RecordConverter,
-    recordSchema: Schema_optionalKey(optionalRestJsonMember(RecordSchema)),
+    recordSchema: optionalKey(optionalRestJsonMember(RecordSchema)),
     topicArn: Schema_String,
   }).annotate({ identifier: "TopicConfiguration" }),
 );
@@ -2607,12 +3007,10 @@ export const TopicConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type TopicConfiguration = typeof TopicConfiguration.Type;
 
 export const ClientAuthentication = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sasl: Schema_optionalKey(optionalRestJsonMember(Sasl)),
-    tls: Schema_optionalKey(optionalRestJsonMember(Tls)),
-    unauthenticated: Schema_optionalKey(
-      optionalRestJsonMember(Unauthenticated),
-    ),
+  Struct({
+    sasl: optionalKey(optionalRestJsonMember(Sasl)),
+    tls: optionalKey(optionalRestJsonMember(Tls)),
+    unauthenticated: optionalKey(optionalRestJsonMember(Unauthenticated)),
   }).annotate({ identifier: "ClientAuthentication" }),
 );
 
@@ -2620,8 +3018,8 @@ export type ClientAuthentication = typeof ClientAuthentication.Type;
 
 export const ServerlessClientAuthentication = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sasl: Schema_optionalKey(optionalRestJsonMember(ServerlessSasl)),
+    Struct({
+      sasl: optionalKey(optionalRestJsonMember(ServerlessSasl)),
     }).annotate({ identifier: "ServerlessClientAuthentication" }),
 );
 
@@ -2629,11 +3027,9 @@ export type ServerlessClientAuthentication =
   typeof ServerlessClientAuthentication.Type;
 
 export const EncryptionInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    encryptionAtRest: Schema_optionalKey(
-      optionalRestJsonMember(EncryptionAtRest),
-    ),
-    encryptionInTransit: Schema_optionalKey(
+  Struct({
+    encryptionAtRest: optionalKey(optionalRestJsonMember(EncryptionAtRest)),
+    encryptionInTransit: optionalKey(
       optionalRestJsonMember(EncryptionInTransit),
     ),
   }).annotate({ identifier: "EncryptionInfo" }),
@@ -2642,7 +3038,7 @@ export const EncryptionInfo = /* @__PURE__ */ initializeSchema(() =>
 export type EncryptionInfo = typeof EncryptionInfo.Type;
 
 export const OpenMonitoringInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     prometheus: PrometheusInfo,
   }).annotate({ identifier: "OpenMonitoringInfo" }),
 );
@@ -2650,8 +3046,8 @@ export const OpenMonitoringInfo = /* @__PURE__ */ initializeSchema(() =>
 export type OpenMonitoringInfo = typeof OpenMonitoringInfo.Type;
 
 export const LogDelivery = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    replicatorLogDelivery: Schema_optionalKey(
+  Struct({
+    replicatorLogDelivery: optionalKey(
       optionalRestJsonMember(ReplicatorLogDelivery),
     ),
   }).annotate({ identifier: "LogDelivery" }),
@@ -2659,52 +3055,54 @@ export const LogDelivery = /* @__PURE__ */ initializeSchema(() =>
 
 export type LogDelivery = typeof LogDelivery.Type;
 
+export const NodeInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    addedToClusterTime: optionalKey(optionalRestJsonMember(Schema_String)),
+    brokerNodeInfo: optionalKey(optionalRestJsonMember(BrokerNodeInfo)),
+    controllerNodeInfo: optionalKey(optionalRestJsonMember(ControllerNodeInfo)),
+    instanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeARN: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeType: optionalKey(optionalRestJsonMember(NodeType)),
+    zookeeperNodeInfo: optionalKey(optionalRestJsonMember(ZookeeperNodeInfo)),
+  }).annotate({ identifier: "NodeInfo" }),
+);
+
+export type NodeInfo = typeof NodeInfo.Type;
+
 export const DestinationTable = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinationDatabaseName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    destinationTableName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    partitionSpec: Schema_optionalKey(optionalRestJsonMember(PartitionSpec)),
+  Struct({
+    destinationDatabaseName: optionalKey(optionalRestJsonMember(Schema_String)),
+    destinationTableName: optionalKey(optionalRestJsonMember(Schema_String)),
+    partitionSpec: optionalKey(optionalRestJsonMember(PartitionSpec)),
   }).annotate({ identifier: "DestinationTable" }),
 );
 
 export type DestinationTable = typeof DestinationTable.Type;
 
 export const TopicReplication = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    copyAccessControlListsForTopics: Schema_optionalKey(
+  Struct({
+    copyAccessControlListsForTopics: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    copyTopicConfigurations: Schema_optionalKey(
+    copyTopicConfigurations: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    detectAndCopyNewTopics: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    startingPosition: Schema_optionalKey(
+    detectAndCopyNewTopics: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    startingPosition: optionalKey(
       optionalRestJsonMember(ReplicationStartingPosition),
     ),
-    topicNameConfiguration: Schema_optionalKey(
+    topicNameConfiguration: optionalKey(
       optionalRestJsonMember(ReplicationTopicNameConfiguration),
     ),
-    topicsToExclude: Schema_optionalKey(
+    topicsToExclude: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(249),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(249)),
         ),
       ),
     ),
     topicsToReplicate: Schema_Array(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(249),
-      ),
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(249)),
     ),
   }).annotate({ identifier: "TopicReplication" }),
 );
@@ -2712,7 +3110,7 @@ export const TopicReplication = /* @__PURE__ */ initializeSchema(() =>
 export type TopicReplication = typeof TopicReplication.Type;
 
 export const OpenMonitoring = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     prometheus: Prometheus,
   }).annotate({ identifier: "OpenMonitoring" }),
 );
@@ -2720,11 +3118,11 @@ export const OpenMonitoring = /* @__PURE__ */ initializeSchema(() =>
 export type OpenMonitoring = typeof OpenMonitoring.Type;
 
 export const VpcConnectionInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vpcConnectionArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    owner: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    userIdentity: Schema_optionalKey(optionalRestJsonMember(UserIdentity)),
-    creationTime: Schema_optionalKey(
+  Struct({
+    vpcConnectionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    owner: optionalKey(optionalRestJsonMember(Schema_String)),
+    userIdentity: optionalKey(optionalRestJsonMember(UserIdentity)),
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "VpcConnectionInfo" }),
@@ -2734,15 +3132,13 @@ export type VpcConnectionInfo = typeof VpcConnectionInfo.Type;
 
 export const VpcConnectionInfoServerless = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      creationTime: Schema_optionalKey(
+    Struct({
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      owner: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      userIdentity: Schema_optionalKey(optionalRestJsonMember(UserIdentity)),
-      vpcConnectionArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      owner: optionalKey(optionalRestJsonMember(Schema_String)),
+      userIdentity: optionalKey(optionalRestJsonMember(UserIdentity)),
+      vpcConnectionArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "VpcConnectionInfoServerless" }),
 );
 
@@ -2751,20 +3147,20 @@ export type VpcConnectionInfoServerless =
 
 export const KafkaClusterSaslOAuthBearerAuthentication =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       tokenEndpointUrl: Schema_String,
-      clientCredentials: Schema_optionalKey(
+      clientCredentials: optionalKey(
         optionalRestJsonMember(KafkaClusterOAuthClientCredentials),
       ),
-      iamJwtBearer: Schema_optionalKey(
+      iamJwtBearer: optionalKey(
         optionalRestJsonMember(KafkaClusterOAuthIamJwtBearer),
       ),
-      clientCredentialsAssertion: Schema_optionalKey(
+      clientCredentialsAssertion: optionalKey(
         optionalRestJsonMember(KafkaClusterOAuthClientCredentialsAssertion),
       ),
       tokenEndpointAuthenticationMethod: TokenEndpointAuthenticationMethod,
-      scope: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tokenEndpointTlsCertificateArn: Schema_optionalKey(
+      scope: optionalKey(optionalRestJsonMember(Schema_String)),
+      tokenEndpointTlsCertificateArn: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }).annotate({ identifier: "KafkaClusterSaslOAuthBearerAuthentication" }),
@@ -2775,9 +3171,9 @@ export type KafkaClusterSaslOAuthBearerAuthentication =
 
 export const VpcConnectivityClientAuthentication =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sasl: Schema_optionalKey(optionalRestJsonMember(VpcConnectivitySasl)),
-      tls: Schema_optionalKey(optionalRestJsonMember(VpcConnectivityTls)),
+    Struct({
+      sasl: optionalKey(optionalRestJsonMember(VpcConnectivitySasl)),
+      tls: optionalKey(optionalRestJsonMember(VpcConnectivityTls)),
     }).annotate({ identifier: "VpcConnectivityClientAuthentication" }),
   );
 
@@ -2786,9 +3182,9 @@ export type VpcConnectivityClientAuthentication =
 
 export const ListReplicatorsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicators: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicators: optionalKey(
         optionalRestJsonMember(Schema_Array(ReplicatorSummary)),
       ),
     }),
@@ -2797,21 +3193,10 @@ export const ListReplicatorsResponseContent = /* @__PURE__ */ initializeSchema(
 export type ListReplicatorsResponseContent =
   typeof ListReplicatorsResponseContent.Type;
 
-export const ListNodesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeInfoList: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(NodeInfo)),
-    ),
-  }),
-);
-
-export type ListNodesResponseContent = typeof ListNodesResponseContent.Type;
-
 export const ServerlessRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vpcConfigs: Schema_Array(VpcConfig),
-    clientAuthentication: Schema_optionalKey(
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ServerlessClientAuthentication),
     ),
   }).annotate({ identifier: "ServerlessRequest" }),
@@ -2820,12 +3205,12 @@ export const ServerlessRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ServerlessRequest = typeof ServerlessRequest.Type;
 
 export const Serverless = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vpcConfigs: Schema_Array(VpcConfig),
-    clientAuthentication: Schema_optionalKey(
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ServerlessClientAuthentication),
     ),
-    connectivityInfo: Schema_optionalKey(
+    connectivityInfo: optionalKey(
       optionalRestJsonMember(ServerlessConnectivityInfo),
     ),
   }).annotate({ identifier: "Serverless" }),
@@ -2834,29 +3219,25 @@ export const Serverless = /* @__PURE__ */ initializeSchema(() =>
 export type Serverless = typeof Serverless.Type;
 
 export const UpdateSecurityRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientAuthentication: Schema_optionalKey(
+  Struct({
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ClientAuthentication),
     ),
     ClusterArn: Schema_String,
     currentVersion: Schema_String,
-    encryptionInfo: Schema_optionalKey(optionalRestJsonMember(EncryptionInfo)),
+    encryptionInfo: optionalKey(optionalRestJsonMember(EncryptionInfo)),
   }),
 );
 
 export type UpdateSecurityRequest = typeof UpdateSecurityRequest.Type;
 
 export const UpdateMonitoringRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
     currentVersion: Schema_String,
-    enhancedMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(EnhancedMonitoring),
-    ),
-    openMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(OpenMonitoringInfo),
-    ),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(LoggingInfo)),
+    enhancedMonitoring: optionalKey(optionalRestJsonMember(EnhancedMonitoring)),
+    openMonitoring: optionalKey(optionalRestJsonMember(OpenMonitoringInfo)),
+    loggingInfo: optionalKey(optionalRestJsonMember(LoggingInfo)),
   }),
 );
 
@@ -2864,40 +3245,41 @@ export type UpdateMonitoringRequest = typeof UpdateMonitoringRequest.Type;
 
 export const UpdateReplicationInfoRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      consumerGroupReplication: Schema_optionalKey(
+    Struct({
+      consumerGroupReplication: optionalKey(
         optionalRestJsonMember(ConsumerGroupReplicationUpdate),
       ),
       currentVersion: Schema_String,
       ReplicatorArn: Schema_String,
-      sourceKafkaClusterArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      sourceKafkaClusterId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      targetKafkaClusterArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      targetKafkaClusterId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      topicReplication: Schema_optionalKey(
+      sourceKafkaClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceKafkaClusterId: optionalKey(optionalRestJsonMember(Schema_String)),
+      targetKafkaClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      targetKafkaClusterId: optionalKey(optionalRestJsonMember(Schema_String)),
+      topicReplication: optionalKey(
         optionalRestJsonMember(TopicReplicationUpdate),
       ),
-      logDelivery: Schema_optionalKey(optionalRestJsonMember(LogDelivery)),
+      logDelivery: optionalKey(optionalRestJsonMember(LogDelivery)),
     }),
 );
 
 export type UpdateReplicationInfoRequest =
   typeof UpdateReplicationInfoRequest.Type;
 
+export const ListNodesResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeInfoList: optionalKey(optionalRestJsonMember(Schema_Array(NodeInfo))),
+  }),
+);
+
+export type ListNodesResponseContent = typeof ListNodesResponseContent.Type;
+
 export const IcebergDestinationConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       appendOnly: Schema_Boolean,
-      catalog: Schema_optionalKey(optionalRestJsonMember(Catalog)),
-      dataFreshnessInSeconds: Schema_optionalKey(
+      catalog: optionalKey(optionalRestJsonMember(Catalog)),
+      dataFreshnessInSeconds: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       deadLetterQueueS3: DeadLetterQueueS3,
@@ -2905,7 +3287,7 @@ export const IcebergDestinationConfiguration = /* @__PURE__ */ initializeSchema(
       schemaEvolution: SchemaEvolution,
       serviceExecutionRoleArn: Schema_String,
       tableCreation: TableCreation,
-      compressionType: Schema_optionalKey(
+      compressionType: optionalKey(
         optionalRestJsonMember(IcebergCompressionType),
       ),
     }).annotate({ identifier: "IcebergDestinationConfiguration" }),
@@ -2915,21 +3297,13 @@ export type IcebergDestinationConfiguration =
   typeof IcebergDestinationConfiguration.Type;
 
 export const ReplicationInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     consumerGroupReplication: ConsumerGroupReplication,
-    sourceKafkaClusterArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    sourceKafkaClusterId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    sourceKafkaClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceKafkaClusterId: optionalKey(optionalRestJsonMember(Schema_String)),
     targetCompressionType: TargetCompressionType,
-    targetKafkaClusterArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    targetKafkaClusterId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    targetKafkaClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    targetKafkaClusterId: optionalKey(optionalRestJsonMember(Schema_String)),
     topicReplication: TopicReplication,
   }).annotate({ identifier: "ReplicationInfo" }),
 );
@@ -2937,22 +3311,16 @@ export const ReplicationInfo = /* @__PURE__ */ initializeSchema(() =>
 export type ReplicationInfo = typeof ReplicationInfo.Type;
 
 export const ReplicationInfoDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    consumerGroupReplication: Schema_optionalKey(
+  Struct({
+    consumerGroupReplication: optionalKey(
       optionalRestJsonMember(ConsumerGroupReplication),
     ),
-    sourceKafkaClusterAlias: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    targetCompressionType: Schema_optionalKey(
+    sourceKafkaClusterAlias: optionalKey(optionalRestJsonMember(Schema_String)),
+    targetCompressionType: optionalKey(
       optionalRestJsonMember(TargetCompressionType),
     ),
-    targetKafkaClusterAlias: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    topicReplication: Schema_optionalKey(
-      optionalRestJsonMember(TopicReplication),
-    ),
+    targetKafkaClusterAlias: optionalKey(optionalRestJsonMember(Schema_String)),
+    topicReplication: optionalKey(optionalRestJsonMember(TopicReplication)),
   }).annotate({ identifier: "ReplicationInfoDescription" }),
 );
 
@@ -2960,14 +3328,14 @@ export type ReplicationInfoDescription = typeof ReplicationInfoDescription.Type;
 
 export const ClusterOperationV2Serverless = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sourceClusterInfo: Schema_optionalKey(
+    Struct({
+      sourceClusterInfo: optionalKey(
         optionalRestJsonMember(ServerlessConnectivityInfo),
       ),
-      targetClusterInfo: Schema_optionalKey(
+      targetClusterInfo: optionalKey(
         optionalRestJsonMember(ServerlessConnectivityInfo),
       ),
-      vpcConnectionInfo: Schema_optionalKey(
+      vpcConnectionInfo: optionalKey(
         optionalRestJsonMember(VpcConnectionInfoServerless),
       ),
     }).annotate({ identifier: "ClusterOperationV2Serverless" }),
@@ -2978,14 +3346,12 @@ export type ClusterOperationV2Serverless =
 
 export const KafkaClusterClientAuthentication =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      saslScram: Schema_optionalKey(
+    Struct({
+      saslScram: optionalKey(
         optionalRestJsonMember(KafkaClusterSaslScramAuthentication),
       ),
-      mTLS: Schema_optionalKey(
-        optionalRestJsonMember(KafkaClusterMTLSAuthentication),
-      ),
-      saslOAuthBearer: Schema_optionalKey(
+      mTLS: optionalKey(optionalRestJsonMember(KafkaClusterMTLSAuthentication)),
+      saslOAuthBearer: optionalKey(
         optionalRestJsonMember(KafkaClusterSaslOAuthBearerAuthentication),
       ),
     }).annotate({ identifier: "KafkaClusterClientAuthentication" }),
@@ -2995,8 +3361,8 @@ export type KafkaClusterClientAuthentication =
   typeof KafkaClusterClientAuthentication.Type;
 
 export const VpcConnectivity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientAuthentication: Schema_optionalKey(
+  Struct({
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(VpcConnectivityClientAuthentication),
     ),
   }).annotate({ identifier: "VpcConnectivity" }),
@@ -3005,21 +3371,21 @@ export const VpcConnectivity = /* @__PURE__ */ initializeSchema(() =>
 export type VpcConnectivity = typeof VpcConnectivity.Type;
 
 export const CreateChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     channelName: Schema_String,
     ClusterArn: Schema_String,
-    encryptionConfiguration: Schema_optionalKey(
+    encryptionConfiguration: optionalKey(
       optionalRestJsonMember(EncryptionConfiguration),
     ),
-    icebergDestinationConfiguration: Schema_optionalKey(
+    icebergDestinationConfiguration: optionalKey(
       optionalRestJsonMember(IcebergDestinationConfiguration),
     ),
-    s3DestinationConfiguration: Schema_optionalKey(
+    s3DestinationConfiguration: optionalKey(
       optionalRestJsonMember(S3DestinationConfiguration),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
     topicConfigurationList: Schema_Array(TopicConfiguration),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(ChannelLoggingInfo)),
+    loggingInfo: optionalKey(optionalRestJsonMember(ChannelLoggingInfo)),
   }),
 );
 
@@ -3027,30 +3393,26 @@ export type CreateChannelRequest = typeof CreateChannelRequest.Type;
 
 export const DescribeChannelResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       channelArn: Schema_String,
       channelName: Schema_String,
-      encryptionConfiguration: Schema_optionalKey(
+      encryptionConfiguration: optionalKey(
         optionalRestJsonMember(EncryptionConfiguration),
       ),
-      icebergDestinationConfiguration: Schema_optionalKey(
+      icebergDestinationConfiguration: optionalKey(
         optionalRestJsonMember(IcebergDestinationConfiguration),
       ),
-      s3DestinationConfiguration: Schema_optionalKey(
+      s3DestinationConfiguration: optionalKey(
         optionalRestJsonMember(S3DestinationConfiguration),
       ),
       status: ChannelStatus,
       destinationType: ChannelDestinationType,
       creationTime: Schema_String.annotate({ format: "date-time" }),
       topicConfigurationList: Schema_Array(TopicConfiguration),
-      loggingInfo: Schema_optionalKey(
-        optionalRestJsonMember(ChannelLoggingInfo),
-      ),
-      stateInfo: Schema_optionalKey(optionalRestJsonMember(ChannelStateInfo)),
-      clusterOperationArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+      loggingInfo: optionalKey(optionalRestJsonMember(ChannelLoggingInfo)),
+      stateInfo: optionalKey(optionalRestJsonMember(ChannelStateInfo)),
+      clusterOperationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
     }),
 );
 
@@ -3058,20 +3420,14 @@ export type DescribeChannelResponseContent =
   typeof DescribeChannelResponseContent.Type;
 
 export const KafkaCluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    amazonMskCluster: Schema_optionalKey(
-      optionalRestJsonMember(AmazonMskCluster),
-    ),
-    apacheKafkaCluster: Schema_optionalKey(
-      optionalRestJsonMember(ApacheKafkaCluster),
-    ),
-    vpcConfig: Schema_optionalKey(
-      optionalRestJsonMember(KafkaClusterClientVpcConfig),
-    ),
-    clientAuthentication: Schema_optionalKey(
+  Struct({
+    amazonMskCluster: optionalKey(optionalRestJsonMember(AmazonMskCluster)),
+    apacheKafkaCluster: optionalKey(optionalRestJsonMember(ApacheKafkaCluster)),
+    vpcConfig: optionalKey(optionalRestJsonMember(KafkaClusterClientVpcConfig)),
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(KafkaClusterClientAuthentication),
     ),
-    encryptionInTransit: Schema_optionalKey(
+    encryptionInTransit: optionalKey(
       optionalRestJsonMember(KafkaClusterEncryptionInTransit),
     ),
   }).annotate({ identifier: "KafkaCluster" }),
@@ -3080,23 +3436,15 @@ export const KafkaCluster = /* @__PURE__ */ initializeSchema(() =>
 export type KafkaCluster = typeof KafkaCluster.Type;
 
 export const KafkaClusterDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    amazonMskCluster: Schema_optionalKey(
-      optionalRestJsonMember(AmazonMskCluster),
-    ),
-    apacheKafkaCluster: Schema_optionalKey(
-      optionalRestJsonMember(ApacheKafkaCluster),
-    ),
-    kafkaClusterAlias: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    vpcConfig: Schema_optionalKey(
-      optionalRestJsonMember(KafkaClusterClientVpcConfig),
-    ),
-    clientAuthentication: Schema_optionalKey(
+  Struct({
+    amazonMskCluster: optionalKey(optionalRestJsonMember(AmazonMskCluster)),
+    apacheKafkaCluster: optionalKey(optionalRestJsonMember(ApacheKafkaCluster)),
+    kafkaClusterAlias: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcConfig: optionalKey(optionalRestJsonMember(KafkaClusterClientVpcConfig)),
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(KafkaClusterClientAuthentication),
     ),
-    encryptionInTransit: Schema_optionalKey(
+    encryptionInTransit: optionalKey(
       optionalRestJsonMember(KafkaClusterEncryptionInTransit),
     ),
   }).annotate({ identifier: "KafkaClusterDescription" }),
@@ -3105,37 +3453,32 @@ export const KafkaClusterDescription = /* @__PURE__ */ initializeSchema(() =>
 export type KafkaClusterDescription = typeof KafkaClusterDescription.Type;
 
 export const ConnectivityInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    publicAccess: Schema_optionalKey(optionalRestJsonMember(PublicAccess)),
-    vpcConnectivity: Schema_optionalKey(
-      optionalRestJsonMember(VpcConnectivity),
-    ),
-    networkType: Schema_optionalKey(optionalRestJsonMember(NetworkType)),
+  Struct({
+    publicAccess: optionalKey(optionalRestJsonMember(PublicAccess)),
+    vpcConnectivity: optionalKey(optionalRestJsonMember(VpcConnectivity)),
+    networkType: optionalKey(optionalRestJsonMember(NetworkType)),
   }).annotate({ identifier: "ConnectivityInfo" }),
 );
 
 export type ConnectivityInfo = typeof ConnectivityInfo.Type;
 
 export const CreateReplicatorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    description: Schema_optionalKey(
+  Struct({
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
     kafkaClusters: Schema_Array(KafkaCluster),
     replicationInfoList: Schema_Array(ReplicationInfo),
     replicatorName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
     serviceExecutionRoleArn: Schema_String,
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    logDelivery: Schema_optionalKey(optionalRestJsonMember(LogDelivery)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    logDelivery: optionalKey(optionalRestJsonMember(LogDelivery)),
   }),
 );
 
@@ -3143,39 +3486,31 @@ export type CreateReplicatorRequest = typeof CreateReplicatorRequest.Type;
 
 export const DescribeReplicatorResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      creationTime: Schema_optionalKey(
+    Struct({
+      creationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      isReplicatorReference: Schema_optionalKey(
+      currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      isReplicatorReference: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      kafkaClusters: Schema_optionalKey(
+      kafkaClusters: optionalKey(
         optionalRestJsonMember(Schema_Array(KafkaClusterDescription)),
       ),
-      replicationInfoList: Schema_optionalKey(
+      replicationInfoList: optionalKey(
         optionalRestJsonMember(Schema_Array(ReplicationInfoDescription)),
       ),
-      replicatorArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicatorDescription: Schema_optionalKey(
+      replicatorArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorName: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      replicatorState: optionalKey(optionalRestJsonMember(ReplicatorState)),
+      serviceExecutionRoleArn: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      replicatorName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      replicatorResourceArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      replicatorState: Schema_optionalKey(
-        optionalRestJsonMember(ReplicatorState),
-      ),
-      serviceExecutionRoleArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      stateInfo: Schema_optionalKey(
-        optionalRestJsonMember(ReplicationStateInfo),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-      logDelivery: Schema_optionalKey(optionalRestJsonMember(LogDelivery)),
+      stateInfo: optionalKey(optionalRestJsonMember(ReplicationStateInfo)),
+      tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+      logDelivery: optionalKey(optionalRestJsonMember(LogDelivery)),
     }),
   );
 
@@ -3183,210 +3518,157 @@ export type DescribeReplicatorResponseContent =
   typeof DescribeReplicatorResponseContent.Type;
 
 export const UpdateConnectivityRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterArn: Schema_String,
-    connectivityInfo: Schema_optionalKey(
-      optionalRestJsonMember(ConnectivityInfo),
-    ),
+    connectivityInfo: optionalKey(optionalRestJsonMember(ConnectivityInfo)),
     currentVersion: Schema_String,
-    zookeeperAccess: Schema_optionalKey(
-      optionalRestJsonMember(ZookeeperAccess),
-    ),
+    zookeeperAccess: optionalKey(optionalRestJsonMember(ZookeeperAccess)),
   }),
 );
 
 export type UpdateConnectivityRequest = typeof UpdateConnectivityRequest.Type;
 
 export const BrokerNodeGroupInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    brokerAZDistribution: Schema_optionalKey(
+  Struct({
+    brokerAZDistribution: optionalKey(
       optionalRestJsonMember(BrokerAZDistribution),
     ),
     clientSubnets: Schema_Array(Schema_String),
-    instanceType: Schema_String.check(
-      Schema_isMinCodePoints(5),
-      Schema_isMaxCodePoints(32),
-    ),
-    securityGroups: Schema_optionalKey(
+    instanceType: Schema_String.check(isMinCodePoints(5), isMaxCodePoints(64)),
+    securityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    storageInfo: Schema_optionalKey(optionalRestJsonMember(StorageInfo)),
-    connectivityInfo: Schema_optionalKey(
-      optionalRestJsonMember(ConnectivityInfo),
-    ),
-    zoneIds: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+    storageInfo: optionalKey(optionalRestJsonMember(StorageInfo)),
+    connectivityInfo: optionalKey(optionalRestJsonMember(ConnectivityInfo)),
+    zoneIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "BrokerNodeGroupInfo" }),
 );
 
 export type BrokerNodeGroupInfo = typeof BrokerNodeGroupInfo.Type;
 
 export const MutableClusterInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    brokerEBSVolumeInfo: Schema_optionalKey(
+  Struct({
+    brokerEBSVolumeInfo: optionalKey(
       optionalRestJsonMember(Schema_Array(BrokerEBSVolumeInfo)),
     ),
-    configurationInfo: Schema_optionalKey(
-      optionalRestJsonMember(ConfigurationInfo),
-    ),
-    numberOfBrokerNodes: Schema_optionalKey(
+    configurationInfo: optionalKey(optionalRestJsonMember(ConfigurationInfo)),
+    numberOfBrokerNodes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    enhancedMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(EnhancedMonitoring),
-    ),
-    openMonitoring: Schema_optionalKey(optionalRestJsonMember(OpenMonitoring)),
-    zookeeperAccess: Schema_optionalKey(
-      optionalRestJsonMember(ZookeeperAccess),
-    ),
-    kafkaVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(LoggingInfo)),
-    instanceType: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(5),
-          Schema_isMaxCodePoints(32),
-        ),
-      ),
-    ),
-    clientAuthentication: Schema_optionalKey(
+    enhancedMonitoring: optionalKey(optionalRestJsonMember(EnhancedMonitoring)),
+    openMonitoring: optionalKey(optionalRestJsonMember(OpenMonitoring)),
+    zookeeperAccess: optionalKey(optionalRestJsonMember(ZookeeperAccess)),
+    kafkaVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    loggingInfo: optionalKey(optionalRestJsonMember(LoggingInfo)),
+    instanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ClientAuthentication),
     ),
-    encryptionInfo: Schema_optionalKey(optionalRestJsonMember(EncryptionInfo)),
-    connectivityInfo: Schema_optionalKey(
-      optionalRestJsonMember(ConnectivityInfo),
-    ),
-    storageMode: Schema_optionalKey(optionalRestJsonMember(StorageMode)),
-    brokerCountUpdateInfo: Schema_optionalKey(
+    encryptionInfo: optionalKey(optionalRestJsonMember(EncryptionInfo)),
+    connectivityInfo: optionalKey(optionalRestJsonMember(ConnectivityInfo)),
+    storageMode: optionalKey(optionalRestJsonMember(StorageMode)),
+    brokerCountUpdateInfo: optionalKey(
       optionalRestJsonMember(BrokerCountUpdateInfo),
     ),
-    rebalancing: Schema_optionalKey(optionalRestJsonMember(Rebalancing)),
+    rebalancing: optionalKey(optionalRestJsonMember(Rebalancing)),
   }).annotate({ identifier: "MutableClusterInfo" }),
 );
 
 export type MutableClusterInfo = typeof MutableClusterInfo.Type;
 
 export const CreateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     brokerNodeGroupInfo: BrokerNodeGroupInfo,
-    rebalancing: Schema_optionalKey(optionalRestJsonMember(Rebalancing)),
-    clientAuthentication: Schema_optionalKey(
+    rebalancing: optionalKey(optionalRestJsonMember(Rebalancing)),
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ClientAuthentication),
     ),
-    clusterName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-    ),
-    configurationInfo: Schema_optionalKey(
-      optionalRestJsonMember(ConfigurationInfo),
-    ),
-    encryptionInfo: Schema_optionalKey(optionalRestJsonMember(EncryptionInfo)),
-    enhancedMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(EnhancedMonitoring),
-    ),
-    openMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(OpenMonitoringInfo),
-    ),
-    kafkaVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(LoggingInfo)),
+    clusterName: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+    configurationInfo: optionalKey(optionalRestJsonMember(ConfigurationInfo)),
+    encryptionInfo: optionalKey(optionalRestJsonMember(EncryptionInfo)),
+    enhancedMonitoring: optionalKey(optionalRestJsonMember(EnhancedMonitoring)),
+    openMonitoring: optionalKey(optionalRestJsonMember(OpenMonitoringInfo)),
+    kafkaVersion: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    loggingInfo: optionalKey(optionalRestJsonMember(LoggingInfo)),
     numberOfBrokerNodes: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(15).annotate({
+      isLessThanOrEqualTo(15).annotate({
         expected: "a value less than or equal to 15",
       }),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    storageMode: Schema_optionalKey(optionalRestJsonMember(StorageMode)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    storageMode: optionalKey(optionalRestJsonMember(StorageMode)),
   }),
 );
 
 export type CreateClusterRequest = typeof CreateClusterRequest.Type;
 
 export const ProvisionedRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     brokerNodeGroupInfo: BrokerNodeGroupInfo,
-    rebalancing: Schema_optionalKey(optionalRestJsonMember(Rebalancing)),
-    clientAuthentication: Schema_optionalKey(
+    rebalancing: optionalKey(optionalRestJsonMember(Rebalancing)),
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ClientAuthentication),
     ),
-    configurationInfo: Schema_optionalKey(
-      optionalRestJsonMember(ConfigurationInfo),
-    ),
-    encryptionInfo: Schema_optionalKey(optionalRestJsonMember(EncryptionInfo)),
-    enhancedMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(EnhancedMonitoring),
-    ),
-    openMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(OpenMonitoringInfo),
-    ),
-    kafkaVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(LoggingInfo)),
+    configurationInfo: optionalKey(optionalRestJsonMember(ConfigurationInfo)),
+    encryptionInfo: optionalKey(optionalRestJsonMember(EncryptionInfo)),
+    enhancedMonitoring: optionalKey(optionalRestJsonMember(EnhancedMonitoring)),
+    openMonitoring: optionalKey(optionalRestJsonMember(OpenMonitoringInfo)),
+    kafkaVersion: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    loggingInfo: optionalKey(optionalRestJsonMember(LoggingInfo)),
     numberOfBrokerNodes: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(15).annotate({
+      isLessThanOrEqualTo(15).annotate({
         expected: "a value less than or equal to 15",
       }),
     ),
-    storageMode: Schema_optionalKey(optionalRestJsonMember(StorageMode)),
+    storageMode: optionalKey(optionalRestJsonMember(StorageMode)),
   }).annotate({ identifier: "ProvisionedRequest" }),
 );
 
 export type ProvisionedRequest = typeof ProvisionedRequest.Type;
 
 export const ClusterInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeOperationArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    brokerNodeGroupInfo: Schema_optionalKey(
+  Struct({
+    activeOperationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    brokerNodeGroupInfo: optionalKey(
       optionalRestJsonMember(BrokerNodeGroupInfo),
     ),
-    rebalancing: Schema_optionalKey(optionalRestJsonMember(Rebalancing)),
-    clientAuthentication: Schema_optionalKey(
+    rebalancing: optionalKey(optionalRestJsonMember(Rebalancing)),
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ClientAuthentication),
     ),
-    clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clusterName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    creationTime: Schema_optionalKey(
+    clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    currentBrokerSoftwareInfo: Schema_optionalKey(
+    currentBrokerSoftwareInfo: optionalKey(
       optionalRestJsonMember(BrokerSoftwareInfo),
     ),
-    currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    encryptionInfo: Schema_optionalKey(optionalRestJsonMember(EncryptionInfo)),
-    enhancedMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(EnhancedMonitoring),
-    ),
-    openMonitoring: Schema_optionalKey(optionalRestJsonMember(OpenMonitoring)),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(LoggingInfo)),
-    numberOfBrokerNodes: Schema_optionalKey(
+    currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    encryptionInfo: optionalKey(optionalRestJsonMember(EncryptionInfo)),
+    enhancedMonitoring: optionalKey(optionalRestJsonMember(EnhancedMonitoring)),
+    openMonitoring: optionalKey(optionalRestJsonMember(OpenMonitoring)),
+    loggingInfo: optionalKey(optionalRestJsonMember(LoggingInfo)),
+    numberOfBrokerNodes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
-    stateInfo: Schema_optionalKey(optionalRestJsonMember(StateInfo)),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    zookeeperConnectString: Schema_optionalKey(
+    state: optionalKey(optionalRestJsonMember(ClusterState)),
+    stateInfo: optionalKey(optionalRestJsonMember(StateInfo)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    zookeeperConnectString: optionalKey(optionalRestJsonMember(Schema_String)),
+    zookeeperConnectStringTls: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    zookeeperConnectStringTls: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    storageMode: Schema_optionalKey(optionalRestJsonMember(StorageMode)),
-    customerActionStatus: Schema_optionalKey(
+    storageMode: optionalKey(optionalRestJsonMember(StorageMode)),
+    customerActionStatus: optionalKey(
       optionalRestJsonMember(CustomerActionStatus),
     ),
   }).annotate({ identifier: "ClusterInfo" }),
@@ -3395,40 +3677,34 @@ export const ClusterInfo = /* @__PURE__ */ initializeSchema(() =>
 export type ClusterInfo = typeof ClusterInfo.Type;
 
 export const Provisioned = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     brokerNodeGroupInfo: BrokerNodeGroupInfo,
-    rebalancing: Schema_optionalKey(optionalRestJsonMember(Rebalancing)),
-    currentBrokerSoftwareInfo: Schema_optionalKey(
+    rebalancing: optionalKey(optionalRestJsonMember(Rebalancing)),
+    currentBrokerSoftwareInfo: optionalKey(
       optionalRestJsonMember(BrokerSoftwareInfo),
     ),
-    clientAuthentication: Schema_optionalKey(
+    clientAuthentication: optionalKey(
       optionalRestJsonMember(ClientAuthentication),
     ),
-    encryptionInfo: Schema_optionalKey(optionalRestJsonMember(EncryptionInfo)),
-    enhancedMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(EnhancedMonitoring),
-    ),
-    openMonitoring: Schema_optionalKey(
-      optionalRestJsonMember(OpenMonitoringInfo),
-    ),
-    loggingInfo: Schema_optionalKey(optionalRestJsonMember(LoggingInfo)),
+    encryptionInfo: optionalKey(optionalRestJsonMember(EncryptionInfo)),
+    enhancedMonitoring: optionalKey(optionalRestJsonMember(EnhancedMonitoring)),
+    openMonitoring: optionalKey(optionalRestJsonMember(OpenMonitoringInfo)),
+    loggingInfo: optionalKey(optionalRestJsonMember(LoggingInfo)),
     numberOfBrokerNodes: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(15).annotate({
+      isLessThanOrEqualTo(15).annotate({
         expected: "a value less than or equal to 15",
       }),
     ),
-    zookeeperConnectString: Schema_optionalKey(
+    zookeeperConnectString: optionalKey(optionalRestJsonMember(Schema_String)),
+    zookeeperConnectStringTls: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    zookeeperConnectStringTls: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    storageMode: Schema_optionalKey(optionalRestJsonMember(StorageMode)),
-    customerActionStatus: Schema_optionalKey(
+    storageMode: optionalKey(optionalRestJsonMember(StorageMode)),
+    customerActionStatus: optionalKey(
       optionalRestJsonMember(CustomerActionStatus),
     ),
   }).annotate({ identifier: "Provisioned" }),
@@ -3437,31 +3713,28 @@ export const Provisioned = /* @__PURE__ */ initializeSchema(() =>
 export type Provisioned = typeof Provisioned.Type;
 
 export const ClusterOperationInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientRequestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    creationTime: Schema_optionalKey(
+  Struct({
+    brokerTypeUpgradeInfo: optionalKey(
+      optionalRestJsonMember(BrokerTypeUpgradeInfo),
+    ),
+    clientRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    errorInfo: Schema_optionalKey(optionalRestJsonMember(ErrorInfo)),
-    operationArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationState: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationSteps: Schema_optionalKey(
+    errorInfo: optionalKey(optionalRestJsonMember(ErrorInfo)),
+    operationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationState: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationSteps: optionalKey(
       optionalRestJsonMember(Schema_Array(ClusterOperationStep)),
     ),
-    operationType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sourceClusterInfo: Schema_optionalKey(
-      optionalRestJsonMember(MutableClusterInfo),
-    ),
-    targetClusterInfo: Schema_optionalKey(
-      optionalRestJsonMember(MutableClusterInfo),
-    ),
-    vpcConnectionInfo: Schema_optionalKey(
-      optionalRestJsonMember(VpcConnectionInfo),
-    ),
+    operationType: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceClusterInfo: optionalKey(optionalRestJsonMember(MutableClusterInfo)),
+    targetClusterInfo: optionalKey(optionalRestJsonMember(MutableClusterInfo)),
+    vpcConnectionInfo: optionalKey(optionalRestJsonMember(VpcConnectionInfo)),
   }).annotate({ identifier: "ClusterOperationInfo" }),
 );
 
@@ -3469,19 +3742,20 @@ export type ClusterOperationInfo = typeof ClusterOperationInfo.Type;
 
 export const ClusterOperationV2Provisioned = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      operationSteps: Schema_optionalKey(
+    Struct({
+      brokerTypeUpgradeInfo: optionalKey(
+        optionalRestJsonMember(BrokerTypeUpgradeInfo),
+      ),
+      operationSteps: optionalKey(
         optionalRestJsonMember(Schema_Array(ClusterOperationStep)),
       ),
-      sourceClusterInfo: Schema_optionalKey(
+      sourceClusterInfo: optionalKey(
         optionalRestJsonMember(MutableClusterInfo),
       ),
-      targetClusterInfo: Schema_optionalKey(
+      targetClusterInfo: optionalKey(
         optionalRestJsonMember(MutableClusterInfo),
       ),
-      vpcConnectionInfo: Schema_optionalKey(
-        optionalRestJsonMember(VpcConnectionInfo),
-      ),
+      vpcConnectionInfo: optionalKey(optionalRestJsonMember(VpcConnectionInfo)),
     }).annotate({ identifier: "ClusterOperationV2Provisioned" }),
 );
 
@@ -3489,14 +3763,11 @@ export type ClusterOperationV2Provisioned =
   typeof ClusterOperationV2Provisioned.Type;
 
 export const CreateClusterV2Request = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clusterName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-    ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    provisioned: Schema_optionalKey(optionalRestJsonMember(ProvisionedRequest)),
-    serverless: Schema_optionalKey(optionalRestJsonMember(ServerlessRequest)),
+  Struct({
+    clusterName: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    provisioned: optionalKey(optionalRestJsonMember(ProvisionedRequest)),
+    serverless: optionalKey(optionalRestJsonMember(ServerlessRequest)),
   }),
 );
 
@@ -3504,8 +3775,8 @@ export type CreateClusterV2Request = typeof CreateClusterV2Request.Type;
 
 export const DescribeClusterResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterInfo: Schema_optionalKey(optionalRestJsonMember(ClusterInfo)),
+    Struct({
+      clusterInfo: optionalKey(optionalRestJsonMember(ClusterInfo)),
     }),
 );
 
@@ -3514,11 +3785,11 @@ export type DescribeClusterResponseContent =
 
 export const ListClustersResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterInfoList: Schema_optionalKey(
+    Struct({
+      clusterInfoList: optionalKey(
         optionalRestJsonMember(Schema_Array(ClusterInfo)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3526,22 +3797,20 @@ export type ListClustersResponseContent =
   typeof ListClustersResponseContent.Type;
 
 export const Cluster = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeOperationArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-    clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clusterName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    creationTime: Schema_optionalKey(
+  Struct({
+    activeOperationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+    clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    currentVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
-    stateInfo: Schema_optionalKey(optionalRestJsonMember(StateInfo)),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    provisioned: Schema_optionalKey(optionalRestJsonMember(Provisioned)),
-    serverless: Schema_optionalKey(optionalRestJsonMember(Serverless)),
+    currentVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(ClusterState)),
+    stateInfo: optionalKey(optionalRestJsonMember(StateInfo)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    provisioned: optionalKey(optionalRestJsonMember(Provisioned)),
+    serverless: optionalKey(optionalRestJsonMember(Serverless)),
   }).annotate({ identifier: "Cluster" }),
 );
 
@@ -3549,8 +3818,8 @@ export type Cluster = typeof Cluster.Type;
 
 export const DescribeClusterOperationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clusterOperationInfo: Schema_optionalKey(
+    Struct({
+      clusterOperationInfo: optionalKey(
         optionalRestJsonMember(ClusterOperationInfo),
       ),
     }),
@@ -3561,11 +3830,11 @@ export type DescribeClusterOperationResponseContent =
 
 export const ListClusterOperationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clusterOperationInfoList: Schema_optionalKey(
+    Struct({
+      clusterOperationInfoList: optionalKey(
         optionalRestJsonMember(Schema_Array(ClusterOperationInfo)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3573,23 +3842,23 @@ export type ListClusterOperationsResponseContent =
   typeof ListClusterOperationsResponseContent.Type;
 
 export const ClusterOperationV2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-    startTime: Schema_optionalKey(
+  Struct({
+    clusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+    startTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    errorInfo: Schema_optionalKey(optionalRestJsonMember(ErrorInfo)),
-    operationArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationState: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    provisioned: Schema_optionalKey(
+    errorInfo: optionalKey(optionalRestJsonMember(ErrorInfo)),
+    operationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationState: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationType: optionalKey(optionalRestJsonMember(Schema_String)),
+    provisioned: optionalKey(
       optionalRestJsonMember(ClusterOperationV2Provisioned),
     ),
-    serverless: Schema_optionalKey(
+    serverless: optionalKey(
       optionalRestJsonMember(ClusterOperationV2Serverless),
     ),
   }).annotate({ identifier: "ClusterOperationV2" }),
@@ -3599,8 +3868,8 @@ export type ClusterOperationV2 = typeof ClusterOperationV2.Type;
 
 export const DescribeClusterV2ResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clusterInfo: Schema_optionalKey(optionalRestJsonMember(Cluster)),
+    Struct({
+      clusterInfo: optionalKey(optionalRestJsonMember(Cluster)),
     }),
   );
 
@@ -3609,11 +3878,11 @@ export type DescribeClusterV2ResponseContent =
 
 export const ListClustersV2ResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusterInfoList: Schema_optionalKey(
+    Struct({
+      clusterInfoList: optionalKey(
         optionalRestJsonMember(Schema_Array(Cluster)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3622,8 +3891,8 @@ export type ListClustersV2ResponseContent =
 
 export const DescribeClusterOperationV2ResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clusterOperationInfo: Schema_optionalKey(
+    Struct({
+      clusterOperationInfo: optionalKey(
         optionalRestJsonMember(ClusterOperationV2),
       ),
     }),

@@ -2,8 +2,8 @@
   "serviceName": "PartnerCentralChannel",
   "smithy": {
     "specification": "refs/aws-api-models/models/partnercentral-channel/service/2024-03-18/partnercentral-channel-2024-03-18.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "17df680b53474eb93a4d6c1c52fc72f28fb51d19cd8605d7031247094ed5569a",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "9f47e8f235be254110b97646c95b060e67a354bfe2773eef091cd9a65d7cf70e",
     "serviceId": "com.amazonaws.partnercentralchannel#PartnerCentralChannel"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "serviceName": "AbuseSignal",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/abuse-signal/service/2026-01-12/abuse-signal-2026-01-12.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "a2d7c4c9be98858a34b4308ffa7d12001dd0bb02351ebabd28b828c7c7f4c8d1",
+    "serviceId": "com.amazonaws.abusesignal#AbuseReportApi"
+  }
+}

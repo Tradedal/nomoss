@@ -1,10 +1,40 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
+import {
+  ConflictException,
+  CreateScheduleGroupInput,
+  CreateScheduleGroupResponseContent,
+  CreateScheduleInput,
+  CreateScheduleResponseContent,
+  DeleteScheduleGroupInput,
+  DeleteScheduleInput,
+  GetScheduleGroupInput,
+  GetScheduleGroupResponseContent,
+  GetScheduleInput,
+  GetScheduleResponseContent,
+  InternalServerException,
+  ListScheduleGroupsInput,
+  ListScheduleGroupsResponseContent,
+  ListSchedulesInput,
+  ListSchedulesResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateScheduleInput,
+  UpdateScheduleResponseContent,
+  ValidationException,
+} from "./schemas.js";
 
 export const schedulerService: AwsServiceDefinition = {
   service: "com.amazonaws.scheduler#AWSChronosService",
@@ -136,37 +166,37 @@ export const schedulerService: AwsServiceDefinition = {
 const schedulerErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const schedulerErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas.InternalServerException,
+  schema: InternalServerException,
 };
 
 const schedulerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const schedulerErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const schedulerErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const schedulerErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const createScheduleOperation = () =>
@@ -179,9 +209,9 @@ const createScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateScheduleInput.mapFields(FxStruct.pick(["Name"])),
-      payload: Schemas.CreateScheduleInput.mapFields(
-        FxStruct.pick([
+      params: CreateScheduleInput.mapFields(pick(["Name"])),
+      payload: CreateScheduleInput.mapFields(
+        pick([
           "GroupName",
           "ScheduleExpression",
           "Description",
@@ -197,8 +227,8 @@ const createScheduleOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateScheduleInput,
-    output: Schemas.CreateScheduleResponseContent,
+    input: CreateScheduleInput,
+    output: CreateScheduleResponseContent,
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
@@ -219,15 +249,13 @@ const createScheduleGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateScheduleGroupInput.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      payload: Schemas.CreateScheduleGroupInput.mapFields(
-        FxStruct.pick(["ClientToken", "Tags"]),
+      params: CreateScheduleGroupInput.mapFields(pick(["Name"])),
+      payload: CreateScheduleGroupInput.mapFields(
+        pick(["ClientToken", "Tags"]),
       ),
     },
-    input: Schemas.CreateScheduleGroupInput,
-    output: Schemas.CreateScheduleGroupResponseContent,
+    input: CreateScheduleGroupInput,
+    output: CreateScheduleGroupResponseContent,
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
@@ -247,22 +275,23 @@ const deleteScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteScheduleInput.mapFields(FxStruct.pick(["Name"])),
-      query: Schemas.DeleteScheduleInput.mapFields(
-        FxStruct.pick(["GroupName", "ClientToken"]),
+      params: DeleteScheduleInput.mapFields(pick(["Name"])),
+      query: DeleteScheduleInput.mapFields(
+        pick(["GroupName", "ClientToken"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GroupName: "groupName",
           ClientToken: "clientToken",
         }),
       ),
     },
-    input: Schemas.DeleteScheduleInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteScheduleInput,
+    output: Empty(200),
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
       schedulerErrorResourceNotFoundException,
+      schedulerErrorServiceQuotaExceededException,
       schedulerErrorThrottlingException,
       schedulerErrorValidationException,
     ],
@@ -278,19 +307,15 @@ const deleteScheduleGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteScheduleGroupInput.mapFields(
-        FxStruct.pick(["Name"]),
-      ),
-      query: Schemas.DeleteScheduleGroupInput.mapFields(
-        FxStruct.pick(["ClientToken"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: DeleteScheduleGroupInput.mapFields(pick(["Name"])),
+      query: DeleteScheduleGroupInput.mapFields(pick(["ClientToken"])).pipe(
+        encodeKeys({
           ClientToken: "clientToken",
         }),
       ),
     },
-    input: Schemas.DeleteScheduleGroupInput,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteScheduleGroupInput,
+    output: Empty(200),
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
@@ -309,20 +334,19 @@ const getScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetScheduleInput.mapFields(FxStruct.pick(["Name"])),
-      query: Schemas.GetScheduleInput.mapFields(
-        FxStruct.pick(["GroupName"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: GetScheduleInput.mapFields(pick(["Name"])),
+      query: GetScheduleInput.mapFields(pick(["GroupName"])).pipe(
+        encodeKeys({
           GroupName: "groupName",
         }),
       ),
     },
-    input: Schemas.GetScheduleInput,
-    output: Schemas.GetScheduleResponseContent,
+    input: GetScheduleInput,
+    output: GetScheduleResponseContent,
     errors: [
       schedulerErrorInternalServerException,
       schedulerErrorResourceNotFoundException,
+      schedulerErrorServiceQuotaExceededException,
       schedulerErrorThrottlingException,
       schedulerErrorValidationException,
     ],
@@ -337,10 +361,10 @@ const getScheduleGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetScheduleGroupInput.mapFields(FxStruct.pick(["Name"])),
+      params: GetScheduleGroupInput.mapFields(pick(["Name"])),
     },
-    input: Schemas.GetScheduleGroupInput,
-    output: Schemas.GetScheduleGroupResponseContent,
+    input: GetScheduleGroupInput,
+    output: GetScheduleGroupResponseContent,
     errors: [
       schedulerErrorInternalServerException,
       schedulerErrorResourceNotFoundException,
@@ -362,12 +386,12 @@ const listScheduleGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListScheduleGroupsInput.mapFields(
-        FxStruct.pick(["NamePrefix", "NextToken", "MaxResults"]),
+      query: ListScheduleGroupsInput.mapFields(
+        pick(["NamePrefix", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas.ListScheduleGroupsInput,
-    output: Schemas.ListScheduleGroupsResponseContent,
+    input: ListScheduleGroupsInput,
+    output: ListScheduleGroupsResponseContent,
     errors: [
       schedulerErrorInternalServerException,
       schedulerErrorThrottlingException,
@@ -388,22 +412,16 @@ const listSchedulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListSchedulesInput.mapFields(
-        FxStruct.pick([
-          "GroupName",
-          "NamePrefix",
-          "NextToken",
-          "State",
-          "MaxResults",
-        ]),
+      query: ListSchedulesInput.mapFields(
+        pick(["GroupName", "NamePrefix", "NextToken", "State", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           GroupName: "ScheduleGroup",
         }),
       ),
     },
-    input: Schemas.ListSchedulesInput,
-    output: Schemas.ListSchedulesResponseContent,
+    input: ListSchedulesInput,
+    output: ListSchedulesResponseContent,
     errors: [
       schedulerErrorInternalServerException,
       schedulerErrorResourceNotFoundException,
@@ -421,12 +439,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTagsForResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas.ListTagsForResourceInput,
-    output: Schemas.ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       schedulerErrorInternalServerException,
       schedulerErrorResourceNotFoundException,
@@ -444,13 +460,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TagResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      payload: Schemas.TagResourceInput.mapFields(FxStruct.pick(["Tags"])),
+      params: TagResourceInput.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["Tags"])),
     },
-    input: Schemas.TagResourceInput,
-    output: HttpApiSchema.Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
@@ -469,13 +483,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UntagResourceInput.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      query: Schemas.UntagResourceInput.mapFields(FxStruct.pick(["TagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["TagKeys"])),
     },
-    input: Schemas.UntagResourceInput,
-    output: HttpApiSchema.Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
@@ -495,9 +507,9 @@ const updateScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateScheduleInput.mapFields(FxStruct.pick(["Name"])),
-      payload: Schemas.UpdateScheduleInput.mapFields(
-        FxStruct.pick([
+      params: UpdateScheduleInput.mapFields(pick(["Name"])),
+      payload: UpdateScheduleInput.mapFields(
+        pick([
           "GroupName",
           "ScheduleExpression",
           "Description",
@@ -513,12 +525,13 @@ const updateScheduleOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateScheduleInput,
-    output: Schemas.UpdateScheduleResponseContent,
+    input: UpdateScheduleInput,
+    output: UpdateScheduleResponseContent,
     errors: [
       schedulerErrorConflictException,
       schedulerErrorInternalServerException,
       schedulerErrorResourceNotFoundException,
+      schedulerErrorServiceQuotaExceededException,
       schedulerErrorThrottlingException,
       schedulerErrorValidationException,
     ],
@@ -526,115 +539,112 @@ const updateScheduleOperation = () =>
 
 /** Creates the specified schedule. */
 export const makeCreateSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(createScheduleOperation()),
   );
 
 /** Creates the specified schedule group. */
 export const makeCreateScheduleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(createScheduleGroupOperation()),
   );
 
 /** Deletes the specified schedule. Success means AWS accepted the request. */
 export const makeDeleteSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(deleteScheduleOperation()),
   );
 
 /** Deletes the specified schedule group. Deleting a schedule group results in EventBridge Scheduler deleting all schedules associated with the group. When you delete a group, it remains in a DELETING state until all of its associated schedules are deleted. Schedules associated with the group that are set to run while the schedule group is in the process of being deleted might continue to invoke their targets until the schedule group and its associated schedules are deleted. Success means AWS accepted the request. */
 export const makeDeleteScheduleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(deleteScheduleGroupOperation()),
   );
 
 /** Retrieves the specified schedule. */
 export const makeGetSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(getScheduleOperation()),
   );
 
 /** Retrieves the specified schedule group. */
 export const makeGetScheduleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(getScheduleGroupOperation()),
   );
 
 /** Returns a paginated list of your schedule groups. This call returns one page. Use listScheduleGroupsPages to read subsequent pages. */
 export const makeListScheduleGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(listScheduleGroupsOperation()),
   );
 
 /** Returns a paginated list of your EventBridge Scheduler schedules. This call returns one page. Use listSchedulesPages to read subsequent pages. */
 export const makeListSchedules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(listSchedulesOperation()),
   );
 
 /** Lists the tags associated with the Scheduler resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(listTagsForResourceOperation()),
   );
 
 /** Assigns one or more tags (key-value pairs) to the specified EventBridge Scheduler resource. You can only assign tags to schedule groups. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from the specified EventBridge Scheduler schedule group. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(untagResourceOperation()),
   );
 
 /** Updates the specified schedule. When you call UpdateSchedule, EventBridge Scheduler uses all values, including empty values, specified in the request and overrides the existing schedule. This is by design. This means that if you do not set an optional field in your request, that field will be set to its system-default value after the update. */
 export const makeUpdateSchedule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(schedulerService)(updateScheduleOperation()),
   );
 
 /** The makeSchedulerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeSchedulerClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(schedulerService);
-    const bindOperationPages = aws.bindOperationPages(schedulerService);
-    const listScheduleGroupsOperationDefinition = listScheduleGroupsOperation();
-    const listSchedulesOperationDefinition = listSchedulesOperation();
-    return {
-      /** Creates the specified schedule. */
-      createSchedule: bindOperation(createScheduleOperation()),
-      /** Creates the specified schedule group. */
-      createScheduleGroup: bindOperation(createScheduleGroupOperation()),
-      /** Deletes the specified schedule. Success means AWS accepted the request. */
-      deleteSchedule: bindOperation(deleteScheduleOperation()),
-      /** Deletes the specified schedule group. Deleting a schedule group results in EventBridge Scheduler deleting all schedules associated with the group. When you delete a group, it remains in a DELETING state until all of its associated schedules are deleted. Schedules associated with the group that are set to run while the schedule group is in the process of being deleted might continue to invoke their targets until the schedule group and its associated schedules are deleted. Success means AWS accepted the request. */
-      deleteScheduleGroup: bindOperation(deleteScheduleGroupOperation()),
-      /** Retrieves the specified schedule. */
-      getSchedule: bindOperation(getScheduleOperation()),
-      /** Retrieves the specified schedule group. */
-      getScheduleGroup: bindOperation(getScheduleGroupOperation()),
-      /** Returns a paginated list of your schedule groups. This call returns one page. Use listScheduleGroupsPages to read subsequent pages. */
-      listScheduleGroups: bindOperation(listScheduleGroupsOperationDefinition),
-      /** Returns a paginated list of your EventBridge Scheduler schedules. This call returns one page. Use listSchedulesPages to read subsequent pages. */
-      listSchedules: bindOperation(listSchedulesOperationDefinition),
-      /** Lists the tags associated with the Scheduler resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Assigns one or more tags (key-value pairs) to the specified EventBridge Scheduler resource. You can only assign tags to schedule groups. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes one or more tags from the specified EventBridge Scheduler schedule group. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the specified schedule. When you call UpdateSchedule, EventBridge Scheduler uses all values, including empty values, specified in the request and overrides the existing schedule. This is by design. This means that if you do not set an optional field in your request, that field will be set to its system-default value after the update. */
-      updateSchedule: bindOperation(updateScheduleOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listScheduleGroupsPages: bindOperationPages(
-        listScheduleGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSchedulesPages: bindOperationPages(listSchedulesOperationDefinition),
-    };
-  },
-);
+export const makeSchedulerClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(schedulerService);
+  const bindOperationPages = aws.bindOperationPages(schedulerService);
+  const listScheduleGroupsOperationDefinition = listScheduleGroupsOperation();
+  const listSchedulesOperationDefinition = listSchedulesOperation();
+  return {
+    /** Creates the specified schedule. */
+    createSchedule: bindOperation(createScheduleOperation()),
+    /** Creates the specified schedule group. */
+    createScheduleGroup: bindOperation(createScheduleGroupOperation()),
+    /** Deletes the specified schedule. Success means AWS accepted the request. */
+    deleteSchedule: bindOperation(deleteScheduleOperation()),
+    /** Deletes the specified schedule group. Deleting a schedule group results in EventBridge Scheduler deleting all schedules associated with the group. When you delete a group, it remains in a DELETING state until all of its associated schedules are deleted. Schedules associated with the group that are set to run while the schedule group is in the process of being deleted might continue to invoke their targets until the schedule group and its associated schedules are deleted. Success means AWS accepted the request. */
+    deleteScheduleGroup: bindOperation(deleteScheduleGroupOperation()),
+    /** Retrieves the specified schedule. */
+    getSchedule: bindOperation(getScheduleOperation()),
+    /** Retrieves the specified schedule group. */
+    getScheduleGroup: bindOperation(getScheduleGroupOperation()),
+    /** Returns a paginated list of your schedule groups. This call returns one page. Use listScheduleGroupsPages to read subsequent pages. */
+    listScheduleGroups: bindOperation(listScheduleGroupsOperationDefinition),
+    /** Returns a paginated list of your EventBridge Scheduler schedules. This call returns one page. Use listSchedulesPages to read subsequent pages. */
+    listSchedules: bindOperation(listSchedulesOperationDefinition),
+    /** Lists the tags associated with the Scheduler resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Assigns one or more tags (key-value pairs) to the specified EventBridge Scheduler resource. You can only assign tags to schedule groups. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes one or more tags from the specified EventBridge Scheduler schedule group. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the specified schedule. When you call UpdateSchedule, EventBridge Scheduler uses all values, including empty values, specified in the request and overrides the existing schedule. This is by design. This means that if you do not set an optional field in your request, that field will be set to its system-default value after the update. */
+    updateSchedule: bindOperation(updateScheduleOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listScheduleGroupsPages: bindOperationPages(
+      listScheduleGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSchedulesPages: bindOperationPages(listSchedulesOperationDefinition),
+  };
+});

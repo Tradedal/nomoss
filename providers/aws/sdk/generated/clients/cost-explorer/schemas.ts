@@ -3,44 +3,44 @@
 
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^(?! )[\\p{L}\\p{N}\\p{Z}\\-_]*(?<! )$", "u"),
   ),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(([+-]\\d\\d:\\d\\d)|Z)$",
       "u",
@@ -49,7 +49,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$",
       "u",
@@ -58,7 +58,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[\\S\\s]{8}-[\\S\\s]{4}-[\\S\\s]{4}-[\\S\\s]{4}-[\\S\\s]{12}$",
       "u",
@@ -67,7 +67,7 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview\\/[-a-zA-Z0-9/:_+=.-@]{1,43}$",
       "u",
@@ -76,19 +76,15 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[-a-zA-Z0-9/_]+:[-a-zA-Z0-9/_]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[-a-zA-Z0-9/_]+:[-a-zA-Z0-9/_]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(\\d{4}-\\d{2}-\\d{2})(T\\d{2}:\\d{2}:\\d{2}Z)?$",
       "u",
@@ -97,7 +93,7 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(^[a-zA-Z0-9.!#$%&'*+=?^_\u2018{|}~-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$)|(^arn:(aws[a-zA-Z-]*):sns:[a-zA-Z0-9-]+:[0-9]{12}:[a-zA-Z0-9_-]+(\\.fifo)?$)$",
       "u",
@@ -106,16 +102,16 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^([a-zA-Z][a-zA-Z0-9]*)?$", "u")),
+  isPattern(new globalThis.RegExp("^([a-zA-Z][a-zA-Z0-9]*)?$", "u")),
 );
 
 export const LimitExceededException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
+  Struct({
+    Message: optionalKey(Schema_String),
   }),
 );
 
@@ -196,18 +192,16 @@ export type BackfillLimitExceededException = {
 };
 
 export const StartSavingsPlansPurchaseRecommendationGenerationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(Schema_String, Schema_Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type StartSavingsPlansPurchaseRecommendationGenerationRequest = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const GenericString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "GenericString" }),
   ),
 );
@@ -216,8 +210,8 @@ export type GenericString = typeof Schema_String.Type;
 
 export const CostCategoryName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(50),
+    isMinLength(1),
+    isMaxCodePoints(50),
     schemaPattern_2.annotate({ identifier: "CostCategoryName" }),
   ),
 );
@@ -226,8 +220,8 @@ export type CostCategoryName = typeof Schema_String.Type;
 
 export const ZonedDateTime = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(25),
+    isMinCodePoints(20),
+    isMaxCodePoints(25),
     schemaPattern_3.annotate({ identifier: "ZonedDateTime" }),
   ),
 );
@@ -235,7 +229,7 @@ export const ZonedDateTime = /* @__PURE__ */ initializeSchema(() =>
 export type ZonedDateTime = typeof Schema_String.Type;
 
 export const CostCategoryRuleVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CostCategoryExpression.v1").annotate({
+  Literal("CostCategoryExpression.v1").annotate({
     identifier: "CostCategoryRuleVersion",
   }),
 );
@@ -244,8 +238,8 @@ export type CostCategoryRuleVersion = "CostCategoryExpression.v1";
 
 export const CostCategoryValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(50),
+    isMinLength(1),
+    isMaxCodePoints(50),
     schemaPattern_2.annotate({ identifier: "CostCategoryValue" }),
   ),
 );
@@ -254,8 +248,8 @@ export type CostCategoryValue = typeof Schema_String.Type;
 
 export const Arn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_4.annotate({ identifier: "Arn" }),
   ),
 );
@@ -263,19 +257,17 @@ export const Arn = /* @__PURE__ */ initializeSchema(() =>
 export type Arn = typeof Schema_String.Type;
 
 export const AnomalyFeedbackType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("YES"),
-    Schema_Literal("NO"),
-    Schema_Literal("PLANNED_ACTIVITY"),
-  ]).annotate({ identifier: "AnomalyFeedbackType" }),
+  Union([Literal("YES"), Literal("NO"), Literal("PLANNED_ACTIVITY")]).annotate({
+    identifier: "AnomalyFeedbackType",
+  }),
 );
 
 export type AnomalyFeedbackType = "YES" | "NO" | "PLANNED_ACTIVITY";
 
 export const NextPageToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(8192),
+    isMinCodePoints(0),
+    isMaxCodePoints(8192),
     schemaPattern.annotate({ identifier: "NextPageToken" }),
   ),
 );
@@ -284,8 +276,8 @@ export type NextPageToken = typeof Schema_String.Type;
 
 export const Value = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "Value" }),
   ),
 );
@@ -293,20 +285,17 @@ export const Value = /* @__PURE__ */ initializeSchema(() =>
 export type Value = typeof Schema_String.Type;
 
 export const Granularity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DAILY"),
-    Schema_Literal("MONTHLY"),
-    Schema_Literal("HOURLY"),
-  ]).annotate({ identifier: "Granularity" }),
+  Union([Literal("DAILY"), Literal("MONTHLY"), Literal("HOURLY")]).annotate({
+    identifier: "Granularity",
+  }),
 );
 
 export type Granularity = "DAILY" | "MONTHLY" | "HOURLY";
 
 export const ApproximationDimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SERVICE"),
-    Schema_Literal("RESOURCE"),
-  ]).annotate({ identifier: "ApproximationDimension" }),
+  Union([Literal("SERVICE"), Literal("RESOURCE")]).annotate({
+    identifier: "ApproximationDimension",
+  }),
 );
 
 export type ApproximationDimension = "SERVICE" | "RESOURCE";
@@ -316,16 +305,16 @@ export const ApproximateUsageRecordsPerService =
     Schema_Record(
       Schema_String,
       Schema_Number.annotate({ format: "int64", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ).check(
-      Schema_isPropertyNames(
+      isPropertyNames(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern,
         ),
       ).annotate({
@@ -341,8 +330,8 @@ export type ApproximateUsageRecordsPerService = Readonly<
 
 export const AnalysisId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern_5.annotate({ identifier: "AnalysisId" }),
   ),
 );
@@ -350,22 +339,22 @@ export const AnalysisId = /* @__PURE__ */ initializeSchema(() =>
 export type AnalysisId = typeof Schema_String.Type;
 
 export const AnalysisStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("PROCESSING"),
-    Schema_Literal("FAILED"),
+  Union([
+    Literal("SUCCEEDED"),
+    Literal("PROCESSING"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "AnalysisStatus" }),
 );
 
 export type AnalysisStatus = "SUCCEEDED" | "PROCESSING" | "FAILED";
 
 export const ErrorCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NO_USAGE_FOUND"),
-    Schema_Literal("INTERNAL_FAILURE"),
-    Schema_Literal("INVALID_SAVINGS_PLANS_TO_ADD"),
-    Schema_Literal("INVALID_SAVINGS_PLANS_TO_EXCLUDE"),
-    Schema_Literal("INVALID_ACCOUNT_ID"),
+  Union([
+    Literal("NO_USAGE_FOUND"),
+    Literal("INTERNAL_FAILURE"),
+    Literal("INVALID_SAVINGS_PLANS_TO_ADD"),
+    Literal("INVALID_SAVINGS_PLANS_TO_EXCLUDE"),
+    Literal("INVALID_ACCOUNT_ID"),
   ]).annotate({ identifier: "ErrorCode" }),
 );
 
@@ -378,8 +367,8 @@ export type ErrorCode =
 
 export const MetricName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "MetricName" }),
   ),
 );
@@ -388,8 +377,8 @@ export type MetricName = typeof Schema_String.Type;
 
 export const BillingViewArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_6.annotate({ identifier: "BillingViewArn" }),
   ),
 );
@@ -398,8 +387,8 @@ export type BillingViewArn = typeof Schema_String.Type;
 
 export const SearchString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "SearchString" }),
   ),
 );
@@ -407,14 +396,20 @@ export const SearchString = /* @__PURE__ */ initializeSchema(() =>
 export type SearchString = typeof Schema_String.Type;
 
 export const Metric = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BLENDED_COST"),
-    Schema_Literal("UNBLENDED_COST"),
-    Schema_Literal("AMORTIZED_COST"),
-    Schema_Literal("NET_UNBLENDED_COST"),
-    Schema_Literal("NET_AMORTIZED_COST"),
-    Schema_Literal("USAGE_QUANTITY"),
-    Schema_Literal("NORMALIZED_USAGE_AMOUNT"),
+  Union([
+    Literal("BLENDED_COST"),
+    Literal("UNBLENDED_COST"),
+    Literal("AMORTIZED_COST"),
+    Literal("NET_UNBLENDED_COST"),
+    Literal("NET_AMORTIZED_COST"),
+    Literal("USAGE_QUANTITY"),
+    Literal("NORMALIZED_USAGE_AMOUNT"),
+    Literal("LIST_COST"),
+    Literal("CONTRACTED_COST"),
+    Literal("BILLED_COST"),
+    Literal("PUBLIC_EQUIVALENT_BILLED_COST"),
+    Literal("PUBLIC_ON_DEMAND_COST"),
+    Literal("ESTIMATED_CONTRACTED_COST"),
   ]).annotate({ identifier: "Metric" }),
 );
 
@@ -425,12 +420,18 @@ export type Metric =
   | "NET_UNBLENDED_COST"
   | "NET_AMORTIZED_COST"
   | "USAGE_QUANTITY"
-  | "NORMALIZED_USAGE_AMOUNT";
+  | "NORMALIZED_USAGE_AMOUNT"
+  | "LIST_COST"
+  | "CONTRACTED_COST"
+  | "BILLED_COST"
+  | "PUBLIC_EQUIVALENT_BILLED_COST"
+  | "PUBLIC_ON_DEMAND_COST"
+  | "ESTIMATED_CONTRACTED_COST";
 
 export const MetricValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Amount: Schema_optionalKey(Schema_String),
-    Unit: Schema_optionalKey(Schema_String),
+  Struct({
+    Amount: optionalKey(Schema_String),
+    Unit: optionalKey(Schema_String),
   }).annotate({ identifier: "MetricValue" }),
 );
 
@@ -440,43 +441,46 @@ export type MetricValue = {
 };
 
 export const Dimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AZ"),
-    Schema_Literal("INSTANCE_TYPE"),
-    Schema_Literal("LINKED_ACCOUNT"),
-    Schema_Literal("PAYER_ACCOUNT"),
-    Schema_Literal("LINKED_ACCOUNT_NAME"),
-    Schema_Literal("OPERATION"),
-    Schema_Literal("PURCHASE_TYPE"),
-    Schema_Literal("REGION"),
-    Schema_Literal("SERVICE"),
-    Schema_Literal("SERVICE_CODE"),
-    Schema_Literal("USAGE_TYPE"),
-    Schema_Literal("USAGE_TYPE_GROUP"),
-    Schema_Literal("RECORD_TYPE"),
-    Schema_Literal("OPERATING_SYSTEM"),
-    Schema_Literal("TENANCY"),
-    Schema_Literal("SCOPE"),
-    Schema_Literal("PLATFORM"),
-    Schema_Literal("SUBSCRIPTION_ID"),
-    Schema_Literal("LEGAL_ENTITY_NAME"),
-    Schema_Literal("DEPLOYMENT_OPTION"),
-    Schema_Literal("DATABASE_ENGINE"),
-    Schema_Literal("CACHE_ENGINE"),
-    Schema_Literal("INSTANCE_TYPE_FAMILY"),
-    Schema_Literal("BILLING_ENTITY"),
-    Schema_Literal("RESERVATION_ID"),
-    Schema_Literal("RESOURCE_ID"),
-    Schema_Literal("RIGHTSIZING_TYPE"),
-    Schema_Literal("SAVINGS_PLANS_TYPE"),
-    Schema_Literal("SAVINGS_PLAN_ARN"),
-    Schema_Literal("PAYMENT_OPTION"),
-    Schema_Literal("AGREEMENT_END_DATE_TIME_AFTER"),
-    Schema_Literal("AGREEMENT_END_DATE_TIME_BEFORE"),
-    Schema_Literal("INVOICING_ENTITY"),
-    Schema_Literal("ANOMALY_TOTAL_IMPACT_ABSOLUTE"),
-    Schema_Literal("ANOMALY_TOTAL_IMPACT_PERCENTAGE"),
-    Schema_Literal("PRODUCT_ATTRIBUTE"),
+  Union([
+    Literal("AZ"),
+    Literal("INSTANCE_TYPE"),
+    Literal("LINKED_ACCOUNT"),
+    Literal("PAYER_ACCOUNT"),
+    Literal("LINKED_ACCOUNT_NAME"),
+    Literal("OPERATION"),
+    Literal("PURCHASE_TYPE"),
+    Literal("REGION"),
+    Literal("SERVICE"),
+    Literal("SERVICE_CODE"),
+    Literal("USAGE_TYPE"),
+    Literal("USAGE_TYPE_GROUP"),
+    Literal("RECORD_TYPE"),
+    Literal("OPERATING_SYSTEM"),
+    Literal("TENANCY"),
+    Literal("SCOPE"),
+    Literal("PLATFORM"),
+    Literal("SUBSCRIPTION_ID"),
+    Literal("LEGAL_ENTITY_NAME"),
+    Literal("DEPLOYMENT_OPTION"),
+    Literal("DATABASE_ENGINE"),
+    Literal("CACHE_ENGINE"),
+    Literal("INSTANCE_TYPE_FAMILY"),
+    Literal("BILLING_ENTITY"),
+    Literal("RESERVATION_ID"),
+    Literal("RESOURCE_ID"),
+    Literal("RIGHTSIZING_TYPE"),
+    Literal("SAVINGS_PLANS_TYPE"),
+    Literal("SAVINGS_PLAN_ARN"),
+    Literal("PAYMENT_OPTION"),
+    Literal("AGREEMENT_END_DATE_TIME_AFTER"),
+    Literal("AGREEMENT_END_DATE_TIME_BEFORE"),
+    Literal("INVOICING_ENTITY"),
+    Literal("ANOMALY_TOTAL_IMPACT_ABSOLUTE"),
+    Literal("ANOMALY_TOTAL_IMPACT_PERCENTAGE"),
+    Literal("PRODUCT_ATTRIBUTE"),
+    Literal("IDENTITY_CENTER_USER"),
+    Literal("IAM_PRINCIPAL"),
+    Literal("IDENTITY_CENTER_GROUP"),
   ]).annotate({ identifier: "Dimension" }),
 );
 
@@ -516,12 +520,15 @@ export type Dimension =
   | "INVOICING_ENTITY"
   | "ANOMALY_TOTAL_IMPACT_ABSOLUTE"
   | "ANOMALY_TOTAL_IMPACT_PERCENTAGE"
-  | "PRODUCT_ATTRIBUTE";
+  | "PRODUCT_ATTRIBUTE"
+  | "IDENTITY_CENTER_USER"
+  | "IAM_PRINCIPAL"
+  | "IDENTITY_CENTER_GROUP";
 
 export const DimensionKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "DimensionKey" }),
   ),
 );
@@ -529,17 +536,17 @@ export const DimensionKey = /* @__PURE__ */ initializeSchema(() =>
 export type DimensionKey = typeof Schema_String.Type;
 
 export const Context = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("COST_AND_USAGE"),
-    Schema_Literal("RESERVATIONS"),
-    Schema_Literal("SAVINGS_PLANS"),
+  Union([
+    Literal("COST_AND_USAGE"),
+    Literal("RESERVATIONS"),
+    Literal("SAVINGS_PLANS"),
   ]).annotate({ identifier: "Context" }),
 );
 
 export type Context = "COST_AND_USAGE" | "RESERVATIONS" | "SAVINGS_PLANS";
 
 export const AccountScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("PAYER"), Schema_Literal("LINKED")]).annotate({
+  Union([Literal("PAYER"), Literal("LINKED")]).annotate({
     identifier: "AccountScope",
   }),
 );
@@ -547,32 +554,31 @@ export const AccountScope = /* @__PURE__ */ initializeSchema(() =>
 export type AccountScope = "PAYER" | "LINKED";
 
 export const LookbackPeriodInDays = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SEVEN_DAYS"),
-    Schema_Literal("THIRTY_DAYS"),
-    Schema_Literal("SIXTY_DAYS"),
+  Union([
+    Literal("SEVEN_DAYS"),
+    Literal("THIRTY_DAYS"),
+    Literal("SIXTY_DAYS"),
   ]).annotate({ identifier: "LookbackPeriodInDays" }),
 );
 
 export type LookbackPeriodInDays = "SEVEN_DAYS" | "THIRTY_DAYS" | "SIXTY_DAYS";
 
 export const TermInYears = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ONE_YEAR"),
-    Schema_Literal("THREE_YEARS"),
-  ]).annotate({ identifier: "TermInYears" }),
+  Union([Literal("ONE_YEAR"), Literal("THREE_YEARS")]).annotate({
+    identifier: "TermInYears",
+  }),
 );
 
 export type TermInYears = "ONE_YEAR" | "THREE_YEARS";
 
 export const PaymentOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NO_UPFRONT"),
-    Schema_Literal("PARTIAL_UPFRONT"),
-    Schema_Literal("ALL_UPFRONT"),
-    Schema_Literal("LIGHT_UTILIZATION"),
-    Schema_Literal("MEDIUM_UTILIZATION"),
-    Schema_Literal("HEAVY_UTILIZATION"),
+  Union([
+    Literal("NO_UPFRONT"),
+    Literal("PARTIAL_UPFRONT"),
+    Literal("ALL_UPFRONT"),
+    Literal("LIGHT_UTILIZATION"),
+    Literal("MEDIUM_UTILIZATION"),
+    Literal("HEAVY_UTILIZATION"),
   ]).annotate({ identifier: "PaymentOption" }),
 );
 
@@ -585,24 +591,24 @@ export type PaymentOption =
   | "HEAVY_UTILIZATION";
 
 export const ReservationAggregates = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    UtilizationPercentage: Schema_optionalKey(Schema_String),
-    UtilizationPercentageInUnits: Schema_optionalKey(Schema_String),
-    PurchasedHours: Schema_optionalKey(Schema_String),
-    PurchasedUnits: Schema_optionalKey(Schema_String),
-    TotalActualHours: Schema_optionalKey(Schema_String),
-    TotalActualUnits: Schema_optionalKey(Schema_String),
-    UnusedHours: Schema_optionalKey(Schema_String),
-    UnusedUnits: Schema_optionalKey(Schema_String),
-    OnDemandCostOfRIHoursUsed: Schema_optionalKey(Schema_String),
-    NetRISavings: Schema_optionalKey(Schema_String),
-    TotalPotentialRISavings: Schema_optionalKey(Schema_String),
-    AmortizedUpfrontFee: Schema_optionalKey(Schema_String),
-    AmortizedRecurringFee: Schema_optionalKey(Schema_String),
-    TotalAmortizedFee: Schema_optionalKey(Schema_String),
-    RICostForUnusedHours: Schema_optionalKey(Schema_String),
-    RealizedSavings: Schema_optionalKey(Schema_String),
-    UnrealizedSavings: Schema_optionalKey(Schema_String),
+  Struct({
+    UtilizationPercentage: optionalKey(Schema_String),
+    UtilizationPercentageInUnits: optionalKey(Schema_String),
+    PurchasedHours: optionalKey(Schema_String),
+    PurchasedUnits: optionalKey(Schema_String),
+    TotalActualHours: optionalKey(Schema_String),
+    TotalActualUnits: optionalKey(Schema_String),
+    UnusedHours: optionalKey(Schema_String),
+    UnusedUnits: optionalKey(Schema_String),
+    OnDemandCostOfRIHoursUsed: optionalKey(Schema_String),
+    NetRISavings: optionalKey(Schema_String),
+    TotalPotentialRISavings: optionalKey(Schema_String),
+    AmortizedUpfrontFee: optionalKey(Schema_String),
+    AmortizedRecurringFee: optionalKey(Schema_String),
+    TotalAmortizedFee: optionalKey(Schema_String),
+    RICostForUnusedHours: optionalKey(Schema_String),
+    RealizedSavings: optionalKey(Schema_String),
+    UnrealizedSavings: optionalKey(Schema_String),
   }).annotate({ identifier: "ReservationAggregates" }),
 );
 
@@ -628,8 +634,8 @@ export type ReservationAggregates = {
 
 export const RecommendationDetailId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern_5.annotate({ identifier: "RecommendationDetailId" }),
   ),
 );
@@ -637,11 +643,11 @@ export const RecommendationDetailId = /* @__PURE__ */ initializeSchema(() =>
 export type RecommendationDetailId = typeof Schema_String.Type;
 
 export const SupportedSavingsPlansType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("COMPUTE_SP"),
-    Schema_Literal("EC2_INSTANCE_SP"),
-    Schema_Literal("SAGEMAKER_SP"),
-    Schema_Literal("DATABASE_SP"),
+  Union([
+    Literal("COMPUTE_SP"),
+    Literal("EC2_INSTANCE_SP"),
+    Literal("SAGEMAKER_SP"),
+    Literal("DATABASE_SP"),
   ]).annotate({ identifier: "SupportedSavingsPlansType" }),
 );
 
@@ -652,11 +658,11 @@ export type SupportedSavingsPlansType =
   | "DATABASE_SP";
 
 export const SavingsPlansDataType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ATTRIBUTES"),
-    Schema_Literal("UTILIZATION"),
-    Schema_Literal("AMORTIZED_COMMITMENT"),
-    Schema_Literal("SAVINGS"),
+  Union([
+    Literal("ATTRIBUTES"),
+    Literal("UTILIZATION"),
+    Literal("AMORTIZED_COMMITMENT"),
+    Literal("SAVINGS"),
   ]).annotate({ identifier: "SavingsPlansDataType" }),
 );
 
@@ -668,8 +674,8 @@ export type SavingsPlansDataType =
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "TagKey" }),
   ),
 );
@@ -677,18 +683,17 @@ export const TagKey = /* @__PURE__ */ initializeSchema(() =>
 export type TagKey = typeof Schema_String.Type;
 
 export const CostAllocationTagStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("Active"), Schema_Literal("Inactive")]).annotate(
-    { identifier: "CostAllocationTagStatus" },
-  ),
+  Union([Literal("Active"), Literal("Inactive")]).annotate({
+    identifier: "CostAllocationTagStatus",
+  }),
 );
 
 export type CostAllocationTagStatus = "Active" | "Inactive";
 
 export const CostAllocationTagType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AWSGenerated"),
-    Schema_Literal("UserDefined"),
-  ]).annotate({ identifier: "CostAllocationTagType" }),
+  Union([Literal("AWSGenerated"), Literal("UserDefined")]).annotate({
+    identifier: "CostAllocationTagType",
+  }),
 );
 
 export type CostAllocationTagType = "AWSGenerated" | "UserDefined";
@@ -700,10 +705,10 @@ export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceType = typeof Schema_String.Type;
 
 export const GenerationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("PROCESSING"),
-    Schema_Literal("FAILED"),
+  Union([
+    Literal("SUCCEEDED"),
+    Literal("PROCESSING"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "GenerationStatus" }),
 );
 
@@ -711,8 +716,8 @@ export type GenerationStatus = "SUCCEEDED" | "PROCESSING" | "FAILED";
 
 export const RecommendationId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern_5.annotate({ identifier: "RecommendationId" }),
   ),
 );
@@ -721,8 +726,8 @@ export type RecommendationId = typeof Schema_String.Type;
 
 export const ResourceTagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_8.annotate({ identifier: "ResourceTagKey" }),
   ),
 );
@@ -731,19 +736,17 @@ export type ResourceTagKey = typeof Schema_String.Type;
 
 export const AnomalySubscriptionFrequency = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("DAILY"),
-      Schema_Literal("IMMEDIATE"),
-      Schema_Literal("WEEKLY"),
-    ]).annotate({ identifier: "AnomalySubscriptionFrequency" }),
+    Union([Literal("DAILY"), Literal("IMMEDIATE"), Literal("WEEKLY")]).annotate(
+      { identifier: "AnomalySubscriptionFrequency" },
+    ),
 );
 
 export type AnomalySubscriptionFrequency = "DAILY" | "IMMEDIATE" | "WEEKLY";
 
 export const YearMonthDay = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(40),
+    isMinCodePoints(0),
+    isMaxCodePoints(40),
     schemaPattern_9.annotate({ identifier: "YearMonthDay" }),
   ),
 );
@@ -751,20 +754,19 @@ export const YearMonthDay = /* @__PURE__ */ initializeSchema(() =>
 export type YearMonthDay = typeof Schema_String.Type;
 
 export const MonitorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DIMENSIONAL"),
-    Schema_Literal("CUSTOM"),
-  ]).annotate({ identifier: "MonitorType" }),
+  Union([Literal("DIMENSIONAL"), Literal("CUSTOM")]).annotate({
+    identifier: "MonitorType",
+  }),
 );
 
 export type MonitorType = "DIMENSIONAL" | "CUSTOM";
 
 export const MonitorDimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SERVICE"),
-    Schema_Literal("LINKED_ACCOUNT"),
-    Schema_Literal("TAG"),
-    Schema_Literal("COST_CATEGORY"),
+  Union([
+    Literal("SERVICE"),
+    Literal("LINKED_ACCOUNT"),
+    Literal("TAG"),
+    Literal("COST_CATEGORY"),
   ]).annotate({ identifier: "MonitorDimension" }),
 );
 
@@ -776,8 +778,8 @@ export type MonitorDimension =
 
 export const ResourceTagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_8.annotate({ identifier: "ResourceTagValue" }),
   ),
 );
@@ -785,33 +787,32 @@ export const ResourceTagValue = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceTagValue = typeof Schema_String.Type;
 
 export const CostCategoryRuleType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("REGULAR"),
-    Schema_Literal("INHERITED_VALUE"),
-  ]).annotate({ identifier: "CostCategoryRuleType" }),
+  Union([Literal("REGULAR"), Literal("INHERITED_VALUE")]).annotate({
+    identifier: "CostCategoryRuleType",
+  }),
 );
 
 export type CostCategoryRuleType = "REGULAR" | "INHERITED_VALUE";
 
 export const CostCategorySplitChargeMethod = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("FIXED"),
-      Schema_Literal("PROPORTIONAL"),
-      Schema_Literal("EVEN"),
+    Union([
+      Literal("FIXED"),
+      Literal("PROPORTIONAL"),
+      Literal("EVEN"),
     ]).annotate({ identifier: "CostCategorySplitChargeMethod" }),
 );
 
 export type CostCategorySplitChargeMethod = "FIXED" | "PROPORTIONAL" | "EVEN";
 
 export const NumericOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUAL"),
-    Schema_Literal("GREATER_THAN_OR_EQUAL"),
-    Schema_Literal("LESS_THAN_OR_EQUAL"),
-    Schema_Literal("GREATER_THAN"),
-    Schema_Literal("LESS_THAN"),
-    Schema_Literal("BETWEEN"),
+  Union([
+    Literal("EQUAL"),
+    Literal("GREATER_THAN_OR_EQUAL"),
+    Literal("LESS_THAN_OR_EQUAL"),
+    Literal("GREATER_THAN"),
+    Literal("LESS_THAN"),
+    Literal("BETWEEN"),
   ]).annotate({ identifier: "NumericOperator" }),
 );
 
@@ -824,7 +825,7 @@ export type NumericOperator =
   | "BETWEEN";
 
 export const AnomalyScore = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MaxScore: Schema_Number.annotate({ format: "double", default: 0 }).check(
       Schema_isFinite(),
     ),
@@ -841,35 +842,35 @@ export type AnomalyScore = {
 };
 
 export const Impact = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MaxImpact: Schema_Number.annotate({ format: "double", default: 0 }).check(
       Schema_isFinite(),
     ),
-    TotalImpact: Schema_optionalKey(
+    TotalImpact: optionalKey(
       Schema_Number.annotate({ format: "double", default: 0 }).check(
         Schema_isFinite(),
       ),
     ),
-    TotalActualSpend: Schema_optionalKey(
+    TotalActualSpend: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    TotalExpectedSpend: Schema_optionalKey(
+    TotalExpectedSpend: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    TotalImpactPercentage: Schema_optionalKey(
+    TotalImpactPercentage: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -886,11 +887,11 @@ export type Impact = {
 };
 
 export const GroupDefinitionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DIMENSION"),
-    Schema_Literal("TAG"),
-    Schema_Literal("COST_CATEGORY"),
-    Schema_Literal("PRODUCT_ATTRIBUTE"),
+  Union([
+    Literal("DIMENSION"),
+    Literal("TAG"),
+    Literal("COST_CATEGORY"),
+    Literal("PRODUCT_ATTRIBUTE"),
   ]).annotate({ identifier: "GroupDefinitionType" }),
 );
 
@@ -902,8 +903,8 @@ export type GroupDefinitionType =
 
 export const GroupDefinitionKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "GroupDefinitionKey" }),
   ),
 );
@@ -912,7 +913,7 @@ export type GroupDefinitionKey = typeof Schema_String.Type;
 
 export const Attributes = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "Attributes",
       expected: "an object with property names matching the schema",
     }),
@@ -925,8 +926,8 @@ export type Attributes = Readonly<
 
 export const SortDefinitionKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern.annotate({ identifier: "SortDefinitionKey" }),
   ),
 );
@@ -934,20 +935,19 @@ export const SortDefinitionKey = /* @__PURE__ */ initializeSchema(() =>
 export type SortDefinitionKey = typeof Schema_String.Type;
 
 export const SortOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ASCENDING"),
-    Schema_Literal("DESCENDING"),
-  ]).annotate({ identifier: "SortOrder" }),
+  Union([Literal("ASCENDING"), Literal("DESCENDING")]).annotate({
+    identifier: "SortOrder",
+  }),
 );
 
 export type SortOrder = "ASCENDING" | "DESCENDING";
 
 export const CoverageHours = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OnDemandHours: Schema_optionalKey(Schema_String),
-    ReservedHours: Schema_optionalKey(Schema_String),
-    TotalRunningHours: Schema_optionalKey(Schema_String),
-    CoverageHoursPercentage: Schema_optionalKey(Schema_String),
+  Struct({
+    OnDemandHours: optionalKey(Schema_String),
+    ReservedHours: optionalKey(Schema_String),
+    TotalRunningHours: optionalKey(Schema_String),
+    CoverageHoursPercentage: optionalKey(Schema_String),
   }).annotate({ identifier: "CoverageHours" }),
 );
 
@@ -959,11 +959,11 @@ export type CoverageHours = {
 };
 
 export const CoverageNormalizedUnits = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OnDemandNormalizedUnits: Schema_optionalKey(Schema_String),
-    ReservedNormalizedUnits: Schema_optionalKey(Schema_String),
-    TotalRunningNormalizedUnits: Schema_optionalKey(Schema_String),
-    CoverageNormalizedUnitsPercentage: Schema_optionalKey(Schema_String),
+  Struct({
+    OnDemandNormalizedUnits: optionalKey(Schema_String),
+    ReservedNormalizedUnits: optionalKey(Schema_String),
+    TotalRunningNormalizedUnits: optionalKey(Schema_String),
+    CoverageNormalizedUnitsPercentage: optionalKey(Schema_String),
   }).annotate({ identifier: "CoverageNormalizedUnits" }),
 );
 
@@ -975,8 +975,8 @@ export type CoverageNormalizedUnits = {
 };
 
 export const CoverageCost = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OnDemandCost: Schema_optionalKey(Schema_String),
+  Struct({
+    OnDemandCost: optionalKey(Schema_String),
   }).annotate({ identifier: "CoverageCost" }),
 );
 
@@ -985,9 +985,9 @@ export type CoverageCost = {
 };
 
 export const RecommendationTarget = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SAME_INSTANCE_FAMILY"),
-    Schema_Literal("CROSS_INSTANCE_FAMILY"),
+  Union([
+    Literal("SAME_INSTANCE_FAMILY"),
+    Literal("CROSS_INSTANCE_FAMILY"),
   ]).annotate({ identifier: "RecommendationTarget" }),
 );
 
@@ -996,32 +996,31 @@ export type RecommendationTarget =
   | "CROSS_INSTANCE_FAMILY";
 
 export const RightsizingType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TERMINATE"),
-    Schema_Literal("MODIFY"),
-  ]).annotate({ identifier: "RightsizingType" }),
+  Union([Literal("TERMINATE"), Literal("MODIFY")]).annotate({
+    identifier: "RightsizingType",
+  }),
 );
 
 export type RightsizingType = "TERMINATE" | "MODIFY";
 
 export const FindingReasonCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CPU_OVER_PROVISIONED"),
-    Schema_Literal("CPU_UNDER_PROVISIONED"),
-    Schema_Literal("MEMORY_OVER_PROVISIONED"),
-    Schema_Literal("MEMORY_UNDER_PROVISIONED"),
-    Schema_Literal("EBS_THROUGHPUT_OVER_PROVISIONED"),
-    Schema_Literal("EBS_THROUGHPUT_UNDER_PROVISIONED"),
-    Schema_Literal("EBS_IOPS_OVER_PROVISIONED"),
-    Schema_Literal("EBS_IOPS_UNDER_PROVISIONED"),
-    Schema_Literal("NETWORK_BANDWIDTH_OVER_PROVISIONED"),
-    Schema_Literal("NETWORK_BANDWIDTH_UNDER_PROVISIONED"),
-    Schema_Literal("NETWORK_PPS_OVER_PROVISIONED"),
-    Schema_Literal("NETWORK_PPS_UNDER_PROVISIONED"),
-    Schema_Literal("DISK_IOPS_OVER_PROVISIONED"),
-    Schema_Literal("DISK_IOPS_UNDER_PROVISIONED"),
-    Schema_Literal("DISK_THROUGHPUT_OVER_PROVISIONED"),
-    Schema_Literal("DISK_THROUGHPUT_UNDER_PROVISIONED"),
+  Union([
+    Literal("CPU_OVER_PROVISIONED"),
+    Literal("CPU_UNDER_PROVISIONED"),
+    Literal("MEMORY_OVER_PROVISIONED"),
+    Literal("MEMORY_UNDER_PROVISIONED"),
+    Literal("EBS_THROUGHPUT_OVER_PROVISIONED"),
+    Literal("EBS_THROUGHPUT_UNDER_PROVISIONED"),
+    Literal("EBS_IOPS_OVER_PROVISIONED"),
+    Literal("EBS_IOPS_UNDER_PROVISIONED"),
+    Literal("NETWORK_BANDWIDTH_OVER_PROVISIONED"),
+    Literal("NETWORK_BANDWIDTH_UNDER_PROVISIONED"),
+    Literal("NETWORK_PPS_OVER_PROVISIONED"),
+    Literal("NETWORK_PPS_UNDER_PROVISIONED"),
+    Literal("DISK_IOPS_OVER_PROVISIONED"),
+    Literal("DISK_IOPS_UNDER_PROVISIONED"),
+    Literal("DISK_THROUGHPUT_OVER_PROVISIONED"),
+    Literal("DISK_THROUGHPUT_UNDER_PROVISIONED"),
   ]).annotate({ identifier: "FindingReasonCode" }),
 );
 
@@ -1045,10 +1044,10 @@ export type FindingReasonCode =
 
 export const CostAllocationTagBackfillStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("SUCCEEDED"),
-      Schema_Literal("PROCESSING"),
-      Schema_Literal("FAILED"),
+    Union([
+      Literal("SUCCEEDED"),
+      Literal("PROCESSING"),
+      Literal("FAILED"),
     ]).annotate({ identifier: "CostAllocationTagBackfillStatus" }),
 );
 
@@ -1059,8 +1058,8 @@ export type CostAllocationTagBackfillStatus =
 
 export const GenericArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_4.annotate({ identifier: "GenericArn" }),
   ),
 );
@@ -1069,8 +1068,8 @@ export type GenericArn = typeof Schema_String.Type;
 
 export const SubscriberAddress = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(6),
-    Schema_isMaxCodePoints(302),
+    isMinCodePoints(6),
+    isMaxCodePoints(302),
     schemaPattern_10.annotate({ identifier: "SubscriberAddress" }),
   ),
 );
@@ -1078,7 +1077,7 @@ export const SubscriberAddress = /* @__PURE__ */ initializeSchema(() =>
 export type SubscriberAddress = typeof Schema_String.Type;
 
 export const SubscriberType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("EMAIL"), Schema_Literal("SNS")]).annotate({
+  Union([Literal("EMAIL"), Literal("SNS")]).annotate({
     identifier: "SubscriberType",
   }),
 );
@@ -1086,20 +1085,18 @@ export const SubscriberType = /* @__PURE__ */ initializeSchema(() =>
 export type SubscriberType = "EMAIL" | "SNS";
 
 export const SubscriberStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CONFIRMED"),
-    Schema_Literal("DECLINED"),
-  ]).annotate({ identifier: "SubscriberStatus" }),
+  Union([Literal("CONFIRMED"), Literal("DECLINED")]).annotate({
+    identifier: "SubscriberStatus",
+  }),
 );
 
 export type SubscriberStatus = "CONFIRMED" | "DECLINED";
 
 export const CostCategoryInheritedValueDimensionName =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("LINKED_ACCOUNT_NAME"),
-      Schema_Literal("TAG"),
-    ]).annotate({ identifier: "CostCategoryInheritedValueDimensionName" }),
+    Union([Literal("LINKED_ACCOUNT_NAME"), Literal("TAG")]).annotate({
+      identifier: "CostCategoryInheritedValueDimensionName",
+    }),
   );
 
 export type CostCategoryInheritedValueDimensionName =
@@ -1108,7 +1105,7 @@ export type CostCategoryInheritedValueDimensionName =
 
 export const CostCategorySplitChargeRuleParameterType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Literal("ALLOCATION_PERCENTAGES").annotate({
+    Literal("ALLOCATION_PERCENTAGES").annotate({
       identifier: "CostCategorySplitChargeRuleParameterType",
     }),
   );
@@ -1117,7 +1114,7 @@ export type CostCategorySplitChargeRuleParameterType = "ALLOCATION_PERCENTAGES";
 
 export const CostCategoryStatusComponent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Literal("COST_EXPLORER").annotate({
+    Literal("COST_EXPLORER").annotate({
       identifier: "CostCategoryStatusComponent",
     }),
 );
@@ -1125,16 +1122,15 @@ export const CostCategoryStatusComponent = /* @__PURE__ */ initializeSchema(
 export type CostCategoryStatusComponent = "COST_EXPLORER";
 
 export const CostCategoryStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PROCESSING"),
-    Schema_Literal("APPLIED"),
-  ]).annotate({ identifier: "CostCategoryStatus" }),
+  Union([Literal("PROCESSING"), Literal("APPLIED")]).annotate({
+    identifier: "CostCategoryStatus",
+  }),
 );
 
 export type CostCategoryStatus = "PROCESSING" | "APPLIED";
 
 export const RootCauseImpact = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Contribution: Schema_Number.annotate({
       format: "double",
       default: 0,
@@ -1148,8 +1144,8 @@ export type RootCauseImpact = {
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(12),
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
     schemaPattern_11.annotate({ identifier: "AccountId" }),
   ),
 );
@@ -1157,10 +1153,10 @@ export const AccountId = /* @__PURE__ */ initializeSchema(() =>
 export type AccountId = typeof Schema_String.Type;
 
 export const AnalysisType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("MAX_SAVINGS"),
-    Schema_Literal("CUSTOM_COMMITMENT"),
-    Schema_Literal("TARGET_AVERAGE_COVERAGE"),
+  Union([
+    Literal("MAX_SAVINGS"),
+    Literal("CUSTOM_COMMITMENT"),
+    Literal("TARGET_AVERAGE_COVERAGE"),
   ]).annotate({ identifier: "AnalysisType" }),
 );
 
@@ -1171,8 +1167,8 @@ export type AnalysisType =
 
 export const SavingsPlansId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern_5.annotate({ identifier: "SavingsPlansId" }),
   ),
 );
@@ -1180,15 +1176,15 @@ export const SavingsPlansId = /* @__PURE__ */ initializeSchema(() =>
 export type SavingsPlansId = typeof Schema_String.Type;
 
 export const MatchOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("ABSENT"),
-    Schema_Literal("STARTS_WITH"),
-    Schema_Literal("ENDS_WITH"),
-    Schema_Literal("CONTAINS"),
-    Schema_Literal("CASE_SENSITIVE"),
-    Schema_Literal("CASE_INSENSITIVE"),
-    Schema_Literal("GREATER_THAN_OR_EQUAL"),
+  Union([
+    Literal("EQUALS"),
+    Literal("ABSENT"),
+    Literal("STARTS_WITH"),
+    Literal("ENDS_WITH"),
+    Literal("CONTAINS"),
+    Literal("CASE_SENSITIVE"),
+    Literal("CASE_INSENSITIVE"),
+    Literal("GREATER_THAN_OR_EQUAL"),
   ]).annotate({ identifier: "MatchOption" }),
 );
 
@@ -1204,8 +1200,8 @@ export type MatchOption =
 
 export const ProductAttributeName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern_12.annotate({ identifier: "ProductAttributeName" }),
   ),
 );
@@ -1213,21 +1209,20 @@ export const ProductAttributeName = /* @__PURE__ */ initializeSchema(() =>
 export type ProductAttributeName = typeof Schema_String.Type;
 
 export const OfferingClass = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("STANDARD"),
-    Schema_Literal("CONVERTIBLE"),
-  ]).annotate({ identifier: "OfferingClass" }),
+  Union([Literal("STANDARD"), Literal("CONVERTIBLE")]).annotate({
+    identifier: "OfferingClass",
+  }),
 );
 
 export type OfferingClass = "STANDARD" | "CONVERTIBLE";
 
 export const PlatformDifference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("HYPERVISOR"),
-    Schema_Literal("NETWORK_INTERFACE"),
-    Schema_Literal("STORAGE_INTERFACE"),
-    Schema_Literal("INSTANCE_STORE_AVAILABILITY"),
-    Schema_Literal("VIRTUALIZATION_TYPE"),
+  Union([
+    Literal("HYPERVISOR"),
+    Literal("NETWORK_INTERFACE"),
+    Literal("STORAGE_INTERFACE"),
+    Literal("INSTANCE_STORE_AVAILABILITY"),
+    Literal("VIRTUALIZATION_TYPE"),
   ]).annotate({ identifier: "PlatformDifference" }),
 );
 
@@ -1240,7 +1235,7 @@ export type PlatformDifference =
 
 export const CreateAnomalyMonitorResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       MonitorArn: GenericString,
     }),
 );
@@ -1251,7 +1246,7 @@ export type CreateAnomalyMonitorResponse = {
 
 export const CreateAnomalySubscriptionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SubscriptionArn: GenericString,
     }),
   );
@@ -1275,7 +1270,7 @@ export type DeleteAnomalySubscriptionRequest = {
 
 export const ProvideAnomalyFeedbackResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AnomalyId: GenericString,
     }),
 );
@@ -1286,9 +1281,9 @@ export type ProvideAnomalyFeedbackResponse = {
 
 export const UpdateAnomalyMonitorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       MonitorArn: GenericString,
-      MonitorName: Schema_optionalKey(GenericString),
+      MonitorName: optionalKey(GenericString),
     }),
 );
 
@@ -1312,10 +1307,10 @@ export type UpdateAnomalySubscriptionResponse = {
 
 export const ReservationPurchaseRecommendationMetadata =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RecommendationId: Schema_optionalKey(GenericString),
-      GenerationTimestamp: Schema_optionalKey(GenericString),
-      AdditionalMetadata: Schema_optionalKey(GenericString),
+    Struct({
+      RecommendationId: optionalKey(GenericString),
+      GenerationTimestamp: optionalKey(GenericString),
+      AdditionalMetadata: optionalKey(GenericString),
     }).annotate({ identifier: "ReservationPurchaseRecommendationMetadata" }),
   );
 
@@ -1327,11 +1322,11 @@ export type ReservationPurchaseRecommendationMetadata = {
 
 export const RightsizingRecommendationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TotalRecommendationCount: Schema_optionalKey(GenericString),
-      EstimatedTotalMonthlySavingsAmount: Schema_optionalKey(GenericString),
-      SavingsCurrencyCode: Schema_optionalKey(GenericString),
-      SavingsPercentage: Schema_optionalKey(GenericString),
+    Struct({
+      TotalRecommendationCount: optionalKey(GenericString),
+      EstimatedTotalMonthlySavingsAmount: optionalKey(GenericString),
+      SavingsCurrencyCode: optionalKey(GenericString),
+      SavingsPercentage: optionalKey(GenericString),
     }).annotate({ identifier: "RightsizingRecommendationSummary" }),
   );
 
@@ -1344,10 +1339,10 @@ export type RightsizingRecommendationSummary = {
 
 export const SavingsPlansPurchaseRecommendationMetadata =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RecommendationId: Schema_optionalKey(GenericString),
-      GenerationTimestamp: Schema_optionalKey(GenericString),
-      AdditionalMetadata: Schema_optionalKey(GenericString),
+    Struct({
+      RecommendationId: optionalKey(GenericString),
+      GenerationTimestamp: optionalKey(GenericString),
+      AdditionalMetadata: optionalKey(GenericString),
     }).annotate({ identifier: "SavingsPlansPurchaseRecommendationMetadata" }),
   );
 
@@ -1358,11 +1353,11 @@ export type SavingsPlansPurchaseRecommendationMetadata = {
 };
 
 export const ComparisonMetricValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    BaselineTimePeriodAmount: Schema_optionalKey(GenericString),
-    ComparisonTimePeriodAmount: Schema_optionalKey(GenericString),
-    Difference: Schema_optionalKey(GenericString),
-    Unit: Schema_optionalKey(GenericString),
+  Struct({
+    BaselineTimePeriodAmount: optionalKey(GenericString),
+    ComparisonTimePeriodAmount: optionalKey(GenericString),
+    Difference: optionalKey(GenericString),
+    Unit: optionalKey(GenericString),
   }).annotate({ identifier: "ComparisonMetricValue" }),
 );
 
@@ -1375,10 +1370,10 @@ export type ComparisonMetricValue = {
 
 export const ReservationPurchaseRecommendationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TotalEstimatedMonthlySavingsAmount: Schema_optionalKey(GenericString),
-      TotalEstimatedMonthlySavingsPercentage: Schema_optionalKey(GenericString),
-      CurrencyCode: Schema_optionalKey(GenericString),
+    Struct({
+      TotalEstimatedMonthlySavingsAmount: optionalKey(GenericString),
+      TotalEstimatedMonthlySavingsPercentage: optionalKey(GenericString),
+      CurrencyCode: optionalKey(GenericString),
     }).annotate({ identifier: "ReservationPurchaseRecommendationSummary" }),
   );
 
@@ -1390,9 +1385,9 @@ export type ReservationPurchaseRecommendationSummary = {
 
 export const TerminateRecommendationDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EstimatedMonthlySavings: Schema_optionalKey(GenericString),
-      CurrencyCode: Schema_optionalKey(GenericString),
+    Struct({
+      EstimatedMonthlySavings: optionalKey(GenericString),
+      CurrencyCode: optionalKey(GenericString),
     }).annotate({ identifier: "TerminateRecommendationDetail" }),
 );
 
@@ -1402,11 +1397,11 @@ export type TerminateRecommendationDetail = {
 };
 
 export const SavingsPlansCoverageData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SpendCoveredBySavingsPlans: Schema_optionalKey(GenericString),
-    OnDemandCost: Schema_optionalKey(GenericString),
-    TotalCost: Schema_optionalKey(GenericString),
-    CoveragePercentage: Schema_optionalKey(GenericString),
+  Struct({
+    SpendCoveredBySavingsPlans: optionalKey(GenericString),
+    OnDemandCost: optionalKey(GenericString),
+    TotalCost: optionalKey(GenericString),
+    CoveragePercentage: optionalKey(GenericString),
   }).annotate({ identifier: "SavingsPlansCoverageData" }),
 );
 
@@ -1419,19 +1414,18 @@ export type SavingsPlansCoverageData = {
 
 export const SavingsPlansPurchaseRecommendationSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EstimatedROI: Schema_optionalKey(GenericString),
-      CurrencyCode: Schema_optionalKey(GenericString),
-      EstimatedTotalCost: Schema_optionalKey(GenericString),
-      CurrentOnDemandSpend: Schema_optionalKey(GenericString),
-      EstimatedSavingsAmount: Schema_optionalKey(GenericString),
-      TotalRecommendationCount: Schema_optionalKey(GenericString),
-      DailyCommitmentToPurchase: Schema_optionalKey(GenericString),
-      HourlyCommitmentToPurchase: Schema_optionalKey(GenericString),
-      EstimatedSavingsPercentage: Schema_optionalKey(GenericString),
-      EstimatedMonthlySavingsAmount: Schema_optionalKey(GenericString),
-      EstimatedOnDemandCostWithCurrentCommitment:
-        Schema_optionalKey(GenericString),
+    Struct({
+      EstimatedROI: optionalKey(GenericString),
+      CurrencyCode: optionalKey(GenericString),
+      EstimatedTotalCost: optionalKey(GenericString),
+      CurrentOnDemandSpend: optionalKey(GenericString),
+      EstimatedSavingsAmount: optionalKey(GenericString),
+      TotalRecommendationCount: optionalKey(GenericString),
+      DailyCommitmentToPurchase: optionalKey(GenericString),
+      HourlyCommitmentToPurchase: optionalKey(GenericString),
+      EstimatedSavingsPercentage: optionalKey(GenericString),
+      EstimatedMonthlySavingsAmount: optionalKey(GenericString),
+      EstimatedOnDemandCostWithCurrentCommitment: optionalKey(GenericString),
     }).annotate({ identifier: "SavingsPlansPurchaseRecommendationSummary" }),
   );
 
@@ -1450,11 +1444,11 @@ export type SavingsPlansPurchaseRecommendationSummary = {
 };
 
 export const SavingsPlansUtilization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TotalCommitment: Schema_optionalKey(GenericString),
-    UsedCommitment: Schema_optionalKey(GenericString),
-    UnusedCommitment: Schema_optionalKey(GenericString),
-    UtilizationPercentage: Schema_optionalKey(GenericString),
+  Struct({
+    TotalCommitment: optionalKey(GenericString),
+    UsedCommitment: optionalKey(GenericString),
+    UnusedCommitment: optionalKey(GenericString),
+    UtilizationPercentage: optionalKey(GenericString),
   }).annotate({ identifier: "SavingsPlansUtilization" }),
 );
 
@@ -1466,9 +1460,9 @@ export type SavingsPlansUtilization = {
 };
 
 export const SavingsPlansSavings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NetSavings: Schema_optionalKey(GenericString),
-    OnDemandCostEquivalent: Schema_optionalKey(GenericString),
+  Struct({
+    NetSavings: optionalKey(GenericString),
+    OnDemandCostEquivalent: optionalKey(GenericString),
   }).annotate({ identifier: "SavingsPlansSavings" }),
 );
 
@@ -1479,10 +1473,10 @@ export type SavingsPlansSavings = {
 
 export const SavingsPlansAmortizedCommitment = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AmortizedRecurringCommitment: Schema_optionalKey(GenericString),
-      AmortizedUpfrontCommitment: Schema_optionalKey(GenericString),
-      TotalAmortizedCommitment: Schema_optionalKey(GenericString),
+    Struct({
+      AmortizedRecurringCommitment: optionalKey(GenericString),
+      AmortizedUpfrontCommitment: optionalKey(GenericString),
+      TotalAmortizedCommitment: optionalKey(GenericString),
     }).annotate({ identifier: "SavingsPlansAmortizedCommitment" }),
 );
 
@@ -1493,10 +1487,10 @@ export type SavingsPlansAmortizedCommitment = {
 };
 
 export const SavingsPlansDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Region: Schema_optionalKey(GenericString),
-    InstanceFamily: Schema_optionalKey(GenericString),
-    OfferingId: Schema_optionalKey(GenericString),
+  Struct({
+    Region: optionalKey(GenericString),
+    InstanceFamily: optionalKey(GenericString),
+    OfferingId: optionalKey(GenericString),
   }).annotate({ identifier: "SavingsPlansDetails" }),
 );
 
@@ -1507,19 +1501,15 @@ export type SavingsPlansDetails = {
 };
 
 export const EC2InstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Family: Schema_optionalKey(GenericString),
-    InstanceType: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    AvailabilityZone: Schema_optionalKey(GenericString),
-    Platform: Schema_optionalKey(GenericString),
-    Tenancy: Schema_optionalKey(GenericString),
-    CurrentGeneration: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    SizeFlexEligible: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
+  Struct({
+    Family: optionalKey(GenericString),
+    InstanceType: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    AvailabilityZone: optionalKey(GenericString),
+    Platform: optionalKey(GenericString),
+    Tenancy: optionalKey(GenericString),
+    CurrentGeneration: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SizeFlexEligible: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "EC2InstanceDetails" }),
 );
 
@@ -1535,21 +1525,17 @@ export type EC2InstanceDetails = {
 };
 
 export const RDSInstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Family: Schema_optionalKey(GenericString),
-    InstanceType: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    DatabaseEngine: Schema_optionalKey(GenericString),
-    DatabaseEdition: Schema_optionalKey(GenericString),
-    DeploymentOption: Schema_optionalKey(GenericString),
-    LicenseModel: Schema_optionalKey(GenericString),
-    CurrentGeneration: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    SizeFlexEligible: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    DeploymentModel: Schema_optionalKey(GenericString),
+  Struct({
+    Family: optionalKey(GenericString),
+    InstanceType: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    DatabaseEngine: optionalKey(GenericString),
+    DatabaseEdition: optionalKey(GenericString),
+    DeploymentOption: optionalKey(GenericString),
+    LicenseModel: optionalKey(GenericString),
+    CurrentGeneration: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SizeFlexEligible: optionalKey(Schema_Boolean.annotate({ default: false })),
+    DeploymentModel: optionalKey(GenericString),
   }).annotate({ identifier: "RDSInstanceDetails" }),
 );
 
@@ -1567,16 +1553,12 @@ export type RDSInstanceDetails = {
 };
 
 export const RedshiftInstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Family: Schema_optionalKey(GenericString),
-    NodeType: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    CurrentGeneration: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    SizeFlexEligible: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
+  Struct({
+    Family: optionalKey(GenericString),
+    NodeType: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    CurrentGeneration: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SizeFlexEligible: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "RedshiftInstanceDetails" }),
 );
 
@@ -1589,17 +1571,13 @@ export type RedshiftInstanceDetails = {
 };
 
 export const ElastiCacheInstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Family: Schema_optionalKey(GenericString),
-    NodeType: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    ProductDescription: Schema_optionalKey(GenericString),
-    CurrentGeneration: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    SizeFlexEligible: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
+  Struct({
+    Family: optionalKey(GenericString),
+    NodeType: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    ProductDescription: optionalKey(GenericString),
+    CurrentGeneration: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SizeFlexEligible: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "ElastiCacheInstanceDetails" }),
 );
 
@@ -1613,16 +1591,12 @@ export type ElastiCacheInstanceDetails = {
 };
 
 export const ESInstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InstanceClass: Schema_optionalKey(GenericString),
-    InstanceSize: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    CurrentGeneration: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    SizeFlexEligible: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
+  Struct({
+    InstanceClass: optionalKey(GenericString),
+    InstanceSize: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    CurrentGeneration: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SizeFlexEligible: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "ESInstanceDetails" }),
 );
 
@@ -1635,16 +1609,12 @@ export type ESInstanceDetails = {
 };
 
 export const MemoryDBInstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Family: Schema_optionalKey(GenericString),
-    NodeType: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    CurrentGeneration: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    SizeFlexEligible: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
+  Struct({
+    Family: optionalKey(GenericString),
+    NodeType: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    CurrentGeneration: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SizeFlexEligible: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "MemoryDBInstanceDetails" }),
 );
 
@@ -1657,9 +1627,9 @@ export type MemoryDBInstanceDetails = {
 };
 
 export const DynamoDBCapacityDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CapacityUnits: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
+  Struct({
+    CapacityUnits: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
   }).annotate({ identifier: "DynamoDBCapacityDetails" }),
 );
 
@@ -1669,16 +1639,16 @@ export type DynamoDBCapacityDetails = {
 };
 
 export const EC2ResourceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    HourlyOnDemandRate: Schema_optionalKey(GenericString),
-    InstanceType: Schema_optionalKey(GenericString),
-    Platform: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    Sku: Schema_optionalKey(GenericString),
-    Memory: Schema_optionalKey(GenericString),
-    NetworkPerformance: Schema_optionalKey(GenericString),
-    Storage: Schema_optionalKey(GenericString),
-    Vcpu: Schema_optionalKey(GenericString),
+  Struct({
+    HourlyOnDemandRate: optionalKey(GenericString),
+    InstanceType: optionalKey(GenericString),
+    Platform: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    Sku: optionalKey(GenericString),
+    Memory: optionalKey(GenericString),
+    NetworkPerformance: optionalKey(GenericString),
+    Storage: optionalKey(GenericString),
+    Vcpu: optionalKey(GenericString),
   }).annotate({ identifier: "EC2ResourceDetails" }),
 );
 
@@ -1695,11 +1665,11 @@ export type EC2ResourceDetails = {
 };
 
 export const EBSResourceUtilization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EbsReadOpsPerSecond: Schema_optionalKey(GenericString),
-    EbsWriteOpsPerSecond: Schema_optionalKey(GenericString),
-    EbsReadBytesPerSecond: Schema_optionalKey(GenericString),
-    EbsWriteBytesPerSecond: Schema_optionalKey(GenericString),
+  Struct({
+    EbsReadOpsPerSecond: optionalKey(GenericString),
+    EbsWriteOpsPerSecond: optionalKey(GenericString),
+    EbsReadBytesPerSecond: optionalKey(GenericString),
+    EbsWriteBytesPerSecond: optionalKey(GenericString),
   }).annotate({ identifier: "EBSResourceUtilization" }),
 );
 
@@ -1711,11 +1681,11 @@ export type EBSResourceUtilization = {
 };
 
 export const DiskResourceUtilization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DiskReadOpsPerSecond: Schema_optionalKey(GenericString),
-    DiskWriteOpsPerSecond: Schema_optionalKey(GenericString),
-    DiskReadBytesPerSecond: Schema_optionalKey(GenericString),
-    DiskWriteBytesPerSecond: Schema_optionalKey(GenericString),
+  Struct({
+    DiskReadOpsPerSecond: optionalKey(GenericString),
+    DiskWriteOpsPerSecond: optionalKey(GenericString),
+    DiskReadBytesPerSecond: optionalKey(GenericString),
+    DiskWriteBytesPerSecond: optionalKey(GenericString),
   }).annotate({ identifier: "DiskResourceUtilization" }),
 );
 
@@ -1727,11 +1697,11 @@ export type DiskResourceUtilization = {
 };
 
 export const NetworkResourceUtilization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NetworkInBytesPerSecond: Schema_optionalKey(GenericString),
-    NetworkOutBytesPerSecond: Schema_optionalKey(GenericString),
-    NetworkPacketsInPerSecond: Schema_optionalKey(GenericString),
-    NetworkPacketsOutPerSecond: Schema_optionalKey(GenericString),
+  Struct({
+    NetworkInBytesPerSecond: optionalKey(GenericString),
+    NetworkOutBytesPerSecond: optionalKey(GenericString),
+    NetworkPacketsInPerSecond: optionalKey(GenericString),
+    NetworkPacketsOutPerSecond: optionalKey(GenericString),
   }).annotate({ identifier: "NetworkResourceUtilization" }),
 );
 
@@ -1744,7 +1714,7 @@ export type NetworkResourceUtilization = {
 
 export const StartCostAllocationTagBackfillRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       BackfillFrom: ZonedDateTime,
     }),
   );
@@ -1755,12 +1725,12 @@ export type StartCostAllocationTagBackfillRequest = {
 
 export const RecommendationDetailHourlyMetrics =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StartTime: Schema_optionalKey(ZonedDateTime),
-      EstimatedOnDemandCost: Schema_optionalKey(GenericString),
-      CurrentCoverage: Schema_optionalKey(GenericString),
-      EstimatedCoverage: Schema_optionalKey(GenericString),
-      EstimatedNewCommitmentUtilization: Schema_optionalKey(GenericString),
+    Struct({
+      StartTime: optionalKey(ZonedDateTime),
+      EstimatedOnDemandCost: optionalKey(GenericString),
+      CurrentCoverage: optionalKey(GenericString),
+      EstimatedCoverage: optionalKey(GenericString),
+      EstimatedNewCommitmentUtilization: optionalKey(GenericString),
     }).annotate({ identifier: "RecommendationDetailHourlyMetrics" }),
   );
 
@@ -1774,9 +1744,9 @@ export type RecommendationDetailHourlyMetrics = {
 
 export const CreateCostCategoryDefinitionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostCategoryArn: Schema_optionalKey(Arn),
-      EffectiveStart: Schema_optionalKey(ZonedDateTime),
+    Struct({
+      CostCategoryArn: optionalKey(Arn),
+      EffectiveStart: optionalKey(ZonedDateTime),
     }),
   );
 
@@ -1787,7 +1757,7 @@ export type CreateCostCategoryDefinitionResponse = {
 
 export const DeleteCostCategoryDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CostCategoryArn: Arn,
     }),
   );
@@ -1798,9 +1768,9 @@ export type DeleteCostCategoryDefinitionRequest = {
 
 export const DeleteCostCategoryDefinitionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostCategoryArn: Schema_optionalKey(Arn),
-      EffectiveEnd: Schema_optionalKey(ZonedDateTime),
+    Struct({
+      CostCategoryArn: optionalKey(Arn),
+      EffectiveEnd: optionalKey(ZonedDateTime),
     }),
   );
 
@@ -1810,9 +1780,9 @@ export type DeleteCostCategoryDefinitionResponse = {
 };
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
-    ResourceName: Schema_optionalKey(Arn),
+  Struct({
+    Message: optionalKey(Schema_String),
+    ResourceName: optionalKey(Arn),
   }),
 );
 
@@ -1823,9 +1793,9 @@ export type ResourceNotFoundException = {
 
 export const DescribeCostCategoryDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CostCategoryArn: Arn,
-      EffectiveOn: Schema_optionalKey(ZonedDateTime),
+      EffectiveOn: optionalKey(ZonedDateTime),
     }),
   );
 
@@ -1835,7 +1805,7 @@ export type DescribeCostCategoryDefinitionRequest = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Arn,
   }),
 );
@@ -1861,7 +1831,7 @@ export type UpdateCostCategoryDefinitionResponse = {
 
 export const ProvideAnomalyFeedbackRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AnomalyId: GenericString,
       Feedback: AnomalyFeedbackType,
     }),
@@ -1873,16 +1843,12 @@ export type ProvideAnomalyFeedbackRequest = {
 };
 
 export const GetCostCategoriesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextPageToken: Schema_optionalKey(NextPageToken),
-    CostCategoryNames: Schema_optionalKey(Schema_Array(CostCategoryName)),
-    CostCategoryValues: Schema_optionalKey(Schema_Array(CostCategoryValue)),
-    ReturnSize: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
-    TotalSize: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
+  Struct({
+    NextPageToken: optionalKey(NextPageToken),
+    CostCategoryNames: optionalKey(Schema_Array(CostCategoryName)),
+    CostCategoryValues: optionalKey(Schema_Array(CostCategoryValue)),
+    ReturnSize: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    TotalSize: Schema_Number.annotate({ format: "int32" }).check(isInt()),
   }),
 );
 
@@ -1895,15 +1861,11 @@ export type GetCostCategoriesResponse = {
 };
 
 export const GetTagsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextPageToken: Schema_optionalKey(NextPageToken),
+  Struct({
+    NextPageToken: optionalKey(NextPageToken),
     Tags: Schema_Array(Schema_String),
-    ReturnSize: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
-    TotalSize: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
+    ReturnSize: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    TotalSize: Schema_Number.annotate({ format: "int32" }).check(isInt()),
   }),
 );
 
@@ -1916,15 +1878,15 @@ export type GetTagsResponse = {
 
 export const ListCostAllocationTagBackfillHistoryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -1939,16 +1901,16 @@ export type ListCostAllocationTagBackfillHistoryRequest = {
 
 export const ListCostCategoryResourceAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostCategoryArn: Schema_optionalKey(Arn),
-      NextToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      CostCategoryArn: optionalKey(Arn),
+      NextToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1963,11 +1925,11 @@ export type ListCostCategoryResourceAssociationsRequest = {
 };
 
 export const GetAnomalyMonitorsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MonitorArnList: Schema_optionalKey(Schema_Array(Value)),
-    NextPageToken: Schema_optionalKey(NextPageToken),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    MonitorArnList: optionalKey(Schema_Array(Value)),
+    NextPageToken: optionalKey(NextPageToken),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -1980,12 +1942,12 @@ export type GetAnomalyMonitorsRequest = {
 
 export const GetAnomalySubscriptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SubscriptionArnList: Schema_optionalKey(Schema_Array(Value)),
-      MonitorArn: Schema_optionalKey(GenericString),
-      NextPageToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      SubscriptionArnList: optionalKey(Schema_Array(Value)),
+      MonitorArn: optionalKey(GenericString),
+      NextPageToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }),
 );
@@ -1999,9 +1961,9 @@ export type GetAnomalySubscriptionsRequest = {
 
 export const GetApproximateUsageRecordsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Granularity: Granularity,
-      Services: Schema_optionalKey(Schema_Array(GenericString)),
+      Services: optionalKey(Schema_Array(GenericString)),
       ApproximationDimension: ApproximationDimension,
     }),
   );
@@ -2014,7 +1976,7 @@ export type GetApproximateUsageRecordsRequest = {
 
 export const GetCommitmentPurchaseAnalysisRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AnalysisId: AnalysisId,
     }),
   );
@@ -2025,7 +1987,7 @@ export type GetCommitmentPurchaseAnalysisRequest = {
 
 export const StartCommitmentPurchaseAnalysisResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AnalysisId: AnalysisId,
       AnalysisStartedTime: ZonedDateTime,
       EstimatedCompletionTime: ZonedDateTime,
@@ -2040,25 +2002,22 @@ export type StartCommitmentPurchaseAnalysisResponse = {
 
 export const ListCommitmentPurchaseAnalysesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AnalysisStatus: Schema_optionalKey(AnalysisStatus),
-      NextPageToken: Schema_optionalKey(NextPageToken),
-      PageSize: Schema_optionalKey(
+    Struct({
+      AnalysisStatus: optionalKey(AnalysisStatus),
+      NextPageToken: optionalKey(NextPageToken),
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(600).annotate({
+          isLessThanOrEqualTo(600).annotate({
             expected: "a value less than or equal to 600",
           }),
         ),
       ),
-      AnalysisIds: Schema_optionalKey(
-        Schema_Array(AnalysisId).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(600),
-        ),
+      AnalysisIds: optionalKey(
+        Schema_Array(AnalysisId).check(isMinLength(0), isMaxLength(600)),
       ),
     }),
   );
@@ -2072,10 +2031,10 @@ export type ListCommitmentPurchaseAnalysesRequest = {
 
 export const Metrics = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, MetricValue).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(1024),
+        isMinCodePoints(0),
+        isMaxCodePoints(1024),
         schemaPattern,
       ),
     ).annotate({
@@ -2089,11 +2048,11 @@ export type Metrics = Readonly<Record<typeof Schema_String.Type, MetricValue>>;
 
 export const RightsizingRecommendationMetadata =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RecommendationId: Schema_optionalKey(GenericString),
-      GenerationTimestamp: Schema_optionalKey(GenericString),
-      LookbackPeriodInDays: Schema_optionalKey(LookbackPeriodInDays),
-      AdditionalMetadata: Schema_optionalKey(GenericString),
+    Struct({
+      RecommendationId: optionalKey(GenericString),
+      GenerationTimestamp: optionalKey(GenericString),
+      LookbackPeriodInDays: optionalKey(LookbackPeriodInDays),
+      AdditionalMetadata: optionalKey(GenericString),
     }).annotate({ identifier: "RightsizingRecommendationMetadata" }),
   );
 
@@ -2106,7 +2065,7 @@ export type RightsizingRecommendationMetadata = {
 
 export const GetSavingsPlanPurchaseRecommendationDetailsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RecommendationDetailId: RecommendationDetailId,
     }),
   );
@@ -2116,24 +2075,24 @@ export type GetSavingsPlanPurchaseRecommendationDetailsRequest = {
 };
 
 export const SavingsPlans = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PaymentOption: Schema_optionalKey(PaymentOption),
-    SavingsPlansType: Schema_optionalKey(SupportedSavingsPlansType),
-    Region: Schema_optionalKey(GenericString),
-    InstanceFamily: Schema_optionalKey(GenericString),
-    TermInYears: Schema_optionalKey(TermInYears),
-    SavingsPlansCommitment: Schema_optionalKey(
+  Struct({
+    PaymentOption: optionalKey(PaymentOption),
+    SavingsPlansType: optionalKey(SupportedSavingsPlansType),
+    Region: optionalKey(GenericString),
+    InstanceFamily: optionalKey(GenericString),
+    TermInYears: optionalKey(TermInYears),
+    SavingsPlansCommitment: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0.001).annotate({
+        isGreaterThanOrEqualTo(0.001).annotate({
           expected: "a value greater than or equal to 0.001",
         }),
-        Schema_isLessThanOrEqualTo(5000).annotate({
+        isLessThanOrEqualTo(5000).annotate({
           expected: "a value less than or equal to 5000",
         }),
       ),
     ),
-    OfferingId: Schema_optionalKey(GenericString),
+    OfferingId: optionalKey(GenericString),
   }).annotate({ identifier: "SavingsPlans" }),
 );
 
@@ -2149,10 +2108,10 @@ export type SavingsPlans = {
 
 export const UpdateCostAllocationTagsStatusError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TagKey: Schema_optionalKey(TagKey),
-      Code: Schema_optionalKey(GenericString),
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      TagKey: optionalKey(TagKey),
+      Code: optionalKey(GenericString),
+      Message: optionalKey(Schema_String),
     }).annotate({ identifier: "UpdateCostAllocationTagsStatusError" }),
   );
 
@@ -2164,7 +2123,7 @@ export type UpdateCostAllocationTagsStatusError = {
 
 export const CostAllocationTagStatusEntry = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       TagKey: TagKey,
       Status: CostAllocationTagStatus,
     }).annotate({ identifier: "CostAllocationTagStatusEntry" }),
@@ -2177,23 +2136,20 @@ export type CostAllocationTagStatusEntry = {
 
 export const ListCostAllocationTagsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Status: Schema_optionalKey(CostAllocationTagStatus),
-      TagKeys: Schema_optionalKey(
-        Schema_Array(TagKey).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(100),
-        ),
+    Struct({
+      Status: optionalKey(CostAllocationTagStatus),
+      TagKeys: optionalKey(
+        Schema_Array(TagKey).check(isMinLength(1), isMaxLength(100)),
       ),
-      Type: Schema_optionalKey(CostAllocationTagType),
-      NextToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+      Type: optionalKey(CostAllocationTagType),
+      NextToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -2210,12 +2166,12 @@ export type ListCostAllocationTagsRequest = {
 };
 
 export const CostAllocationTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TagKey: TagKey,
     Type: CostAllocationTagType,
     Status: CostAllocationTagStatus,
-    LastUpdatedDate: Schema_optionalKey(ZonedDateTime),
-    LastUsedDate: Schema_optionalKey(ZonedDateTime),
+    LastUpdatedDate: optionalKey(ZonedDateTime),
+    LastUsedDate: optionalKey(ZonedDateTime),
   }).annotate({ identifier: "CostAllocationTag" }),
 );
 
@@ -2229,25 +2185,22 @@ export type CostAllocationTag = {
 
 export const ListCostCategoryDefinitionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EffectiveOn: Schema_optionalKey(ZonedDateTime),
-      NextToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      EffectiveOn: optionalKey(ZonedDateTime),
+      NextToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      SupportedResourceTypes: Schema_optionalKey(
-        Schema_Array(ResourceType).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(5),
-        ),
+      SupportedResourceTypes: optionalKey(
+        Schema_Array(ResourceType).check(isMinLength(0), isMaxLength(5)),
       ),
     }),
   );
@@ -2261,21 +2214,21 @@ export type ListCostCategoryDefinitionsRequest = {
 
 export const ListSavingsPlansPurchaseRecommendationGenerationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GenerationStatus: Schema_optionalKey(GenerationStatus),
-      RecommendationIds: Schema_optionalKey(Schema_Array(RecommendationId)),
-      PageSize: Schema_optionalKey(
+    Struct({
+      GenerationStatus: optionalKey(GenerationStatus),
+      RecommendationIds: optionalKey(Schema_Array(RecommendationId)),
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(6000).annotate({
+          isLessThanOrEqualTo(6000).annotate({
             expected: "a value less than or equal to 6000",
           }),
         ),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -2288,10 +2241,10 @@ export type ListSavingsPlansPurchaseRecommendationGenerationRequest = {
 
 export const StartSavingsPlansPurchaseRecommendationGenerationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RecommendationId: Schema_optionalKey(RecommendationId),
-      GenerationStartedTime: Schema_optionalKey(ZonedDateTime),
-      EstimatedCompletionTime: Schema_optionalKey(ZonedDateTime),
+    Struct({
+      RecommendationId: optionalKey(RecommendationId),
+      GenerationStartedTime: optionalKey(ZonedDateTime),
+      EstimatedCompletionTime: optionalKey(ZonedDateTime),
     }),
   );
 
@@ -2302,12 +2255,12 @@ export type StartSavingsPlansPurchaseRecommendationGenerationResponse = {
 };
 
 export const GenerationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RecommendationId: Schema_optionalKey(RecommendationId),
-    GenerationStatus: Schema_optionalKey(GenerationStatus),
-    GenerationStartedTime: Schema_optionalKey(ZonedDateTime),
-    GenerationCompletionTime: Schema_optionalKey(ZonedDateTime),
-    EstimatedCompletionTime: Schema_optionalKey(ZonedDateTime),
+  Struct({
+    RecommendationId: optionalKey(RecommendationId),
+    GenerationStatus: optionalKey(GenerationStatus),
+    GenerationStartedTime: optionalKey(ZonedDateTime),
+    GenerationCompletionTime: optionalKey(ZonedDateTime),
+    EstimatedCompletionTime: optionalKey(ZonedDateTime),
   }).annotate({ identifier: "GenerationSummary" }),
 );
 
@@ -2320,11 +2273,11 @@ export type GenerationSummary = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Arn,
     ResourceTagKeys: Schema_Array(ResourceTagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -2335,9 +2288,9 @@ export type UntagResourceRequest = {
 };
 
 export const AnomalyDateInterval = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StartDate: YearMonthDay,
-    EndDate: Schema_optionalKey(YearMonthDay),
+    EndDate: optionalKey(YearMonthDay),
   }).annotate({ identifier: "AnomalyDateInterval" }),
 );
 
@@ -2347,7 +2300,7 @@ export type AnomalyDateInterval = {
 };
 
 export const DateInterval = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Start: YearMonthDay,
     End: YearMonthDay,
   }).annotate({ identifier: "DateInterval" }),
@@ -2359,7 +2312,7 @@ export type DateInterval = {
 };
 
 export const ResourceTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: ResourceTagKey,
     Value: ResourceTagValue,
   }).annotate({ identifier: "ResourceTag" }),
@@ -2371,12 +2324,12 @@ export type ResourceTag = {
 };
 
 export const TotalImpactFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     NumericOperator: NumericOperator,
     StartValue: Schema_Number.annotate({ format: "double", default: 0 }).check(
       Schema_isFinite(),
     ),
-    EndValue: Schema_optionalKey(
+    EndValue: optionalKey(
       Schema_Number.annotate({ format: "double", default: 0 }).check(
         Schema_isFinite(),
       ),
@@ -2391,9 +2344,9 @@ export type TotalImpactFilter = {
 };
 
 export const GroupDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(GroupDefinitionType),
-    Key: Schema_optionalKey(GroupDefinitionKey),
+  Struct({
+    Type: optionalKey(GroupDefinitionType),
+    Key: optionalKey(GroupDefinitionKey),
   }).annotate({ identifier: "GroupDefinition" }),
 );
 
@@ -2404,9 +2357,9 @@ export type GroupDefinition = {
 
 export const DimensionValuesWithAttributes = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Value: Schema_optionalKey(Value),
-      Attributes: Schema_optionalKey(Attributes),
+    Struct({
+      Value: optionalKey(Value),
+      Attributes: optionalKey(Attributes),
     }).annotate({ identifier: "DimensionValuesWithAttributes" }),
 );
 
@@ -2417,11 +2370,11 @@ export type DimensionValuesWithAttributes = {
 
 export const ReservationUtilizationGroup = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Key: Schema_optionalKey(Schema_String),
-      Value: Schema_optionalKey(Schema_String),
-      Attributes: Schema_optionalKey(Attributes),
-      Utilization: Schema_optionalKey(ReservationAggregates),
+    Struct({
+      Key: optionalKey(Schema_String),
+      Value: optionalKey(Schema_String),
+      Attributes: optionalKey(Attributes),
+      Utilization: optionalKey(ReservationAggregates),
     }).annotate({ identifier: "ReservationUtilizationGroup" }),
 );
 
@@ -2433,9 +2386,9 @@ export type ReservationUtilizationGroup = {
 };
 
 export const SortDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: SortDefinitionKey,
-    SortOrder: Schema_optionalKey(SortOrder),
+    SortOrder: optionalKey(SortOrder),
   }).annotate({ identifier: "SortDefinition" }),
 );
 
@@ -2445,10 +2398,10 @@ export type SortDefinition = {
 };
 
 export const Coverage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CoverageHours: Schema_optionalKey(CoverageHours),
-    CoverageNormalizedUnits: Schema_optionalKey(CoverageNormalizedUnits),
-    CoverageCost: Schema_optionalKey(CoverageCost),
+  Struct({
+    CoverageHours: optionalKey(CoverageHours),
+    CoverageNormalizedUnits: optionalKey(CoverageNormalizedUnits),
+    CoverageCost: optionalKey(CoverageCost),
   }).annotate({ identifier: "Coverage" }),
 );
 
@@ -2460,7 +2413,7 @@ export type Coverage = {
 
 export const RightsizingRecommendationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RecommendationTarget: RecommendationTarget,
       BenefitsConsidered: Schema_Boolean.annotate({ default: false }),
     }).annotate({ identifier: "RightsizingRecommendationConfiguration" }),
@@ -2473,12 +2426,12 @@ export type RightsizingRecommendationConfiguration = {
 
 export const CostAllocationTagBackfillRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BackfillFrom: Schema_optionalKey(ZonedDateTime),
-      RequestedAt: Schema_optionalKey(ZonedDateTime),
-      CompletedAt: Schema_optionalKey(ZonedDateTime),
-      BackfillStatus: Schema_optionalKey(CostAllocationTagBackfillStatus),
-      LastUpdatedAt: Schema_optionalKey(ZonedDateTime),
+    Struct({
+      BackfillFrom: optionalKey(ZonedDateTime),
+      RequestedAt: optionalKey(ZonedDateTime),
+      CompletedAt: optionalKey(ZonedDateTime),
+      BackfillStatus: optionalKey(CostAllocationTagBackfillStatus),
+      LastUpdatedAt: optionalKey(ZonedDateTime),
     }).annotate({ identifier: "CostAllocationTagBackfillRequest" }),
   );
 
@@ -2492,10 +2445,10 @@ export type CostAllocationTagBackfillRequest = {
 
 export const CostCategoryResourceAssociation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceArn: Schema_optionalKey(GenericArn),
-      CostCategoryName: Schema_optionalKey(CostCategoryName),
-      CostCategoryArn: Schema_optionalKey(Arn),
+    Struct({
+      ResourceArn: optionalKey(GenericArn),
+      CostCategoryName: optionalKey(CostCategoryName),
+      CostCategoryArn: optionalKey(Arn),
     }).annotate({ identifier: "CostCategoryResourceAssociation" }),
 );
 
@@ -2506,10 +2459,10 @@ export type CostCategoryResourceAssociation = {
 };
 
 export const Subscriber = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Address: Schema_optionalKey(SubscriberAddress),
-    Type: Schema_optionalKey(SubscriberType),
-    Status: Schema_optionalKey(SubscriberStatus),
+  Struct({
+    Address: optionalKey(SubscriberAddress),
+    Type: optionalKey(SubscriberType),
+    Status: optionalKey(SubscriberStatus),
   }).annotate({ identifier: "Subscriber" }),
 );
 
@@ -2521,11 +2474,9 @@ export type Subscriber = {
 
 export const CostCategoryInheritedValueDimension =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DimensionName: Schema_optionalKey(
-        CostCategoryInheritedValueDimensionName,
-      ),
-      DimensionKey: Schema_optionalKey(GenericString),
+    Struct({
+      DimensionName: optionalKey(CostCategoryInheritedValueDimensionName),
+      DimensionKey: optionalKey(GenericString),
     }).annotate({ identifier: "CostCategoryInheritedValueDimension" }),
   );
 
@@ -2536,11 +2487,11 @@ export type CostCategoryInheritedValueDimension = {
 
 export const CostCategorySplitChargeRuleParameter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Type: CostCategorySplitChargeRuleParameterType,
       Values: Schema_Array(GenericString).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(500),
+        isMinLength(1),
+        isMaxLength(500),
       ),
     }).annotate({ identifier: "CostCategorySplitChargeRuleParameter" }),
   );
@@ -2552,9 +2503,9 @@ export type CostCategorySplitChargeRuleParameter = {
 
 export const CostCategoryProcessingStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Component: Schema_optionalKey(CostCategoryStatusComponent),
-      Status: Schema_optionalKey(CostCategoryStatus),
+    Struct({
+      Component: optionalKey(CostCategoryStatusComponent),
+      Status: optionalKey(CostCategoryStatus),
     }).annotate({ identifier: "CostCategoryProcessingStatus" }),
 );
 
@@ -2564,13 +2515,13 @@ export type CostCategoryProcessingStatus = {
 };
 
 export const RootCause = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Service: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    LinkedAccount: Schema_optionalKey(GenericString),
-    LinkedAccountName: Schema_optionalKey(GenericString),
-    UsageType: Schema_optionalKey(GenericString),
-    Impact: Schema_optionalKey(RootCauseImpact),
+  Struct({
+    Service: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    LinkedAccount: optionalKey(GenericString),
+    LinkedAccountName: optionalKey(GenericString),
+    UsageType: optionalKey(GenericString),
+    Impact: optionalKey(RootCauseImpact),
   }).annotate({ identifier: "RootCause" }),
 );
 
@@ -2584,10 +2535,10 @@ export type RootCause = {
 };
 
 export const DimensionValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(Dimension),
-    Values: Schema_optionalKey(Schema_Array(Value)),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+  Struct({
+    Key: optionalKey(Dimension),
+    Values: optionalKey(Schema_Array(Value)),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "DimensionValues" }),
 );
 
@@ -2598,10 +2549,10 @@ export type DimensionValues = {
 };
 
 export const TagValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(TagKey),
-    Values: Schema_optionalKey(Schema_Array(Value)),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+  Struct({
+    Key: optionalKey(TagKey),
+    Values: optionalKey(Schema_Array(Value)),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "TagValues" }),
 );
 
@@ -2612,10 +2563,10 @@ export type TagValues = {
 };
 
 export const CostCategoryValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(CostCategoryName),
-    Values: Schema_optionalKey(Schema_Array(Value)),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+  Struct({
+    Key: optionalKey(CostCategoryName),
+    Values: optionalKey(Schema_Array(Value)),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "CostCategoryValues" }),
 );
 
@@ -2626,15 +2577,12 @@ export type CostCategoryValues = {
 };
 
 export const ProductAttributeValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: ProductAttributeName,
-    Values: Schema_optionalKey(
-      Schema_Array(Value).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(6000),
-      ),
+    Values: optionalKey(
+      Schema_Array(Value).check(isMinLength(1), isMaxLength(6000)),
     ),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "ProductAttributeValues" }),
 );
 
@@ -2645,8 +2593,8 @@ export type ProductAttributeValues = {
 };
 
 export const EC2Specification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OfferingClass: Schema_optionalKey(OfferingClass),
+  Struct({
+    OfferingClass: optionalKey(OfferingClass),
   }).annotate({ identifier: "EC2Specification" }),
 );
 
@@ -2656,10 +2604,10 @@ export type EC2Specification = {
 
 export const ComparisonMetrics = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, ComparisonMetricValue).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(1024),
+        isMinCodePoints(0),
+        isMaxCodePoints(1024),
         schemaPattern,
       ),
     ).annotate({
@@ -2675,10 +2623,10 @@ export type ComparisonMetrics = Readonly<
 
 export const SavingsPlansUtilizationAggregates =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Utilization: SavingsPlansUtilization,
-      Savings: Schema_optionalKey(SavingsPlansSavings),
-      AmortizedCommitment: Schema_optionalKey(SavingsPlansAmortizedCommitment),
+      Savings: optionalKey(SavingsPlansSavings),
+      AmortizedCommitment: optionalKey(SavingsPlansAmortizedCommitment),
     }).annotate({ identifier: "SavingsPlansUtilizationAggregates" }),
   );
 
@@ -2690,12 +2638,12 @@ export type SavingsPlansUtilizationAggregates = {
 
 export const SavingsPlansUtilizationDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SavingsPlanArn: Schema_optionalKey(Schema_String),
-      Attributes: Schema_optionalKey(Attributes),
-      Utilization: Schema_optionalKey(SavingsPlansUtilization),
-      Savings: Schema_optionalKey(SavingsPlansSavings),
-      AmortizedCommitment: Schema_optionalKey(SavingsPlansAmortizedCommitment),
+    Struct({
+      SavingsPlanArn: optionalKey(Schema_String),
+      Attributes: optionalKey(Attributes),
+      Utilization: optionalKey(SavingsPlansUtilization),
+      Savings: optionalKey(SavingsPlansSavings),
+      AmortizedCommitment: optionalKey(SavingsPlansAmortizedCommitment),
     }).annotate({ identifier: "SavingsPlansUtilizationDetail" }),
 );
 
@@ -2709,25 +2657,24 @@ export type SavingsPlansUtilizationDetail = {
 
 export const SavingsPlansPurchaseRecommendationDetail =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SavingsPlansDetails: Schema_optionalKey(SavingsPlansDetails),
-      AccountId: Schema_optionalKey(GenericString),
-      UpfrontCost: Schema_optionalKey(GenericString),
-      EstimatedROI: Schema_optionalKey(GenericString),
-      CurrencyCode: Schema_optionalKey(GenericString),
-      EstimatedSPCost: Schema_optionalKey(GenericString),
-      EstimatedOnDemandCost: Schema_optionalKey(GenericString),
-      EstimatedOnDemandCostWithCurrentCommitment:
-        Schema_optionalKey(GenericString),
-      EstimatedSavingsAmount: Schema_optionalKey(GenericString),
-      EstimatedSavingsPercentage: Schema_optionalKey(GenericString),
-      HourlyCommitmentToPurchase: Schema_optionalKey(GenericString),
-      EstimatedAverageUtilization: Schema_optionalKey(GenericString),
-      EstimatedMonthlySavingsAmount: Schema_optionalKey(GenericString),
-      CurrentMinimumHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-      CurrentMaximumHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-      CurrentAverageHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-      RecommendationDetailId: Schema_optionalKey(RecommendationDetailId),
+    Struct({
+      SavingsPlansDetails: optionalKey(SavingsPlansDetails),
+      AccountId: optionalKey(GenericString),
+      UpfrontCost: optionalKey(GenericString),
+      EstimatedROI: optionalKey(GenericString),
+      CurrencyCode: optionalKey(GenericString),
+      EstimatedSPCost: optionalKey(GenericString),
+      EstimatedOnDemandCost: optionalKey(GenericString),
+      EstimatedOnDemandCostWithCurrentCommitment: optionalKey(GenericString),
+      EstimatedSavingsAmount: optionalKey(GenericString),
+      EstimatedSavingsPercentage: optionalKey(GenericString),
+      HourlyCommitmentToPurchase: optionalKey(GenericString),
+      EstimatedAverageUtilization: optionalKey(GenericString),
+      EstimatedMonthlySavingsAmount: optionalKey(GenericString),
+      CurrentMinimumHourlyOnDemandSpend: optionalKey(GenericString),
+      CurrentMaximumHourlyOnDemandSpend: optionalKey(GenericString),
+      CurrentAverageHourlyOnDemandSpend: optionalKey(GenericString),
+      RecommendationDetailId: optionalKey(RecommendationDetailId),
     }).annotate({ identifier: "SavingsPlansPurchaseRecommendationDetail" }),
   );
 
@@ -2752,13 +2699,13 @@ export type SavingsPlansPurchaseRecommendationDetail = {
 };
 
 export const InstanceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EC2InstanceDetails: Schema_optionalKey(EC2InstanceDetails),
-    RDSInstanceDetails: Schema_optionalKey(RDSInstanceDetails),
-    RedshiftInstanceDetails: Schema_optionalKey(RedshiftInstanceDetails),
-    ElastiCacheInstanceDetails: Schema_optionalKey(ElastiCacheInstanceDetails),
-    ESInstanceDetails: Schema_optionalKey(ESInstanceDetails),
-    MemoryDBInstanceDetails: Schema_optionalKey(MemoryDBInstanceDetails),
+  Struct({
+    EC2InstanceDetails: optionalKey(EC2InstanceDetails),
+    RDSInstanceDetails: optionalKey(RDSInstanceDetails),
+    RedshiftInstanceDetails: optionalKey(RedshiftInstanceDetails),
+    ElastiCacheInstanceDetails: optionalKey(ElastiCacheInstanceDetails),
+    ESInstanceDetails: optionalKey(ESInstanceDetails),
+    MemoryDBInstanceDetails: optionalKey(MemoryDBInstanceDetails),
   }).annotate({ identifier: "InstanceDetails" }),
 );
 
@@ -2772,8 +2719,8 @@ export type InstanceDetails = {
 };
 
 export const ReservedCapacityDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DynamoDBCapacityDetails: Schema_optionalKey(DynamoDBCapacityDetails),
+  Struct({
+    DynamoDBCapacityDetails: optionalKey(DynamoDBCapacityDetails),
   }).annotate({ identifier: "ReservedCapacityDetails" }),
 );
 
@@ -2782,8 +2729,8 @@ export type ReservedCapacityDetails = {
 };
 
 export const ResourceDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EC2ResourceDetails: Schema_optionalKey(EC2ResourceDetails),
+  Struct({
+    EC2ResourceDetails: optionalKey(EC2ResourceDetails),
   }).annotate({ identifier: "ResourceDetails" }),
 );
 
@@ -2792,13 +2739,13 @@ export type ResourceDetails = {
 };
 
 export const EC2ResourceUtilization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxCpuUtilizationPercentage: Schema_optionalKey(GenericString),
-    MaxMemoryUtilizationPercentage: Schema_optionalKey(GenericString),
-    MaxStorageUtilizationPercentage: Schema_optionalKey(GenericString),
-    EBSResourceUtilization: Schema_optionalKey(EBSResourceUtilization),
-    DiskResourceUtilization: Schema_optionalKey(DiskResourceUtilization),
-    NetworkResourceUtilization: Schema_optionalKey(NetworkResourceUtilization),
+  Struct({
+    MaxCpuUtilizationPercentage: optionalKey(GenericString),
+    MaxMemoryUtilizationPercentage: optionalKey(GenericString),
+    MaxStorageUtilizationPercentage: optionalKey(GenericString),
+    EBSResourceUtilization: optionalKey(EBSResourceUtilization),
+    DiskResourceUtilization: optionalKey(DiskResourceUtilization),
+    NetworkResourceUtilization: optionalKey(NetworkResourceUtilization),
   }).annotate({ identifier: "EC2ResourceUtilization" }),
 );
 
@@ -2812,37 +2759,36 @@ export type EC2ResourceUtilization = {
 };
 
 export const RecommendationDetailData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountScope: Schema_optionalKey(AccountScope),
-    LookbackPeriodInDays: Schema_optionalKey(LookbackPeriodInDays),
-    SavingsPlansType: Schema_optionalKey(SupportedSavingsPlansType),
-    TermInYears: Schema_optionalKey(TermInYears),
-    PaymentOption: Schema_optionalKey(PaymentOption),
-    AccountId: Schema_optionalKey(GenericString),
-    CurrencyCode: Schema_optionalKey(GenericString),
-    InstanceFamily: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
-    OfferingId: Schema_optionalKey(GenericString),
-    GenerationTimestamp: Schema_optionalKey(ZonedDateTime),
-    LatestUsageTimestamp: Schema_optionalKey(ZonedDateTime),
-    CurrentAverageHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-    CurrentMaximumHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-    CurrentMinimumHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-    EstimatedAverageUtilization: Schema_optionalKey(GenericString),
-    EstimatedMonthlySavingsAmount: Schema_optionalKey(GenericString),
-    EstimatedOnDemandCost: Schema_optionalKey(GenericString),
-    EstimatedOnDemandCostWithCurrentCommitment:
-      Schema_optionalKey(GenericString),
-    EstimatedROI: Schema_optionalKey(GenericString),
-    EstimatedSPCost: Schema_optionalKey(GenericString),
-    EstimatedSavingsAmount: Schema_optionalKey(GenericString),
-    EstimatedSavingsPercentage: Schema_optionalKey(GenericString),
-    ExistingHourlyCommitment: Schema_optionalKey(GenericString),
-    HourlyCommitmentToPurchase: Schema_optionalKey(GenericString),
-    UpfrontCost: Schema_optionalKey(GenericString),
-    CurrentAverageCoverage: Schema_optionalKey(GenericString),
-    EstimatedAverageCoverage: Schema_optionalKey(GenericString),
-    MetricsOverLookbackPeriod: Schema_optionalKey(
+  Struct({
+    AccountScope: optionalKey(AccountScope),
+    LookbackPeriodInDays: optionalKey(LookbackPeriodInDays),
+    SavingsPlansType: optionalKey(SupportedSavingsPlansType),
+    TermInYears: optionalKey(TermInYears),
+    PaymentOption: optionalKey(PaymentOption),
+    AccountId: optionalKey(GenericString),
+    CurrencyCode: optionalKey(GenericString),
+    InstanceFamily: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
+    OfferingId: optionalKey(GenericString),
+    GenerationTimestamp: optionalKey(ZonedDateTime),
+    LatestUsageTimestamp: optionalKey(ZonedDateTime),
+    CurrentAverageHourlyOnDemandSpend: optionalKey(GenericString),
+    CurrentMaximumHourlyOnDemandSpend: optionalKey(GenericString),
+    CurrentMinimumHourlyOnDemandSpend: optionalKey(GenericString),
+    EstimatedAverageUtilization: optionalKey(GenericString),
+    EstimatedMonthlySavingsAmount: optionalKey(GenericString),
+    EstimatedOnDemandCost: optionalKey(GenericString),
+    EstimatedOnDemandCostWithCurrentCommitment: optionalKey(GenericString),
+    EstimatedROI: optionalKey(GenericString),
+    EstimatedSPCost: optionalKey(GenericString),
+    EstimatedSavingsAmount: optionalKey(GenericString),
+    EstimatedSavingsPercentage: optionalKey(GenericString),
+    ExistingHourlyCommitment: optionalKey(GenericString),
+    HourlyCommitmentToPurchase: optionalKey(GenericString),
+    UpfrontCost: optionalKey(GenericString),
+    CurrentAverageCoverage: optionalKey(GenericString),
+    EstimatedAverageCoverage: optionalKey(GenericString),
+    MetricsOverLookbackPeriod: optionalKey(
       Schema_Array(RecommendationDetailHourlyMetrics),
     ),
   }).annotate({ identifier: "RecommendationDetailData" }),
@@ -2882,30 +2828,29 @@ export type RecommendationDetailData = {
 
 export const SavingsPlansPurchaseAnalysisDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CurrencyCode: Schema_optionalKey(GenericString),
-      LookbackPeriodInHours: Schema_optionalKey(GenericString),
-      CurrentAverageCoverage: Schema_optionalKey(GenericString),
-      CurrentAverageHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-      CurrentMaximumHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-      CurrentMinimumHourlyOnDemandSpend: Schema_optionalKey(GenericString),
-      CurrentOnDemandSpend: Schema_optionalKey(GenericString),
-      ExistingHourlyCommitment: Schema_optionalKey(GenericString),
-      HourlyCommitmentToPurchase: Schema_optionalKey(GenericString),
-      EstimatedAverageCoverage: Schema_optionalKey(GenericString),
-      EstimatedAverageUtilization: Schema_optionalKey(GenericString),
-      EstimatedMonthlySavingsAmount: Schema_optionalKey(GenericString),
-      EstimatedOnDemandCost: Schema_optionalKey(GenericString),
-      EstimatedOnDemandCostWithCurrentCommitment:
-        Schema_optionalKey(GenericString),
-      EstimatedROI: Schema_optionalKey(GenericString),
-      EstimatedSavingsAmount: Schema_optionalKey(GenericString),
-      EstimatedSavingsPercentage: Schema_optionalKey(GenericString),
-      EstimatedCommitmentCost: Schema_optionalKey(GenericString),
-      LatestUsageTimestamp: Schema_optionalKey(GenericString),
-      UpfrontCost: Schema_optionalKey(GenericString),
-      AdditionalMetadata: Schema_optionalKey(GenericString),
-      MetricsOverLookbackPeriod: Schema_optionalKey(
+    Struct({
+      CurrencyCode: optionalKey(GenericString),
+      LookbackPeriodInHours: optionalKey(GenericString),
+      CurrentAverageCoverage: optionalKey(GenericString),
+      CurrentAverageHourlyOnDemandSpend: optionalKey(GenericString),
+      CurrentMaximumHourlyOnDemandSpend: optionalKey(GenericString),
+      CurrentMinimumHourlyOnDemandSpend: optionalKey(GenericString),
+      CurrentOnDemandSpend: optionalKey(GenericString),
+      ExistingHourlyCommitment: optionalKey(GenericString),
+      HourlyCommitmentToPurchase: optionalKey(GenericString),
+      EstimatedAverageCoverage: optionalKey(GenericString),
+      EstimatedAverageUtilization: optionalKey(GenericString),
+      EstimatedMonthlySavingsAmount: optionalKey(GenericString),
+      EstimatedOnDemandCost: optionalKey(GenericString),
+      EstimatedOnDemandCostWithCurrentCommitment: optionalKey(GenericString),
+      EstimatedROI: optionalKey(GenericString),
+      EstimatedSavingsAmount: optionalKey(GenericString),
+      EstimatedSavingsPercentage: optionalKey(GenericString),
+      EstimatedCommitmentCost: optionalKey(GenericString),
+      LatestUsageTimestamp: optionalKey(GenericString),
+      UpfrontCost: optionalKey(GenericString),
+      AdditionalMetadata: optionalKey(GenericString),
+      MetricsOverLookbackPeriod: optionalKey(
         Schema_Array(RecommendationDetailHourlyMetrics),
       ),
     }).annotate({ identifier: "SavingsPlansPurchaseAnalysisDetails" }),
@@ -2937,9 +2882,9 @@ export type SavingsPlansPurchaseAnalysisDetails = {
 };
 
 export const Group = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Keys: Schema_optionalKey(Schema_Array(Schema_String)),
-    Metrics: Schema_optionalKey(Metrics),
+  Struct({
+    Keys: optionalKey(Schema_Array(Schema_String)),
+    Metrics: optionalKey(Metrics),
   }).annotate({ identifier: "Group" }),
 );
 
@@ -2950,11 +2895,11 @@ export type Group = {
 
 export const UpdateCostAllocationTagsStatusResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Errors: Schema_optionalKey(
+    Struct({
+      Errors: optionalKey(
         Schema_Array(UpdateCostAllocationTagsStatusError).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(20),
+          isMinLength(0),
+          isMaxLength(20),
         ),
       ),
     }),
@@ -2966,10 +2911,10 @@ export type UpdateCostAllocationTagsStatusResponse = {
 
 export const UpdateCostAllocationTagsStatusRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CostAllocationTagsStatus: Schema_Array(
         CostAllocationTagStatusEntry,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(20)),
+      ).check(isMinLength(1), isMaxLength(20)),
     }),
   );
 
@@ -2979,14 +2924,11 @@ export type UpdateCostAllocationTagsStatusRequest = {
 
 export const ListCostAllocationTagsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CostAllocationTags: Schema_optionalKey(
-        Schema_Array(CostAllocationTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
-        ),
+    Struct({
+      CostAllocationTags: optionalKey(
+        Schema_Array(CostAllocationTag).check(isMinLength(0), isMaxLength(100)),
       ),
-      NextToken: Schema_optionalKey(NextPageToken),
+      NextToken: optionalKey(NextPageToken),
     }),
 );
 
@@ -2997,11 +2939,9 @@ export type ListCostAllocationTagsResponse = {
 
 export const ListSavingsPlansPurchaseRecommendationGenerationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GenerationSummaryList: Schema_optionalKey(
-        Schema_Array(GenerationSummary),
-      ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      GenerationSummaryList: optionalKey(Schema_Array(GenerationSummary)),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3012,17 +2952,17 @@ export type ListSavingsPlansPurchaseRecommendationGenerationResponse = {
 
 export const GetApproximateUsageRecordsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Services: Schema_optionalKey(ApproximateUsageRecordsPerService),
-      TotalRecords: Schema_optionalKey(
+    Struct({
+      Services: optionalKey(ApproximateUsageRecordsPerService),
+      TotalRecords: optionalKey(
         Schema_Number.annotate({ format: "int64", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      LookbackPeriod: Schema_optionalKey(DateInterval),
+      LookbackPeriod: optionalKey(DateInterval),
     }),
   );
 
@@ -3033,11 +2973,11 @@ export type GetApproximateUsageRecordsResponse = {
 };
 
 export const ForecastResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TimePeriod: Schema_optionalKey(DateInterval),
-    MeanValue: Schema_optionalKey(GenericString),
-    PredictionIntervalLowerBound: Schema_optionalKey(GenericString),
-    PredictionIntervalUpperBound: Schema_optionalKey(GenericString),
+  Struct({
+    TimePeriod: optionalKey(DateInterval),
+    MeanValue: optionalKey(GenericString),
+    PredictionIntervalLowerBound: optionalKey(GenericString),
+    PredictionIntervalUpperBound: optionalKey(GenericString),
   }).annotate({ identifier: "ForecastResult" }),
 );
 
@@ -3049,10 +2989,10 @@ export type ForecastResult = {
 };
 
 export const SavingsPlansCoverage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Attributes: Schema_optionalKey(Attributes),
-    Coverage: Schema_optionalKey(SavingsPlansCoverageData),
-    TimePeriod: Schema_optionalKey(DateInterval),
+  Struct({
+    Attributes: optionalKey(Attributes),
+    Coverage: optionalKey(SavingsPlansCoverageData),
+    TimePeriod: optionalKey(DateInterval),
   }).annotate({ identifier: "SavingsPlansCoverage" }),
 );
 
@@ -3064,11 +3004,11 @@ export type SavingsPlansCoverage = {
 
 export const SavingsPlansUtilizationByTime = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
       Utilization: SavingsPlansUtilization,
-      Savings: Schema_optionalKey(SavingsPlansSavings),
-      AmortizedCommitment: Schema_optionalKey(SavingsPlansAmortizedCommitment),
+      Savings: optionalKey(SavingsPlansSavings),
+      AmortizedCommitment: optionalKey(SavingsPlansAmortizedCommitment),
     }).annotate({ identifier: "SavingsPlansUtilizationByTime" }),
 );
 
@@ -3081,28 +3021,25 @@ export type SavingsPlansUtilizationByTime = {
 
 export const SavingsPlansPurchaseAnalysisConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountScope: Schema_optionalKey(AccountScope),
-      AccountId: Schema_optionalKey(AccountId),
+    Struct({
+      AccountScope: optionalKey(AccountScope),
+      AccountId: optionalKey(AccountId),
       AnalysisType: AnalysisType,
       SavingsPlansToAdd: Schema_Array(SavingsPlans).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
+        isMinLength(1),
+        isMaxLength(1),
       ),
-      SavingsPlansToExclude: Schema_optionalKey(
-        Schema_Array(SavingsPlansId).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(1000),
-        ),
+      SavingsPlansToExclude: optionalKey(
+        Schema_Array(SavingsPlansId).check(isMinLength(0), isMaxLength(1000)),
       ),
       LookBackTimePeriod: DateInterval,
-      SavingsPlansTargetCoverage: Schema_optionalKey(
+      SavingsPlansTargetCoverage: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(10).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(10).annotate({
             expected: "a value greater than or equal to 10",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -3122,12 +3059,9 @@ export type SavingsPlansPurchaseAnalysisConfiguration = {
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
+    Struct({
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
 );
@@ -3137,11 +3071,11 @@ export type ListTagsForResourceResponse = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Arn,
     ResourceTags: Schema_Array(ResourceTag).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -3152,14 +3086,14 @@ export type TagResourceRequest = {
 };
 
 export const GetAnomaliesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MonitorArn: Schema_optionalKey(GenericString),
+  Struct({
+    MonitorArn: optionalKey(GenericString),
     DateInterval: AnomalyDateInterval,
-    Feedback: Schema_optionalKey(AnomalyFeedbackType),
-    TotalImpact: Schema_optionalKey(TotalImpactFilter),
-    NextPageToken: Schema_optionalKey(NextPageToken),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Feedback: optionalKey(AnomalyFeedbackType),
+    TotalImpact: optionalKey(TotalImpactFilter),
+    NextPageToken: optionalKey(NextPageToken),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -3174,15 +3108,11 @@ export type GetAnomaliesRequest = {
 };
 
 export const GetDimensionValuesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DimensionValues: Schema_Array(DimensionValuesWithAttributes),
-    ReturnSize: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
-    TotalSize: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    ReturnSize: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    TotalSize: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -3194,10 +3124,10 @@ export type GetDimensionValuesResponse = {
 };
 
 export const UtilizationByTime = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TimePeriod: Schema_optionalKey(DateInterval),
-    Groups: Schema_optionalKey(Schema_Array(ReservationUtilizationGroup)),
-    Total: Schema_optionalKey(ReservationAggregates),
+  Struct({
+    TimePeriod: optionalKey(DateInterval),
+    Groups: optionalKey(Schema_Array(ReservationUtilizationGroup)),
+    Total: optionalKey(ReservationAggregates),
   }).annotate({ identifier: "UtilizationByTime" }),
 );
 
@@ -3208,9 +3138,9 @@ export type UtilizationByTime = {
 };
 
 export const ReservationCoverageGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Attributes: Schema_optionalKey(Attributes),
-    Coverage: Schema_optionalKey(Coverage),
+  Struct({
+    Attributes: optionalKey(Attributes),
+    Coverage: optionalKey(Coverage),
   }).annotate({ identifier: "ReservationCoverageGroup" }),
 );
 
@@ -3221,14 +3151,14 @@ export type ReservationCoverageGroup = {
 
 export const ListCostAllocationTagBackfillHistoryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BackfillRequests: Schema_optionalKey(
+    Struct({
+      BackfillRequests: optionalKey(
         Schema_Array(CostAllocationTagBackfillRequest).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(1000),
+          isMinLength(0),
+          isMaxLength(1000),
         ),
       ),
-      NextToken: Schema_optionalKey(NextPageToken),
+      NextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3239,8 +3169,8 @@ export type ListCostAllocationTagBackfillHistoryResponse = {
 
 export const StartCostAllocationTagBackfillResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BackfillRequest: Schema_optionalKey(CostAllocationTagBackfillRequest),
+    Struct({
+      BackfillRequest: optionalKey(CostAllocationTagBackfillRequest),
     }),
   );
 
@@ -3250,11 +3180,11 @@ export type StartCostAllocationTagBackfillResponse = {
 
 export const ListCostCategoryResourceAssociationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostCategoryResourceAssociations: Schema_optionalKey(
+    Struct({
+      CostCategoryResourceAssociations: optionalKey(
         Schema_Array(CostCategoryResourceAssociation),
       ),
-      NextToken: Schema_optionalKey(NextPageToken),
+      NextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3265,17 +3195,17 @@ export type ListCostCategoryResourceAssociationsResponse = {
 
 export const CostCategorySplitChargeRule = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Source: GenericString,
       Targets: Schema_Array(GenericString).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(500),
+        isMinLength(1),
+        isMaxLength(500),
       ),
       Method: CostCategorySplitChargeMethod,
-      Parameters: Schema_optionalKey(
+      Parameters: optionalKey(
         Schema_Array(CostCategorySplitChargeRuleParameter).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
+          isMinLength(1),
+          isMaxLength(10),
         ),
       ),
     }).annotate({ identifier: "CostCategorySplitChargeRule" }),
@@ -3289,25 +3219,23 @@ export type CostCategorySplitChargeRule = {
 };
 
 export const CostCategoryReference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CostCategoryArn: Schema_optionalKey(Arn),
-    Name: Schema_optionalKey(CostCategoryName),
-    EffectiveStart: Schema_optionalKey(ZonedDateTime),
-    EffectiveEnd: Schema_optionalKey(ZonedDateTime),
-    NumberOfRules: Schema_optionalKey(
+  Struct({
+    CostCategoryArn: optionalKey(Arn),
+    Name: optionalKey(CostCategoryName),
+    EffectiveStart: optionalKey(ZonedDateTime),
+    EffectiveEnd: optionalKey(ZonedDateTime),
+    NumberOfRules: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    ProcessingStatus: Schema_optionalKey(
-      Schema_Array(CostCategoryProcessingStatus),
-    ),
-    Values: Schema_optionalKey(Schema_Array(CostCategoryValue)),
-    DefaultValue: Schema_optionalKey(CostCategoryValue),
-    SupportedResourceTypes: Schema_optionalKey(Schema_Array(ResourceType)),
+    ProcessingStatus: optionalKey(Schema_Array(CostCategoryProcessingStatus)),
+    Values: optionalKey(Schema_Array(CostCategoryValue)),
+    DefaultValue: optionalKey(CostCategoryValue),
+    SupportedResourceTypes: optionalKey(Schema_Array(ResourceType)),
   }).annotate({ identifier: "CostCategoryReference" }),
 );
 
@@ -3324,16 +3252,16 @@ export type CostCategoryReference = {
 };
 
 export const Anomaly = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AnomalyId: GenericString,
-    AnomalyStartDate: Schema_optionalKey(YearMonthDay),
-    AnomalyEndDate: Schema_optionalKey(YearMonthDay),
-    DimensionValue: Schema_optionalKey(GenericString),
-    RootCauses: Schema_optionalKey(Schema_Array(RootCause)),
+    AnomalyStartDate: optionalKey(YearMonthDay),
+    AnomalyEndDate: optionalKey(YearMonthDay),
+    DimensionValue: optionalKey(GenericString),
+    RootCauses: optionalKey(Schema_Array(RootCause)),
     AnomalyScore: AnomalyScore,
     Impact: Impact,
     MonitorArn: GenericString,
-    Feedback: Schema_optionalKey(AnomalyFeedbackType),
+    Feedback: optionalKey(AnomalyFeedbackType),
   }).annotate({ identifier: "Anomaly" }),
 );
 
@@ -3349,28 +3277,22 @@ export type Anomaly = {
   readonly Feedback?: AnomalyFeedbackType;
 };
 
-export const Expression: Schema_Codec<Expression> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Or: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<Expression> => Expression),
-        ),
+export const Expression: Codec<Expression> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Or: optionalKey(
+        Schema_Array(suspend((): Codec<Expression> => Expression)),
       ),
-      And: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<Expression> => Expression),
-        ),
+      And: optionalKey(
+        Schema_Array(suspend((): Codec<Expression> => Expression)),
       ),
-      Not: Schema_optionalKey(
-        Schema_suspend((): Schema_Codec<Expression> => Expression),
-      ),
-      Dimensions: Schema_optionalKey(DimensionValues),
-      Tags: Schema_optionalKey(TagValues),
-      CostCategories: Schema_optionalKey(CostCategoryValues),
-      ProductAttributes: Schema_optionalKey(ProductAttributeValues),
+      Not: optionalKey(suspend((): Codec<Expression> => Expression)),
+      Dimensions: optionalKey(DimensionValues),
+      Tags: optionalKey(TagValues),
+      CostCategories: optionalKey(CostCategoryValues),
+      ProductAttributes: optionalKey(ProductAttributeValues),
     }).annotate({ identifier: "Expression" }),
-  );
+);
 
 export type Expression = {
   readonly Or?: ReadonlyArray<Expression>;
@@ -3383,8 +3305,8 @@ export type Expression = {
 };
 
 export const ServiceSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EC2Specification: Schema_optionalKey(EC2Specification),
+  Struct({
+    EC2Specification: optionalKey(EC2Specification),
   }).annotate({ identifier: "ServiceSpecification" }),
 );
 
@@ -3393,10 +3315,10 @@ export type ServiceSpecification = {
 };
 
 export const CostDriver = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(GenericString),
-    Name: Schema_optionalKey(GenericString),
-    Metrics: Schema_optionalKey(ComparisonMetrics),
+  Struct({
+    Type: optionalKey(GenericString),
+    Name: optionalKey(GenericString),
+    Metrics: optionalKey(ComparisonMetrics),
   }).annotate({ identifier: "CostDriver" }),
 );
 
@@ -3408,13 +3330,13 @@ export type CostDriver = {
 
 export const GetSavingsPlansUtilizationDetailsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SavingsPlansUtilizationDetails: Schema_Array(
         SavingsPlansUtilizationDetail,
       ),
-      Total: Schema_optionalKey(SavingsPlansUtilizationAggregates),
+      Total: optionalKey(SavingsPlansUtilizationAggregates),
       TimePeriod: DateInterval,
-      NextToken: Schema_optionalKey(NextPageToken),
+      NextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3427,16 +3349,16 @@ export type GetSavingsPlansUtilizationDetailsResponse = {
 
 export const SavingsPlansPurchaseRecommendation =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountScope: Schema_optionalKey(AccountScope),
-      SavingsPlansType: Schema_optionalKey(SupportedSavingsPlansType),
-      TermInYears: Schema_optionalKey(TermInYears),
-      PaymentOption: Schema_optionalKey(PaymentOption),
-      LookbackPeriodInDays: Schema_optionalKey(LookbackPeriodInDays),
-      SavingsPlansPurchaseRecommendationDetails: Schema_optionalKey(
+    Struct({
+      AccountScope: optionalKey(AccountScope),
+      SavingsPlansType: optionalKey(SupportedSavingsPlansType),
+      TermInYears: optionalKey(TermInYears),
+      PaymentOption: optionalKey(PaymentOption),
+      LookbackPeriodInDays: optionalKey(LookbackPeriodInDays),
+      SavingsPlansPurchaseRecommendationDetails: optionalKey(
         Schema_Array(SavingsPlansPurchaseRecommendationDetail),
       ),
-      SavingsPlansPurchaseRecommendationSummary: Schema_optionalKey(
+      SavingsPlansPurchaseRecommendationSummary: optionalKey(
         SavingsPlansPurchaseRecommendationSummary,
       ),
     }).annotate({ identifier: "SavingsPlansPurchaseRecommendation" }),
@@ -3454,36 +3376,31 @@ export type SavingsPlansPurchaseRecommendation = {
 
 export const ReservationPurchaseRecommendationDetail =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountId: Schema_optionalKey(GenericString),
-      InstanceDetails: Schema_optionalKey(InstanceDetails),
-      RecommendedNumberOfInstancesToPurchase: Schema_optionalKey(GenericString),
-      RecommendedNormalizedUnitsToPurchase: Schema_optionalKey(GenericString),
-      MinimumNumberOfInstancesUsedPerHour: Schema_optionalKey(GenericString),
-      MinimumNormalizedUnitsUsedPerHour: Schema_optionalKey(GenericString),
-      MaximumNumberOfInstancesUsedPerHour: Schema_optionalKey(GenericString),
-      MaximumNormalizedUnitsUsedPerHour: Schema_optionalKey(GenericString),
-      AverageNumberOfInstancesUsedPerHour: Schema_optionalKey(GenericString),
-      AverageNormalizedUnitsUsedPerHour: Schema_optionalKey(GenericString),
-      AverageUtilization: Schema_optionalKey(GenericString),
-      EstimatedBreakEvenInMonths: Schema_optionalKey(GenericString),
-      CurrencyCode: Schema_optionalKey(GenericString),
-      EstimatedMonthlySavingsAmount: Schema_optionalKey(GenericString),
-      EstimatedMonthlySavingsPercentage: Schema_optionalKey(GenericString),
-      EstimatedMonthlyOnDemandCost: Schema_optionalKey(GenericString),
-      EstimatedReservationCostForLookbackPeriod:
-        Schema_optionalKey(GenericString),
-      UpfrontCost: Schema_optionalKey(GenericString),
-      RecurringStandardMonthlyCost: Schema_optionalKey(GenericString),
-      ReservedCapacityDetails: Schema_optionalKey(ReservedCapacityDetails),
-      RecommendedNumberOfCapacityUnitsToPurchase:
-        Schema_optionalKey(GenericString),
-      MinimumNumberOfCapacityUnitsUsedPerHour:
-        Schema_optionalKey(GenericString),
-      MaximumNumberOfCapacityUnitsUsedPerHour:
-        Schema_optionalKey(GenericString),
-      AverageNumberOfCapacityUnitsUsedPerHour:
-        Schema_optionalKey(GenericString),
+    Struct({
+      AccountId: optionalKey(GenericString),
+      InstanceDetails: optionalKey(InstanceDetails),
+      RecommendedNumberOfInstancesToPurchase: optionalKey(GenericString),
+      RecommendedNormalizedUnitsToPurchase: optionalKey(GenericString),
+      MinimumNumberOfInstancesUsedPerHour: optionalKey(GenericString),
+      MinimumNormalizedUnitsUsedPerHour: optionalKey(GenericString),
+      MaximumNumberOfInstancesUsedPerHour: optionalKey(GenericString),
+      MaximumNormalizedUnitsUsedPerHour: optionalKey(GenericString),
+      AverageNumberOfInstancesUsedPerHour: optionalKey(GenericString),
+      AverageNormalizedUnitsUsedPerHour: optionalKey(GenericString),
+      AverageUtilization: optionalKey(GenericString),
+      EstimatedBreakEvenInMonths: optionalKey(GenericString),
+      CurrencyCode: optionalKey(GenericString),
+      EstimatedMonthlySavingsAmount: optionalKey(GenericString),
+      EstimatedMonthlySavingsPercentage: optionalKey(GenericString),
+      EstimatedMonthlyOnDemandCost: optionalKey(GenericString),
+      EstimatedReservationCostForLookbackPeriod: optionalKey(GenericString),
+      UpfrontCost: optionalKey(GenericString),
+      RecurringStandardMonthlyCost: optionalKey(GenericString),
+      ReservedCapacityDetails: optionalKey(ReservedCapacityDetails),
+      RecommendedNumberOfCapacityUnitsToPurchase: optionalKey(GenericString),
+      MinimumNumberOfCapacityUnitsUsedPerHour: optionalKey(GenericString),
+      MaximumNumberOfCapacityUnitsUsedPerHour: optionalKey(GenericString),
+      AverageNumberOfCapacityUnitsUsedPerHour: optionalKey(GenericString),
     }).annotate({ identifier: "ReservationPurchaseRecommendationDetail" }),
   );
 
@@ -3515,8 +3432,8 @@ export type ReservationPurchaseRecommendationDetail = {
 };
 
 export const ResourceUtilization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EC2ResourceUtilization: Schema_optionalKey(EC2ResourceUtilization),
+  Struct({
+    EC2ResourceUtilization: optionalKey(EC2ResourceUtilization),
   }).annotate({ identifier: "ResourceUtilization" }),
 );
 
@@ -3526,9 +3443,9 @@ export type ResourceUtilization = {
 
 export const GetSavingsPlanPurchaseRecommendationDetailsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      RecommendationDetailId: Schema_optionalKey(RecommendationDetailId),
-      RecommendationDetailData: Schema_optionalKey(RecommendationDetailData),
+    Struct({
+      RecommendationDetailId: optionalKey(RecommendationDetailId),
+      RecommendationDetailData: optionalKey(RecommendationDetailData),
     }),
   );
 
@@ -3538,8 +3455,8 @@ export type GetSavingsPlanPurchaseRecommendationDetailsResponse = {
 };
 
 export const AnalysisDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SavingsPlansPurchaseAnalysisDetails: Schema_optionalKey(
+  Struct({
+    SavingsPlansPurchaseAnalysisDetails: optionalKey(
       SavingsPlansPurchaseAnalysisDetails,
     ),
   }).annotate({ identifier: "AnalysisDetails" }),
@@ -3550,11 +3467,11 @@ export type AnalysisDetails = {
 };
 
 export const ResultByTime = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TimePeriod: Schema_optionalKey(DateInterval),
-    Total: Schema_optionalKey(Metrics),
-    Groups: Schema_optionalKey(Schema_Array(Group)),
-    Estimated: Schema_optionalKey(Schema_Boolean.annotate({ default: false })),
+  Struct({
+    TimePeriod: optionalKey(DateInterval),
+    Total: optionalKey(Metrics),
+    Groups: optionalKey(Schema_Array(Group)),
+    Estimated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }).annotate({ identifier: "ResultByTime" }),
 );
 
@@ -3566,9 +3483,9 @@ export type ResultByTime = {
 };
 
 export const GetCostForecastResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Total: Schema_optionalKey(MetricValue),
-    ForecastResultsByTime: Schema_optionalKey(Schema_Array(ForecastResult)),
+  Struct({
+    Total: optionalKey(MetricValue),
+    ForecastResultsByTime: optionalKey(Schema_Array(ForecastResult)),
   }),
 );
 
@@ -3586,9 +3503,9 @@ export type GetUsageForecastResponse = {
 
 export const GetSavingsPlansCoverageResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SavingsPlansCoverages: Schema_Array(SavingsPlansCoverage),
-      NextToken: Schema_optionalKey(NextPageToken),
+      NextToken: optionalKey(NextPageToken),
     }),
 );
 
@@ -3599,8 +3516,8 @@ export type GetSavingsPlansCoverageResponse = {
 
 export const GetSavingsPlansUtilizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SavingsPlansUtilizationsByTime: Schema_optionalKey(
+    Struct({
+      SavingsPlansUtilizationsByTime: optionalKey(
         Schema_Array(SavingsPlansUtilizationByTime),
       ),
       Total: SavingsPlansUtilizationAggregates,
@@ -3614,8 +3531,8 @@ export type GetSavingsPlansUtilizationResponse = {
 
 export const CommitmentPurchaseAnalysisConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SavingsPlansPurchaseAnalysisConfiguration: Schema_optionalKey(
+    Struct({
+      SavingsPlansPurchaseAnalysisConfiguration: optionalKey(
         SavingsPlansPurchaseAnalysisConfiguration,
       ),
     }).annotate({ identifier: "CommitmentPurchaseAnalysisConfiguration" }),
@@ -3627,10 +3544,10 @@ export type CommitmentPurchaseAnalysisConfiguration = {
 
 export const GetReservationUtilizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       UtilizationsByTime: Schema_Array(UtilizationByTime),
-      Total: Schema_optionalKey(ReservationAggregates),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      Total: optionalKey(ReservationAggregates),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3641,10 +3558,10 @@ export type GetReservationUtilizationResponse = {
 };
 
 export const CoverageByTime = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TimePeriod: Schema_optionalKey(DateInterval),
-    Groups: Schema_optionalKey(Schema_Array(ReservationCoverageGroup)),
-    Total: Schema_optionalKey(Coverage),
+  Struct({
+    TimePeriod: optionalKey(DateInterval),
+    Groups: optionalKey(Schema_Array(ReservationCoverageGroup)),
+    Total: optionalKey(Coverage),
   }).annotate({ identifier: "CoverageByTime" }),
 );
 
@@ -3656,11 +3573,9 @@ export type CoverageByTime = {
 
 export const ListCostCategoryDefinitionsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostCategoryReferences: Schema_optionalKey(
-        Schema_Array(CostCategoryReference),
-      ),
-      NextToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      CostCategoryReferences: optionalKey(Schema_Array(CostCategoryReference)),
+      NextToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3670,9 +3585,9 @@ export type ListCostCategoryDefinitionsResponse = {
 };
 
 export const GetAnomaliesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Anomalies: Schema_Array(Anomaly),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -3682,14 +3597,14 @@ export type GetAnomaliesResponse = {
 };
 
 export const GetCostAndUsageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TimePeriod: DateInterval,
     Granularity: Granularity,
-    Filter: Schema_optionalKey(Expression),
+    Filter: optionalKey(Expression),
     Metrics: Schema_Array(MetricName),
-    GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+    BillingViewArn: optionalKey(BillingViewArn),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -3705,25 +3620,25 @@ export type GetCostAndUsageRequest = {
 
 export const GetCostAndUsageComparisonsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BillingViewArn: Schema_optionalKey(BillingViewArn),
+    Struct({
+      BillingViewArn: optionalKey(BillingViewArn),
       BaselineTimePeriod: DateInterval,
       ComparisonTimePeriod: DateInterval,
       MetricForComparison: MetricName,
-      Filter: Schema_optionalKey(Expression),
-      GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-      MaxResults: Schema_optionalKey(
+      Filter: optionalKey(Expression),
+      GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2000).annotate({
+          isLessThanOrEqualTo(2000).annotate({
             expected: "a value less than or equal to 2000",
           }),
         ),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3740,14 +3655,14 @@ export type GetCostAndUsageComparisonsRequest = {
 
 export const GetCostAndUsageWithResourcesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
       Granularity: Granularity,
       Filter: Expression,
-      Metrics: Schema_optionalKey(Schema_Array(MetricName)),
-      GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-      BillingViewArn: Schema_optionalKey(BillingViewArn),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      Metrics: optionalKey(Schema_Array(MetricName)),
+      GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+      BillingViewArn: optionalKey(BillingViewArn),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3762,22 +3677,22 @@ export type GetCostAndUsageWithResourcesRequest = {
 };
 
 export const GetCostCategoriesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SearchString: Schema_optionalKey(SearchString),
+  Struct({
+    SearchString: optionalKey(SearchString),
     TimePeriod: DateInterval,
-    CostCategoryName: Schema_optionalKey(CostCategoryName),
-    Filter: Schema_optionalKey(Expression),
-    SortBy: Schema_optionalKey(Schema_Array(SortDefinition)),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    MaxResults: Schema_optionalKey(
+    CostCategoryName: optionalKey(CostCategoryName),
+    Filter: optionalKey(Expression),
+    SortBy: optionalKey(Schema_Array(SortDefinition)),
+    BillingViewArn: optionalKey(BillingViewArn),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -3794,25 +3709,25 @@ export type GetCostCategoriesRequest = {
 
 export const GetCostComparisonDriversRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      BillingViewArn: Schema_optionalKey(BillingViewArn),
+    Struct({
+      BillingViewArn: optionalKey(BillingViewArn),
       BaselineTimePeriod: DateInterval,
       ComparisonTimePeriod: DateInterval,
       MetricForComparison: MetricName,
-      Filter: Schema_optionalKey(Expression),
-      GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-      MaxResults: Schema_optionalKey(
+      Filter: optionalKey(Expression),
+      GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
 );
 
@@ -3828,19 +3743,19 @@ export type GetCostComparisonDriversRequest = {
 };
 
 export const GetCostForecastRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TimePeriod: DateInterval,
     Metric: Metric,
     Granularity: Granularity,
-    Filter: Schema_optionalKey(Expression),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    PredictionIntervalLevel: Schema_optionalKey(
+    Filter: optionalKey(Expression),
+    BillingViewArn: optionalKey(BillingViewArn),
+    PredictionIntervalLevel: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(51).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(51).annotate({
           expected: "a value greater than or equal to 51",
         }),
-        Schema_isLessThanOrEqualTo(99).annotate({
+        isLessThanOrEqualTo(99).annotate({
           expected: "a value less than or equal to 99",
         }),
       ),
@@ -3858,24 +3773,24 @@ export type GetCostForecastRequest = {
 };
 
 export const GetDimensionValuesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SearchString: Schema_optionalKey(SearchString),
+  Struct({
+    SearchString: optionalKey(SearchString),
     TimePeriod: DateInterval,
     Dimension: Dimension,
-    DimensionKey: Schema_optionalKey(DimensionKey),
-    Context: Schema_optionalKey(Context),
-    Filter: Schema_optionalKey(Expression),
-    SortBy: Schema_optionalKey(Schema_Array(SortDefinition)),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    MaxResults: Schema_optionalKey(
+    DimensionKey: optionalKey(DimensionKey),
+    Context: optionalKey(Context),
+    Filter: optionalKey(Expression),
+    SortBy: optionalKey(Schema_Array(SortDefinition)),
+    BillingViewArn: optionalKey(BillingViewArn),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -3894,18 +3809,18 @@ export type GetDimensionValuesRequest = {
 
 export const GetReservationCoverageRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
-      GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-      Granularity: Schema_optionalKey(Granularity),
-      Filter: Schema_optionalKey(Expression),
-      Metrics: Schema_optionalKey(Schema_Array(MetricName)),
-      NextPageToken: Schema_optionalKey(NextPageToken),
-      SortBy: Schema_optionalKey(SortDefinition),
-      MaxResults: Schema_optionalKey(
+      GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+      Granularity: optionalKey(Granularity),
+      Filter: optionalKey(Expression),
+      Metrics: optionalKey(Schema_Array(MetricName)),
+      NextPageToken: optionalKey(NextPageToken),
+      SortBy: optionalKey(SortDefinition),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -3926,17 +3841,17 @@ export type GetReservationCoverageRequest = {
 
 export const GetReservationUtilizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
-      GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-      Granularity: Schema_optionalKey(Granularity),
-      Filter: Schema_optionalKey(Expression),
-      SortBy: Schema_optionalKey(SortDefinition),
-      NextPageToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+      GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+      Granularity: optionalKey(Granularity),
+      Filter: optionalKey(Expression),
+      SortBy: optionalKey(SortDefinition),
+      NextPageToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -3956,22 +3871,22 @@ export type GetReservationUtilizationRequest = {
 
 export const GetRightsizingRecommendationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(Expression),
-      Configuration: Schema_optionalKey(RightsizingRecommendationConfiguration),
+    Struct({
+      Filter: optionalKey(Expression),
+      Configuration: optionalKey(RightsizingRecommendationConfiguration),
       Service: GenericString,
-      PageSize: Schema_optionalKey(
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(6000).annotate({
+          isLessThanOrEqualTo(6000).annotate({
             expected: "a value less than or equal to 6000",
           }),
         ),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -3985,22 +3900,22 @@ export type GetRightsizingRecommendationRequest = {
 
 export const GetSavingsPlansCoverageRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
-      GroupBy: Schema_optionalKey(Schema_Array(GroupDefinition)),
-      Granularity: Schema_optionalKey(Granularity),
-      Filter: Schema_optionalKey(Expression),
-      Metrics: Schema_optionalKey(Schema_Array(MetricName)),
-      NextToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+      GroupBy: optionalKey(Schema_Array(GroupDefinition)),
+      Granularity: optionalKey(Granularity),
+      Filter: optionalKey(Expression),
+      Metrics: optionalKey(Schema_Array(MetricName)),
+      NextToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      SortBy: Schema_optionalKey(SortDefinition),
+      SortBy: optionalKey(SortDefinition),
     }),
 );
 
@@ -4017,25 +3932,25 @@ export type GetSavingsPlansCoverageRequest = {
 
 export const GetSavingsPlansPurchaseRecommendationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SavingsPlansType: SupportedSavingsPlansType,
       TermInYears: TermInYears,
       PaymentOption: PaymentOption,
-      AccountScope: Schema_optionalKey(AccountScope),
-      NextPageToken: Schema_optionalKey(NextPageToken),
-      PageSize: Schema_optionalKey(
+      AccountScope: optionalKey(AccountScope),
+      NextPageToken: optionalKey(NextPageToken),
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(6000).annotate({
+          isLessThanOrEqualTo(6000).annotate({
             expected: "a value less than or equal to 6000",
           }),
         ),
       ),
       LookbackPeriodInDays: LookbackPeriodInDays,
-      Filter: Schema_optionalKey(Expression),
+      Filter: optionalKey(Expression),
     }),
   );
 
@@ -4052,11 +3967,11 @@ export type GetSavingsPlansPurchaseRecommendationRequest = {
 
 export const GetSavingsPlansUtilizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
-      Granularity: Schema_optionalKey(Granularity),
-      Filter: Schema_optionalKey(Expression),
-      SortBy: Schema_optionalKey(SortDefinition),
+      Granularity: optionalKey(Granularity),
+      Filter: optionalKey(Expression),
+      SortBy: optionalKey(SortDefinition),
     }),
   );
 
@@ -4069,20 +3984,20 @@ export type GetSavingsPlansUtilizationRequest = {
 
 export const GetSavingsPlansUtilizationDetailsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       TimePeriod: DateInterval,
-      Filter: Schema_optionalKey(Expression),
-      DataType: Schema_optionalKey(Schema_Array(SavingsPlansDataType)),
-      NextToken: Schema_optionalKey(NextPageToken),
-      MaxResults: Schema_optionalKey(
+      Filter: optionalKey(Expression),
+      DataType: optionalKey(Schema_Array(SavingsPlansDataType)),
+      NextToken: optionalKey(NextPageToken),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      SortBy: Schema_optionalKey(SortDefinition),
+      SortBy: optionalKey(SortDefinition),
     }),
   );
 
@@ -4096,22 +4011,22 @@ export type GetSavingsPlansUtilizationDetailsRequest = {
 };
 
 export const GetTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SearchString: Schema_optionalKey(SearchString),
+  Struct({
+    SearchString: optionalKey(SearchString),
     TimePeriod: DateInterval,
-    TagKey: Schema_optionalKey(TagKey),
-    Filter: Schema_optionalKey(Expression),
-    SortBy: Schema_optionalKey(Schema_Array(SortDefinition)),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    MaxResults: Schema_optionalKey(
+    TagKey: optionalKey(TagKey),
+    Filter: optionalKey(Expression),
+    SortBy: optionalKey(Schema_Array(SortDefinition)),
+    BillingViewArn: optionalKey(BillingViewArn),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -4139,21 +4054,21 @@ export type GetUsageForecastRequest = {
 
 export const UpdateAnomalySubscriptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SubscriptionArn: GenericString,
-      Threshold: Schema_optionalKey(
+      Threshold: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      Frequency: Schema_optionalKey(AnomalySubscriptionFrequency),
-      MonitorArnList: Schema_optionalKey(Schema_Array(Arn)),
-      Subscribers: Schema_optionalKey(Schema_Array(Subscriber)),
-      SubscriptionName: Schema_optionalKey(GenericString),
-      ThresholdExpression: Schema_optionalKey(Expression),
+      Frequency: optionalKey(AnomalySubscriptionFrequency),
+      MonitorArnList: optionalKey(Schema_Array(Arn)),
+      Subscribers: optionalKey(Schema_Array(Subscriber)),
+      SubscriptionName: optionalKey(GenericString),
+      ThresholdExpression: optionalKey(Expression),
     }),
   );
 
@@ -4168,19 +4083,19 @@ export type UpdateAnomalySubscriptionRequest = {
 };
 
 export const AnomalyMonitor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MonitorArn: Schema_optionalKey(GenericString),
+  Struct({
+    MonitorArn: optionalKey(GenericString),
     MonitorName: GenericString,
-    CreationDate: Schema_optionalKey(YearMonthDay),
-    LastUpdatedDate: Schema_optionalKey(YearMonthDay),
-    LastEvaluatedDate: Schema_optionalKey(YearMonthDay),
+    CreationDate: optionalKey(YearMonthDay),
+    LastUpdatedDate: optionalKey(YearMonthDay),
+    LastEvaluatedDate: optionalKey(YearMonthDay),
     MonitorType: MonitorType,
-    MonitorDimension: Schema_optionalKey(MonitorDimension),
-    MonitorSpecification: Schema_optionalKey(Expression),
-    DimensionalValueCount: Schema_optionalKey(
+    MonitorDimension: optionalKey(MonitorDimension),
+    MonitorSpecification: optionalKey(Expression),
+    DimensionalValueCount: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -4201,22 +4116,22 @@ export type AnomalyMonitor = {
 };
 
 export const AnomalySubscription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SubscriptionArn: Schema_optionalKey(GenericString),
-    AccountId: Schema_optionalKey(GenericString),
+  Struct({
+    SubscriptionArn: optionalKey(GenericString),
+    AccountId: optionalKey(GenericString),
     MonitorArnList: Schema_Array(Arn),
     Subscribers: Schema_Array(Subscriber),
-    Threshold: Schema_optionalKey(
+    Threshold: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
     Frequency: AnomalySubscriptionFrequency,
     SubscriptionName: GenericString,
-    ThresholdExpression: Schema_optionalKey(Expression),
+    ThresholdExpression: optionalKey(Expression),
   }).annotate({ identifier: "AnomalySubscription" }),
 );
 
@@ -4232,11 +4147,11 @@ export type AnomalySubscription = {
 };
 
 export const CostCategoryRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Value: Schema_optionalKey(CostCategoryValue),
-    Rule: Schema_optionalKey(Expression),
-    InheritedValue: Schema_optionalKey(CostCategoryInheritedValueDimension),
-    Type: Schema_optionalKey(CostCategoryRuleType),
+  Struct({
+    Value: optionalKey(CostCategoryValue),
+    Rule: optionalKey(Expression),
+    InheritedValue: optionalKey(CostCategoryInheritedValueDimension),
+    Type: optionalKey(CostCategoryRuleType),
   }).annotate({ identifier: "CostCategoryRule" }),
 );
 
@@ -4248,9 +4163,9 @@ export type CostCategoryRule = {
 };
 
 export const CostAndUsageComparison = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CostAndUsageSelector: Schema_optionalKey(Expression),
-    Metrics: Schema_optionalKey(ComparisonMetrics),
+  Struct({
+    CostAndUsageSelector: optionalKey(Expression),
+    Metrics: optionalKey(ComparisonMetrics),
   }).annotate({ identifier: "CostAndUsageComparison" }),
 );
 
@@ -4261,27 +4176,27 @@ export type CostAndUsageComparison = {
 
 export const GetReservationPurchaseRecommendationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountId: Schema_optionalKey(GenericString),
+    Struct({
+      AccountId: optionalKey(GenericString),
       Service: GenericString,
-      Filter: Schema_optionalKey(Expression),
-      AccountScope: Schema_optionalKey(AccountScope),
-      LookbackPeriodInDays: Schema_optionalKey(LookbackPeriodInDays),
-      TermInYears: Schema_optionalKey(TermInYears),
-      PaymentOption: Schema_optionalKey(PaymentOption),
-      ServiceSpecification: Schema_optionalKey(ServiceSpecification),
-      PageSize: Schema_optionalKey(
+      Filter: optionalKey(Expression),
+      AccountScope: optionalKey(AccountScope),
+      LookbackPeriodInDays: optionalKey(LookbackPeriodInDays),
+      TermInYears: optionalKey(TermInYears),
+      PaymentOption: optionalKey(PaymentOption),
+      ServiceSpecification: optionalKey(ServiceSpecification),
+      PageSize: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(6000).annotate({
+          isLessThanOrEqualTo(6000).annotate({
             expected: "a value less than or equal to 6000",
           }),
         ),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -4299,10 +4214,10 @@ export type GetReservationPurchaseRecommendationRequest = {
 };
 
 export const CostComparisonDriver = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CostSelector: Schema_optionalKey(Expression),
-    Metrics: Schema_optionalKey(ComparisonMetrics),
-    CostDrivers: Schema_optionalKey(Schema_Array(CostDriver)),
+  Struct({
+    CostSelector: optionalKey(Expression),
+    Metrics: optionalKey(ComparisonMetrics),
+    CostDrivers: optionalKey(Schema_Array(CostDriver)),
   }).annotate({ identifier: "CostComparisonDriver" }),
 );
 
@@ -4314,12 +4229,12 @@ export type CostComparisonDriver = {
 
 export const GetSavingsPlansPurchaseRecommendationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Metadata: Schema_optionalKey(SavingsPlansPurchaseRecommendationMetadata),
-      SavingsPlansPurchaseRecommendation: Schema_optionalKey(
+    Struct({
+      Metadata: optionalKey(SavingsPlansPurchaseRecommendationMetadata),
+      SavingsPlansPurchaseRecommendation: optionalKey(
         SavingsPlansPurchaseRecommendation,
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -4331,16 +4246,16 @@ export type GetSavingsPlansPurchaseRecommendationResponse = {
 
 export const ReservationPurchaseRecommendation =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountScope: Schema_optionalKey(AccountScope),
-      LookbackPeriodInDays: Schema_optionalKey(LookbackPeriodInDays),
-      TermInYears: Schema_optionalKey(TermInYears),
-      PaymentOption: Schema_optionalKey(PaymentOption),
-      ServiceSpecification: Schema_optionalKey(ServiceSpecification),
-      RecommendationDetails: Schema_optionalKey(
+    Struct({
+      AccountScope: optionalKey(AccountScope),
+      LookbackPeriodInDays: optionalKey(LookbackPeriodInDays),
+      TermInYears: optionalKey(TermInYears),
+      PaymentOption: optionalKey(PaymentOption),
+      ServiceSpecification: optionalKey(ServiceSpecification),
+      RecommendationDetails: optionalKey(
         Schema_Array(ReservationPurchaseRecommendationDetail),
       ),
-      RecommendationSummary: Schema_optionalKey(
+      RecommendationSummary: optionalKey(
         ReservationPurchaseRecommendationSummary,
       ),
     }).annotate({ identifier: "ReservationPurchaseRecommendation" }),
@@ -4357,18 +4272,18 @@ export type ReservationPurchaseRecommendation = {
 };
 
 export const CurrentInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceId: Schema_optionalKey(GenericString),
-    InstanceName: Schema_optionalKey(GenericString),
-    Tags: Schema_optionalKey(Schema_Array(TagValues)),
-    ResourceDetails: Schema_optionalKey(ResourceDetails),
-    ResourceUtilization: Schema_optionalKey(ResourceUtilization),
-    ReservationCoveredHoursInLookbackPeriod: Schema_optionalKey(GenericString),
-    SavingsPlansCoveredHoursInLookbackPeriod: Schema_optionalKey(GenericString),
-    OnDemandHoursInLookbackPeriod: Schema_optionalKey(GenericString),
-    TotalRunningHoursInLookbackPeriod: Schema_optionalKey(GenericString),
-    MonthlyCost: Schema_optionalKey(GenericString),
-    CurrencyCode: Schema_optionalKey(GenericString),
+  Struct({
+    ResourceId: optionalKey(GenericString),
+    InstanceName: optionalKey(GenericString),
+    Tags: optionalKey(Schema_Array(TagValues)),
+    ResourceDetails: optionalKey(ResourceDetails),
+    ResourceUtilization: optionalKey(ResourceUtilization),
+    ReservationCoveredHoursInLookbackPeriod: optionalKey(GenericString),
+    SavingsPlansCoveredHoursInLookbackPeriod: optionalKey(GenericString),
+    OnDemandHoursInLookbackPeriod: optionalKey(GenericString),
+    TotalRunningHoursInLookbackPeriod: optionalKey(GenericString),
+    MonthlyCost: optionalKey(GenericString),
+    CurrencyCode: optionalKey(GenericString),
   }).annotate({ identifier: "CurrentInstance" }),
 );
 
@@ -4387,16 +4302,16 @@ export type CurrentInstance = {
 };
 
 export const TargetInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EstimatedMonthlyCost: Schema_optionalKey(GenericString),
-    EstimatedMonthlySavings: Schema_optionalKey(GenericString),
-    CurrencyCode: Schema_optionalKey(GenericString),
-    DefaultTargetInstance: Schema_optionalKey(
+  Struct({
+    EstimatedMonthlyCost: optionalKey(GenericString),
+    EstimatedMonthlySavings: optionalKey(GenericString),
+    CurrencyCode: optionalKey(GenericString),
+    DefaultTargetInstance: optionalKey(
       Schema_Boolean.annotate({ default: false }),
     ),
-    ResourceDetails: Schema_optionalKey(ResourceDetails),
-    ExpectedResourceUtilization: Schema_optionalKey(ResourceUtilization),
-    PlatformDifferences: Schema_optionalKey(Schema_Array(PlatformDifference)),
+    ResourceDetails: optionalKey(ResourceDetails),
+    ExpectedResourceUtilization: optionalKey(ResourceUtilization),
+    PlatformDifferences: optionalKey(Schema_Array(PlatformDifference)),
   }).annotate({ identifier: "TargetInstance" }),
 );
 
@@ -4411,11 +4326,11 @@ export type TargetInstance = {
 };
 
 export const GetCostAndUsageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextPageToken: Schema_optionalKey(NextPageToken),
-    GroupDefinitions: Schema_optionalKey(Schema_Array(GroupDefinition)),
-    ResultsByTime: Schema_optionalKey(Schema_Array(ResultByTime)),
-    DimensionValueAttributes: Schema_optionalKey(
+  Struct({
+    NextPageToken: optionalKey(NextPageToken),
+    GroupDefinitions: optionalKey(Schema_Array(GroupDefinition)),
+    ResultsByTime: optionalKey(Schema_Array(ResultByTime)),
+    DimensionValueAttributes: optionalKey(
       Schema_Array(DimensionValuesWithAttributes),
     ),
   }),
@@ -4439,14 +4354,14 @@ export type GetCostAndUsageWithResourcesResponse = {
 
 export const GetCommitmentPurchaseAnalysisResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EstimatedCompletionTime: ZonedDateTime,
-      AnalysisCompletionTime: Schema_optionalKey(ZonedDateTime),
+      AnalysisCompletionTime: optionalKey(ZonedDateTime),
       AnalysisStartedTime: ZonedDateTime,
       AnalysisId: AnalysisId,
       AnalysisStatus: AnalysisStatus,
-      ErrorCode: Schema_optionalKey(ErrorCode),
-      AnalysisDetails: Schema_optionalKey(AnalysisDetails),
+      ErrorCode: optionalKey(ErrorCode),
+      AnalysisDetails: optionalKey(AnalysisDetails),
       CommitmentPurchaseAnalysisConfiguration:
         CommitmentPurchaseAnalysisConfiguration,
     }),
@@ -4465,7 +4380,7 @@ export type GetCommitmentPurchaseAnalysisResponse = {
 
 export const StartCommitmentPurchaseAnalysisRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CommitmentPurchaseAnalysisConfiguration:
         CommitmentPurchaseAnalysisConfiguration,
     }),
@@ -4476,14 +4391,14 @@ export type StartCommitmentPurchaseAnalysisRequest = {
 };
 
 export const AnalysisSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EstimatedCompletionTime: Schema_optionalKey(ZonedDateTime),
-    AnalysisCompletionTime: Schema_optionalKey(ZonedDateTime),
-    AnalysisStartedTime: Schema_optionalKey(ZonedDateTime),
-    AnalysisStatus: Schema_optionalKey(AnalysisStatus),
-    ErrorCode: Schema_optionalKey(ErrorCode),
-    AnalysisId: Schema_optionalKey(AnalysisId),
-    CommitmentPurchaseAnalysisConfiguration: Schema_optionalKey(
+  Struct({
+    EstimatedCompletionTime: optionalKey(ZonedDateTime),
+    AnalysisCompletionTime: optionalKey(ZonedDateTime),
+    AnalysisStartedTime: optionalKey(ZonedDateTime),
+    AnalysisStatus: optionalKey(AnalysisStatus),
+    ErrorCode: optionalKey(ErrorCode),
+    AnalysisId: optionalKey(AnalysisId),
+    CommitmentPurchaseAnalysisConfiguration: optionalKey(
       CommitmentPurchaseAnalysisConfiguration,
     ),
   }).annotate({ identifier: "AnalysisSummary" }),
@@ -4501,10 +4416,10 @@ export type AnalysisSummary = {
 
 export const GetReservationCoverageResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CoveragesByTime: Schema_Array(CoverageByTime),
-      Total: Schema_optionalKey(Coverage),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      Total: optionalKey(Coverage),
+      NextPageToken: optionalKey(NextPageToken),
     }),
 );
 
@@ -4516,13 +4431,10 @@ export type GetReservationCoverageResponse = {
 
 export const CreateAnomalyMonitorRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AnomalyMonitor: AnomalyMonitor,
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
 );
@@ -4533,9 +4445,9 @@ export type CreateAnomalyMonitorRequest = {
 };
 
 export const GetAnomalyMonitorsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AnomalyMonitors: Schema_Array(AnomalyMonitor),
-    NextPageToken: Schema_optionalKey(NextPageToken),
+    NextPageToken: optionalKey(NextPageToken),
   }),
 );
 
@@ -4546,13 +4458,10 @@ export type GetAnomalyMonitorsResponse = {
 
 export const CreateAnomalySubscriptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AnomalySubscription: AnomalySubscription,
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
   );
@@ -4564,9 +4473,9 @@ export type CreateAnomalySubscriptionRequest = {
 
 export const GetAnomalySubscriptionsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       AnomalySubscriptions: Schema_Array(AnomalySubscription),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
 );
 
@@ -4577,26 +4486,23 @@ export type GetAnomalySubscriptionsResponse = {
 
 export const CreateCostCategoryDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Name: CostCategoryName,
-      EffectiveStart: Schema_optionalKey(ZonedDateTime),
+      EffectiveStart: optionalKey(ZonedDateTime),
       RuleVersion: CostCategoryRuleVersion,
       Rules: Schema_Array(CostCategoryRule).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(500),
+        isMinLength(1),
+        isMaxLength(500),
       ),
-      DefaultValue: Schema_optionalKey(CostCategoryValue),
-      SplitChargeRules: Schema_optionalKey(
+      DefaultValue: optionalKey(CostCategoryValue),
+      SplitChargeRules: optionalKey(
         Schema_Array(CostCategorySplitChargeRule).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
+          isMinLength(1),
+          isMaxLength(10),
         ),
       ),
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
   );
@@ -4613,19 +4519,19 @@ export type CreateCostCategoryDefinitionRequest = {
 
 export const UpdateCostCategoryDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CostCategoryArn: Arn,
-      EffectiveStart: Schema_optionalKey(ZonedDateTime),
+      EffectiveStart: optionalKey(ZonedDateTime),
       RuleVersion: CostCategoryRuleVersion,
       Rules: Schema_Array(CostCategoryRule).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(500),
+        isMinLength(1),
+        isMaxLength(500),
       ),
-      DefaultValue: Schema_optionalKey(CostCategoryValue),
-      SplitChargeRules: Schema_optionalKey(
+      DefaultValue: optionalKey(CostCategoryValue),
+      SplitChargeRules: optionalKey(
         Schema_Array(CostCategorySplitChargeRule).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
+          isMinLength(1),
+          isMaxLength(10),
         ),
       ),
     }),
@@ -4641,26 +4547,24 @@ export type UpdateCostCategoryDefinitionRequest = {
 };
 
 export const CostCategory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CostCategoryArn: Arn,
     EffectiveStart: ZonedDateTime,
-    EffectiveEnd: Schema_optionalKey(ZonedDateTime),
+    EffectiveEnd: optionalKey(ZonedDateTime),
     Name: CostCategoryName,
     RuleVersion: CostCategoryRuleVersion,
     Rules: Schema_Array(CostCategoryRule).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(500),
+      isMinLength(1),
+      isMaxLength(500),
     ),
-    SplitChargeRules: Schema_optionalKey(
+    SplitChargeRules: optionalKey(
       Schema_Array(CostCategorySplitChargeRule).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
+        isMinLength(1),
+        isMaxLength(10),
       ),
     ),
-    ProcessingStatus: Schema_optionalKey(
-      Schema_Array(CostCategoryProcessingStatus),
-    ),
-    DefaultValue: Schema_optionalKey(CostCategoryValue),
+    ProcessingStatus: optionalKey(Schema_Array(CostCategoryProcessingStatus)),
+    DefaultValue: optionalKey(CostCategoryValue),
   }).annotate({ identifier: "CostCategory" }),
 );
 
@@ -4678,12 +4582,12 @@ export type CostCategory = {
 
 export const GetCostAndUsageComparisonsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostAndUsageComparisons: Schema_optionalKey(
+    Struct({
+      CostAndUsageComparisons: optionalKey(
         Schema_Array(CostAndUsageComparison),
       ),
-      TotalCostAndUsage: Schema_optionalKey(ComparisonMetrics),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      TotalCostAndUsage: optionalKey(ComparisonMetrics),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -4695,11 +4599,9 @@ export type GetCostAndUsageComparisonsResponse = {
 
 export const GetCostComparisonDriversResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostComparisonDrivers: Schema_optionalKey(
-        Schema_Array(CostComparisonDriver),
-      ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      CostComparisonDrivers: optionalKey(Schema_Array(CostComparisonDriver)),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -4710,12 +4612,12 @@ export type GetCostComparisonDriversResponse = {
 
 export const GetReservationPurchaseRecommendationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Metadata: Schema_optionalKey(ReservationPurchaseRecommendationMetadata),
-      Recommendations: Schema_optionalKey(
+    Struct({
+      Metadata: optionalKey(ReservationPurchaseRecommendationMetadata),
+      Recommendations: optionalKey(
         Schema_Array(ReservationPurchaseRecommendation),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -4726,8 +4628,8 @@ export type GetReservationPurchaseRecommendationResponse = {
 };
 
 export const ModifyRecommendationDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TargetInstances: Schema_optionalKey(Schema_Array(TargetInstance)),
+  Struct({
+    TargetInstances: optionalKey(Schema_Array(TargetInstance)),
   }).annotate({ identifier: "ModifyRecommendationDetail" }),
 );
 
@@ -4737,9 +4639,9 @@ export type ModifyRecommendationDetail = {
 
 export const ListCommitmentPurchaseAnalysesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AnalysisSummaryList: Schema_optionalKey(Schema_Array(AnalysisSummary)),
-      NextPageToken: Schema_optionalKey(NextPageToken),
+    Struct({
+      AnalysisSummaryList: optionalKey(Schema_Array(AnalysisSummary)),
+      NextPageToken: optionalKey(NextPageToken),
     }),
   );
 
@@ -4750,8 +4652,8 @@ export type ListCommitmentPurchaseAnalysesResponse = {
 
 export const DescribeCostCategoryDefinitionResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CostCategory: Schema_optionalKey(CostCategory),
+    Struct({
+      CostCategory: optionalKey(CostCategory),
     }),
   );
 
@@ -4760,15 +4662,13 @@ export type DescribeCostCategoryDefinitionResponse = {
 };
 
 export const RightsizingRecommendation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: Schema_optionalKey(GenericString),
-    CurrentInstance: Schema_optionalKey(CurrentInstance),
-    RightsizingType: Schema_optionalKey(RightsizingType),
-    ModifyRecommendationDetail: Schema_optionalKey(ModifyRecommendationDetail),
-    TerminateRecommendationDetail: Schema_optionalKey(
-      TerminateRecommendationDetail,
-    ),
-    FindingReasonCodes: Schema_optionalKey(Schema_Array(FindingReasonCode)),
+  Struct({
+    AccountId: optionalKey(GenericString),
+    CurrentInstance: optionalKey(CurrentInstance),
+    RightsizingType: optionalKey(RightsizingType),
+    ModifyRecommendationDetail: optionalKey(ModifyRecommendationDetail),
+    TerminateRecommendationDetail: optionalKey(TerminateRecommendationDetail),
+    FindingReasonCodes: optionalKey(Schema_Array(FindingReasonCode)),
   }).annotate({ identifier: "RightsizingRecommendation" }),
 );
 
@@ -4783,14 +4683,14 @@ export type RightsizingRecommendation = {
 
 export const GetRightsizingRecommendationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Metadata: Schema_optionalKey(RightsizingRecommendationMetadata),
-      Summary: Schema_optionalKey(RightsizingRecommendationSummary),
-      RightsizingRecommendations: Schema_optionalKey(
+    Struct({
+      Metadata: optionalKey(RightsizingRecommendationMetadata),
+      Summary: optionalKey(RightsizingRecommendationSummary),
+      RightsizingRecommendations: optionalKey(
         Schema_Array(RightsizingRecommendation),
       ),
-      NextPageToken: Schema_optionalKey(NextPageToken),
-      Configuration: Schema_optionalKey(RightsizingRecommendationConfiguration),
+      NextPageToken: optionalKey(NextPageToken),
+      Configuration: optionalKey(RightsizingRecommendationConfiguration),
     }),
   );
 

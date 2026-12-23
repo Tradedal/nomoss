@@ -2,8 +2,8 @@
   "serviceName": "Account",
   "smithy": {
     "specification": "refs/aws-api-models/models/account/service/2021-02-01/account-2021-02-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "c4ce6a205189e3ae2223da18bf426a0eda6aadb347598e787b1cfc1e4bd4b509",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "aa5e1da95d8f4cba72acab9da92c80549f829aeb2c7851c1dfe209cf7d84eb90",
     "serviceId": "com.amazonaws.account#Account"
   }
 }

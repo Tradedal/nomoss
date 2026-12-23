@@ -2,8 +2,8 @@
   "serviceName": "AppFabric",
   "smithy": {
     "specification": "refs/aws-api-models/models/appfabric/service/2023-05-19/appfabric-2023-05-19.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "aedee37b10fdb4e6fbc3efc34dcb1b87f56717116c61d32d771c52a0e9bed906",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "85f1aa6ae47c38af2bc82406079b429b25d7207126194e17fc6729b402f1e413",
     "serviceId": "com.amazonaws.appfabric#FabricFrontEndService"
   }
 }

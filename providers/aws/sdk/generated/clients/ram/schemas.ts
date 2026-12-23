@@ -3,19 +3,35 @@
 
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinLength,
+  isPattern,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w.-]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w.-]*$", "u")),
 );
 
 export const AcceptResourceShareInvitationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareInvitationArn: Schema.String,
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      resourceShareInvitationArn: Schema_String,
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -24,8 +40,8 @@ export type AcceptResourceShareInvitationRequest =
 
 export const IdempotentParameterMismatchException =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      message: Schema.String,
+    Struct({
+      message: Schema_String,
     }),
   );
 
@@ -82,18 +98,16 @@ export type ServiceUnavailableException =
 
 export const AssociateResourceShareRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      resourceShareArn: Schema.String,
-      resourceArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      resourceShareArn: Schema_String,
+      resourceArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      principals: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      principals: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      sources: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      sources: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }),
 );
 
@@ -124,31 +138,11 @@ export const UnknownResourceException = IdempotentParameterMismatchException;
 
 export type UnknownResourceException = typeof UnknownResourceException.Type;
 
-export const AssociateResourceSharePermissionRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareArn: Schema.String,
-      permissionArn: Schema.String,
-      replace: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      permissionVersion: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-    }),
-  );
-
-export type AssociateResourceSharePermissionRequest =
-  typeof AssociateResourceSharePermissionRequest.Type;
-
 export const AssociateResourceSharePermissionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      returnValue: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      returnValue: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -177,18 +171,6 @@ export const PermissionLimitExceededException =
 export type PermissionLimitExceededException =
   typeof PermissionLimitExceededException.Type;
 
-export const CreatePermissionVersionRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      permissionArn: Schema.String,
-      policyTemplate: Schema.String,
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-);
-
-export type CreatePermissionVersionRequest =
-  typeof CreatePermissionVersionRequest.Type;
-
 export const PermissionVersionsLimitExceededException =
   IdempotentParameterMismatchException;
 
@@ -205,9 +187,9 @@ export type TagPolicyViolationException =
   typeof TagPolicyViolationException.Type;
 
 export const DeletePermissionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    permissionArn: Schema.String,
-    clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    permissionArn: Schema_String,
+    clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -215,12 +197,10 @@ export type DeletePermissionRequest = typeof DeletePermissionRequest.Type;
 
 export const DeletePermissionVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      permissionArn: Schema.String,
-      permissionVersion: Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      permissionArn: Schema_String,
+      permissionVersion: Schema_Number.check(Schema_isFinite()),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -228,9 +208,9 @@ export type DeletePermissionVersionRequest =
   typeof DeletePermissionVersionRequest.Type;
 
 export const DeleteResourceShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.String,
-    clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    resourceShareArn: Schema_String,
+    clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -249,10 +229,10 @@ export type DisassociateResourceShareRequest =
 
 export const DisassociateResourceSharePermissionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareArn: Schema.String,
-      permissionArn: Schema.String,
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      resourceShareArn: Schema_String,
+      permissionArn: Schema_String,
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -266,51 +246,34 @@ export type DisassociateResourceSharePermissionResponseContent =
   typeof DisassociateResourceSharePermissionResponseContent.Type;
 
 export const EnableSharingWithAwsOrganizationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Record(Schema.String, Schema.Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type EnableSharingWithAwsOrganizationRequest =
   typeof EnableSharingWithAwsOrganizationRequest.Type;
 
 export const EnableSharingWithAwsOrganizationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      returnValue: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    Struct({
+      returnValue: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }),
   );
 
 export type EnableSharingWithAwsOrganizationResponseContent =
   typeof EnableSharingWithAwsOrganizationResponseContent.Type;
 
-export const GetPermissionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    permissionArn: Schema.String,
-    permissionVersion: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-  }),
-);
-
-export type GetPermissionRequest = typeof GetPermissionRequest.Type;
-
 export const GetResourcePoliciesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceArns: Schema.Array(Schema.String),
-    principal: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+  Struct({
+    resourceArns: Schema_Array(Schema_String),
+    principal: optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -323,11 +286,11 @@ export type GetResourcePoliciesRequest = typeof GetResourcePoliciesRequest.Type;
 
 export const GetResourcePoliciesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      policies: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      policies: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -346,22 +309,22 @@ export type ResourceArnNotFoundException =
 
 export const GetResourceShareInvitationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareInvitationArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      resourceShareInvitationArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      resourceShareArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      resourceShareArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -385,17 +348,17 @@ export type MissingRequiredParameterException =
 
 export const ListPermissionVersionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      permissionArn: Schema.String,
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+    Struct({
+      permissionArn: Schema_String,
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -409,17 +372,17 @@ export type ListPermissionVersionsRequest =
 
 export const ListResourceSharePermissionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareArn: Schema.String,
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+    Struct({
+      resourceShareArn: Schema_String,
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -439,10 +402,10 @@ export type InvalidResourceTypeException =
 
 export const PromotePermissionCreatedFromPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      permissionArn: Schema.String,
-      name: Schema.String,
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      permissionArn: Schema_String,
+      name: Schema_String,
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -451,8 +414,8 @@ export type PromotePermissionCreatedFromPolicyRequest =
 
 export const PromoteResourceShareCreatedFromPolicyRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareArn: Schema.String,
+    Struct({
+      resourceShareArn: Schema_String,
     }),
   );
 
@@ -477,25 +440,6 @@ export const RejectResourceShareInvitationRequest =
 export type RejectResourceShareInvitationRequest =
   typeof RejectResourceShareInvitationRequest.Type;
 
-export const ReplacePermissionAssociationsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      fromPermissionArn: Schema.String,
-      fromPermissionVersion: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      toPermissionArn: Schema.String,
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type ReplacePermissionAssociationsRequest =
-  typeof ReplacePermissionAssociationsRequest.Type;
-
 export const SetDefaultPermissionVersionRequest =
   DeletePermissionVersionRequest;
 
@@ -509,41 +453,52 @@ export type SetDefaultPermissionVersionResponseContent =
   typeof SetDefaultPermissionVersionResponseContent.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tagKeys: Schema.Array(Schema.String),
-    resourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    tagKeys: Schema_Array(Schema_String),
+    resourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const UpdateResourceShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.String,
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    allowExternalPrincipals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+  Struct({
+    resourceShareArn: Schema_String,
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    allowExternalPrincipals: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
-    clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type UpdateResourceShareRequest = typeof UpdateResourceShareRequest.Type;
 
+export const PermissionTemplateParameterInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      values: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    }).annotate({ identifier: "PermissionTemplateParameterInput" }),
+  );
+
+export type PermissionTemplateParameterInput =
+  typeof PermissionTemplateParameterInput.Type;
+
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    key: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    value: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    key: optionalKey(optionalRestJsonMember(Schema_String)),
+    value: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag = typeof Tag.Type;
 
 export const ResourceShareConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    retainSharingOnAccountLeaveOrganization: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+  Struct({
+    retainSharingOnAccountLeaveOrganization: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
   }).annotate({ identifier: "ResourceShareConfiguration" }),
 );
@@ -551,13 +506,13 @@ export const ResourceShareConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceShareConfiguration = typeof ResourceShareConfiguration.Type;
 
 export const PermissionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "PermissionStatus" }),
+  Schema_String.annotate({ identifier: "PermissionStatus" }),
 );
 
 export type PermissionStatus = typeof PermissionStatus.Type;
 
 export const ResourceShareAssociationType = /* @__PURE__ */ initializeSchema(
-  () => Schema.String.annotate({ identifier: "ResourceShareAssociationType" }),
+  () => Schema_String.annotate({ identifier: "ResourceShareAssociationType" }),
 );
 
 export type ResourceShareAssociationType =
@@ -565,72 +520,66 @@ export type ResourceShareAssociationType =
 
 export const ResourceShareAssociationStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.annotate({ identifier: "ResourceShareAssociationStatus" }),
+    Schema_String.annotate({ identifier: "ResourceShareAssociationStatus" }),
 );
 
 export type ResourceShareAssociationStatus =
   typeof ResourceShareAssociationStatus.Type;
 
 export const ResourceShareStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResourceShareStatus" }),
+  Schema_String.annotate({ identifier: "ResourceShareStatus" }),
 );
 
 export type ResourceShareStatus = typeof ResourceShareStatus.Type;
 
 export const ResourceOwner = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResourceOwner" }),
+  Schema_String.annotate({ identifier: "ResourceOwner" }),
 );
 
 export type ResourceOwner = typeof ResourceOwner.Type;
 
 export const TagFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    tagKey: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tagValues: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+  Struct({
+    tagKey: optionalKey(optionalRestJsonMember(Schema_String)),
+    tagValues: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "TagFilter" }),
 );
 
 export type TagFilter = typeof TagFilter.Type;
 
 export const ResourceRegionScopeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResourceRegionScopeFilter" }),
+  Schema_String.annotate({ identifier: "ResourceRegionScopeFilter" }),
 );
 
 export type ResourceRegionScopeFilter = typeof ResourceRegionScopeFilter.Type;
 
 export const PermissionFeatureSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "PermissionFeatureSet" }),
+  Schema_String.annotate({ identifier: "PermissionFeatureSet" }),
 );
 
 export type PermissionFeatureSet = typeof PermissionFeatureSet.Type;
 
 export const PermissionTypeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "PermissionTypeFilter" }),
+  Schema_String.annotate({ identifier: "PermissionTypeFilter" }),
 );
 
 export type PermissionTypeFilter = typeof PermissionTypeFilter.Type;
 
 export const Principal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    creationTime: Schema.optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    lastUpdatedTime: Schema.optionalKey(
+    lastUpdatedTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    external: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    external: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "Principal" }),
 );
 
@@ -638,7 +587,7 @@ export type Principal = typeof Principal.Type;
 
 export const ReplacePermissionAssociationsWorkStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({
+    Schema_String.annotate({
       identifier: "ReplacePermissionAssociationsWorkStatus",
     }),
   );
@@ -647,128 +596,152 @@ export type ReplacePermissionAssociationsWorkStatus =
   typeof ReplacePermissionAssociationsWorkStatus.Type;
 
 export const AssociatedSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    sourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    sourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    status: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    lastUpdatedTime: Schema.optionalKey(
+  Struct({
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(Schema_String)),
+    lastUpdatedTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    creationTime: Schema.optionalKey(
+    creationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AssociatedSource" }),
 );
 
 export type AssociatedSource = typeof AssociatedSource.Type;
 
+export const UpdatePermissionStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "UpdatePermissionStatus" }),
+);
+
+export type UpdatePermissionStatus = typeof UpdatePermissionStatus.Type;
+
 export const ResourceShareInvitationStatus = /* @__PURE__ */ initializeSchema(
-  () => Schema.String.annotate({ identifier: "ResourceShareInvitationStatus" }),
+  () => Schema_String.annotate({ identifier: "ResourceShareInvitationStatus" }),
 );
 
 export type ResourceShareInvitationStatus =
   typeof ResourceShareInvitationStatus.Type;
 
+export const PermissionTemplateParameterType = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.annotate({ identifier: "PermissionTemplateParameterType" }),
+);
+
+export type PermissionTemplateParameterType =
+  typeof PermissionTemplateParameterType.Type;
+
 export const PermissionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "PermissionType" }),
+  Schema_String.annotate({ identifier: "PermissionType" }),
 );
 
 export type PermissionType = typeof PermissionType.Type;
 
 export const ResourceShareFeatureSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResourceShareFeatureSet" }),
+  Schema_String.annotate({ identifier: "ResourceShareFeatureSet" }),
 );
 
 export type ResourceShareFeatureSet = typeof ResourceShareFeatureSet.Type;
 
 export const ResourceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResourceStatus" }),
+  Schema_String.annotate({ identifier: "ResourceStatus" }),
 );
 
 export type ResourceStatus = typeof ResourceStatus.Type;
 
 export const ResourceRegionScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ResourceRegionScope" }),
+  Schema_String.annotate({ identifier: "ResourceRegionScope" }),
 );
 
 export type ResourceRegionScope = typeof ResourceRegionScope.Type;
 
-export const CreatePermissionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(36).annotate({
-        expected: "a string with at most 36 code points",
-      }),
-      schemaPattern,
+export const AssociateResourceSharePermissionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      resourceShareArn: Schema_String,
+      permissionArn: Schema_String,
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(Schema_Array(PermissionTemplateParameterInput)),
+      ),
+      replace: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionVersion: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+    }),
+  );
+
+export type AssociateResourceSharePermissionRequest =
+  typeof AssociateResourceSharePermissionRequest.Type;
+
+export const GetPermissionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    permissionArn: Schema_String,
+    permissionVersion: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    resourceType: Schema.String,
-    policyTemplate: Schema.String,
-    clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tags: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Tag))),
+    permissionTemplateParameters: optionalKey(
+      optionalRestJsonMember(Schema_Array(PermissionTemplateParameterInput)),
+    ),
   }),
 );
 
-export type CreatePermissionRequest = typeof CreatePermissionRequest.Type;
+export type GetPermissionRequest = typeof GetPermissionRequest.Type;
+
+export const ReplacePermissionAssociationsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      fromPermissionArn: Schema_String,
+      fromPermissionVersion: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      toPermissionArn: Schema_String,
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(Schema_Array(PermissionTemplateParameterInput)),
+      ),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ReplacePermissionAssociationsRequest =
+  typeof ReplacePermissionAssociationsRequest.Type;
+
+export const PermissionArnAndTemplateParameters =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      permissionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(Schema_Array(PermissionTemplateParameterInput)),
+      ),
+    }).annotate({ identifier: "PermissionArnAndTemplateParameters" }),
+  );
+
+export type PermissionArnAndTemplateParameters =
+  typeof PermissionArnAndTemplateParameters.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tags: Schema.Array(Tag),
-    resourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: Schema_Array(Tag),
+    resourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
-export const CreateResourceShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    resourceArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    principals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    tags: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Tag))),
-    allowExternalPrincipals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    permissionArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    sources: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    resourceShareConfiguration: Schema.optionalKey(
-      optionalRestJsonMember(ResourceShareConfiguration),
-    ),
-  }),
-);
-
-export type CreateResourceShareRequest = typeof CreateResourceShareRequest.Type;
-
 export const DeletePermissionResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      returnValue: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      permissionStatus: Schema.optionalKey(
-        optionalRestJsonMember(PermissionStatus),
-      ),
+    Struct({
+      returnValue: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionStatus: optionalKey(optionalRestJsonMember(PermissionStatus)),
     }),
 );
 
@@ -783,25 +756,25 @@ export type DeletePermissionVersionResponseContent =
 
 export const GetResourceShareAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       associationType: ResourceShareAssociationType,
-      resourceShareArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      resourceShareArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      resourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      principal: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      associationStatus: Schema.optionalKey(
+      resourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      principal: optionalKey(optionalRestJsonMember(Schema_String)),
+      associationStatus: optionalKey(
         optionalRestJsonMember(ResourceShareAssociationStatus),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -815,24 +788,24 @@ export type GetResourceShareAssociationsRequest =
 
 export const ListSourceAssociationsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      resourceShareArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      resourceShareArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      sourceId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      sourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      associationStatus: Schema.optionalKey(
+      sourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      associationStatus: optionalKey(
         optionalRestJsonMember(ResourceShareAssociationStatus),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -845,59 +818,51 @@ export type ListSourceAssociationsRequest =
   typeof ListSourceAssociationsRequest.Type;
 
 export const ResourceShareAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceShareName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    associatedEntity: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    associationType: Schema.optionalKey(
+  Struct({
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+    associatedEntity: optionalKey(optionalRestJsonMember(Schema_String)),
+    associationType: optionalKey(
       optionalRestJsonMember(ResourceShareAssociationType),
     ),
-    status: Schema.optionalKey(
-      optionalRestJsonMember(ResourceShareAssociationStatus),
-    ),
-    statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    creationTime: Schema.optionalKey(
+    status: optionalKey(optionalRestJsonMember(ResourceShareAssociationStatus)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    lastUpdatedTime: Schema.optionalKey(
+    lastUpdatedTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    external: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    external: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ResourceShareAssociation" }),
 );
 
 export type ResourceShareAssociation = typeof ResourceShareAssociation.Type;
 
 export const ListPrincipalsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     resourceOwner: ResourceOwner,
-    resourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    principals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    resourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    principals: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceShareArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceShareArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -909,39 +874,33 @@ export const ListPrincipalsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListPrincipalsRequest = typeof ListPrincipalsRequest.Type;
 
 export const GetResourceSharesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    resourceShareArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    resourceShareStatus: Schema.optionalKey(
+    resourceShareStatus: optionalKey(
       optionalRestJsonMember(ResourceShareStatus),
     ),
     resourceOwner: ResourceOwner,
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tagFilters: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(TagFilter)),
-    ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    tagFilters: optionalKey(optionalRestJsonMember(Schema_Array(TagFilter))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    permissionArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    permissionVersion: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    permissionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    permissionVersion: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
 );
@@ -950,23 +909,23 @@ export type GetResourceSharesRequest = typeof GetResourceSharesRequest.Type;
 
 export const ListPendingInvitationResourcesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareInvitationArn: Schema.String,
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+    Struct({
+      resourceShareInvitationArn: Schema_String,
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
         ),
       ),
-      resourceRegionScope: Schema.optionalKey(
+      resourceRegionScope: optionalKey(
         optionalRestJsonMember(ResourceRegionScopeFilter),
       ),
     }),
@@ -976,22 +935,22 @@ export type ListPendingInvitationResourcesRequest =
   typeof ListPendingInvitationResourcesRequest.Type;
 
 export const ListResourceTypesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    resourceRegionScope: Schema.optionalKey(
+    resourceRegionScope: optionalKey(
       optionalRestJsonMember(ResourceRegionScopeFilter),
     ),
   }),
@@ -1000,31 +959,31 @@ export const ListResourceTypesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListResourceTypesRequest = typeof ListResourceTypesRequest.Type;
 
 export const ListResourcesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     resourceOwner: ResourceOwner,
-    principal: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    principal: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    resourceShareArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    resourceShareArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    resourceRegionScope: Schema.optionalKey(
+    resourceRegionScope: optionalKey(
       optionalRestJsonMember(ResourceRegionScopeFilter),
     ),
   }),
@@ -1034,34 +993,28 @@ export type ListResourcesRequest = typeof ListResourcesRequest.Type;
 
 export const ListPermissionAssociationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      permissionArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      permissionVersion: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+    Struct({
+      permissionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionVersion: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      associationStatus: Schema.optionalKey(
+      associationStatus: optionalKey(
         optionalRestJsonMember(ResourceShareAssociationStatus),
       ),
-      resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      featureSet: Schema.optionalKey(
-        optionalRestJsonMember(PermissionFeatureSet),
-      ),
-      defaultVersion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      featureSet: optionalKey(optionalRestJsonMember(PermissionFeatureSet)),
+      defaultVersion: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      resourceOwner: optionalKey(optionalRestJsonMember(ResourceOwner)),
+      resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -1073,51 +1026,26 @@ export const ListPermissionAssociationsRequest =
 export type ListPermissionAssociationsRequest =
   typeof ListPermissionAssociationsRequest.Type;
 
-export const AssociatedPermission = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    permissionVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    defaultVersion: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    status: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    featureSet: Schema.optionalKey(
-      optionalRestJsonMember(PermissionFeatureSet),
-    ),
-    lastUpdatedTime: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-  }).annotate({ identifier: "AssociatedPermission" }),
-);
-
-export type AssociatedPermission = typeof AssociatedPermission.Type;
-
 export const ListPermissionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    maxResults: Schema.optionalKey(
+  Struct({
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceOwner: optionalKey(optionalRestJsonMember(ResourceOwner)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    permissionType: Schema.optionalKey(
-      optionalRestJsonMember(PermissionTypeFilter),
-    ),
+    permissionType: optionalKey(optionalRestJsonMember(PermissionTypeFilter)),
+    permissionStatus: optionalKey(optionalRestJsonMember(PermissionStatus)),
   }),
 );
 
@@ -1125,11 +1053,9 @@ export type ListPermissionsRequest = typeof ListPermissionsRequest.Type;
 
 export const ListPrincipalsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      principals: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Principal)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      principals: optionalKey(optionalRestJsonMember(Schema_Array(Principal))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -1138,22 +1064,20 @@ export type ListPrincipalsResponseContent =
 
 export const ListReplacePermissionAssociationsWorkRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      workIds: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
-      status: Schema.optionalKey(
+    Struct({
+      workIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      status: optionalKey(
         optionalRestJsonMember(ReplacePermissionAssociationsWorkStatus),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      maxResults: Schema.optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(500).annotate({
+            isLessThanOrEqualTo(500).annotate({
               expected: "a value less than or equal to 500",
             }),
           ),
@@ -1165,171 +1089,94 @@ export const ListReplacePermissionAssociationsWorkRequest =
 export type ListReplacePermissionAssociationsWorkRequest =
   typeof ListReplacePermissionAssociationsWorkRequest.Type;
 
-export const ReplacePermissionAssociationsWork =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      id: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      fromPermissionArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      fromPermissionVersion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      toPermissionArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      toPermissionVersion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      status: Schema.optionalKey(
-        optionalRestJsonMember(ReplacePermissionAssociationsWorkStatus),
-      ),
-      statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      creationTime: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      lastUpdatedTime: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-    }).annotate({ identifier: "ReplacePermissionAssociationsWork" }),
-  );
-
-export type ReplacePermissionAssociationsWork =
-  typeof ReplacePermissionAssociationsWork.Type;
-
 export const ListSourceAssociationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      sourceAssociations: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AssociatedSource)),
+    Struct({
+      sourceAssociations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AssociatedSource)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type ListSourceAssociationsResponseContent =
   typeof ListSourceAssociationsResponseContent.Type;
 
-export const ResourceSharePermissionSummary = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      defaultVersion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
-      ),
-      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      status: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      creationTime: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      lastUpdatedTime: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      isResourceTypeDefault: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
-      ),
-      permissionType: Schema.optionalKey(
-        optionalRestJsonMember(PermissionType),
-      ),
-      featureSet: Schema.optionalKey(
-        optionalRestJsonMember(PermissionFeatureSet),
-      ),
-      tags: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Tag))),
-    }).annotate({ identifier: "ResourceSharePermissionSummary" }),
+export const UpdatePermissionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    permissionArn: Schema_String,
+    status: UpdatePermissionStatus,
+    clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
 );
 
-export type ResourceSharePermissionSummary =
-  typeof ResourceSharePermissionSummary.Type;
+export type UpdatePermissionRequest = typeof UpdatePermissionRequest.Type;
 
-export const ResourceSharePermissionDetail = /* @__PURE__ */ initializeSchema(
+export const UpdatePermissionResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      version: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      defaultVersion: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
+    Struct({
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionStatus: optionalKey(
+        optionalRestJsonMember(UpdatePermissionStatus),
       ),
-      name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      permission: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      creationTime: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      lastUpdatedTime: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      isResourceTypeDefault: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean),
-      ),
-      permissionType: Schema.optionalKey(
-        optionalRestJsonMember(PermissionType),
-      ),
-      featureSet: Schema.optionalKey(
-        optionalRestJsonMember(PermissionFeatureSet),
-      ),
-      status: Schema.optionalKey(optionalRestJsonMember(PermissionStatus)),
-      tags: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Tag))),
-    }).annotate({ identifier: "ResourceSharePermissionDetail" }),
+    }),
 );
 
-export type ResourceSharePermissionDetail =
-  typeof ResourceSharePermissionDetail.Type;
+export type UpdatePermissionResponseContent =
+  typeof UpdatePermissionResponseContent.Type;
+
+export const PermissionTemplateParameterDeclaration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      type: optionalKey(
+        optionalRestJsonMember(PermissionTemplateParameterType),
+      ),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "PermissionTemplateParameterDeclaration" }),
+  );
+
+export type PermissionTemplateParameterDeclaration =
+  typeof PermissionTemplateParameterDeclaration.Type;
+
+export const PermissionTemplateParameter = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      type: optionalKey(
+        optionalRestJsonMember(PermissionTemplateParameterType),
+      ),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      values: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    }).annotate({ identifier: "PermissionTemplateParameter" }),
+);
+
+export type PermissionTemplateParameter =
+  typeof PermissionTemplateParameter.Type;
 
 export const ResourceShare = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    name: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    owningAccountId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    allowExternalPrincipals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+  Struct({
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    owningAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    allowExternalPrincipals: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
-    status: Schema.optionalKey(optionalRestJsonMember(ResourceShareStatus)),
-    statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    tags: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Tag))),
-    creationTime: Schema.optionalKey(
+    status: optionalKey(optionalRestJsonMember(ResourceShareStatus)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+    creationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    lastUpdatedTime: Schema.optionalKey(
+    lastUpdatedTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    featureSet: Schema.optionalKey(
-      optionalRestJsonMember(ResourceShareFeatureSet),
-    ),
-    resourceShareConfiguration: Schema.optionalKey(
+    featureSet: optionalKey(optionalRestJsonMember(ResourceShareFeatureSet)),
+    resourceShareConfiguration: optionalKey(
       optionalRestJsonMember(ResourceShareConfiguration),
     ),
   }).annotate({ identifier: "ResourceShare" }),
@@ -1338,28 +1185,24 @@ export const ResourceShare = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceShare = typeof ResourceShare.Type;
 
 export const Resource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceGroupArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    status: Schema.optionalKey(optionalRestJsonMember(ResourceStatus)),
-    statusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    creationTime: Schema.optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceGroupArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(ResourceStatus)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    creationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    lastUpdatedTime: Schema.optionalKey(
+    lastUpdatedTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    resourceRegionScope: Schema.optionalKey(
+    resourceRegionScope: optionalKey(
       optionalRestJsonMember(ResourceRegionScope),
     ),
   }).annotate({ identifier: "Resource" }),
@@ -1368,10 +1211,10 @@ export const Resource = /* @__PURE__ */ initializeSchema(() =>
 export type Resource = typeof Resource.Type;
 
 export const ServiceNameAndResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    serviceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    resourceRegionScope: Schema.optionalKey(
+  Struct({
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceRegionScope: optionalKey(
       optionalRestJsonMember(ResourceRegionScope),
     ),
   }).annotate({ identifier: "ServiceNameAndResourceType" }),
@@ -1379,13 +1222,42 @@ export const ServiceNameAndResourceType = /* @__PURE__ */ initializeSchema(() =>
 
 export type ServiceNameAndResourceType = typeof ServiceNameAndResourceType.Type;
 
+export const CreateResourceShareRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String,
+    resourceArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    principals: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+    allowExternalPrincipals: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
+    ),
+    clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    permissionArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    sources: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    permissionTemplateParameters: optionalKey(
+      optionalRestJsonMember(Schema_Array(PermissionArnAndTemplateParameters)),
+    ),
+    resourceShareConfiguration: optionalKey(
+      optionalRestJsonMember(ResourceShareConfiguration),
+    ),
+  }),
+);
+
+export type CreateResourceShareRequest = typeof CreateResourceShareRequest.Type;
+
 export const AssociateResourceShareResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareAssociations: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ResourceShareAssociation)),
+    Struct({
+      resourceShareAssociations: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceShareAssociation)),
       ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1400,11 +1272,11 @@ export type DisassociateResourceShareResponseContent =
 
 export const GetResourceShareAssociationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareAssociations: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ResourceShareAssociation)),
+    Struct({
+      resourceShareAssociations: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceShareAssociation)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1412,83 +1284,326 @@ export type GetResourceShareAssociationsResponseContent =
   typeof GetResourceShareAssociationsResponseContent.Type;
 
 export const ResourceShareInvitation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    resourceShareInvitationArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    resourceShareInvitationArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    resourceShareName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    resourceShareArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    senderAccountId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    receiverAccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    invitationTimestamp: Schema.optionalKey(
+    resourceShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    senderAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    receiverAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    invitationTimestamp: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    status: Schema.optionalKey(
-      optionalRestJsonMember(ResourceShareInvitationStatus),
+    status: optionalKey(optionalRestJsonMember(ResourceShareInvitationStatus)),
+    resourceShareAssociations: optionalKey(
+      optionalRestJsonMember(Schema_Array(ResourceShareAssociation)),
     ),
-    resourceShareAssociations: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ResourceShareAssociation)),
-    ),
-    receiverArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    receiverArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ResourceShareInvitation" }),
 );
 
 export type ResourceShareInvitation = typeof ResourceShareInvitation.Type;
 
-export const ListPermissionAssociationsResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      permissions: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AssociatedPermission)),
+export const CreatePermissionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(36),
+      schemaPattern,
+    ),
+    resourceType: Schema_String,
+    policyTemplate: Schema_String,
+    permissionTemplateParameters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(PermissionTemplateParameterDeclaration).check(
+          isMinLength(0),
+          isMaxLength(100),
+        ),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ),
+    clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+  }),
+);
+
+export type CreatePermissionRequest = typeof CreatePermissionRequest.Type;
+
+export const CreatePermissionVersionRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      permissionArn: Schema_String,
+      policyTemplate: Schema_String,
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(PermissionTemplateParameterDeclaration).check(
+            isMinLength(0),
+            isMaxLength(100),
+          ),
+        ),
+      ),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type CreatePermissionVersionRequest =
+  typeof CreatePermissionVersionRequest.Type;
+
+export const ResourceSharePermissionDetail = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      defaultVersion: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      permission: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(PermissionTemplateParameterDeclaration).check(
+            isMinLength(0),
+            isMaxLength(100),
+          ),
+        ),
+      ),
+      creationTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      lastUpdatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      isResourceTypeDefault: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+      permissionType: optionalKey(optionalRestJsonMember(PermissionType)),
+      featureSet: optionalKey(optionalRestJsonMember(PermissionFeatureSet)),
+      status: optionalKey(optionalRestJsonMember(PermissionStatus)),
+      tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+      resourceOwner: optionalKey(optionalRestJsonMember(ResourceOwner)),
+    }).annotate({ identifier: "ResourceSharePermissionDetail" }),
+);
+
+export type ResourceSharePermissionDetail =
+  typeof ResourceSharePermissionDetail.Type;
+
+export const ResourceSharePermissionSummary = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      defaultVersion: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(Schema_String)),
+      creationTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      lastUpdatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      isResourceTypeDefault: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+      permissionType: optionalKey(optionalRestJsonMember(PermissionType)),
+      featureSet: optionalKey(optionalRestJsonMember(PermissionFeatureSet)),
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(Schema_Array(PermissionTemplateParameter)),
+      ),
+      tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+      resourceOwner: optionalKey(optionalRestJsonMember(ResourceOwner)),
+    }).annotate({ identifier: "ResourceSharePermissionSummary" }),
+);
+
+export type ResourceSharePermissionSummary =
+  typeof ResourceSharePermissionSummary.Type;
+
+export const AssociatedPermission = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    permissionVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    defaultVersion: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(Schema_String)),
+    featureSet: optionalKey(optionalRestJsonMember(PermissionFeatureSet)),
+    lastUpdatedTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    resourceShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    permissionTemplateParameters: optionalKey(
+      optionalRestJsonMember(Schema_Array(PermissionTemplateParameter)),
+    ),
+  }).annotate({ identifier: "AssociatedPermission" }),
+);
+
+export type AssociatedPermission = typeof AssociatedPermission.Type;
+
+export const ReplacePermissionAssociationsWork =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      fromPermissionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      fromPermissionVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      toPermissionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      toPermissionVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+      permissionTemplateParameters: optionalKey(
+        optionalRestJsonMember(Schema_Array(PermissionTemplateParameter)),
+      ),
+      status: optionalKey(
+        optionalRestJsonMember(ReplacePermissionAssociationsWorkStatus),
+      ),
+      statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      creationTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      lastUpdatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+    }).annotate({ identifier: "ReplacePermissionAssociationsWork" }),
+  );
+
+export type ReplacePermissionAssociationsWork =
+  typeof ReplacePermissionAssociationsWork.Type;
+
+export const CreateResourceShareResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      resourceShare: optionalKey(optionalRestJsonMember(ResourceShare)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
-export type ListPermissionAssociationsResponseContent =
-  typeof ListPermissionAssociationsResponseContent.Type;
+export type CreateResourceShareResponseContent =
+  typeof CreateResourceShareResponseContent.Type;
 
-export const ListReplacePermissionAssociationsWorkResponseContent =
+export const GetResourceSharesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      replacePermissionAssociationsWorks: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ReplacePermissionAssociationsWork)),
+    Struct({
+      resourceShares: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceShare)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
-export type ListReplacePermissionAssociationsWorkResponseContent =
-  typeof ListReplacePermissionAssociationsWorkResponseContent.Type;
+export type GetResourceSharesResponseContent =
+  typeof GetResourceSharesResponseContent.Type;
 
-export const ReplacePermissionAssociationsResponseContent =
+export const UpdateResourceShareResponseContent =
+  CreateResourceShareResponseContent;
+
+export type UpdateResourceShareResponseContent =
+  typeof UpdateResourceShareResponseContent.Type;
+
+export const ListPendingInvitationResourcesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      replacePermissionAssociationsWork: Schema.optionalKey(
-        optionalRestJsonMember(ReplacePermissionAssociationsWork),
-      ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      resources: optionalKey(optionalRestJsonMember(Schema_Array(Resource))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
-export type ReplacePermissionAssociationsResponseContent =
-  typeof ReplacePermissionAssociationsResponseContent.Type;
+export type ListPendingInvitationResourcesResponseContent =
+  typeof ListPendingInvitationResourcesResponseContent.Type;
+
+export const ListResourcesResponseContent =
+  ListPendingInvitationResourcesResponseContent;
+
+export type ListResourcesResponseContent =
+  typeof ListResourcesResponseContent.Type;
+
+export const ListResourceTypesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      resourceTypes: optionalKey(
+        optionalRestJsonMember(Schema_Array(ServiceNameAndResourceType)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type ListResourceTypesResponseContent =
+  typeof ListResourceTypesResponseContent.Type;
+
+export const AcceptResourceShareInvitationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      resourceShareInvitation: optionalKey(
+        optionalRestJsonMember(ResourceShareInvitation),
+      ),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type AcceptResourceShareInvitationResponseContent =
+  typeof AcceptResourceShareInvitationResponseContent.Type;
+
+export const GetResourceShareInvitationsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      resourceShareInvitations: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceShareInvitation)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type GetResourceShareInvitationsResponseContent =
+  typeof GetResourceShareInvitationsResponseContent.Type;
+
+export const RejectResourceShareInvitationResponseContent =
+  AcceptResourceShareInvitationResponseContent;
+
+export type RejectResourceShareInvitationResponseContent =
+  typeof RejectResourceShareInvitationResponseContent.Type;
+
+export const CreatePermissionVersionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      permission: optionalKey(
+        optionalRestJsonMember(ResourceSharePermissionDetail),
+      ),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+  );
+
+export type CreatePermissionVersionResponseContent =
+  typeof CreatePermissionVersionResponseContent.Type;
+
+export const GetPermissionResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      permission: optionalKey(
+        optionalRestJsonMember(ResourceSharePermissionDetail),
+      ),
+    }),
+);
+
+export type GetPermissionResponseContent =
+  typeof GetPermissionResponseContent.Type;
 
 export const CreatePermissionResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      permission: Schema.optionalKey(
+    Struct({
+      permission: optionalKey(
         optionalRestJsonMember(ResourceSharePermissionSummary),
       ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -1497,11 +1612,11 @@ export type CreatePermissionResponseContent =
 
 export const ListPermissionVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      permissions: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ResourceSharePermissionSummary)),
+    Struct({
+      permissions: optionalKey(
+        optionalRestJsonMember(Schema_Array(ResourceSharePermissionSummary)),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1526,121 +1641,41 @@ export const PromotePermissionCreatedFromPolicyResponseContent =
 export type PromotePermissionCreatedFromPolicyResponseContent =
   typeof PromotePermissionCreatedFromPolicyResponseContent.Type;
 
-export const CreatePermissionVersionResponseContent =
+export const ListPermissionAssociationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      permission: Schema.optionalKey(
-        optionalRestJsonMember(ResourceSharePermissionDetail),
+    Struct({
+      permissions: optionalKey(
+        optionalRestJsonMember(Schema_Array(AssociatedPermission)),
       ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
-export type CreatePermissionVersionResponseContent =
-  typeof CreatePermissionVersionResponseContent.Type;
+export type ListPermissionAssociationsResponseContent =
+  typeof ListPermissionAssociationsResponseContent.Type;
 
-export const GetPermissionResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      permission: Schema.optionalKey(
-        optionalRestJsonMember(ResourceSharePermissionDetail),
-      ),
-    }),
-);
-
-export type GetPermissionResponseContent =
-  typeof GetPermissionResponseContent.Type;
-
-export const CreateResourceShareResponseContent =
+export const ListReplacePermissionAssociationsWorkResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShare: Schema.optionalKey(optionalRestJsonMember(ResourceShare)),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      replacePermissionAssociationsWorks: optionalKey(
+        optionalRestJsonMember(Schema_Array(ReplacePermissionAssociationsWork)),
+      ),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
-export type CreateResourceShareResponseContent =
-  typeof CreateResourceShareResponseContent.Type;
+export type ListReplacePermissionAssociationsWorkResponseContent =
+  typeof ListReplacePermissionAssociationsWorkResponseContent.Type;
 
-export const GetResourceSharesResponseContent =
+export const ReplacePermissionAssociationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShares: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ResourceShare)),
+    Struct({
+      replacePermissionAssociationsWork: optionalKey(
+        optionalRestJsonMember(ReplacePermissionAssociationsWork),
       ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      clientToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
-export type GetResourceSharesResponseContent =
-  typeof GetResourceSharesResponseContent.Type;
-
-export const UpdateResourceShareResponseContent =
-  CreateResourceShareResponseContent;
-
-export type UpdateResourceShareResponseContent =
-  typeof UpdateResourceShareResponseContent.Type;
-
-export const ListPendingInvitationResourcesResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resources: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Resource)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type ListPendingInvitationResourcesResponseContent =
-  typeof ListPendingInvitationResourcesResponseContent.Type;
-
-export const ListResourcesResponseContent =
-  ListPendingInvitationResourcesResponseContent;
-
-export type ListResourcesResponseContent =
-  typeof ListResourcesResponseContent.Type;
-
-export const ListResourceTypesResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceTypes: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ServiceNameAndResourceType)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type ListResourceTypesResponseContent =
-  typeof ListResourceTypesResponseContent.Type;
-
-export const AcceptResourceShareInvitationResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareInvitation: Schema.optionalKey(
-        optionalRestJsonMember(ResourceShareInvitation),
-      ),
-      clientToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type AcceptResourceShareInvitationResponseContent =
-  typeof AcceptResourceShareInvitationResponseContent.Type;
-
-export const GetResourceShareInvitationsResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      resourceShareInvitations: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ResourceShareInvitation)),
-      ),
-      nextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    }),
-  );
-
-export type GetResourceShareInvitationsResponseContent =
-  typeof GetResourceShareInvitationsResponseContent.Type;
-
-export const RejectResourceShareInvitationResponseContent =
-  AcceptResourceShareInvitationResponseContent;
-
-export type RejectResourceShareInvitationResponseContent =
-  typeof RejectResourceShareInvitationResponseContent.Type;
+export type ReplacePermissionAssociationsResponseContent =
+  typeof ReplacePermissionAssociationsResponseContent.Type;

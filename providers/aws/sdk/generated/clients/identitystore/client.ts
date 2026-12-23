@@ -1,9 +1,61 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AccessDeniedException,
+  ConflictException,
+  CreateGroupMembershipRequest,
+  CreateGroupMembershipResponse,
+  CreateGroupRequest,
+  CreateGroupResponse,
+  CreateUserRequest,
+  CreateUserResponse,
+  DeleteGroupMembershipRequest,
+  DeleteGroupRequest,
+  DeleteUserRequest,
+  DescribeGroupMembershipRequest,
+  DescribeGroupMembershipResponse,
+  DescribeGroupRequest,
+  DescribeGroupResponse,
+  DescribeIdentityStoreRequest,
+  DescribeIdentityStoreResponse,
+  DescribeUserRequest,
+  DescribeUserResponse,
+  GetGroupIdRequest,
+  GetGroupIdResponse,
+  GetGroupMembershipIdRequest,
+  GetGroupMembershipIdResponse,
+  GetUserIdRequest,
+  GetUserIdResponse,
+  InternalServerException,
+  IsMemberInGroupsRequest,
+  IsMemberInGroupsResponse,
+  ListGroupMembershipsForMemberRequest,
+  ListGroupMembershipsForMemberResponse,
+  ListGroupMembershipsRequest,
+  ListGroupMembershipsResponse,
+  ListGroupsRequest,
+  ListGroupsResponse,
+  ListIdentityStoresRequest,
+  ListIdentityStoresResponse,
+  ListUsersRequest,
+  ListUsersResponse,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  ThrottlingException,
+  UpdateGroupRequest,
+  UpdateGroupResponse,
+  UpdateIdentityStoreRequest,
+  UpdateIdentityStoreResponse,
+  UpdateUserRequest,
+  UpdateUserResponse,
+  ValidationException,
+} from "./schemas.js";
 
 export const identityStoreService: AwsServiceDefinition = {
   service: "com.amazonaws.identitystore#AWSIdentityStore",
@@ -139,31 +191,31 @@ export const identityStoreService: AwsServiceDefinition = {
 const identityStoreErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const identityStoreErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const identityStoreErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const identityStoreErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const identityStoreErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const identityStoreErrorThrottlingException = {
@@ -171,13 +223,13 @@ const identityStoreErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const identityStoreErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas.InternalServerException,
+  schema: InternalServerException,
 };
 
 const createGroupOperation = () =>
@@ -190,14 +242,14 @@ const createGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateGroupRequest,
-    output: Schemas.CreateGroupResponse,
+    input: CreateGroupRequest,
+    output: CreateGroupResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorServiceQuotaExceededException,
@@ -219,14 +271,14 @@ const createGroupMembershipOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateGroupMembershipRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGroupMembershipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateGroupMembershipRequest,
-    output: Schemas.CreateGroupMembershipResponse,
+    input: CreateGroupMembershipRequest,
+    output: CreateGroupMembershipResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorServiceQuotaExceededException,
@@ -248,14 +300,14 @@ const createUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateUserRequest,
-    output: Schemas.CreateUserResponse,
+    input: CreateUserRequest,
+    output: CreateUserResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorServiceQuotaExceededException,
@@ -277,13 +329,13 @@ const deleteGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteGroupRequest,
+    input: DeleteGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       identityStoreErrorValidationException,
@@ -305,13 +357,13 @@ const deleteGroupMembershipOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteGroupMembershipRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteGroupMembershipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteGroupMembershipRequest,
+    input: DeleteGroupMembershipRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       identityStoreErrorValidationException,
@@ -333,13 +385,13 @@ const deleteUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserRequest,
+    input: DeleteUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       identityStoreErrorValidationException,
@@ -361,14 +413,14 @@ const describeGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeGroupRequest,
-    output: Schemas.DescribeGroupResponse,
+    input: DescribeGroupRequest,
+    output: DescribeGroupResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -388,14 +440,14 @@ const describeGroupMembershipOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeGroupMembershipRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeGroupMembershipRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeGroupMembershipRequest,
-    output: Schemas.DescribeGroupMembershipResponse,
+    input: DescribeGroupMembershipRequest,
+    output: DescribeGroupMembershipResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -415,14 +467,14 @@ const describeIdentityStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeIdentityStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeIdentityStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeIdentityStoreRequest,
-    output: Schemas.DescribeIdentityStoreResponse,
+    input: DescribeIdentityStoreRequest,
+    output: DescribeIdentityStoreResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -442,14 +494,14 @@ const describeUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeUserRequest,
-    output: Schemas.DescribeUserResponse,
+    input: DescribeUserRequest,
+    output: DescribeUserResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -469,14 +521,14 @@ const getGroupIdOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetGroupIdRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetGroupIdRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetGroupIdRequest,
-    output: Schemas.GetGroupIdResponse,
+    input: GetGroupIdRequest,
+    output: GetGroupIdResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -496,14 +548,14 @@ const getGroupMembershipIdOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetGroupMembershipIdRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetGroupMembershipIdRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetGroupMembershipIdRequest,
-    output: Schemas.GetGroupMembershipIdResponse,
+    input: GetGroupMembershipIdRequest,
+    output: GetGroupMembershipIdResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -523,14 +575,14 @@ const getUserIdOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetUserIdRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetUserIdRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetUserIdRequest,
-    output: Schemas.GetUserIdResponse,
+    input: GetUserIdRequest,
+    output: GetUserIdResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -550,14 +602,14 @@ const isMemberInGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.IsMemberInGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: IsMemberInGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.IsMemberInGroupsRequest,
-    output: Schemas.IsMemberInGroupsResponse,
+    input: IsMemberInGroupsRequest,
+    output: IsMemberInGroupsResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -581,14 +633,14 @@ const listGroupMembershipsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListGroupMembershipsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGroupMembershipsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGroupMembershipsRequest,
-    output: Schemas.ListGroupMembershipsResponse,
+    input: ListGroupMembershipsRequest,
+    output: ListGroupMembershipsResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -612,14 +664,14 @@ const listGroupMembershipsForMemberOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListGroupMembershipsForMemberRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGroupMembershipsForMemberRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGroupMembershipsForMemberRequest,
-    output: Schemas.ListGroupMembershipsForMemberResponse,
+    input: ListGroupMembershipsForMemberRequest,
+    output: ListGroupMembershipsForMemberResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -643,14 +695,14 @@ const listGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGroupsRequest,
-    output: Schemas.ListGroupsResponse,
+    input: ListGroupsRequest,
+    output: ListGroupsResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -674,14 +726,14 @@ const listIdentityStoresOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListIdentityStoresRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListIdentityStoresRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListIdentityStoresRequest,
-    output: Schemas.ListIdentityStoresResponse,
+    input: ListIdentityStoresRequest,
+    output: ListIdentityStoresResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -704,14 +756,14 @@ const listUsersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListUsersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUsersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUsersRequest,
-    output: Schemas.ListUsersResponse,
+    input: ListUsersRequest,
+    output: ListUsersResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -731,14 +783,14 @@ const updateGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateGroupRequest,
-    output: Schemas.UpdateGroupResponse,
+    input: UpdateGroupRequest,
+    output: UpdateGroupResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorServiceQuotaExceededException,
@@ -760,14 +812,14 @@ const updateIdentityStoreOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateIdentityStoreRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateIdentityStoreRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateIdentityStoreRequest,
-    output: Schemas.UpdateIdentityStoreResponse,
+    input: UpdateIdentityStoreRequest,
+    output: UpdateIdentityStoreResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorAccessDeniedException,
@@ -788,14 +840,14 @@ const updateUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateUserRequest,
-    output: Schemas.UpdateUserResponse,
+    input: UpdateUserRequest,
+    output: UpdateUserResponse,
     errors: [
       identityStoreErrorValidationException,
       identityStoreErrorServiceQuotaExceededException,
@@ -809,97 +861,97 @@ const updateUserOperation = () =>
 
 /** Creates a group within the specified identity store. */
 export const makeCreateGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(createGroupOperation()),
   );
 
 /** Creates a relationship between a member and a group. The following identifiers must be specified: GroupId, IdentityStoreId, and MemberId. */
 export const makeCreateGroupMembership = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(createGroupMembershipOperation()),
   );
 
 /** Creates a user within the specified identity store. */
 export const makeCreateUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(createUserOperation()),
   );
 
 /** Delete a group within an identity store given GroupId. Success means AWS accepted the request. */
 export const makeDeleteGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(deleteGroupOperation()),
   );
 
 /** Delete a membership within a group given MembershipId. Success means AWS accepted the request. */
 export const makeDeleteGroupMembership = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(deleteGroupMembershipOperation()),
   );
 
 /** Deletes a user within an identity store given UserId. Success means AWS accepted the request. */
 export const makeDeleteUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(deleteUserOperation()),
   );
 
 /** Retrieves the group metadata and attributes from GroupId in an identity store. */
 export const makeDescribeGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(describeGroupOperation()),
   );
 
 /** Retrieves membership metadata and attributes from MembershipId in an identity store. */
 export const makeDescribeGroupMembership = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(describeGroupMembershipOperation()),
   );
 
 /** Retrieves details about the specified identity store, including its Amazon Resource Name (ARN) and network configuration. */
 export const makeDescribeIdentityStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(describeIdentityStoreOperation()),
   );
 
 /** Retrieves the user metadata and attributes from the UserId in an identity store. */
 export const makeDescribeUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(describeUserOperation()),
   );
 
 /** Retrieves GroupId in an identity store. */
 export const makeGetGroupId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(getGroupIdOperation()),
   );
 
 /** Retrieves the MembershipId in an identity store. */
 export const makeGetGroupMembershipId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(getGroupMembershipIdOperation()),
   );
 
 /** Retrieves the UserId in an identity store. */
 export const makeGetUserId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(getUserIdOperation()),
   );
 
 /** Checks the user's membership in all requested groups and returns if the member exists in all queried groups. */
 export const makeIsMemberInGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(isMemberInGroupsOperation()),
   );
 
 /** For the specified group in the specified identity store, returns the list of all GroupMembership objects and returns results in paginated form. This call returns one page. Use listGroupMembershipsPages to read subsequent pages. */
 export const makeListGroupMemberships = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(listGroupMembershipsOperation()),
   );
 
 /** For the specified member in the specified identity store, returns the list of all GroupMembership objects and returns results in paginated form. This call returns one page. Use listGroupMembershipsForMemberPages to read subsequent pages. */
 export const makeListGroupMembershipsForMember = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(
       listGroupMembershipsForMemberOperation(),
     ),
@@ -907,120 +959,115 @@ export const makeListGroupMembershipsForMember = () =>
 
 /** Lists all groups in the identity store. Returns a paginated list of complete Group objects. Filtering for a Group by the DisplayName attribute is deprecated. Instead, use the GetGroupId API action. This call returns one page. Use listGroupsPages to read subsequent pages. */
 export const makeListGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(listGroupsOperation()),
   );
 
 /** Lists the identity stores that you have access to. This operation returns only the identity store ID and Amazon Resource Name (ARN) of each identity store. To obtain additional information about an identity store, call DescribeIdentityStore. This call returns one page. Use listIdentityStoresPages to read subsequent pages. */
 export const makeListIdentityStores = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(listIdentityStoresOperation()),
   );
 
 /** Lists all users in the identity store. Returns a paginated list of complete User objects. Filtering for a User by the UserName attribute is deprecated. Instead, use the GetUserId API action. This call returns one page. Use listUsersPages to read subsequent pages. */
 export const makeListUsers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(listUsersOperation()),
   );
 
 /** Updates the specified group metadata and attributes in the specified identity store. */
 export const makeUpdateGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(updateGroupOperation()),
   );
 
 /** Updates the configuration of the specified identity store, including its network configuration. */
 export const makeUpdateIdentityStore = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(updateIdentityStoreOperation()),
   );
 
 /** Updates the specified user metadata and attributes in the specified identity store. */
 export const makeUpdateUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(identityStoreService)(updateUserOperation()),
   );
 
 /** The makeIdentityStoreClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeIdentityStoreClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(identityStoreService);
-    const bindOperationPages = aws.bindOperationPages(identityStoreService);
-    const listGroupMembershipsOperationDefinition =
-      listGroupMembershipsOperation();
-    const listGroupMembershipsForMemberOperationDefinition =
-      listGroupMembershipsForMemberOperation();
-    const listGroupsOperationDefinition = listGroupsOperation();
-    const listIdentityStoresOperationDefinition = listIdentityStoresOperation();
-    const listUsersOperationDefinition = listUsersOperation();
-    return {
-      /** Creates a group within the specified identity store. */
-      createGroup: bindOperation(createGroupOperation()),
-      /** Creates a relationship between a member and a group. The following identifiers must be specified: GroupId, IdentityStoreId, and MemberId. */
-      createGroupMembership: bindOperation(createGroupMembershipOperation()),
-      /** Creates a user within the specified identity store. */
-      createUser: bindOperation(createUserOperation()),
-      /** Delete a group within an identity store given GroupId. Success means AWS accepted the request. */
-      deleteGroup: bindOperation(deleteGroupOperation()),
-      /** Delete a membership within a group given MembershipId. Success means AWS accepted the request. */
-      deleteGroupMembership: bindOperation(deleteGroupMembershipOperation()),
-      /** Deletes a user within an identity store given UserId. Success means AWS accepted the request. */
-      deleteUser: bindOperation(deleteUserOperation()),
-      /** Retrieves the group metadata and attributes from GroupId in an identity store. */
-      describeGroup: bindOperation(describeGroupOperation()),
-      /** Retrieves membership metadata and attributes from MembershipId in an identity store. */
-      describeGroupMembership: bindOperation(
-        describeGroupMembershipOperation(),
-      ),
-      /** Retrieves details about the specified identity store, including its Amazon Resource Name (ARN) and network configuration. */
-      describeIdentityStore: bindOperation(describeIdentityStoreOperation()),
-      /** Retrieves the user metadata and attributes from the UserId in an identity store. */
-      describeUser: bindOperation(describeUserOperation()),
-      /** Retrieves GroupId in an identity store. */
-      getGroupId: bindOperation(getGroupIdOperation()),
-      /** Retrieves the MembershipId in an identity store. */
-      getGroupMembershipId: bindOperation(getGroupMembershipIdOperation()),
-      /** Retrieves the UserId in an identity store. */
-      getUserId: bindOperation(getUserIdOperation()),
-      /** Checks the user's membership in all requested groups and returns if the member exists in all queried groups. */
-      isMemberInGroups: bindOperation(isMemberInGroupsOperation()),
-      /** For the specified group in the specified identity store, returns the list of all GroupMembership objects and returns results in paginated form. This call returns one page. Use listGroupMembershipsPages to read subsequent pages. */
-      listGroupMemberships: bindOperation(
-        listGroupMembershipsOperationDefinition,
-      ),
-      /** For the specified member in the specified identity store, returns the list of all GroupMembership objects and returns results in paginated form. This call returns one page. Use listGroupMembershipsForMemberPages to read subsequent pages. */
-      listGroupMembershipsForMember: bindOperation(
-        listGroupMembershipsForMemberOperationDefinition,
-      ),
-      /** Lists all groups in the identity store. Returns a paginated list of complete Group objects. Filtering for a Group by the DisplayName attribute is deprecated. Instead, use the GetGroupId API action. This call returns one page. Use listGroupsPages to read subsequent pages. */
-      listGroups: bindOperation(listGroupsOperationDefinition),
-      /** Lists the identity stores that you have access to. This operation returns only the identity store ID and Amazon Resource Name (ARN) of each identity store. To obtain additional information about an identity store, call DescribeIdentityStore. This call returns one page. Use listIdentityStoresPages to read subsequent pages. */
-      listIdentityStores: bindOperation(listIdentityStoresOperationDefinition),
-      /** Lists all users in the identity store. Returns a paginated list of complete User objects. Filtering for a User by the UserName attribute is deprecated. Instead, use the GetUserId API action. This call returns one page. Use listUsersPages to read subsequent pages. */
-      listUsers: bindOperation(listUsersOperationDefinition),
-      /** Updates the specified group metadata and attributes in the specified identity store. */
-      updateGroup: bindOperation(updateGroupOperation()),
-      /** Updates the configuration of the specified identity store, including its network configuration. */
-      updateIdentityStore: bindOperation(updateIdentityStoreOperation()),
-      /** Updates the specified user metadata and attributes in the specified identity store. */
-      updateUser: bindOperation(updateUserOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGroupMembershipsPages: bindOperationPages(
-        listGroupMembershipsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGroupMembershipsForMemberPages: bindOperationPages(
-        listGroupMembershipsForMemberOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGroupsPages: bindOperationPages(listGroupsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listIdentityStoresPages: bindOperationPages(
-        listIdentityStoresOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listUsersPages: bindOperationPages(listUsersOperationDefinition),
-    };
-  },
-);
+export const makeIdentityStoreClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(identityStoreService);
+  const bindOperationPages = aws.bindOperationPages(identityStoreService);
+  const listGroupMembershipsOperationDefinition =
+    listGroupMembershipsOperation();
+  const listGroupMembershipsForMemberOperationDefinition =
+    listGroupMembershipsForMemberOperation();
+  const listGroupsOperationDefinition = listGroupsOperation();
+  const listIdentityStoresOperationDefinition = listIdentityStoresOperation();
+  const listUsersOperationDefinition = listUsersOperation();
+  return {
+    /** Creates a group within the specified identity store. */
+    createGroup: bindOperation(createGroupOperation()),
+    /** Creates a relationship between a member and a group. The following identifiers must be specified: GroupId, IdentityStoreId, and MemberId. */
+    createGroupMembership: bindOperation(createGroupMembershipOperation()),
+    /** Creates a user within the specified identity store. */
+    createUser: bindOperation(createUserOperation()),
+    /** Delete a group within an identity store given GroupId. Success means AWS accepted the request. */
+    deleteGroup: bindOperation(deleteGroupOperation()),
+    /** Delete a membership within a group given MembershipId. Success means AWS accepted the request. */
+    deleteGroupMembership: bindOperation(deleteGroupMembershipOperation()),
+    /** Deletes a user within an identity store given UserId. Success means AWS accepted the request. */
+    deleteUser: bindOperation(deleteUserOperation()),
+    /** Retrieves the group metadata and attributes from GroupId in an identity store. */
+    describeGroup: bindOperation(describeGroupOperation()),
+    /** Retrieves membership metadata and attributes from MembershipId in an identity store. */
+    describeGroupMembership: bindOperation(describeGroupMembershipOperation()),
+    /** Retrieves details about the specified identity store, including its Amazon Resource Name (ARN) and network configuration. */
+    describeIdentityStore: bindOperation(describeIdentityStoreOperation()),
+    /** Retrieves the user metadata and attributes from the UserId in an identity store. */
+    describeUser: bindOperation(describeUserOperation()),
+    /** Retrieves GroupId in an identity store. */
+    getGroupId: bindOperation(getGroupIdOperation()),
+    /** Retrieves the MembershipId in an identity store. */
+    getGroupMembershipId: bindOperation(getGroupMembershipIdOperation()),
+    /** Retrieves the UserId in an identity store. */
+    getUserId: bindOperation(getUserIdOperation()),
+    /** Checks the user's membership in all requested groups and returns if the member exists in all queried groups. */
+    isMemberInGroups: bindOperation(isMemberInGroupsOperation()),
+    /** For the specified group in the specified identity store, returns the list of all GroupMembership objects and returns results in paginated form. This call returns one page. Use listGroupMembershipsPages to read subsequent pages. */
+    listGroupMemberships: bindOperation(
+      listGroupMembershipsOperationDefinition,
+    ),
+    /** For the specified member in the specified identity store, returns the list of all GroupMembership objects and returns results in paginated form. This call returns one page. Use listGroupMembershipsForMemberPages to read subsequent pages. */
+    listGroupMembershipsForMember: bindOperation(
+      listGroupMembershipsForMemberOperationDefinition,
+    ),
+    /** Lists all groups in the identity store. Returns a paginated list of complete Group objects. Filtering for a Group by the DisplayName attribute is deprecated. Instead, use the GetGroupId API action. This call returns one page. Use listGroupsPages to read subsequent pages. */
+    listGroups: bindOperation(listGroupsOperationDefinition),
+    /** Lists the identity stores that you have access to. This operation returns only the identity store ID and Amazon Resource Name (ARN) of each identity store. To obtain additional information about an identity store, call DescribeIdentityStore. This call returns one page. Use listIdentityStoresPages to read subsequent pages. */
+    listIdentityStores: bindOperation(listIdentityStoresOperationDefinition),
+    /** Lists all users in the identity store. Returns a paginated list of complete User objects. Filtering for a User by the UserName attribute is deprecated. Instead, use the GetUserId API action. This call returns one page. Use listUsersPages to read subsequent pages. */
+    listUsers: bindOperation(listUsersOperationDefinition),
+    /** Updates the specified group metadata and attributes in the specified identity store. */
+    updateGroup: bindOperation(updateGroupOperation()),
+    /** Updates the configuration of the specified identity store, including its network configuration. */
+    updateIdentityStore: bindOperation(updateIdentityStoreOperation()),
+    /** Updates the specified user metadata and attributes in the specified identity store. */
+    updateUser: bindOperation(updateUserOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGroupMembershipsPages: bindOperationPages(
+      listGroupMembershipsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGroupMembershipsForMemberPages: bindOperationPages(
+      listGroupMembershipsForMemberOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGroupsPages: bindOperationPages(listGroupsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listIdentityStoresPages: bindOperationPages(
+      listIdentityStoresOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listUsersPages: bindOperationPages(listUsersOperationDefinition),
+  };
+});

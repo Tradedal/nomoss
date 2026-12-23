@@ -4,39 +4,39 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d+.\\d+$", "u")),
+  isPattern(new globalThis.RegExp("^\\d+.\\d+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^arn:aws[0-9a-zA-Z_\\-:\\/]+$", "u")),
+  isPattern(new globalThis.RegExp("^arn:aws[0-9a-zA-Z_\\-:\\/]+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
       "u",
@@ -45,11 +45,11 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d+(?:\\.\\d+){0,2}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d+(?:\\.\\d+){0,2}$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z-]+:controltower:[a-z0-9-]*:[0-9]{0,12}:baseline\\/[A-Z0-9]{16}$",
       "u",
@@ -58,20 +58,20 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("\\S+", "u")),
+  isPattern(new globalThis.RegExp("\\S+", "u")),
 );
 
 export const CreateLandingZoneResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
       operationIdentifier: Schema_String.check(
-        Schema_isMinCodePoints(36),
-        Schema_isMaxCodePoints(36),
+        isMinCodePoints(36),
+        isMaxCodePoints(36),
         schemaPattern_3,
       ),
     }),
@@ -81,7 +81,7 @@ export type CreateLandingZoneResponseContent =
   typeof CreateLandingZoneResponseContent.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -97,11 +97,11 @@ export const InternalServerException = AccessDeniedException;
 export type InternalServerException = typeof InternalServerException.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    retryAfterSeconds: Schema_optionalKey(
+    serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -114,7 +114,7 @@ export const ValidationException = AccessDeniedException;
 export type ValidationException = typeof ValidationException.Type;
 
 export const DeleteLandingZoneInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     landingZoneIdentifier: Schema_String,
   }),
 );
@@ -123,10 +123,10 @@ export type DeleteLandingZoneInput = typeof DeleteLandingZoneInput.Type;
 
 export const DeleteLandingZoneResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       operationIdentifier: Schema_String.check(
-        Schema_isMinCodePoints(36),
-        Schema_isMaxCodePoints(36),
+        isMinCodePoints(36),
+        isMaxCodePoints(36),
         schemaPattern_3,
       ),
     }),
@@ -140,10 +140,10 @@ export const ResourceNotFoundException = AccessDeniedException;
 export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
 export const DisableBaselineInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabledBaselineIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }),
@@ -162,30 +162,30 @@ export type ServiceQuotaExceededException =
   typeof ServiceQuotaExceededException.Type;
 
 export const DisableControlInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    controlIdentifier: Schema_optionalKey(
+  Struct({
+    controlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    targetIdentifier: Schema_optionalKey(
+    targetIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    enabledControlIdentifier: Schema_optionalKey(
+    enabledControlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -202,15 +202,15 @@ export type DisableControlResponseContent =
 
 export const EnableBaselineResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       operationIdentifier: Schema_String.check(
-        Schema_isMinCodePoints(36),
-        Schema_isMaxCodePoints(36),
+        isMinCodePoints(36),
+        isMaxCodePoints(36),
         schemaPattern_3,
       ),
       arn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
     }),
@@ -221,17 +221,17 @@ export type EnableBaselineResponseContent =
 
 export const EnableControlResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       operationIdentifier: Schema_String.check(
-        Schema_isMinCodePoints(36),
-        Schema_isMaxCodePoints(36),
+        isMinCodePoints(36),
+        isMaxCodePoints(36),
         schemaPattern_3,
       ),
-      arn: Schema_optionalKey(
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
         ),
@@ -243,7 +243,7 @@ export type EnableControlResponseContent =
   typeof EnableControlResponseContent.Type;
 
 export const GetBaselineInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     baselineIdentifier: Schema_String.check(schemaPattern_5),
   }),
 );
@@ -251,10 +251,10 @@ export const GetBaselineInput = /* @__PURE__ */ initializeSchema(() =>
 export type GetBaselineInput = typeof GetBaselineInput.Type;
 
 export const GetBaselineResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(schemaPattern_5),
     name: Schema_String,
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -273,10 +273,10 @@ export const GetEnabledBaselineInput = DisableBaselineInput;
 export type GetEnabledBaselineInput = typeof GetEnabledBaselineInput.Type;
 
 export const GetEnabledControlInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabledControlIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }),
@@ -294,16 +294,16 @@ export type GetLandingZoneOperationInput =
   typeof GetLandingZoneOperationInput.Type;
 
 export const ListBaselinesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(4).annotate({
+          isGreaterThanOrEqualTo(4).annotate({
             expected: "a value greater than or equal to 4",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -315,16 +315,16 @@ export const ListBaselinesInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListBaselinesInput = typeof ListBaselinesInput.Type;
 
 export const ListLandingZonesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
@@ -336,10 +336,10 @@ export const ListLandingZonesInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListLandingZonesInput = typeof ListLandingZonesInput.Type;
 
 export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }),
@@ -377,15 +377,15 @@ export type ResetLandingZoneResponseContent =
   typeof ResetLandingZoneResponseContent.Type;
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     tagKeys: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
@@ -418,16 +418,16 @@ export type RemediationType = typeof RemediationType.Type;
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(200).annotate({
+    isMaxProperties(200).annotate({
       expected: "a value with at most 200 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ).annotate({
       identifier: "TagMap",
       expected: "an object with property names matching the schema",
@@ -438,40 +438,40 @@ export const TagMap = /* @__PURE__ */ initializeSchema(() =>
 export type TagMap = typeof TagMap.Type;
 
 export const EnabledBaselineParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: Schema_String,
-    value: Schema_Json.annotate({ expected: "JSON value" }),
+    value: Json.annotate({ expected: "JSON value" }),
   }).annotate({ identifier: "EnabledBaselineParameter" }),
 );
 
 export type EnabledBaselineParameter = typeof EnabledBaselineParameter.Type;
 
 export const EnabledControlParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: Schema_String,
-    value: Schema_Json.annotate({ expected: "JSON value" }),
+    value: Json.annotate({ expected: "JSON value" }),
   }).annotate({ identifier: "EnabledControlParameter" }),
 );
 
 export type EnabledControlParameter = typeof EnabledControlParameter.Type;
 
 export const BaselineSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
     name: Schema_String,
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BaselineSummary" }),
 );
 
 export type BaselineSummary = typeof BaselineSummary.Type;
 
 export const LandingZoneSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -507,9 +507,9 @@ export type ControlOperationStatus = typeof ControlOperationStatus.Type;
 
 export const EnabledBaselineParameterSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       key: Schema_String,
-      value: Schema_Json.annotate({ expected: "JSON value" }),
+      value: Json.annotate({ expected: "JSON value" }),
     }).annotate({ identifier: "EnabledBaselineParameterSummary" }),
 );
 
@@ -517,10 +517,10 @@ export type EnabledBaselineParameterSummary =
   typeof EnabledBaselineParameterSummary.Type;
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
   }).annotate({ identifier: "Region" }),
@@ -530,9 +530,9 @@ export type Region = typeof Region.Type;
 
 export const EnabledControlParameterSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       key: Schema_String,
-      value: Schema_Json.annotate({ expected: "JSON value" }),
+      value: Json.annotate({ expected: "JSON value" }),
     }).annotate({ identifier: "EnabledControlParameterSummary" }),
 );
 
@@ -582,23 +582,20 @@ export const LandingZoneDriftStatus = /* @__PURE__ */ initializeSchema(() =>
 export type LandingZoneDriftStatus = typeof LandingZoneDriftStatus.Type;
 
 export const UpdateLandingZoneInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     version: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(10),
+      isMinCodePoints(3),
+      isMaxCodePoints(10),
       schemaPattern,
     ),
-    remediationTypes: Schema_optionalKey(
+    remediationTypes: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(RemediationType).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(RemediationType).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
     landingZoneIdentifier: Schema_String,
-    manifest: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
+    manifest: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
   }),
 );
@@ -606,23 +603,20 @@ export const UpdateLandingZoneInput = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateLandingZoneInput = typeof UpdateLandingZoneInput.Type;
 
 export const CreateLandingZoneInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     version: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(10),
+      isMinCodePoints(3),
+      isMaxCodePoints(10),
       schemaPattern,
     ),
-    remediationTypes: Schema_optionalKey(
+    remediationTypes: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(RemediationType).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(RemediationType).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    manifest: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    manifest: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
   }),
 );
@@ -631,7 +625,7 @@ export type CreateLandingZoneInput = typeof CreateLandingZoneInput.Type;
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       tags: TagMap,
     }),
   );
@@ -640,10 +634,10 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     tags: TagMap,
@@ -653,44 +647,44 @@ export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceInput = typeof TagResourceInput.Type;
 
 export const EnableBaselineInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     baselineVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(10),
+      isMinLength(1),
+      isMaxCodePoints(10),
       schemaPattern_4,
     ),
-    parameters: Schema_optionalKey(
+    parameters: optionalKey(
       optionalRestJsonMember(Schema_Array(EnabledBaselineParameter)),
     ),
     baselineIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     targetIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
 export type EnableBaselineInput = typeof EnableBaselineInput.Type;
 
 export const UpdateEnabledBaselineInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     baselineVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(10),
+      isMinLength(1),
+      isMaxCodePoints(10),
       schemaPattern_4,
     ),
-    parameters: Schema_optionalKey(
+    parameters: optionalKey(
       optionalRestJsonMember(Schema_Array(EnabledBaselineParameter)),
     ),
     enabledBaselineIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }),
@@ -699,19 +693,19 @@ export const UpdateEnabledBaselineInput = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateEnabledBaselineInput = typeof UpdateEnabledBaselineInput.Type;
 
 export const EnableControlInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     controlIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     targetIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    parameters: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    parameters: optionalKey(
       optionalRestJsonMember(Schema_Array(EnabledControlParameter)),
     ),
   }),
@@ -720,11 +714,11 @@ export const EnableControlInput = /* @__PURE__ */ initializeSchema(() =>
 export type EnableControlInput = typeof EnableControlInput.Type;
 
 export const UpdateEnabledControlInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     parameters: Schema_Array(EnabledControlParameter),
     enabledControlIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
   }),
@@ -734,9 +728,9 @@ export type UpdateEnabledControlInput = typeof UpdateEnabledControlInput.Type;
 
 export const ListBaselinesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       baselines: Schema_Array(BaselineSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -745,12 +739,12 @@ export type ListBaselinesResponseContent =
 
 export const ListLandingZonesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       landingZones: Schema_Array(LandingZoneSummary).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(1),
+        isMinLength(0),
+        isMaxLength(1),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -758,77 +752,73 @@ export type ListLandingZonesResponseContent =
   typeof ListLandingZonesResponseContent.Type;
 
 export const BaselineOperation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operationIdentifier: Schema_optionalKey(
+  Struct({
+    operationIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
     ),
-    operationType: Schema_optionalKey(
-      optionalRestJsonMember(BaselineOperationType),
-    ),
-    status: Schema_optionalKey(optionalRestJsonMember(BaselineOperationStatus)),
-    startTime: Schema_optionalKey(
+    operationType: optionalKey(optionalRestJsonMember(BaselineOperationType)),
+    status: optionalKey(optionalRestJsonMember(BaselineOperationStatus)),
+    startTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    statusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BaselineOperation" }),
 );
 
 export type BaselineOperation = typeof BaselineOperation.Type;
 
 export const ControlOperation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operationType: Schema_optionalKey(
-      optionalRestJsonMember(ControlOperationType),
-    ),
-    startTime: Schema_optionalKey(
+  Struct({
+    operationType: optionalKey(optionalRestJsonMember(ControlOperationType)),
+    startTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(ControlOperationStatus)),
-    statusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationIdentifier: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(ControlOperationStatus)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
     ),
-    controlIdentifier: Schema_optionalKey(
+    controlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    targetIdentifier: Schema_optionalKey(
+    targetIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    enabledControlIdentifier: Schema_optionalKey(
+    enabledControlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -839,53 +829,53 @@ export const ControlOperation = /* @__PURE__ */ initializeSchema(() =>
 export type ControlOperation = typeof ControlOperation.Type;
 
 export const ControlOperationFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    controlIdentifiers: Schema_optionalKey(
+  Struct({
+    controlIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+        ).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    targetIdentifiers: Schema_optionalKey(
+    targetIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+        ).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    enabledControlIdentifiers: Schema_optionalKey(
+    enabledControlIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+        ).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    statuses: Schema_optionalKey(
+    statuses: optionalKey(
       optionalRestJsonMember(
         Schema_Array(ControlOperationStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
-    controlOperationTypes: Schema_optionalKey(
+    controlOperationTypes: optionalKey(
       optionalRestJsonMember(
         Schema_Array(ControlOperationType).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
@@ -895,50 +885,48 @@ export const ControlOperationFilter = /* @__PURE__ */ initializeSchema(() =>
 export type ControlOperationFilter = typeof ControlOperationFilter.Type;
 
 export const ControlOperationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operationType: Schema_optionalKey(
-      optionalRestJsonMember(ControlOperationType),
-    ),
-    startTime: Schema_optionalKey(
+  Struct({
+    operationType: optionalKey(optionalRestJsonMember(ControlOperationType)),
+    startTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(ControlOperationStatus)),
-    statusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    operationIdentifier: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(ControlOperationStatus)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    operationIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
     ),
-    controlIdentifier: Schema_optionalKey(
+    controlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    targetIdentifier: Schema_optionalKey(
+    targetIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    enabledControlIdentifier: Schema_optionalKey(
+    enabledControlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -949,49 +937,47 @@ export const ControlOperationSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ControlOperationSummary = typeof ControlOperationSummary.Type;
 
 export const LandingZoneOperationDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operationType: Schema_optionalKey(
+  Struct({
+    operationType: optionalKey(
       optionalRestJsonMember(LandingZoneOperationType),
     ),
-    operationIdentifier: Schema_optionalKey(
+    operationIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
     ),
-    status: Schema_optionalKey(
-      optionalRestJsonMember(LandingZoneOperationStatus),
-    ),
-    startTime: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(LandingZoneOperationStatus)),
+    startTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    statusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "LandingZoneOperationDetail" }),
 );
 
 export type LandingZoneOperationDetail = typeof LandingZoneOperationDetail.Type;
 
 export const LandingZoneOperationFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    types: Schema_optionalKey(
+  Struct({
+    types: optionalKey(
       optionalRestJsonMember(
         Schema_Array(LandingZoneOperationType).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
-    statuses: Schema_optionalKey(
+    statuses: optionalKey(
       optionalRestJsonMember(
         Schema_Array(LandingZoneOperationStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
@@ -1002,22 +988,20 @@ export type LandingZoneOperationFilter = typeof LandingZoneOperationFilter.Type;
 
 export const LandingZoneOperationSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      operationType: Schema_optionalKey(
+    Struct({
+      operationType: optionalKey(
         optionalRestJsonMember(LandingZoneOperationType),
       ),
-      operationIdentifier: Schema_optionalKey(
+      operationIdentifier: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(36),
-            Schema_isMaxCodePoints(36),
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
             schemaPattern_3,
           ),
         ),
       ),
-      status: Schema_optionalKey(
-        optionalRestJsonMember(LandingZoneOperationStatus),
-      ),
+      status: optionalKey(optionalRestJsonMember(LandingZoneOperationStatus)),
     }).annotate({ identifier: "LandingZoneOperationSummary" }),
 );
 
@@ -1025,13 +1009,13 @@ export type LandingZoneOperationSummary =
   typeof LandingZoneOperationSummary.Type;
 
 export const EnablementStatusSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    status: Schema_optionalKey(optionalRestJsonMember(EnablementStatus)),
-    lastOperationIdentifier: Schema_optionalKey(
+  Struct({
+    status: optionalKey(optionalRestJsonMember(EnablementStatus)),
+    lastOperationIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(36),
-          Schema_isMaxCodePoints(36),
+          isMinCodePoints(36),
+          isMaxCodePoints(36),
           schemaPattern_3,
         ),
       ),
@@ -1042,53 +1026,58 @@ export const EnablementStatusSummary = /* @__PURE__ */ initializeSchema(() =>
 export type EnablementStatusSummary = typeof EnablementStatusSummary.Type;
 
 export const EnabledBaselineFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    targetIdentifiers: Schema_optionalKey(
+  Struct({
+    targetIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+        ).check(isMinLength(1), isMaxLength(5)),
       ),
     ),
-    baselineIdentifiers: Schema_optionalKey(
+    baselineIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+        ).check(isMinLength(1), isMaxLength(5)),
       ),
     ),
-    parentIdentifiers: Schema_optionalKey(
+    parentIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+        ).check(isMinLength(1), isMaxLength(5)),
       ),
     ),
-    statuses: Schema_optionalKey(
+    statuses: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(EnablementStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+        Schema_Array(EnablementStatus).check(isMinLength(1), isMaxLength(1)),
+      ),
+    ),
+    inheritanceDriftStatuses: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(EnabledBaselineDriftStatus).check(
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
-    inheritanceDriftStatuses: Schema_optionalKey(
+    sourceDriftStatuses: optionalKey(
       optionalRestJsonMember(
         Schema_Array(EnabledBaselineDriftStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
+          isMinLength(1),
+          isMaxLength(1),
         ),
       ),
     ),
@@ -1099,70 +1088,64 @@ export type EnabledBaselineFilter = typeof EnabledBaselineFilter.Type;
 
 export const EnabledBaselineInheritanceDrift = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      status: Schema_optionalKey(
-        optionalRestJsonMember(EnabledBaselineDriftStatus),
-      ),
+    Struct({
+      status: optionalKey(optionalRestJsonMember(EnabledBaselineDriftStatus)),
     }).annotate({ identifier: "EnabledBaselineInheritanceDrift" }),
 );
 
 export type EnabledBaselineInheritanceDrift =
   typeof EnabledBaselineInheritanceDrift.Type;
 
+export const EnabledBaselineSourceDrift = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    status: optionalKey(optionalRestJsonMember(EnabledBaselineDriftStatus)),
+  }).annotate({ identifier: "EnabledBaselineSourceDrift" }),
+);
+
+export type EnabledBaselineSourceDrift = typeof EnabledBaselineSourceDrift.Type;
+
 export const EnabledControlFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    controlIdentifiers: Schema_optionalKey(
+  Struct({
+    controlIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+        ).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    statuses: Schema_optionalKey(
+    statuses: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(EnablementStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(EnablementStatus).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    driftStatuses: Schema_optionalKey(
+    driftStatuses: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(DriftStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(DriftStatus).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    parentIdentifiers: Schema_optionalKey(
+    parentIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
             schemaPattern_2,
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+        ).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    inheritanceDriftStatuses: Schema_optionalKey(
+    inheritanceDriftStatuses: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(DriftStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(DriftStatus).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    resourceDriftStatuses: Schema_optionalKey(
+    resourceDriftStatuses: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(DriftStatus).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(DriftStatus).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
   }).annotate({ identifier: "EnabledControlFilter" }),
@@ -1172,8 +1155,8 @@ export type EnabledControlFilter = typeof EnabledControlFilter.Type;
 
 export const EnabledControlInheritanceDrift = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      status: Schema_optionalKey(optionalRestJsonMember(DriftStatus)),
+    Struct({
+      status: optionalKey(optionalRestJsonMember(DriftStatus)),
     }).annotate({ identifier: "EnabledControlInheritanceDrift" }),
 );
 
@@ -1182,8 +1165,8 @@ export type EnabledControlInheritanceDrift =
 
 export const EnabledControlResourceDrift = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      status: Schema_optionalKey(optionalRestJsonMember(DriftStatus)),
+    Struct({
+      status: optionalKey(optionalRestJsonMember(DriftStatus)),
     }).annotate({ identifier: "EnabledControlResourceDrift" }),
 );
 
@@ -1192,10 +1175,8 @@ export type EnabledControlResourceDrift =
 
 export const LandingZoneDriftStatusSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      status: Schema_optionalKey(
-        optionalRestJsonMember(LandingZoneDriftStatus),
-      ),
+    Struct({
+      status: optionalKey(optionalRestJsonMember(LandingZoneDriftStatus)),
     }).annotate({ identifier: "LandingZoneDriftStatusSummary" }),
 );
 
@@ -1204,7 +1185,7 @@ export type LandingZoneDriftStatusSummary =
 
 export const GetBaselineOperationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       baselineOperation: BaselineOperation,
     }),
   );
@@ -1214,7 +1195,7 @@ export type GetBaselineOperationResponseContent =
 
 export const GetControlOperationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       controlOperation: ControlOperation,
     }),
   );
@@ -1223,19 +1204,19 @@ export type GetControlOperationResponseContent =
   typeof GetControlOperationResponseContent.Type;
 
 export const ListControlOperationsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filter: Schema_optionalKey(optionalRestJsonMember(ControlOperationFilter)),
-    nextToken: Schema_optionalKey(
+  Struct({
+    filter: optionalKey(optionalRestJsonMember(ControlOperationFilter)),
+    nextToken: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1248,9 +1229,9 @@ export type ListControlOperationsInput = typeof ListControlOperationsInput.Type;
 
 export const ListControlOperationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       controlOperations: Schema_Array(ControlOperationSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
       ),
     }),
@@ -1261,7 +1242,7 @@ export type ListControlOperationsResponseContent =
 
 export const GetLandingZoneOperationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       operationDetails: LandingZoneOperationDetail,
     }),
   );
@@ -1271,19 +1252,17 @@ export type GetLandingZoneOperationResponseContent =
 
 export const ListLandingZoneOperationsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      filter: Schema_optionalKey(
-        optionalRestJsonMember(LandingZoneOperationFilter),
-      ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      maxResults: Schema_optionalKey(
+    Struct({
+      filter: optionalKey(optionalRestJsonMember(LandingZoneOperationFilter)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
@@ -1297,9 +1276,9 @@ export type ListLandingZoneOperationsInput =
 
 export const ListLandingZoneOperationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       landingZoneOperations: Schema_Array(LandingZoneOperationSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1307,25 +1286,25 @@ export type ListLandingZoneOperationsResponseContent =
   typeof ListLandingZoneOperationsResponseContent.Type;
 
 export const ListEnabledBaselinesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filter: Schema_optionalKey(optionalRestJsonMember(EnabledBaselineFilter)),
-    nextToken: Schema_optionalKey(
+  Struct({
+    filter: optionalKey(optionalRestJsonMember(EnabledBaselineFilter)),
+    nextToken: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(5).annotate({
+          isGreaterThanOrEqualTo(5).annotate({
             expected: "a value greater than or equal to 5",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    includeChildren: Schema_optionalKey(
+    includeChildren: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }),
@@ -1334,42 +1313,43 @@ export const ListEnabledBaselinesInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListEnabledBaselinesInput = typeof ListEnabledBaselinesInput.Type;
 
 export const EnabledBaselineDriftTypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inheritance: Schema_optionalKey(
+  Struct({
+    inheritance: optionalKey(
       optionalRestJsonMember(EnabledBaselineInheritanceDrift),
     ),
+    source: optionalKey(optionalRestJsonMember(EnabledBaselineSourceDrift)),
   }).annotate({ identifier: "EnabledBaselineDriftTypes" }),
 );
 
 export type EnabledBaselineDriftTypes = typeof EnabledBaselineDriftTypes.Type;
 
 export const ListEnabledControlsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    targetIdentifier: Schema_optionalKey(
+  Struct({
+    targetIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maxResults: Schema_optionalKey(
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(200).annotate({
+          isLessThanOrEqualTo(200).annotate({
             expected: "a value less than or equal to 200",
           }),
         ),
       ),
     ),
-    filter: Schema_optionalKey(optionalRestJsonMember(EnabledControlFilter)),
-    includeChildren: Schema_optionalKey(
+    filter: optionalKey(optionalRestJsonMember(EnabledControlFilter)),
+    includeChildren: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }),
@@ -1378,56 +1358,51 @@ export const ListEnabledControlsInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListEnabledControlsInput = typeof ListEnabledControlsInput.Type;
 
 export const EnabledControlDriftTypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inheritance: Schema_optionalKey(
+  Struct({
+    inheritance: optionalKey(
       optionalRestJsonMember(EnabledControlInheritanceDrift),
     ),
-    resource: Schema_optionalKey(
-      optionalRestJsonMember(EnabledControlResourceDrift),
-    ),
+    resource: optionalKey(optionalRestJsonMember(EnabledControlResourceDrift)),
   }).annotate({ identifier: "EnabledControlDriftTypes" }),
 );
 
 export type EnabledControlDriftTypes = typeof EnabledControlDriftTypes.Type;
 
 export const LandingZoneDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     version: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(10),
+      isMinCodePoints(3),
+      isMaxCodePoints(10),
       schemaPattern,
     ),
-    remediationTypes: Schema_optionalKey(
+    remediationTypes: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(RemediationType).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(1),
-        ),
+        Schema_Array(RemediationType).check(isMinLength(1), isMaxLength(1)),
       ),
     ),
-    arn: Schema_optionalKey(
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(LandingZoneStatus)),
-    latestAvailableVersion: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(LandingZoneStatus)),
+    latestAvailableVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(10),
+          isMinCodePoints(3),
+          isMaxCodePoints(10),
           schemaPattern,
         ),
       ),
     ),
-    driftStatus: Schema_optionalKey(
+    driftStatus: optionalKey(
       optionalRestJsonMember(LandingZoneDriftStatusSummary),
     ),
-    manifest: Schema_Json.annotate({ expected: "JSON value" }),
+    manifest: Json.annotate({ expected: "JSON value" }),
   }).annotate({ identifier: "LandingZoneDetail" }),
 );
 
@@ -1435,10 +1410,8 @@ export type LandingZoneDetail = typeof LandingZoneDetail.Type;
 
 export const EnabledBaselineDriftStatusSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      types: Schema_optionalKey(
-        optionalRestJsonMember(EnabledBaselineDriftTypes),
-      ),
+    Struct({
+      types: optionalKey(optionalRestJsonMember(EnabledBaselineDriftTypes)),
     }).annotate({ identifier: "EnabledBaselineDriftStatusSummary" }),
   );
 
@@ -1446,9 +1419,9 @@ export type EnabledBaselineDriftStatusSummary =
   typeof EnabledBaselineDriftStatusSummary.Type;
 
 export const DriftStatusSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    driftStatus: Schema_optionalKey(optionalRestJsonMember(DriftStatus)),
-    types: Schema_optionalKey(optionalRestJsonMember(EnabledControlDriftTypes)),
+  Struct({
+    driftStatus: optionalKey(optionalRestJsonMember(DriftStatus)),
+    types: optionalKey(optionalRestJsonMember(EnabledControlDriftTypes)),
   }).annotate({ identifier: "DriftStatusSummary" }),
 );
 
@@ -1456,7 +1429,7 @@ export type DriftStatusSummary = typeof DriftStatusSummary.Type;
 
 export const GetLandingZoneResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       landingZone: LandingZoneDetail,
     }),
 );
@@ -1465,29 +1438,29 @@ export type GetLandingZoneResponseContent =
   typeof GetLandingZoneResponseContent.Type;
 
 export const EnabledBaselineDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     baselineIdentifier: Schema_String,
-    baselineVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    driftStatusSummary: Schema_optionalKey(
+    baselineVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    driftStatusSummary: optionalKey(
       optionalRestJsonMember(EnabledBaselineDriftStatusSummary),
     ),
     targetIdentifier: Schema_String,
-    parentIdentifier: Schema_optionalKey(
+    parentIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
     statusSummary: EnablementStatusSummary,
-    parameters: Schema_optionalKey(
+    parameters: optionalKey(
       optionalRestJsonMember(Schema_Array(EnabledBaselineParameterSummary)),
     ),
   }).annotate({ identifier: "EnabledBaselineDetails" }),
@@ -1496,23 +1469,23 @@ export const EnabledBaselineDetails = /* @__PURE__ */ initializeSchema(() =>
 export type EnabledBaselineDetails = typeof EnabledBaselineDetails.Type;
 
 export const EnabledBaselineSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     baselineIdentifier: Schema_String,
-    baselineVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    driftStatusSummary: Schema_optionalKey(
+    baselineVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    driftStatusSummary: optionalKey(
       optionalRestJsonMember(EnabledBaselineDriftStatusSummary),
     ),
     targetIdentifier: Schema_String,
-    parentIdentifier: Schema_optionalKey(
+    parentIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -1524,53 +1497,47 @@ export const EnabledBaselineSummary = /* @__PURE__ */ initializeSchema(() =>
 export type EnabledBaselineSummary = typeof EnabledBaselineSummary.Type;
 
 export const EnabledControlDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    controlIdentifier: Schema_optionalKey(
+    controlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    targetIdentifier: Schema_optionalKey(
+    targetIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    statusSummary: Schema_optionalKey(
-      optionalRestJsonMember(EnablementStatusSummary),
-    ),
-    driftStatusSummary: Schema_optionalKey(
-      optionalRestJsonMember(DriftStatusSummary),
-    ),
-    parentIdentifier: Schema_optionalKey(
+    statusSummary: optionalKey(optionalRestJsonMember(EnablementStatusSummary)),
+    driftStatusSummary: optionalKey(optionalRestJsonMember(DriftStatusSummary)),
+    parentIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    targetRegions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Region)),
-    ),
-    parameters: Schema_optionalKey(
+    targetRegions: optionalKey(optionalRestJsonMember(Schema_Array(Region))),
+    parameters: optionalKey(
       optionalRestJsonMember(Schema_Array(EnabledControlParameterSummary)),
     ),
   }).annotate({ identifier: "EnabledControlDetails" }),
@@ -1579,45 +1546,41 @@ export const EnabledControlDetails = /* @__PURE__ */ initializeSchema(() =>
 export type EnabledControlDetails = typeof EnabledControlDetails.Type;
 
 export const EnabledControlSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    controlIdentifier: Schema_optionalKey(
+    controlIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    targetIdentifier: Schema_optionalKey(
+    targetIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    statusSummary: Schema_optionalKey(
-      optionalRestJsonMember(EnablementStatusSummary),
-    ),
-    driftStatusSummary: Schema_optionalKey(
-      optionalRestJsonMember(DriftStatusSummary),
-    ),
-    parentIdentifier: Schema_optionalKey(
+    statusSummary: optionalKey(optionalRestJsonMember(EnablementStatusSummary)),
+    driftStatusSummary: optionalKey(optionalRestJsonMember(DriftStatusSummary)),
+    parentIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
@@ -1629,8 +1592,8 @@ export type EnabledControlSummary = typeof EnabledControlSummary.Type;
 
 export const GetEnabledBaselineResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      enabledBaselineDetails: Schema_optionalKey(
+    Struct({
+      enabledBaselineDetails: optionalKey(
         optionalRestJsonMember(EnabledBaselineDetails),
       ),
     }),
@@ -1641,9 +1604,9 @@ export type GetEnabledBaselineResponseContent =
 
 export const ListEnabledBaselinesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       enabledBaselines: Schema_Array(EnabledBaselineSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
       ),
     }),
@@ -1654,7 +1617,7 @@ export type ListEnabledBaselinesResponseContent =
 
 export const GetEnabledControlResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       enabledControlDetails: EnabledControlDetails,
     }),
   );
@@ -1664,9 +1627,9 @@ export type GetEnabledControlResponseContent =
 
 export const ListEnabledControlsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       enabledControls: Schema_Array(EnabledControlSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 

@@ -1,15 +1,247 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import {
   awsHttpBlobBody,
   awsHttpBlobRequest,
   awsHttpQueryParams,
 } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty, encodeToWithHeaders } from "effect/http-api/HttpApiSchema";
+import { encodeKeys, toCodecStringTree } from "effect/Schema";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  BadRequestException,
+  ConflictException,
+  CreateApiKeyRequest,
+  CreateApiKeyResponseContent,
+  CreateAuthorizerRequest,
+  CreateAuthorizerResponseContent,
+  CreateBasePathMappingRequest,
+  CreateBasePathMappingResponseContent,
+  CreateDeploymentRequest,
+  CreateDeploymentResponseContent,
+  CreateDocumentationPartRequest,
+  CreateDocumentationPartResponseContent,
+  CreateDocumentationVersionRequest,
+  CreateDocumentationVersionResponseContent,
+  CreateDomainNameAccessAssociationRequest,
+  CreateDomainNameAccessAssociationResponseContent,
+  CreateDomainNameRequest,
+  CreateDomainNameResponseContent,
+  CreateModelRequest,
+  CreateModelResponseContent,
+  CreateRequestValidatorRequest,
+  CreateRequestValidatorResponseContent,
+  CreateResourceRequest,
+  CreateResourceResponseContent,
+  CreateRestApiRequest,
+  CreateRestApiResponseContent,
+  CreateStageRequest,
+  CreateStageResponseContent,
+  CreateUsagePlanKeyRequest,
+  CreateUsagePlanKeyResponseContent,
+  CreateUsagePlanRequest,
+  CreateUsagePlanResponseContent,
+  CreateVpcLinkRequest,
+  CreateVpcLinkResponseContent,
+  DeleteApiKeyRequest,
+  DeleteAuthorizerRequest,
+  DeleteBasePathMappingRequest,
+  DeleteClientCertificateRequest,
+  DeleteDeploymentRequest,
+  DeleteDocumentationPartRequest,
+  DeleteDocumentationVersionRequest,
+  DeleteDomainNameAccessAssociationRequest,
+  DeleteDomainNameRequest,
+  DeleteGatewayResponseRequest,
+  DeleteIntegrationRequest,
+  DeleteIntegrationResponseRequest,
+  DeleteMethodRequest,
+  DeleteMethodResponseRequest,
+  DeleteModelRequest,
+  DeleteRequestValidatorRequest,
+  DeleteResourceRequest,
+  DeleteRestApiRequest,
+  DeleteStageRequest,
+  DeleteUsagePlanKeyRequest,
+  DeleteUsagePlanRequest,
+  DeleteVpcLinkRequest,
+  ExportResponse,
+  FlushStageAuthorizersCacheRequest,
+  FlushStageCacheRequest,
+  GenerateClientCertificateRequest,
+  GenerateClientCertificateResponseContent,
+  GetAccountRequest,
+  GetAccountResponseContent,
+  GetApiKeyRequest,
+  GetApiKeyResponseContent,
+  GetApiKeysRequest,
+  GetApiKeysResponseContent,
+  GetAuthorizerRequest,
+  GetAuthorizerResponseContent,
+  GetAuthorizersRequest,
+  GetAuthorizersResponseContent,
+  GetBasePathMappingRequest,
+  GetBasePathMappingResponseContent,
+  GetBasePathMappingsRequest,
+  GetBasePathMappingsResponseContent,
+  GetClientCertificateRequest,
+  GetClientCertificateResponseContent,
+  GetClientCertificatesRequest,
+  GetClientCertificatesResponseContent,
+  GetDeploymentRequest,
+  GetDeploymentResponseContent,
+  GetDeploymentsRequest,
+  GetDeploymentsResponseContent,
+  GetDocumentationPartRequest,
+  GetDocumentationPartResponseContent,
+  GetDocumentationPartsRequest,
+  GetDocumentationPartsResponseContent,
+  GetDocumentationVersionRequest,
+  GetDocumentationVersionResponseContent,
+  GetDocumentationVersionsRequest,
+  GetDocumentationVersionsResponseContent,
+  GetDomainNameAccessAssociationsRequest,
+  GetDomainNameAccessAssociationsResponseContent,
+  GetDomainNameRequest,
+  GetDomainNameResponseContent,
+  GetDomainNamesRequest,
+  GetDomainNamesResponseContent,
+  GetExportRequest,
+  GetGatewayResponseRequest,
+  GetGatewayResponseResponseContent,
+  GetGatewayResponsesRequest,
+  GetGatewayResponsesResponseContent,
+  GetIntegrationRequest,
+  GetIntegrationResponseContent,
+  GetIntegrationResponseRequest,
+  GetIntegrationResponseResponseContent,
+  GetMethodRequest,
+  GetMethodResponseContent,
+  GetMethodResponseRequest,
+  GetMethodResponseResponseContent,
+  GetModelRequest,
+  GetModelResponseContent,
+  GetModelsRequest,
+  GetModelsResponseContent,
+  GetModelTemplateRequest,
+  GetModelTemplateResponseContent,
+  GetRequestValidatorRequest,
+  GetRequestValidatorResponseContent,
+  GetRequestValidatorsRequest,
+  GetRequestValidatorsResponseContent,
+  GetResourceRequest,
+  GetResourceResponseContent,
+  GetResourcesRequest,
+  GetResourcesResponseContent,
+  GetRestApiRequest,
+  GetRestApiResponseContent,
+  GetRestApisRequest,
+  GetRestApisResponseContent,
+  GetSdkRequest,
+  GetSdkTypeRequest,
+  GetSdkTypeResponseContent,
+  GetSdkTypesRequest,
+  GetSdkTypesResponseContent,
+  GetStageRequest,
+  GetStageResponseContent,
+  GetStagesRequest,
+  GetStagesResponseContent,
+  GetTagsRequest,
+  GetTagsResponseContent,
+  GetUsagePlanKeyRequest,
+  GetUsagePlanKeyResponseContent,
+  GetUsagePlanKeysRequest,
+  GetUsagePlanKeysResponseContent,
+  GetUsagePlanRequest,
+  GetUsagePlanResponseContent,
+  GetUsagePlansRequest,
+  GetUsagePlansResponseContent,
+  GetUsageRequest,
+  GetUsageResponseContent,
+  GetVpcLinkRequest,
+  GetVpcLinkResponseContent,
+  GetVpcLinksRequest,
+  GetVpcLinksResponseContent,
+  ImportApiKeysRequest,
+  ImportApiKeysResponseContent,
+  ImportDocumentationPartsRequest,
+  ImportDocumentationPartsResponseContent,
+  ImportRestApiRequest,
+  ImportRestApiResponseContent,
+  LimitExceededException,
+  NotFoundException,
+  PutGatewayResponseRequest,
+  PutGatewayResponseResponseContent,
+  PutIntegrationRequest,
+  PutIntegrationResponseContent,
+  PutIntegrationResponseRequest,
+  PutIntegrationResponseResponseContent,
+  PutMethodRequest,
+  PutMethodResponseContent,
+  PutMethodResponseRequest,
+  PutMethodResponseResponseContent,
+  PutRestApiRequest,
+  PutRestApiResponseContent,
+  RejectDomainNameAccessAssociationRequest,
+  SdkResponse,
+  ServiceUnavailableException,
+  TagResourceRequest,
+  TestInvokeAuthorizerRequest,
+  TestInvokeAuthorizerResponseContent,
+  TestInvokeMethodRequest,
+  TestInvokeMethodResponseContent,
+  TooManyRequestsException,
+  UnauthorizedException,
+  UntagResourceRequest,
+  UpdateAccountRequest,
+  UpdateAccountResponseContent,
+  UpdateApiKeyRequest,
+  UpdateApiKeyResponseContent,
+  UpdateAuthorizerRequest,
+  UpdateAuthorizerResponseContent,
+  UpdateBasePathMappingRequest,
+  UpdateBasePathMappingResponseContent,
+  UpdateClientCertificateRequest,
+  UpdateClientCertificateResponseContent,
+  UpdateDeploymentRequest,
+  UpdateDeploymentResponseContent,
+  UpdateDocumentationPartRequest,
+  UpdateDocumentationPartResponseContent,
+  UpdateDocumentationVersionRequest,
+  UpdateDocumentationVersionResponseContent,
+  UpdateDomainNameRequest,
+  UpdateDomainNameResponseContent,
+  UpdateGatewayResponseRequest,
+  UpdateGatewayResponseResponseContent,
+  UpdateIntegrationRequest,
+  UpdateIntegrationResponseContent,
+  UpdateIntegrationResponseRequest,
+  UpdateIntegrationResponseResponseContent,
+  UpdateMethodRequest,
+  UpdateMethodResponseContent,
+  UpdateMethodResponseRequest,
+  UpdateMethodResponseResponseContent,
+  UpdateModelRequest,
+  UpdateModelResponseContent,
+  UpdateRequestValidatorRequest,
+  UpdateRequestValidatorResponseContent,
+  UpdateResourceRequest,
+  UpdateResourceResponseContent,
+  UpdateRestApiRequest,
+  UpdateRestApiResponseContent,
+  UpdateStageRequest,
+  UpdateStageResponseContent,
+  UpdateUsagePlanRequest,
+  UpdateUsagePlanResponseContent,
+  UpdateUsageRequest,
+  UpdateUsageResponseContent,
+  UpdateVpcLinkRequest,
+  UpdateVpcLinkResponseContent,
+} from "./schemas.js";
 
 export const apiGatewayService: AwsServiceDefinition = {
   service: "com.amazonaws.apigateway#BackplaneControlService",
@@ -141,43 +373,43 @@ export const apiGatewayService: AwsServiceDefinition = {
 const apiGatewayErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas.BadRequestException,
+  schema: BadRequestException,
 };
 
 const apiGatewayErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const apiGatewayErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const apiGatewayErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas.NotFoundException,
+  schema: NotFoundException,
 };
 
 const apiGatewayErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas.TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const apiGatewayErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas.UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const apiGatewayErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas.ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const createApiKeyOperation = () =>
@@ -189,8 +421,8 @@ const createApiKeyOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateApiKeyRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateApiKeyRequest.mapFields(
+        pick([
           "generateDistinctId",
           "name",
           "customerId",
@@ -202,8 +434,8 @@ const createApiKeyOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateApiKeyRequest,
-    output: Schemas.CreateApiKeyResponseContent,
+    input: CreateApiKeyRequest,
+    output: CreateApiKeyResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -223,25 +455,24 @@ const createAuthorizerOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateAuthorizerRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateAuthorizerRequest.mapFields(
-        FxStruct.pick([
+      params: CreateAuthorizerRequest.mapFields(pick(["restApiId"])),
+      payload: CreateAuthorizerRequest.mapFields(
+        pick([
           "identitySource",
           "identityValidationExpression",
           "authorizerUri",
           "authorizerCredentials",
           "authorizerResultTtlInSeconds",
           "name",
+          "jwtConfiguration",
           "providerARNs",
           "type",
           "authType",
         ]),
       ),
     },
-    input: Schemas.CreateAuthorizerRequest,
-    output: Schemas.CreateAuthorizerResponseContent,
+    input: CreateAuthorizerRequest,
+    output: CreateAuthorizerResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -261,18 +492,14 @@ const createBasePathMappingOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateBasePathMappingRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      query: Schemas.CreateBasePathMappingRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
-      payload: Schemas.CreateBasePathMappingRequest.mapFields(
-        FxStruct.pick(["basePath", "stage", "restApiId"]),
+      params: CreateBasePathMappingRequest.mapFields(pick(["domainName"])),
+      query: CreateBasePathMappingRequest.mapFields(pick(["domainNameId"])),
+      payload: CreateBasePathMappingRequest.mapFields(
+        pick(["basePath", "stage", "restApiId"]),
       ),
     },
-    input: Schemas.CreateBasePathMappingRequest,
-    output: Schemas.CreateBasePathMappingResponseContent,
+    input: CreateBasePathMappingRequest,
+    output: CreateBasePathMappingResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -292,11 +519,9 @@ const createDeploymentOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateDeploymentRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateDeploymentRequest.mapFields(
-        FxStruct.pick([
+      params: CreateDeploymentRequest.mapFields(pick(["restApiId"])),
+      payload: CreateDeploymentRequest.mapFields(
+        pick([
           "variables",
           "stageName",
           "stageDescription",
@@ -308,8 +533,8 @@ const createDeploymentOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateDeploymentRequest,
-    output: Schemas.CreateDeploymentResponseContent,
+    input: CreateDeploymentRequest,
+    output: CreateDeploymentResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -330,15 +555,13 @@ const createDocumentationPartOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateDocumentationPartRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateDocumentationPartRequest.mapFields(
-        FxStruct.pick(["location", "properties"]),
+      params: CreateDocumentationPartRequest.mapFields(pick(["restApiId"])),
+      payload: CreateDocumentationPartRequest.mapFields(
+        pick(["location", "properties"]),
       ),
     },
-    input: Schemas.CreateDocumentationPartRequest,
-    output: Schemas.CreateDocumentationPartResponseContent,
+    input: CreateDocumentationPartRequest,
+    output: CreateDocumentationPartResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -358,15 +581,13 @@ const createDocumentationVersionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateDocumentationVersionRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateDocumentationVersionRequest.mapFields(
-        FxStruct.pick(["stageName", "documentationVersion", "description"]),
+      params: CreateDocumentationVersionRequest.mapFields(pick(["restApiId"])),
+      payload: CreateDocumentationVersionRequest.mapFields(
+        pick(["stageName", "documentationVersion", "description"]),
       ),
     },
-    input: Schemas.CreateDocumentationVersionRequest,
-    output: Schemas.CreateDocumentationVersionResponseContent,
+    input: CreateDocumentationVersionRequest,
+    output: CreateDocumentationVersionResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -386,8 +607,8 @@ const createDomainNameOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateDomainNameRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateDomainNameRequest.mapFields(
+        pick([
           "endpointAccessMode",
           "certificateChain",
           "certificateName",
@@ -407,8 +628,8 @@ const createDomainNameOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateDomainNameRequest,
-    output: Schemas.CreateDomainNameResponseContent,
+    input: CreateDomainNameRequest,
+    output: CreateDomainNameResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -427,8 +648,8 @@ const createDomainNameAccessAssociationOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateDomainNameAccessAssociationRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateDomainNameAccessAssociationRequest.mapFields(
+        pick([
           "accessAssociationSourceType",
           "domainNameArn",
           "accessAssociationSource",
@@ -436,8 +657,8 @@ const createDomainNameAccessAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateDomainNameAccessAssociationRequest,
-    output: Schemas.CreateDomainNameAccessAssociationResponseContent,
+    input: CreateDomainNameAccessAssociationRequest,
+    output: CreateDomainNameAccessAssociationResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -456,15 +677,13 @@ const createModelOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateModelRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateModelRequest.mapFields(
-        FxStruct.pick(["schema", "name", "description", "contentType"]),
+      params: CreateModelRequest.mapFields(pick(["restApiId"])),
+      payload: CreateModelRequest.mapFields(
+        pick(["schema", "name", "description", "contentType"]),
       ),
     },
-    input: Schemas.CreateModelRequest,
-    output: Schemas.CreateModelResponseContent,
+    input: CreateModelRequest,
+    output: CreateModelResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -484,19 +703,13 @@ const createRequestValidatorOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateRequestValidatorRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateRequestValidatorRequest.mapFields(
-        FxStruct.pick([
-          "validateRequestBody",
-          "name",
-          "validateRequestParameters",
-        ]),
+      params: CreateRequestValidatorRequest.mapFields(pick(["restApiId"])),
+      payload: CreateRequestValidatorRequest.mapFields(
+        pick(["validateRequestBody", "name", "validateRequestParameters"]),
       ),
     },
-    input: Schemas.CreateRequestValidatorRequest,
-    output: Schemas.CreateRequestValidatorResponseContent,
+    input: CreateRequestValidatorRequest,
+    output: CreateRequestValidatorResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -516,15 +729,11 @@ const createResourceOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateResourceRequest.mapFields(
-        FxStruct.pick(["restApiId", "parentId"]),
-      ),
-      payload: Schemas.CreateResourceRequest.mapFields(
-        FxStruct.pick(["pathPart"]),
-      ),
+      params: CreateResourceRequest.mapFields(pick(["restApiId", "parentId"])),
+      payload: CreateResourceRequest.mapFields(pick(["pathPart"])),
     },
-    input: Schemas.CreateResourceRequest,
-    output: Schemas.CreateResourceResponseContent,
+    input: CreateResourceRequest,
+    output: CreateResourceResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -544,8 +753,8 @@ const createRestApiOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateRestApiRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateRestApiRequest.mapFields(
+        pick([
           "binaryMediaTypes",
           "endpointAccessMode",
           "apiKeySource",
@@ -562,8 +771,8 @@ const createRestApiOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateRestApiRequest,
-    output: Schemas.CreateRestApiResponseContent,
+    input: CreateRestApiRequest,
+    output: CreateRestApiResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -582,11 +791,9 @@ const createStageOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateStageRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.CreateStageRequest.mapFields(
-        FxStruct.pick([
+      params: CreateStageRequest.mapFields(pick(["restApiId"])),
+      payload: CreateStageRequest.mapFields(
+        pick([
           "variables",
           "stageName",
           "documentationVersion",
@@ -600,8 +807,8 @@ const createStageOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateStageRequest,
-    output: Schemas.CreateStageResponseContent,
+    input: CreateStageRequest,
+    output: CreateStageResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -621,19 +828,12 @@ const createUsagePlanOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateUsagePlanRequest.mapFields(
-        FxStruct.pick([
-          "throttle",
-          "quota",
-          "name",
-          "description",
-          "apiStages",
-          "tags",
-        ]),
+      payload: CreateUsagePlanRequest.mapFields(
+        pick(["throttle", "quota", "name", "description", "apiStages", "tags"]),
       ),
     },
-    input: Schemas.CreateUsagePlanRequest,
-    output: Schemas.CreateUsagePlanResponseContent,
+    input: CreateUsagePlanRequest,
+    output: CreateUsagePlanResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -653,15 +853,11 @@ const createUsagePlanKeyOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateUsagePlanKeyRequest.mapFields(
-        FxStruct.pick(["usagePlanId"]),
-      ),
-      payload: Schemas.CreateUsagePlanKeyRequest.mapFields(
-        FxStruct.pick(["keyId", "keyType"]),
-      ),
+      params: CreateUsagePlanKeyRequest.mapFields(pick(["usagePlanId"])),
+      payload: CreateUsagePlanKeyRequest.mapFields(pick(["keyId", "keyType"])),
     },
-    input: Schemas.CreateUsagePlanKeyRequest,
-    output: Schemas.CreateUsagePlanKeyResponseContent,
+    input: CreateUsagePlanKeyRequest,
+    output: CreateUsagePlanKeyResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -681,12 +877,12 @@ const createVpcLinkOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas.CreateVpcLinkRequest.mapFields(
-        FxStruct.pick(["name", "description", "targetArns", "tags"]),
+      payload: CreateVpcLinkRequest.mapFields(
+        pick(["name", "description", "targetArns", "tags"]),
       ),
     },
-    input: Schemas.CreateVpcLinkRequest,
-    output: Schemas.CreateVpcLinkResponseContent,
+    input: CreateVpcLinkRequest,
+    output: CreateVpcLinkResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -705,10 +901,10 @@ const deleteApiKeyOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteApiKeyRequest.mapFields(FxStruct.pick(["apiKey"])),
+      params: DeleteApiKeyRequest.mapFields(pick(["apiKey"])),
     },
-    input: Schemas.DeleteApiKeyRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteApiKeyRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -727,12 +923,12 @@ const deleteAuthorizerOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteAuthorizerRequest.mapFields(
-        FxStruct.pick(["authorizerId", "restApiId"]),
+      params: DeleteAuthorizerRequest.mapFields(
+        pick(["authorizerId", "restApiId"]),
       ),
     },
-    input: Schemas.DeleteAuthorizerRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteAuthorizerRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -751,15 +947,13 @@ const deleteBasePathMappingOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteBasePathMappingRequest.mapFields(
-        FxStruct.pick(["basePath", "domainName"]),
+      params: DeleteBasePathMappingRequest.mapFields(
+        pick(["basePath", "domainName"]),
       ),
-      query: Schemas.DeleteBasePathMappingRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
+      query: DeleteBasePathMappingRequest.mapFields(pick(["domainNameId"])),
     },
-    input: Schemas.DeleteBasePathMappingRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteBasePathMappingRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -778,12 +972,12 @@ const deleteClientCertificateOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteClientCertificateRequest.mapFields(
-        FxStruct.pick(["clientCertificateId"]),
+      params: DeleteClientCertificateRequest.mapFields(
+        pick(["clientCertificateId"]),
       ),
     },
-    input: Schemas.DeleteClientCertificateRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteClientCertificateRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -802,12 +996,12 @@ const deleteDeploymentOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteDeploymentRequest.mapFields(
-        FxStruct.pick(["restApiId", "deploymentId"]),
+      params: DeleteDeploymentRequest.mapFields(
+        pick(["restApiId", "deploymentId"]),
       ),
     },
-    input: Schemas.DeleteDeploymentRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteDeploymentRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -827,12 +1021,12 @@ const deleteDocumentationPartOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteDocumentationPartRequest.mapFields(
-        FxStruct.pick(["restApiId", "documentationPartId"]),
+      params: DeleteDocumentationPartRequest.mapFields(
+        pick(["restApiId", "documentationPartId"]),
       ),
     },
-    input: Schemas.DeleteDocumentationPartRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteDocumentationPartRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -851,12 +1045,12 @@ const deleteDocumentationVersionOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteDocumentationVersionRequest.mapFields(
-        FxStruct.pick(["restApiId", "documentationVersion"]),
+      params: DeleteDocumentationVersionRequest.mapFields(
+        pick(["restApiId", "documentationVersion"]),
       ),
     },
-    input: Schemas.DeleteDocumentationVersionRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteDocumentationVersionRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -875,15 +1069,11 @@ const deleteDomainNameOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteDomainNameRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      query: Schemas.DeleteDomainNameRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
+      params: DeleteDomainNameRequest.mapFields(pick(["domainName"])),
+      query: DeleteDomainNameRequest.mapFields(pick(["domainNameId"])),
     },
-    input: Schemas.DeleteDomainNameRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteDomainNameRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -902,12 +1092,12 @@ const deleteDomainNameAccessAssociationOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteDomainNameAccessAssociationRequest.mapFields(
-        FxStruct.pick(["domainNameAccessAssociationArn"]),
+      params: DeleteDomainNameAccessAssociationRequest.mapFields(
+        pick(["domainNameAccessAssociationArn"]),
       ),
     },
-    input: Schemas.DeleteDomainNameAccessAssociationRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteDomainNameAccessAssociationRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -926,12 +1116,12 @@ const deleteGatewayResponseOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteGatewayResponseRequest.mapFields(
-        FxStruct.pick(["responseType", "restApiId"]),
+      params: DeleteGatewayResponseRequest.mapFields(
+        pick(["responseType", "restApiId"]),
       ),
     },
-    input: Schemas.DeleteGatewayResponseRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteGatewayResponseRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -950,12 +1140,12 @@ const deleteIntegrationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteIntegrationRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: DeleteIntegrationRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
     },
-    input: Schemas.DeleteIntegrationRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteIntegrationRequest,
+    output: Empty(204),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -974,12 +1164,12 @@ const deleteIntegrationResponseOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteIntegrationResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: DeleteIntegrationResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
     },
-    input: Schemas.DeleteIntegrationResponseRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteIntegrationResponseRequest,
+    output: Empty(204),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -998,12 +1188,12 @@ const deleteMethodOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteMethodRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: DeleteMethodRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
     },
-    input: Schemas.DeleteMethodRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteMethodRequest,
+    output: Empty(204),
     errors: [
       apiGatewayErrorConflictException,
       apiGatewayErrorNotFoundException,
@@ -1021,12 +1211,12 @@ const deleteMethodResponseOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteMethodResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: DeleteMethodResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
     },
-    input: Schemas.DeleteMethodResponseRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteMethodResponseRequest,
+    output: Empty(204),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1045,12 +1235,10 @@ const deleteModelOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteModelRequest.mapFields(
-        FxStruct.pick(["modelName", "restApiId"]),
-      ),
+      params: DeleteModelRequest.mapFields(pick(["modelName", "restApiId"])),
     },
-    input: Schemas.DeleteModelRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteModelRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1069,12 +1257,12 @@ const deleteRequestValidatorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteRequestValidatorRequest.mapFields(
-        FxStruct.pick(["requestValidatorId", "restApiId"]),
+      params: DeleteRequestValidatorRequest.mapFields(
+        pick(["requestValidatorId", "restApiId"]),
       ),
     },
-    input: Schemas.DeleteRequestValidatorRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteRequestValidatorRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1093,12 +1281,12 @@ const deleteResourceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteResourceRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId"]),
+      params: DeleteResourceRequest.mapFields(
+        pick(["resourceId", "restApiId"]),
       ),
     },
-    input: Schemas.DeleteResourceRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteResourceRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1117,12 +1305,10 @@ const deleteRestApiOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteRestApiRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
+      params: DeleteRestApiRequest.mapFields(pick(["restApiId"])),
     },
-    input: Schemas.DeleteRestApiRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteRestApiRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1141,12 +1327,10 @@ const deleteStageOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteStageRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId"]),
-      ),
+      params: DeleteStageRequest.mapFields(pick(["stageName", "restApiId"])),
     },
-    input: Schemas.DeleteStageRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteStageRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1166,12 +1350,10 @@ const deleteUsagePlanOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteUsagePlanRequest.mapFields(
-        FxStruct.pick(["usagePlanId"]),
-      ),
+      params: DeleteUsagePlanRequest.mapFields(pick(["usagePlanId"])),
     },
-    input: Schemas.DeleteUsagePlanRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteUsagePlanRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1190,12 +1372,12 @@ const deleteUsagePlanKeyOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteUsagePlanKeyRequest.mapFields(
-        FxStruct.pick(["usagePlanId", "keyId"]),
+      params: DeleteUsagePlanKeyRequest.mapFields(
+        pick(["usagePlanId", "keyId"]),
       ),
     },
-    input: Schemas.DeleteUsagePlanKeyRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteUsagePlanKeyRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1214,12 +1396,10 @@ const deleteVpcLinkOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteVpcLinkRequest.mapFields(
-        FxStruct.pick(["vpcLinkId"]),
-      ),
+      params: DeleteVpcLinkRequest.mapFields(pick(["vpcLinkId"])),
     },
-    input: Schemas.DeleteVpcLinkRequest,
-    output: HttpApiSchema.Empty(202),
+    input: DeleteVpcLinkRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1238,12 +1418,12 @@ const flushStageAuthorizersCacheOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.FlushStageAuthorizersCacheRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId"]),
+      params: FlushStageAuthorizersCacheRequest.mapFields(
+        pick(["stageName", "restApiId"]),
       ),
     },
-    input: Schemas.FlushStageAuthorizersCacheRequest,
-    output: HttpApiSchema.Empty(202),
+    input: FlushStageAuthorizersCacheRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1263,12 +1443,12 @@ const flushStageCacheOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.FlushStageCacheRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId"]),
+      params: FlushStageCacheRequest.mapFields(
+        pick(["stageName", "restApiId"]),
       ),
     },
-    input: Schemas.FlushStageCacheRequest,
-    output: HttpApiSchema.Empty(202),
+    input: FlushStageCacheRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1288,12 +1468,12 @@ const generateClientCertificateOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.GenerateClientCertificateRequest.mapFields(
-        FxStruct.pick(["description", "tags"]),
+      payload: GenerateClientCertificateRequest.mapFields(
+        pick(["description", "tags"]),
       ),
     },
-    input: Schemas.GenerateClientCertificateRequest,
-    output: Schemas.GenerateClientCertificateResponseContent,
+    input: GenerateClientCertificateRequest,
+    output: GenerateClientCertificateResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -1312,8 +1492,8 @@ const getAccountOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas.GetAccountRequest,
-    output: Schemas.GetAccountResponseContent,
+    input: GetAccountRequest,
+    output: GetAccountResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1331,13 +1511,11 @@ const getApiKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetApiKeyRequest.mapFields(FxStruct.pick(["apiKey"])),
-      query: Schemas.GetApiKeyRequest.mapFields(
-        FxStruct.pick(["includeValue"]),
-      ),
+      params: GetApiKeyRequest.mapFields(pick(["apiKey"])),
+      query: GetApiKeyRequest.mapFields(pick(["includeValue"])),
     },
-    input: Schemas.GetApiKeyRequest,
-    output: Schemas.GetApiKeyResponseContent,
+    input: GetApiKeyRequest,
+    output: GetApiKeyResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1359,22 +1537,16 @@ const getApiKeysOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetApiKeysRequest.mapFields(
-        FxStruct.pick([
-          "includeValues",
-          "limit",
-          "customerId",
-          "position",
-          "nameQuery",
-        ]),
+      query: GetApiKeysRequest.mapFields(
+        pick(["includeValues", "limit", "customerId", "position", "nameQuery"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           nameQuery: "name",
         }),
       ),
     },
-    input: Schemas.GetApiKeysRequest,
-    output: Schemas.GetApiKeysResponseContent,
+    input: GetApiKeysRequest,
+    output: GetApiKeysResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1392,12 +1564,12 @@ const getAuthorizerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetAuthorizerRequest.mapFields(
-        FxStruct.pick(["authorizerId", "restApiId"]),
+      params: GetAuthorizerRequest.mapFields(
+        pick(["authorizerId", "restApiId"]),
       ),
     },
-    input: Schemas.GetAuthorizerRequest,
-    output: Schemas.GetAuthorizerResponseContent,
+    input: GetAuthorizerRequest,
+    output: GetAuthorizerResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1415,15 +1587,11 @@ const getAuthorizersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetAuthorizersRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetAuthorizersRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      params: GetAuthorizersRequest.mapFields(pick(["restApiId"])),
+      query: GetAuthorizersRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetAuthorizersRequest,
-    output: Schemas.GetAuthorizersResponseContent,
+    input: GetAuthorizersRequest,
+    output: GetAuthorizersResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1441,15 +1609,13 @@ const getBasePathMappingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBasePathMappingRequest.mapFields(
-        FxStruct.pick(["basePath", "domainName"]),
+      params: GetBasePathMappingRequest.mapFields(
+        pick(["basePath", "domainName"]),
       ),
-      query: Schemas.GetBasePathMappingRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
+      query: GetBasePathMappingRequest.mapFields(pick(["domainNameId"])),
     },
-    input: Schemas.GetBasePathMappingRequest,
-    output: Schemas.GetBasePathMappingResponseContent,
+    input: GetBasePathMappingRequest,
+    output: GetBasePathMappingResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1471,15 +1637,13 @@ const getBasePathMappingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetBasePathMappingsRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      query: Schemas.GetBasePathMappingsRequest.mapFields(
-        FxStruct.pick(["domainNameId", "limit", "position"]),
+      params: GetBasePathMappingsRequest.mapFields(pick(["domainName"])),
+      query: GetBasePathMappingsRequest.mapFields(
+        pick(["domainNameId", "limit", "position"]),
       ),
     },
-    input: Schemas.GetBasePathMappingsRequest,
-    output: Schemas.GetBasePathMappingsResponseContent,
+    input: GetBasePathMappingsRequest,
+    output: GetBasePathMappingsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1497,12 +1661,12 @@ const getClientCertificateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetClientCertificateRequest.mapFields(
-        FxStruct.pick(["clientCertificateId"]),
+      params: GetClientCertificateRequest.mapFields(
+        pick(["clientCertificateId"]),
       ),
     },
-    input: Schemas.GetClientCertificateRequest,
-    output: Schemas.GetClientCertificateResponseContent,
+    input: GetClientCertificateRequest,
+    output: GetClientCertificateResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1524,12 +1688,12 @@ const getClientCertificatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetClientCertificatesRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
+      query: GetClientCertificatesRequest.mapFields(
+        pick(["limit", "position"]),
       ),
     },
-    input: Schemas.GetClientCertificatesRequest,
-    output: Schemas.GetClientCertificatesResponseContent,
+    input: GetClientCertificatesRequest,
+    output: GetClientCertificatesResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1547,13 +1711,13 @@ const getDeploymentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDeploymentRequest.mapFields(
-        FxStruct.pick(["restApiId", "deploymentId"]),
+      params: GetDeploymentRequest.mapFields(
+        pick(["restApiId", "deploymentId"]),
       ),
-      query: Schemas.GetDeploymentRequest.mapFields(FxStruct.pick(["embed"])),
+      query: GetDeploymentRequest.mapFields(pick(["embed"])),
     },
-    input: Schemas.GetDeploymentRequest,
-    output: Schemas.GetDeploymentResponseContent,
+    input: GetDeploymentRequest,
+    output: GetDeploymentResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1576,15 +1740,11 @@ const getDeploymentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDeploymentsRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetDeploymentsRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      params: GetDeploymentsRequest.mapFields(pick(["restApiId"])),
+      query: GetDeploymentsRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetDeploymentsRequest,
-    output: Schemas.GetDeploymentsResponseContent,
+    input: GetDeploymentsRequest,
+    output: GetDeploymentsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1603,12 +1763,12 @@ const getDocumentationPartOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDocumentationPartRequest.mapFields(
-        FxStruct.pick(["restApiId", "documentationPartId"]),
+      params: GetDocumentationPartRequest.mapFields(
+        pick(["restApiId", "documentationPartId"]),
       ),
     },
-    input: Schemas.GetDocumentationPartRequest,
-    output: Schemas.GetDocumentationPartResponseContent,
+    input: GetDocumentationPartRequest,
+    output: GetDocumentationPartResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1626,11 +1786,9 @@ const getDocumentationPartsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDocumentationPartsRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetDocumentationPartsRequest.mapFields(
-        FxStruct.pick([
+      params: GetDocumentationPartsRequest.mapFields(pick(["restApiId"])),
+      query: GetDocumentationPartsRequest.mapFields(
+        pick([
           "locationStatus",
           "path",
           "limit",
@@ -1639,13 +1797,13 @@ const getDocumentationPartsOperation = () =>
           "type",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           nameQuery: "name",
         }),
       ),
     },
-    input: Schemas.GetDocumentationPartsRequest,
-    output: Schemas.GetDocumentationPartsResponseContent,
+    input: GetDocumentationPartsRequest,
+    output: GetDocumentationPartsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1663,12 +1821,12 @@ const getDocumentationVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDocumentationVersionRequest.mapFields(
-        FxStruct.pick(["restApiId", "documentationVersion"]),
+      params: GetDocumentationVersionRequest.mapFields(
+        pick(["restApiId", "documentationVersion"]),
       ),
     },
-    input: Schemas.GetDocumentationVersionRequest,
-    output: Schemas.GetDocumentationVersionResponseContent,
+    input: GetDocumentationVersionRequest,
+    output: GetDocumentationVersionResponseContent,
     errors: [
       apiGatewayErrorNotFoundException,
       apiGatewayErrorTooManyRequestsException,
@@ -1685,15 +1843,13 @@ const getDocumentationVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDocumentationVersionsRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetDocumentationVersionsRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
+      params: GetDocumentationVersionsRequest.mapFields(pick(["restApiId"])),
+      query: GetDocumentationVersionsRequest.mapFields(
+        pick(["limit", "position"]),
       ),
     },
-    input: Schemas.GetDocumentationVersionsRequest,
-    output: Schemas.GetDocumentationVersionsResponseContent,
+    input: GetDocumentationVersionsRequest,
+    output: GetDocumentationVersionsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1711,15 +1867,11 @@ const getDomainNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDomainNameRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      query: Schemas.GetDomainNameRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
+      params: GetDomainNameRequest.mapFields(pick(["domainName"])),
+      query: GetDomainNameRequest.mapFields(pick(["domainNameId"])),
     },
-    input: Schemas.GetDomainNameRequest,
-    output: Schemas.GetDomainNameResponseContent,
+    input: GetDomainNameRequest,
+    output: GetDomainNameResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1737,12 +1889,12 @@ const getDomainNameAccessAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetDomainNameAccessAssociationsRequest.mapFields(
-        FxStruct.pick(["resourceOwner", "limit", "position"]),
+      query: GetDomainNameAccessAssociationsRequest.mapFields(
+        pick(["resourceOwner", "limit", "position"]),
       ),
     },
-    input: Schemas.GetDomainNameAccessAssociationsRequest,
-    output: Schemas.GetDomainNameAccessAssociationsResponseContent,
+    input: GetDomainNameAccessAssociationsRequest,
+    output: GetDomainNameAccessAssociationsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1764,12 +1916,12 @@ const getDomainNamesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetDomainNamesRequest.mapFields(
-        FxStruct.pick(["resourceOwner", "limit", "position"]),
+      query: GetDomainNamesRequest.mapFields(
+        pick(["resourceOwner", "limit", "position"]),
       ),
     },
-    input: Schemas.GetDomainNamesRequest,
-    output: Schemas.GetDomainNamesResponseContent,
+    input: GetDomainNamesRequest,
+    output: GetDomainNamesResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1787,47 +1939,45 @@ const getExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetExportRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId", "exportType"]),
+      params: GetExportRequest.mapFields(
+        pick(["stageName", "restApiId", "exportType"]),
       ),
-      headers: Schemas.GetExportRequest.mapFields(
-        FxStruct.pick(["accepts"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      headers: GetExportRequest.mapFields(pick(["accepts"])).pipe(
+        encodeKeys({
           accepts: "Accept",
         }),
       ),
       query: awsHttpQueryParams(
-        Schemas.GetExportRequest.mapFields(FxStruct.pick(["parameters"])),
+        GetExportRequest.mapFields(pick(["parameters"])),
         "parameters",
       ),
     },
-    input: Schemas.GetExportRequest,
-    output: Schemas.ExportResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetExportRequest,
+    output: ExportResponse.pipe(
+      encodeToWithHeaders(
         {
           body: awsHttpBlobBody("body", "application/octet-stream"),
           headers: {
-            "content-type": FxSchema.toCodecStringTree(
-              Schemas.ExportResponse.fields.contentType,
+            "content-type": toCodecStringTree(
+              ExportResponse.fields.contentType,
             ),
-            "content-disposition": FxSchema.toCodecStringTree(
-              Schemas.ExportResponse.fields.contentDisposition,
+            "content-disposition": toCodecStringTree(
+              ExportResponse.fields.contentDisposition,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "content-type": "contentType",
                 "content-disposition": "contentDisposition",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["body"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["body"]),
+            headers: renameKeys(value, {
               contentType: "content-type",
               contentDisposition: "content-disposition",
             }),
@@ -1854,12 +2004,12 @@ const getGatewayResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetGatewayResponseRequest.mapFields(
-        FxStruct.pick(["responseType", "restApiId"]),
+      params: GetGatewayResponseRequest.mapFields(
+        pick(["responseType", "restApiId"]),
       ),
     },
-    input: Schemas.GetGatewayResponseRequest,
-    output: Schemas.GetGatewayResponseResponseContent,
+    input: GetGatewayResponseRequest,
+    output: GetGatewayResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1877,15 +2027,11 @@ const getGatewayResponsesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetGatewayResponsesRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetGatewayResponsesRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      params: GetGatewayResponsesRequest.mapFields(pick(["restApiId"])),
+      query: GetGatewayResponsesRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetGatewayResponsesRequest,
-    output: Schemas.GetGatewayResponsesResponseContent,
+    input: GetGatewayResponsesRequest,
+    output: GetGatewayResponsesResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1903,12 +2049,12 @@ const getIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetIntegrationRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: GetIntegrationRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
     },
-    input: Schemas.GetIntegrationRequest,
-    output: Schemas.GetIntegrationResponseContent,
+    input: GetIntegrationRequest,
+    output: GetIntegrationResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1926,12 +2072,12 @@ const getIntegrationResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetIntegrationResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: GetIntegrationResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
     },
-    input: Schemas.GetIntegrationResponseRequest,
-    output: Schemas.GetIntegrationResponseResponseContent,
+    input: GetIntegrationResponseRequest,
+    output: GetIntegrationResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -1949,12 +2095,12 @@ const getMethodOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetMethodRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: GetMethodRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
     },
-    input: Schemas.GetMethodRequest,
-    output: Schemas.GetMethodResponseContent,
+    input: GetMethodRequest,
+    output: GetMethodResponseContent,
     errors: [
       apiGatewayErrorNotFoundException,
       apiGatewayErrorTooManyRequestsException,
@@ -1971,12 +2117,12 @@ const getMethodResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetMethodResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: GetMethodResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
     },
-    input: Schemas.GetMethodResponseRequest,
-    output: Schemas.GetMethodResponseResponseContent,
+    input: GetMethodResponseRequest,
+    output: GetMethodResponseResponseContent,
     errors: [
       apiGatewayErrorNotFoundException,
       apiGatewayErrorTooManyRequestsException,
@@ -1993,13 +2139,11 @@ const getModelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetModelRequest.mapFields(
-        FxStruct.pick(["modelName", "restApiId"]),
-      ),
-      query: Schemas.GetModelRequest.mapFields(FxStruct.pick(["flatten"])),
+      params: GetModelRequest.mapFields(pick(["modelName", "restApiId"])),
+      query: GetModelRequest.mapFields(pick(["flatten"])),
     },
-    input: Schemas.GetModelRequest,
-    output: Schemas.GetModelResponseContent,
+    input: GetModelRequest,
+    output: GetModelResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2017,12 +2161,12 @@ const getModelTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetModelTemplateRequest.mapFields(
-        FxStruct.pick(["modelName", "restApiId"]),
+      params: GetModelTemplateRequest.mapFields(
+        pick(["modelName", "restApiId"]),
       ),
     },
-    input: Schemas.GetModelTemplateRequest,
-    output: Schemas.GetModelTemplateResponseContent,
+    input: GetModelTemplateRequest,
+    output: GetModelTemplateResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2044,13 +2188,11 @@ const getModelsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetModelsRequest.mapFields(FxStruct.pick(["restApiId"])),
-      query: Schemas.GetModelsRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      params: GetModelsRequest.mapFields(pick(["restApiId"])),
+      query: GetModelsRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetModelsRequest,
-    output: Schemas.GetModelsResponseContent,
+    input: GetModelsRequest,
+    output: GetModelsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2068,12 +2210,12 @@ const getRequestValidatorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRequestValidatorRequest.mapFields(
-        FxStruct.pick(["requestValidatorId", "restApiId"]),
+      params: GetRequestValidatorRequest.mapFields(
+        pick(["requestValidatorId", "restApiId"]),
       ),
     },
-    input: Schemas.GetRequestValidatorRequest,
-    output: Schemas.GetRequestValidatorResponseContent,
+    input: GetRequestValidatorRequest,
+    output: GetRequestValidatorResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2091,15 +2233,11 @@ const getRequestValidatorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRequestValidatorsRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetRequestValidatorsRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      params: GetRequestValidatorsRequest.mapFields(pick(["restApiId"])),
+      query: GetRequestValidatorsRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetRequestValidatorsRequest,
-    output: Schemas.GetRequestValidatorsResponseContent,
+    input: GetRequestValidatorsRequest,
+    output: GetRequestValidatorsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2117,13 +2255,11 @@ const getResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetResourceRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId"]),
-      ),
-      query: Schemas.GetResourceRequest.mapFields(FxStruct.pick(["embed"])),
+      params: GetResourceRequest.mapFields(pick(["resourceId", "restApiId"])),
+      query: GetResourceRequest.mapFields(pick(["embed"])),
     },
-    input: Schemas.GetResourceRequest,
-    output: Schemas.GetResourceResponseContent,
+    input: GetResourceRequest,
+    output: GetResourceResponseContent,
     errors: [
       apiGatewayErrorNotFoundException,
       apiGatewayErrorTooManyRequestsException,
@@ -2144,15 +2280,13 @@ const getResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetResourcesRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.GetResourcesRequest.mapFields(
-        FxStruct.pick(["limit", "position", "embed"]),
+      params: GetResourcesRequest.mapFields(pick(["restApiId"])),
+      query: GetResourcesRequest.mapFields(
+        pick(["limit", "position", "embed"]),
       ),
     },
-    input: Schemas.GetResourcesRequest,
-    output: Schemas.GetResourcesResponseContent,
+    input: GetResourcesRequest,
+    output: GetResourcesResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2170,10 +2304,10 @@ const getRestApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRestApiRequest.mapFields(FxStruct.pick(["restApiId"])),
+      params: GetRestApiRequest.mapFields(pick(["restApiId"])),
     },
-    input: Schemas.GetRestApiRequest,
-    output: Schemas.GetRestApiResponseContent,
+    input: GetRestApiRequest,
+    output: GetRestApiResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2195,12 +2329,10 @@ const getRestApisOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetRestApisRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      query: GetRestApisRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetRestApisRequest,
-    output: Schemas.GetRestApisResponseContent,
+    input: GetRestApisRequest,
+    output: GetRestApisResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2218,40 +2350,38 @@ const getSdkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetSdkRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId", "sdkType"]),
+      params: GetSdkRequest.mapFields(
+        pick(["stageName", "restApiId", "sdkType"]),
       ),
       query: awsHttpQueryParams(
-        Schemas.GetSdkRequest.mapFields(FxStruct.pick(["parameters"])),
+        GetSdkRequest.mapFields(pick(["parameters"])),
         "parameters",
       ),
     },
-    input: Schemas.GetSdkRequest,
-    output: Schemas.SdkResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: GetSdkRequest,
+    output: SdkResponse.pipe(
+      encodeToWithHeaders(
         {
           body: awsHttpBlobBody("body", "application/octet-stream"),
           headers: {
-            "content-type": FxSchema.toCodecStringTree(
-              Schemas.SdkResponse.fields.contentType,
-            ),
-            "content-disposition": FxSchema.toCodecStringTree(
-              Schemas.SdkResponse.fields.contentDisposition,
+            "content-type": toCodecStringTree(SdkResponse.fields.contentType),
+            "content-disposition": toCodecStringTree(
+              SdkResponse.fields.contentDisposition,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "content-type": "contentType",
                 "content-disposition": "contentDisposition",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["body"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["body"]),
+            headers: renameKeys(value, {
               contentType: "content-type",
               contentDisposition: "content-disposition",
             }),
@@ -2278,10 +2408,10 @@ const getSdkTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetSdkTypeRequest.mapFields(FxStruct.pick(["id"])),
+      params: GetSdkTypeRequest.mapFields(pick(["id"])),
     },
-    input: Schemas.GetSdkTypeRequest,
-    output: Schemas.GetSdkTypeResponseContent,
+    input: GetSdkTypeRequest,
+    output: GetSdkTypeResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2299,12 +2429,10 @@ const getSdkTypesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetSdkTypesRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      query: GetSdkTypesRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetSdkTypesRequest,
-    output: Schemas.GetSdkTypesResponseContent,
+    input: GetSdkTypesRequest,
+    output: GetSdkTypesResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2322,12 +2450,10 @@ const getStageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetStageRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId"]),
-      ),
+      params: GetStageRequest.mapFields(pick(["stageName", "restApiId"])),
     },
-    input: Schemas.GetStageRequest,
-    output: Schemas.GetStageResponseContent,
+    input: GetStageRequest,
+    output: GetStageResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2347,13 +2473,11 @@ const getStagesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetStagesRequest.mapFields(FxStruct.pick(["restApiId"])),
-      query: Schemas.GetStagesRequest.mapFields(
-        FxStruct.pick(["deploymentId"]),
-      ),
+      params: GetStagesRequest.mapFields(pick(["restApiId"])),
+      query: GetStagesRequest.mapFields(pick(["deploymentId"])),
     },
-    input: Schemas.GetStagesRequest,
-    output: Schemas.GetStagesResponseContent,
+    input: GetStagesRequest,
+    output: GetStagesResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2373,13 +2497,11 @@ const getTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetTagsRequest.mapFields(FxStruct.pick(["resourceArn"])),
-      query: Schemas.GetTagsRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      params: GetTagsRequest.mapFields(pick(["resourceArn"])),
+      query: GetTagsRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetTagsRequest,
-    output: Schemas.GetTagsResponseContent,
+    input: GetTagsRequest,
+    output: GetTagsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2401,13 +2523,13 @@ const getUsageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetUsageRequest.mapFields(FxStruct.pick(["usagePlanId"])),
-      query: Schemas.GetUsageRequest.mapFields(
-        FxStruct.pick(["endDate", "limit", "keyId", "position", "startDate"]),
+      params: GetUsageRequest.mapFields(pick(["usagePlanId"])),
+      query: GetUsageRequest.mapFields(
+        pick(["endDate", "limit", "keyId", "position", "startDate"]),
       ),
     },
-    input: Schemas.GetUsageRequest,
-    output: Schemas.GetUsageResponseContent,
+    input: GetUsageRequest,
+    output: GetUsageResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2425,12 +2547,10 @@ const getUsagePlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetUsagePlanRequest.mapFields(
-        FxStruct.pick(["usagePlanId"]),
-      ),
+      params: GetUsagePlanRequest.mapFields(pick(["usagePlanId"])),
     },
-    input: Schemas.GetUsagePlanRequest,
-    output: Schemas.GetUsagePlanResponseContent,
+    input: GetUsagePlanRequest,
+    output: GetUsagePlanResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2448,12 +2568,10 @@ const getUsagePlanKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetUsagePlanKeyRequest.mapFields(
-        FxStruct.pick(["usagePlanId", "keyId"]),
-      ),
+      params: GetUsagePlanKeyRequest.mapFields(pick(["usagePlanId", "keyId"])),
     },
-    input: Schemas.GetUsagePlanKeyRequest,
-    output: Schemas.GetUsagePlanKeyResponseContent,
+    input: GetUsagePlanKeyRequest,
+    output: GetUsagePlanKeyResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2475,19 +2593,17 @@ const getUsagePlanKeysOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetUsagePlanKeysRequest.mapFields(
-        FxStruct.pick(["usagePlanId"]),
-      ),
-      query: Schemas.GetUsagePlanKeysRequest.mapFields(
-        FxStruct.pick(["limit", "position", "nameQuery"]),
+      params: GetUsagePlanKeysRequest.mapFields(pick(["usagePlanId"])),
+      query: GetUsagePlanKeysRequest.mapFields(
+        pick(["limit", "position", "nameQuery"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           nameQuery: "name",
         }),
       ),
     },
-    input: Schemas.GetUsagePlanKeysRequest,
-    output: Schemas.GetUsagePlanKeysResponseContent,
+    input: GetUsagePlanKeysRequest,
+    output: GetUsagePlanKeysResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2509,12 +2625,12 @@ const getUsagePlansOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetUsagePlansRequest.mapFields(
-        FxStruct.pick(["limit", "keyId", "position"]),
+      query: GetUsagePlansRequest.mapFields(
+        pick(["limit", "keyId", "position"]),
       ),
     },
-    input: Schemas.GetUsagePlansRequest,
-    output: Schemas.GetUsagePlansResponseContent,
+    input: GetUsagePlansRequest,
+    output: GetUsagePlansResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2532,10 +2648,10 @@ const getVpcLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetVpcLinkRequest.mapFields(FxStruct.pick(["vpcLinkId"])),
+      params: GetVpcLinkRequest.mapFields(pick(["vpcLinkId"])),
     },
-    input: Schemas.GetVpcLinkRequest,
-    output: Schemas.GetVpcLinkResponseContent,
+    input: GetVpcLinkRequest,
+    output: GetVpcLinkResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2557,12 +2673,10 @@ const getVpcLinksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetVpcLinksRequest.mapFields(
-        FxStruct.pick(["limit", "position"]),
-      ),
+      query: GetVpcLinksRequest.mapFields(pick(["limit", "position"])),
     },
-    input: Schemas.GetVpcLinksRequest,
-    output: Schemas.GetVpcLinksResponseContent,
+    input: GetVpcLinksRequest,
+    output: GetVpcLinksResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2580,21 +2694,21 @@ const importApiKeysOperation = () =>
       status: 201,
     },
     requestFields: {
-      query: Schemas.ImportApiKeysRequest.mapFields(
-        FxStruct.pick(["format", "failOnWarnings"]),
+      query: ImportApiKeysRequest.mapFields(
+        pick(["format", "failOnWarnings"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           failOnWarnings: "failonwarnings",
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.ImportApiKeysRequest,
+        ImportApiKeysRequest,
         (value) => value.body,
         "application/octet-stream",
       ),
     },
-    input: Schemas.ImportApiKeysRequest,
-    output: Schemas.ImportApiKeysResponseContent,
+    input: ImportApiKeysRequest,
+    output: ImportApiKeysResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2614,24 +2728,22 @@ const importDocumentationPartsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ImportDocumentationPartsRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      query: Schemas.ImportDocumentationPartsRequest.mapFields(
-        FxStruct.pick(["mode", "failOnWarnings"]),
+      params: ImportDocumentationPartsRequest.mapFields(pick(["restApiId"])),
+      query: ImportDocumentationPartsRequest.mapFields(
+        pick(["mode", "failOnWarnings"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           failOnWarnings: "failonwarnings",
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.ImportDocumentationPartsRequest,
+        ImportDocumentationPartsRequest,
         (value) => value.body,
         "application/octet-stream",
       ),
     },
-    input: Schemas.ImportDocumentationPartsRequest,
-    output: Schemas.ImportDocumentationPartsResponseContent,
+    input: ImportDocumentationPartsRequest,
+    output: ImportDocumentationPartsResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2652,24 +2764,22 @@ const importRestApiOperation = () =>
     },
     requestFields: {
       query: awsHttpQueryParams(
-        Schemas.ImportRestApiRequest.mapFields(FxStruct.pick(["parameters"])),
+        ImportRestApiRequest.mapFields(pick(["parameters"])),
         "parameters",
-        Schemas.ImportRestApiRequest.mapFields(
-          FxStruct.pick(["failOnWarnings"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+        ImportRestApiRequest.mapFields(pick(["failOnWarnings"])).pipe(
+          encodeKeys({
             failOnWarnings: "failonwarnings",
           }),
         ),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.ImportRestApiRequest,
+        ImportRestApiRequest,
         (value) => value.body,
         "application/octet-stream",
       ),
     },
-    input: Schemas.ImportRestApiRequest,
-    output: Schemas.ImportRestApiResponseContent,
+    input: ImportRestApiRequest,
+    output: ImportRestApiResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2689,19 +2799,15 @@ const putGatewayResponseOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PutGatewayResponseRequest.mapFields(
-        FxStruct.pick(["responseType", "restApiId"]),
+      params: PutGatewayResponseRequest.mapFields(
+        pick(["responseType", "restApiId"]),
       ),
-      payload: Schemas.PutGatewayResponseRequest.mapFields(
-        FxStruct.pick([
-          "responseParameters",
-          "responseTemplates",
-          "statusCode",
-        ]),
+      payload: PutGatewayResponseRequest.mapFields(
+        pick(["responseParameters", "responseTemplates", "statusCode"]),
       ),
     },
-    input: Schemas.PutGatewayResponseRequest,
-    output: Schemas.PutGatewayResponseResponseContent,
+    input: PutGatewayResponseRequest,
+    output: PutGatewayResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2721,15 +2827,15 @@ const putIntegrationOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PutIntegrationRequest.mapFields(
-        FxStruct.pick(["resourceId", "requestHttpMethod", "restApiId"]),
+      params: PutIntegrationRequest.mapFields(
+        pick(["resourceId", "requestHttpMethod", "restApiId"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           requestHttpMethod: "httpMethod",
         }),
       ),
-      payload: Schemas.PutIntegrationRequest.mapFields(
-        FxStruct.pick([
+      payload: PutIntegrationRequest.mapFields(
+        pick([
           "httpMethod",
           "credentials",
           "requestParameters",
@@ -2749,8 +2855,8 @@ const putIntegrationOperation = () =>
         ]),
       ),
     },
-    input: Schemas.PutIntegrationRequest,
-    output: Schemas.PutIntegrationResponseContent,
+    input: PutIntegrationRequest,
+    output: PutIntegrationResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2770,11 +2876,11 @@ const putIntegrationResponseOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PutIntegrationResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: PutIntegrationResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
-      payload: Schemas.PutIntegrationResponseRequest.mapFields(
-        FxStruct.pick([
+      payload: PutIntegrationResponseRequest.mapFields(
+        pick([
           "responseParameters",
           "selectionPattern",
           "contentHandling",
@@ -2782,8 +2888,8 @@ const putIntegrationResponseOperation = () =>
         ]),
       ),
     },
-    input: Schemas.PutIntegrationResponseRequest,
-    output: Schemas.PutIntegrationResponseResponseContent,
+    input: PutIntegrationResponseRequest,
+    output: PutIntegrationResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2803,11 +2909,11 @@ const putMethodOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PutMethodRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: PutMethodRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
-      payload: Schemas.PutMethodRequest.mapFields(
-        FxStruct.pick([
+      payload: PutMethodRequest.mapFields(
+        pick([
           "requestValidatorId",
           "authorizerId",
           "apiKeyRequired",
@@ -2819,8 +2925,8 @@ const putMethodOperation = () =>
         ]),
       ),
     },
-    input: Schemas.PutMethodRequest,
-    output: Schemas.PutMethodResponseContent,
+    input: PutMethodRequest,
+    output: PutMethodResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2840,15 +2946,15 @@ const putMethodResponseOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PutMethodResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: PutMethodResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
-      payload: Schemas.PutMethodResponseRequest.mapFields(
-        FxStruct.pick(["responseParameters", "responseModels"]),
+      payload: PutMethodResponseRequest.mapFields(
+        pick(["responseParameters", "responseModels"]),
       ),
     },
-    input: Schemas.PutMethodResponseRequest,
-    output: Schemas.PutMethodResponseResponseContent,
+    input: PutMethodResponseRequest,
+    output: PutMethodResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2868,26 +2974,24 @@ const putRestApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutRestApiRequest.mapFields(FxStruct.pick(["restApiId"])),
+      params: PutRestApiRequest.mapFields(pick(["restApiId"])),
       query: awsHttpQueryParams(
-        Schemas.PutRestApiRequest.mapFields(FxStruct.pick(["parameters"])),
+        PutRestApiRequest.mapFields(pick(["parameters"])),
         "parameters",
-        Schemas.PutRestApiRequest.mapFields(
-          FxStruct.pick(["mode", "failOnWarnings"]),
-        ).pipe(
-          FxSchema.encodeKeys({
+        PutRestApiRequest.mapFields(pick(["mode", "failOnWarnings"])).pipe(
+          encodeKeys({
             failOnWarnings: "failonwarnings",
           }),
         ),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.PutRestApiRequest,
+        PutRestApiRequest,
         (value) => value.body,
         "application/octet-stream",
       ),
     },
-    input: Schemas.PutRestApiRequest,
-    output: Schemas.PutRestApiResponseContent,
+    input: PutRestApiRequest,
+    output: PutRestApiResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2907,12 +3011,12 @@ const rejectDomainNameAccessAssociationOperation = () =>
       status: 202,
     },
     requestFields: {
-      query: Schemas.RejectDomainNameAccessAssociationRequest.mapFields(
-        FxStruct.pick(["domainNameAccessAssociationArn", "domainNameArn"]),
+      query: RejectDomainNameAccessAssociationRequest.mapFields(
+        pick(["domainNameAccessAssociationArn", "domainNameArn"]),
       ),
     },
-    input: Schemas.RejectDomainNameAccessAssociationRequest,
-    output: HttpApiSchema.Empty(202),
+    input: RejectDomainNameAccessAssociationRequest,
+    output: Empty(202),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2931,13 +3035,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
-      payload: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -2957,11 +3059,11 @@ const testInvokeAuthorizerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TestInvokeAuthorizerRequest.mapFields(
-        FxStruct.pick(["authorizerId", "restApiId"]),
+      params: TestInvokeAuthorizerRequest.mapFields(
+        pick(["authorizerId", "restApiId"]),
       ),
-      payload: Schemas.TestInvokeAuthorizerRequest.mapFields(
-        FxStruct.pick([
+      payload: TestInvokeAuthorizerRequest.mapFields(
+        pick([
           "pathWithQueryString",
           "headers",
           "multiValueHeaders",
@@ -2971,8 +3073,8 @@ const testInvokeAuthorizerOperation = () =>
         ]),
       ),
     },
-    input: Schemas.TestInvokeAuthorizerRequest,
-    output: Schemas.TestInvokeAuthorizerResponseContent,
+    input: TestInvokeAuthorizerRequest,
+    output: TestInvokeAuthorizerResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -2990,11 +3092,11 @@ const testInvokeMethodOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TestInvokeMethodRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: TestInvokeMethodRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
-      payload: Schemas.TestInvokeMethodRequest.mapFields(
-        FxStruct.pick([
+      payload: TestInvokeMethodRequest.mapFields(
+        pick([
           "pathWithQueryString",
           "headers",
           "multiValueHeaders",
@@ -3004,8 +3106,8 @@ const testInvokeMethodOperation = () =>
         ]),
       ),
     },
-    input: Schemas.TestInvokeMethodRequest,
-    output: Schemas.TestInvokeMethodResponseContent,
+    input: TestInvokeMethodRequest,
+    output: TestInvokeMethodResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorNotFoundException,
@@ -3023,13 +3125,11 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
-      query: Schemas.UntagResourceRequest.mapFields(FxStruct.pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3049,12 +3149,10 @@ const updateAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.UpdateAccountRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateAccountRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateAccountRequest,
-    output: Schemas.UpdateAccountResponseContent,
+    input: UpdateAccountRequest,
+    output: UpdateAccountResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3074,13 +3172,11 @@ const updateApiKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateApiKeyRequest.mapFields(FxStruct.pick(["apiKey"])),
-      payload: Schemas.UpdateApiKeyRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateApiKeyRequest.mapFields(pick(["apiKey"])),
+      payload: UpdateApiKeyRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateApiKeyRequest,
-    output: Schemas.UpdateApiKeyResponseContent,
+    input: UpdateApiKeyRequest,
+    output: UpdateApiKeyResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3100,15 +3196,13 @@ const updateAuthorizerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateAuthorizerRequest.mapFields(
-        FxStruct.pick(["authorizerId", "restApiId"]),
+      params: UpdateAuthorizerRequest.mapFields(
+        pick(["authorizerId", "restApiId"]),
       ),
-      payload: Schemas.UpdateAuthorizerRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateAuthorizerRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateAuthorizerRequest,
-    output: Schemas.UpdateAuthorizerResponseContent,
+    input: UpdateAuthorizerRequest,
+    output: UpdateAuthorizerResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3128,18 +3222,16 @@ const updateBasePathMappingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateBasePathMappingRequest.mapFields(
-        FxStruct.pick(["basePath", "domainName"]),
+      params: UpdateBasePathMappingRequest.mapFields(
+        pick(["basePath", "domainName"]),
       ),
-      query: Schemas.UpdateBasePathMappingRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
-      payload: Schemas.UpdateBasePathMappingRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      query: UpdateBasePathMappingRequest.mapFields(pick(["domainNameId"])),
+      payload: UpdateBasePathMappingRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateBasePathMappingRequest,
-    output: Schemas.UpdateBasePathMappingResponseContent,
+    input: UpdateBasePathMappingRequest,
+    output: UpdateBasePathMappingResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3159,15 +3251,15 @@ const updateClientCertificateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateClientCertificateRequest.mapFields(
-        FxStruct.pick(["clientCertificateId"]),
+      params: UpdateClientCertificateRequest.mapFields(
+        pick(["clientCertificateId"]),
       ),
-      payload: Schemas.UpdateClientCertificateRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      payload: UpdateClientCertificateRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateClientCertificateRequest,
-    output: Schemas.UpdateClientCertificateResponseContent,
+    input: UpdateClientCertificateRequest,
+    output: UpdateClientCertificateResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3187,15 +3279,13 @@ const updateDeploymentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateDeploymentRequest.mapFields(
-        FxStruct.pick(["restApiId", "deploymentId"]),
+      params: UpdateDeploymentRequest.mapFields(
+        pick(["restApiId", "deploymentId"]),
       ),
-      payload: Schemas.UpdateDeploymentRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateDeploymentRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateDeploymentRequest,
-    output: Schemas.UpdateDeploymentResponseContent,
+    input: UpdateDeploymentRequest,
+    output: UpdateDeploymentResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3216,15 +3306,15 @@ const updateDocumentationPartOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateDocumentationPartRequest.mapFields(
-        FxStruct.pick(["restApiId", "documentationPartId"]),
+      params: UpdateDocumentationPartRequest.mapFields(
+        pick(["restApiId", "documentationPartId"]),
       ),
-      payload: Schemas.UpdateDocumentationPartRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      payload: UpdateDocumentationPartRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateDocumentationPartRequest,
-    output: Schemas.UpdateDocumentationPartResponseContent,
+    input: UpdateDocumentationPartRequest,
+    output: UpdateDocumentationPartResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3244,15 +3334,15 @@ const updateDocumentationVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateDocumentationVersionRequest.mapFields(
-        FxStruct.pick(["restApiId", "documentationVersion"]),
+      params: UpdateDocumentationVersionRequest.mapFields(
+        pick(["restApiId", "documentationVersion"]),
       ),
-      payload: Schemas.UpdateDocumentationVersionRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      payload: UpdateDocumentationVersionRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateDocumentationVersionRequest,
-    output: Schemas.UpdateDocumentationVersionResponseContent,
+    input: UpdateDocumentationVersionRequest,
+    output: UpdateDocumentationVersionResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3272,18 +3362,12 @@ const updateDomainNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateDomainNameRequest.mapFields(
-        FxStruct.pick(["domainName"]),
-      ),
-      query: Schemas.UpdateDomainNameRequest.mapFields(
-        FxStruct.pick(["domainNameId"]),
-      ),
-      payload: Schemas.UpdateDomainNameRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateDomainNameRequest.mapFields(pick(["domainName"])),
+      query: UpdateDomainNameRequest.mapFields(pick(["domainNameId"])),
+      payload: UpdateDomainNameRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateDomainNameRequest,
-    output: Schemas.UpdateDomainNameResponseContent,
+    input: UpdateDomainNameRequest,
+    output: UpdateDomainNameResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3303,15 +3387,15 @@ const updateGatewayResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateGatewayResponseRequest.mapFields(
-        FxStruct.pick(["responseType", "restApiId"]),
+      params: UpdateGatewayResponseRequest.mapFields(
+        pick(["responseType", "restApiId"]),
       ),
-      payload: Schemas.UpdateGatewayResponseRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      payload: UpdateGatewayResponseRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateGatewayResponseRequest,
-    output: Schemas.UpdateGatewayResponseResponseContent,
+    input: UpdateGatewayResponseRequest,
+    output: UpdateGatewayResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3331,15 +3415,13 @@ const updateIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateIntegrationRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: UpdateIntegrationRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
-      payload: Schemas.UpdateIntegrationRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateIntegrationRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateIntegrationRequest,
-    output: Schemas.UpdateIntegrationResponseContent,
+    input: UpdateIntegrationRequest,
+    output: UpdateIntegrationResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3359,15 +3441,15 @@ const updateIntegrationResponseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateIntegrationResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: UpdateIntegrationResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
-      payload: Schemas.UpdateIntegrationResponseRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      payload: UpdateIntegrationResponseRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateIntegrationResponseRequest,
-    output: Schemas.UpdateIntegrationResponseResponseContent,
+    input: UpdateIntegrationResponseRequest,
+    output: UpdateIntegrationResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3387,15 +3469,13 @@ const updateMethodOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateMethodRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod"]),
+      params: UpdateMethodRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod"]),
       ),
-      payload: Schemas.UpdateMethodRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateMethodRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateMethodRequest,
-    output: Schemas.UpdateMethodResponseContent,
+    input: UpdateMethodRequest,
+    output: UpdateMethodResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3414,15 +3494,13 @@ const updateMethodResponseOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.UpdateMethodResponseRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
+      params: UpdateMethodResponseRequest.mapFields(
+        pick(["resourceId", "restApiId", "httpMethod", "statusCode"]),
       ),
-      payload: Schemas.UpdateMethodResponseRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateMethodResponseRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateMethodResponseRequest,
-    output: Schemas.UpdateMethodResponseResponseContent,
+    input: UpdateMethodResponseRequest,
+    output: UpdateMethodResponseResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3442,15 +3520,11 @@ const updateModelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateModelRequest.mapFields(
-        FxStruct.pick(["modelName", "restApiId"]),
-      ),
-      payload: Schemas.UpdateModelRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateModelRequest.mapFields(pick(["modelName", "restApiId"])),
+      payload: UpdateModelRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateModelRequest,
-    output: Schemas.UpdateModelResponseContent,
+    input: UpdateModelRequest,
+    output: UpdateModelResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3470,15 +3544,15 @@ const updateRequestValidatorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateRequestValidatorRequest.mapFields(
-        FxStruct.pick(["requestValidatorId", "restApiId"]),
+      params: UpdateRequestValidatorRequest.mapFields(
+        pick(["requestValidatorId", "restApiId"]),
       ),
-      payload: Schemas.UpdateRequestValidatorRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
+      payload: UpdateRequestValidatorRequest.mapFields(
+        pick(["patchOperations"]),
       ),
     },
-    input: Schemas.UpdateRequestValidatorRequest,
-    output: Schemas.UpdateRequestValidatorResponseContent,
+    input: UpdateRequestValidatorRequest,
+    output: UpdateRequestValidatorResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3498,15 +3572,13 @@ const updateResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateResourceRequest.mapFields(
-        FxStruct.pick(["resourceId", "restApiId"]),
+      params: UpdateResourceRequest.mapFields(
+        pick(["resourceId", "restApiId"]),
       ),
-      payload: Schemas.UpdateResourceRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      payload: UpdateResourceRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateResourceRequest,
-    output: Schemas.UpdateResourceResponseContent,
+    input: UpdateResourceRequest,
+    output: UpdateResourceResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3525,15 +3597,11 @@ const updateRestApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateRestApiRequest.mapFields(
-        FxStruct.pick(["restApiId"]),
-      ),
-      payload: Schemas.UpdateRestApiRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateRestApiRequest.mapFields(pick(["restApiId"])),
+      payload: UpdateRestApiRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateRestApiRequest,
-    output: Schemas.UpdateRestApiResponseContent,
+    input: UpdateRestApiRequest,
+    output: UpdateRestApiResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3553,15 +3621,11 @@ const updateStageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateStageRequest.mapFields(
-        FxStruct.pick(["stageName", "restApiId"]),
-      ),
-      payload: Schemas.UpdateStageRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateStageRequest.mapFields(pick(["stageName", "restApiId"])),
+      payload: UpdateStageRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateStageRequest,
-    output: Schemas.UpdateStageResponseContent,
+    input: UpdateStageRequest,
+    output: UpdateStageResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3581,15 +3645,11 @@ const updateUsageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateUsageRequest.mapFields(
-        FxStruct.pick(["usagePlanId", "keyId"]),
-      ),
-      payload: Schemas.UpdateUsageRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateUsageRequest.mapFields(pick(["usagePlanId", "keyId"])),
+      payload: UpdateUsageRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateUsageRequest,
-    output: Schemas.UpdateUsageResponseContent,
+    input: UpdateUsageRequest,
+    output: UpdateUsageResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3609,15 +3669,11 @@ const updateUsagePlanOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateUsagePlanRequest.mapFields(
-        FxStruct.pick(["usagePlanId"]),
-      ),
-      payload: Schemas.UpdateUsagePlanRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateUsagePlanRequest.mapFields(pick(["usagePlanId"])),
+      payload: UpdateUsagePlanRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateUsagePlanRequest,
-    output: Schemas.UpdateUsagePlanResponseContent,
+    input: UpdateUsagePlanRequest,
+    output: UpdateUsagePlanResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3637,15 +3693,11 @@ const updateVpcLinkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateVpcLinkRequest.mapFields(
-        FxStruct.pick(["vpcLinkId"]),
-      ),
-      payload: Schemas.UpdateVpcLinkRequest.mapFields(
-        FxStruct.pick(["patchOperations"]),
-      ),
+      params: UpdateVpcLinkRequest.mapFields(pick(["vpcLinkId"])),
+      payload: UpdateVpcLinkRequest.mapFields(pick(["patchOperations"])),
     },
-    input: Schemas.UpdateVpcLinkRequest,
-    output: Schemas.UpdateVpcLinkResponseContent,
+    input: UpdateVpcLinkRequest,
+    output: UpdateVpcLinkResponseContent,
     errors: [
       apiGatewayErrorBadRequestException,
       apiGatewayErrorConflictException,
@@ -3658,49 +3710,49 @@ const updateVpcLinkOperation = () =>
 
 /** Create an ApiKey resource. */
 export const makeCreateApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createApiKeyOperation()),
   );
 
 /** Adds a new Authorizer resource to an existing RestApi resource. */
 export const makeCreateAuthorizer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createAuthorizerOperation()),
   );
 
 /** Creates a new BasePathMapping resource. */
 export const makeCreateBasePathMapping = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createBasePathMappingOperation()),
   );
 
 /** Creates a Deployment resource, which makes a specified RestApi callable over the internet. */
 export const makeCreateDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createDeploymentOperation()),
   );
 
 /** Creates a documentation part. */
 export const makeCreateDocumentationPart = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createDocumentationPartOperation()),
   );
 
 /** Creates a documentation version */
 export const makeCreateDocumentationVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createDocumentationVersionOperation()),
   );
 
 /** Creates a new domain name. */
 export const makeCreateDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createDomainNameOperation()),
   );
 
 /** Creates a domain name access association resource between an access association source and a private custom domain name. */
 export const makeCreateDomainNameAccessAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(
       createDomainNameAccessAssociationOperation(),
     ),
@@ -3708,103 +3760,103 @@ export const makeCreateDomainNameAccessAssociation = () =>
 
 /** Adds a new Model resource to an existing RestApi resource. */
 export const makeCreateModel = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createModelOperation()),
   );
 
 /** Creates a RequestValidator of a given RestApi. */
 export const makeCreateRequestValidator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createRequestValidatorOperation()),
   );
 
 /** Creates a Resource resource. */
 export const makeCreateResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createResourceOperation()),
   );
 
 /** Creates a new RestApi resource. */
 export const makeCreateRestApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createRestApiOperation()),
   );
 
 /** Creates a new Stage resource that references a pre-existing Deployment for the API. */
 export const makeCreateStage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createStageOperation()),
   );
 
 /** Creates a usage plan with the throttle and quota limits, as well as the associated API stages, specified in the payload. */
 export const makeCreateUsagePlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createUsagePlanOperation()),
   );
 
 /** Creates a usage plan key for adding an existing API key to a usage plan. */
 export const makeCreateUsagePlanKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createUsagePlanKeyOperation()),
   );
 
 /** Creates a VPC link, under the caller's account in a selected region, in an asynchronous operation that typically takes 2-4 minutes to complete and become operational. The caller must have permissions to create and update VPC Endpoint services. */
 export const makeCreateVpcLink = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(createVpcLinkOperation()),
   );
 
 /** Deletes the ApiKey resource. Success means AWS accepted the request. */
 export const makeDeleteApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteApiKeyOperation()),
   );
 
 /** Deletes an existing Authorizer resource. Success means AWS accepted the request. */
 export const makeDeleteAuthorizer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteAuthorizerOperation()),
   );
 
 /** Deletes the BasePathMapping resource. Success means AWS accepted the request. */
 export const makeDeleteBasePathMapping = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteBasePathMappingOperation()),
   );
 
 /** Deletes the ClientCertificate resource. Success means AWS accepted the request. */
 export const makeDeleteClientCertificate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteClientCertificateOperation()),
   );
 
 /** Deletes a Deployment resource. Deleting a deployment will only succeed if there are no Stage resources associated with it. Success means AWS accepted the request. */
 export const makeDeleteDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteDeploymentOperation()),
   );
 
 /** Deletes a documentation part Success means AWS accepted the request. */
 export const makeDeleteDocumentationPart = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteDocumentationPartOperation()),
   );
 
 /** Deletes a documentation version. Success means AWS accepted the request. */
 export const makeDeleteDocumentationVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteDocumentationVersionOperation()),
   );
 
 /** Deletes the DomainName resource. Success means AWS accepted the request. */
 export const makeDeleteDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteDomainNameOperation()),
   );
 
 /** Deletes the DomainNameAccessAssociation resource. Success means AWS accepted the request. */
 export const makeDeleteDomainNameAccessAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(
       deleteDomainNameAccessAssociationOperation(),
     ),
@@ -3812,199 +3864,199 @@ export const makeDeleteDomainNameAccessAssociation = () =>
 
 /** Clears any customization of a GatewayResponse of a specified response type on the given RestApi and resets it with the default settings. Success means AWS accepted the request. */
 export const makeDeleteGatewayResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteGatewayResponseOperation()),
   );
 
 /** Represents a delete integration. Success means AWS accepted the request. */
 export const makeDeleteIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteIntegrationOperation()),
   );
 
 /** Represents a delete integration response. Success means AWS accepted the request. */
 export const makeDeleteIntegrationResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteIntegrationResponseOperation()),
   );
 
 /** Deletes an existing Method resource. Success means AWS accepted the request. */
 export const makeDeleteMethod = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteMethodOperation()),
   );
 
 /** Deletes an existing MethodResponse resource. Success means AWS accepted the request. */
 export const makeDeleteMethodResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteMethodResponseOperation()),
   );
 
 /** Deletes a model. Success means AWS accepted the request. */
 export const makeDeleteModel = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteModelOperation()),
   );
 
 /** Deletes a RequestValidator of a given RestApi. Success means AWS accepted the request. */
 export const makeDeleteRequestValidator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteRequestValidatorOperation()),
   );
 
 /** Deletes a Resource resource. Success means AWS accepted the request. */
 export const makeDeleteResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteResourceOperation()),
   );
 
 /** Deletes the specified API. Success means AWS accepted the request. */
 export const makeDeleteRestApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteRestApiOperation()),
   );
 
 /** Deletes a Stage resource. Success means AWS accepted the request. */
 export const makeDeleteStage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteStageOperation()),
   );
 
 /** Deletes a usage plan of a given plan Id. Success means AWS accepted the request. */
 export const makeDeleteUsagePlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteUsagePlanOperation()),
   );
 
 /** Deletes a usage plan key and remove the underlying API key from the associated usage plan. Success means AWS accepted the request. */
 export const makeDeleteUsagePlanKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteUsagePlanKeyOperation()),
   );
 
 /** Deletes an existing VpcLink of a specified identifier. Success means AWS accepted the request. */
 export const makeDeleteVpcLink = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(deleteVpcLinkOperation()),
   );
 
 /** Flushes all authorizer cache entries on a stage. Success means AWS accepted the request. */
 export const makeFlushStageAuthorizersCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(flushStageAuthorizersCacheOperation()),
   );
 
 /** Flushes a stage's cache. Success means AWS accepted the request. */
 export const makeFlushStageCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(flushStageCacheOperation()),
   );
 
 /** Generates a ClientCertificate resource. */
 export const makeGenerateClientCertificate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(generateClientCertificateOperation()),
   );
 
 /** Gets information about the current Account resource. */
 export const makeGetAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getAccountOperation()),
   );
 
 /** Gets information about the current ApiKey resource. */
 export const makeGetApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getApiKeyOperation()),
   );
 
 /** Gets information about the current ApiKeys resource. This call returns one page. Use getApiKeysPages to read subsequent pages. */
 export const makeGetApiKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getApiKeysOperation()),
   );
 
 /** Describe an existing Authorizer resource. */
 export const makeGetAuthorizer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getAuthorizerOperation()),
   );
 
 /** Describe an existing Authorizers resource. */
 export const makeGetAuthorizers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getAuthorizersOperation()),
   );
 
 /** Describe a BasePathMapping resource. */
 export const makeGetBasePathMapping = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getBasePathMappingOperation()),
   );
 
 /** Represents a collection of BasePathMapping resources. This call returns one page. Use getBasePathMappingsPages to read subsequent pages. */
 export const makeGetBasePathMappings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getBasePathMappingsOperation()),
   );
 
 /** Gets information about the current ClientCertificate resource. */
 export const makeGetClientCertificate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getClientCertificateOperation()),
   );
 
 /** Gets a collection of ClientCertificate resources. This call returns one page. Use getClientCertificatesPages to read subsequent pages. */
 export const makeGetClientCertificates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getClientCertificatesOperation()),
   );
 
 /** Gets information about a Deployment resource. */
 export const makeGetDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDeploymentOperation()),
   );
 
 /** Gets information about a Deployments collection. This call returns one page. Use getDeploymentsPages to read subsequent pages. */
 export const makeGetDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDeploymentsOperation()),
   );
 
 /** Gets a documentation part. */
 export const makeGetDocumentationPart = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDocumentationPartOperation()),
   );
 
 /** Gets documentation parts. */
 export const makeGetDocumentationParts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDocumentationPartsOperation()),
   );
 
 /** Gets a documentation version. */
 export const makeGetDocumentationVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDocumentationVersionOperation()),
   );
 
 /** Gets documentation versions. */
 export const makeGetDocumentationVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDocumentationVersionsOperation()),
   );
 
 /** Represents a domain name that is contained in a simpler, more intuitive URL that can be called. */
 export const makeGetDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDomainNameOperation()),
   );
 
 /** Represents a collection on DomainNameAccessAssociations resources. */
 export const makeGetDomainNameAccessAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(
       getDomainNameAccessAssociationsOperation(),
     ),
@@ -4012,241 +4064,241 @@ export const makeGetDomainNameAccessAssociations = () =>
 
 /** Represents a collection of DomainName resources. This call returns one page. Use getDomainNamesPages to read subsequent pages. */
 export const makeGetDomainNames = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getDomainNamesOperation()),
   );
 
 /** Exports a deployed version of a RestApi in a specified format. */
 export const makeGetExport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getExportOperation()),
   );
 
 /** Gets a GatewayResponse of a specified response type on the given RestApi. */
 export const makeGetGatewayResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getGatewayResponseOperation()),
   );
 
 /** Gets the GatewayResponses collection on the given RestApi. If an API developer has not added any definitions for gateway responses, the result will be the API Gateway-generated default GatewayResponses collection for the supported response types. */
 export const makeGetGatewayResponses = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getGatewayResponsesOperation()),
   );
 
 /** Get the integration settings. */
 export const makeGetIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getIntegrationOperation()),
   );
 
 /** Represents a get integration response. */
 export const makeGetIntegrationResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getIntegrationResponseOperation()),
   );
 
 /** Describe an existing Method resource. */
 export const makeGetMethod = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getMethodOperation()),
   );
 
 /** Describes a MethodResponse resource. */
 export const makeGetMethodResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getMethodResponseOperation()),
   );
 
 /** Describes an existing model defined for a RestApi resource. */
 export const makeGetModel = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getModelOperation()),
   );
 
 /** Generates a sample mapping template that can be used to transform a payload into the structure of a model. */
 export const makeGetModelTemplate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getModelTemplateOperation()),
   );
 
 /** Describes existing Models defined for a RestApi resource. This call returns one page. Use getModelsPages to read subsequent pages. */
 export const makeGetModels = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getModelsOperation()),
   );
 
 /** Gets a RequestValidator of a given RestApi. */
 export const makeGetRequestValidator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getRequestValidatorOperation()),
   );
 
 /** Gets the RequestValidators collection of a given RestApi. */
 export const makeGetRequestValidators = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getRequestValidatorsOperation()),
   );
 
 /** Lists information about a resource. */
 export const makeGetResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getResourceOperation()),
   );
 
 /** Lists information about a collection of Resource resources. This call returns one page. Use getResourcesPages to read subsequent pages. */
 export const makeGetResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getResourcesOperation()),
   );
 
 /** Lists the RestApi resource in the collection. */
 export const makeGetRestApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getRestApiOperation()),
   );
 
 /** Lists the RestApis resources for your collection. This call returns one page. Use getRestApisPages to read subsequent pages. */
 export const makeGetRestApis = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getRestApisOperation()),
   );
 
 /** Generates a client SDK for a RestApi and Stage. */
 export const makeGetSdk = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getSdkOperation()),
   );
 
 /** Gets an SDK type. */
 export const makeGetSdkType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getSdkTypeOperation()),
   );
 
 /** Gets SDK types */
 export const makeGetSdkTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getSdkTypesOperation()),
   );
 
 /** Gets information about a Stage resource. */
 export const makeGetStage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getStageOperation()),
   );
 
 /** Gets information about one or more Stage resources. */
 export const makeGetStages = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getStagesOperation()),
   );
 
 /** Gets the Tags collection for a given resource. */
 export const makeGetTags = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getTagsOperation()),
   );
 
 /** Gets the usage data of a usage plan in a specified time interval. This call returns one page. Use getUsagePages to read subsequent pages. */
 export const makeGetUsage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getUsageOperation()),
   );
 
 /** Gets a usage plan of a given plan identifier. */
 export const makeGetUsagePlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getUsagePlanOperation()),
   );
 
 /** Gets a usage plan key of a given key identifier. */
 export const makeGetUsagePlanKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getUsagePlanKeyOperation()),
   );
 
 /** Gets all the usage plan keys representing the API keys added to a specified usage plan. This call returns one page. Use getUsagePlanKeysPages to read subsequent pages. */
 export const makeGetUsagePlanKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getUsagePlanKeysOperation()),
   );
 
 /** Gets all the usage plans of the caller's account. This call returns one page. Use getUsagePlansPages to read subsequent pages. */
 export const makeGetUsagePlans = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getUsagePlansOperation()),
   );
 
 /** Gets a specified VPC link under the caller's account in a region. */
 export const makeGetVpcLink = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getVpcLinkOperation()),
   );
 
 /** Gets the VpcLinks collection under the caller's account in a selected region. This call returns one page. Use getVpcLinksPages to read subsequent pages. */
 export const makeGetVpcLinks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(getVpcLinksOperation()),
   );
 
 /** Import API keys from an external source, such as a CSV-formatted file. */
 export const makeImportApiKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(importApiKeysOperation()),
   );
 
 /** Imports documentation parts */
 export const makeImportDocumentationParts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(importDocumentationPartsOperation()),
   );
 
 /** A feature of the API Gateway control service for creating a new API from an external API definition file. */
 export const makeImportRestApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(importRestApiOperation()),
   );
 
 /** Creates a customization of a GatewayResponse of a specified response type and status code on the given RestApi. */
 export const makePutGatewayResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(putGatewayResponseOperation()),
   );
 
 /** Sets up a method's integration. */
 export const makePutIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(putIntegrationOperation()),
   );
 
 /** Represents a put integration. */
 export const makePutIntegrationResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(putIntegrationResponseOperation()),
   );
 
 /** Add a method to an existing Resource resource. */
 export const makePutMethod = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(putMethodOperation()),
   );
 
 /** Adds a MethodResponse to an existing Method resource. */
 export const makePutMethodResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(putMethodResponseOperation()),
   );
 
 /** A feature of the API Gateway control service for updating an existing API with an input of external API definitions. The update can take the form of merging the supplied definition into the existing API or overwriting the existing API. */
 export const makePutRestApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(putRestApiOperation()),
   );
 
 /** Rejects a domain name access association with a private custom domain name. Success means AWS accepted the request. */
 export const makeRejectDomainNameAccessAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(
       rejectDomainNameAccessAssociationOperation(),
     ),
@@ -4254,505 +4306,483 @@ export const makeRejectDomainNameAccessAssociation = () =>
 
 /** Adds or updates a tag on a given resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(tagResourceOperation()),
   );
 
 /** Simulate the execution of an Authorizer in your RestApi with headers, parameters, and an incoming request body. */
 export const makeTestInvokeAuthorizer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(testInvokeAuthorizerOperation()),
   );
 
 /** Simulate the invocation of a Method in your RestApi with headers, parameters, and an incoming request body. */
 export const makeTestInvokeMethod = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(testInvokeMethodOperation()),
   );
 
 /** Removes a tag from a given resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(untagResourceOperation()),
   );
 
 /** Changes information about the current Account resource. */
 export const makeUpdateAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateAccountOperation()),
   );
 
 /** Changes information about an ApiKey resource. */
 export const makeUpdateApiKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateApiKeyOperation()),
   );
 
-/** Updates an existing Authorizer resource. */
+/** Updates an existing Authorizer resource. For a JWT authorizer, the only JWT patch operation is replace on the path /jwtConfiguration. Its value is the complete configuration as a JSON string in the JwtConfigurationInput shape. This replaces the entire configuration; nothing from the previous configuration is retained. A replace operation on the path /type is supported in both directions. */
 export const makeUpdateAuthorizer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateAuthorizerOperation()),
   );
 
 /** Changes information about the BasePathMapping resource. */
 export const makeUpdateBasePathMapping = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateBasePathMappingOperation()),
   );
 
 /** Changes information about an ClientCertificate resource. */
 export const makeUpdateClientCertificate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateClientCertificateOperation()),
   );
 
 /** Changes information about a Deployment resource. */
 export const makeUpdateDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateDeploymentOperation()),
   );
 
 /** Updates a documentation part. */
 export const makeUpdateDocumentationPart = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateDocumentationPartOperation()),
   );
 
 /** Updates a documentation version. */
 export const makeUpdateDocumentationVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateDocumentationVersionOperation()),
   );
 
 /** Changes information about the DomainName resource. */
 export const makeUpdateDomainName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateDomainNameOperation()),
   );
 
 /** Updates a GatewayResponse of a specified response type on the given RestApi. */
 export const makeUpdateGatewayResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateGatewayResponseOperation()),
   );
 
 /** Represents an update integration. */
 export const makeUpdateIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateIntegrationOperation()),
   );
 
 /** Represents an update integration response. */
 export const makeUpdateIntegrationResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateIntegrationResponseOperation()),
   );
 
 /** Updates an existing Method resource. */
 export const makeUpdateMethod = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateMethodOperation()),
   );
 
 /** Updates an existing MethodResponse resource. */
 export const makeUpdateMethodResponse = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateMethodResponseOperation()),
   );
 
 /** Changes information about a model. The maximum size of the model is 400 KB. */
 export const makeUpdateModel = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateModelOperation()),
   );
 
 /** Updates a RequestValidator of a given RestApi. */
 export const makeUpdateRequestValidator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateRequestValidatorOperation()),
   );
 
 /** Changes information about a Resource resource. */
 export const makeUpdateResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateResourceOperation()),
   );
 
 /** Changes information about the specified API. */
 export const makeUpdateRestApi = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateRestApiOperation()),
   );
 
 /** Changes information about a Stage resource. */
 export const makeUpdateStage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateStageOperation()),
   );
 
 /** Grants a temporary extension to the remaining quota of a usage plan associated with a specified API key. */
 export const makeUpdateUsage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateUsageOperation()),
   );
 
 /** Updates a usage plan of a given plan Id. */
 export const makeUpdateUsagePlan = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateUsagePlanOperation()),
   );
 
 /** Updates an existing VpcLink of a specified identifier. */
 export const makeUpdateVpcLink = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(apiGatewayService)(updateVpcLinkOperation()),
   );
 
 /** The makeAPIGatewayClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeAPIGatewayClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(apiGatewayService);
-    const bindOperationPages = aws.bindOperationPages(apiGatewayService);
-    const getApiKeysOperationDefinition = getApiKeysOperation();
-    const getBasePathMappingsOperationDefinition =
-      getBasePathMappingsOperation();
-    const getClientCertificatesOperationDefinition =
-      getClientCertificatesOperation();
-    const getDeploymentsOperationDefinition = getDeploymentsOperation();
-    const getDomainNamesOperationDefinition = getDomainNamesOperation();
-    const getModelsOperationDefinition = getModelsOperation();
-    const getResourcesOperationDefinition = getResourcesOperation();
-    const getRestApisOperationDefinition = getRestApisOperation();
-    const getUsageOperationDefinition = getUsageOperation();
-    const getUsagePlanKeysOperationDefinition = getUsagePlanKeysOperation();
-    const getUsagePlansOperationDefinition = getUsagePlansOperation();
-    const getVpcLinksOperationDefinition = getVpcLinksOperation();
-    return {
-      /** Create an ApiKey resource. */
-      createApiKey: bindOperation(createApiKeyOperation()),
-      /** Adds a new Authorizer resource to an existing RestApi resource. */
-      createAuthorizer: bindOperation(createAuthorizerOperation()),
-      /** Creates a new BasePathMapping resource. */
-      createBasePathMapping: bindOperation(createBasePathMappingOperation()),
-      /** Creates a Deployment resource, which makes a specified RestApi callable over the internet. */
-      createDeployment: bindOperation(createDeploymentOperation()),
-      /** Creates a documentation part. */
-      createDocumentationPart: bindOperation(
-        createDocumentationPartOperation(),
-      ),
-      /** Creates a documentation version */
-      createDocumentationVersion: bindOperation(
-        createDocumentationVersionOperation(),
-      ),
-      /** Creates a new domain name. */
-      createDomainName: bindOperation(createDomainNameOperation()),
-      /** Creates a domain name access association resource between an access association source and a private custom domain name. */
-      createDomainNameAccessAssociation: bindOperation(
-        createDomainNameAccessAssociationOperation(),
-      ),
-      /** Adds a new Model resource to an existing RestApi resource. */
-      createModel: bindOperation(createModelOperation()),
-      /** Creates a RequestValidator of a given RestApi. */
-      createRequestValidator: bindOperation(createRequestValidatorOperation()),
-      /** Creates a Resource resource. */
-      createResource: bindOperation(createResourceOperation()),
-      /** Creates a new RestApi resource. */
-      createRestApi: bindOperation(createRestApiOperation()),
-      /** Creates a new Stage resource that references a pre-existing Deployment for the API. */
-      createStage: bindOperation(createStageOperation()),
-      /** Creates a usage plan with the throttle and quota limits, as well as the associated API stages, specified in the payload. */
-      createUsagePlan: bindOperation(createUsagePlanOperation()),
-      /** Creates a usage plan key for adding an existing API key to a usage plan. */
-      createUsagePlanKey: bindOperation(createUsagePlanKeyOperation()),
-      /** Creates a VPC link, under the caller's account in a selected region, in an asynchronous operation that typically takes 2-4 minutes to complete and become operational. The caller must have permissions to create and update VPC Endpoint services. */
-      createVpcLink: bindOperation(createVpcLinkOperation()),
-      /** Deletes the ApiKey resource. Success means AWS accepted the request. */
-      deleteApiKey: bindOperation(deleteApiKeyOperation()),
-      /** Deletes an existing Authorizer resource. Success means AWS accepted the request. */
-      deleteAuthorizer: bindOperation(deleteAuthorizerOperation()),
-      /** Deletes the BasePathMapping resource. Success means AWS accepted the request. */
-      deleteBasePathMapping: bindOperation(deleteBasePathMappingOperation()),
-      /** Deletes the ClientCertificate resource. Success means AWS accepted the request. */
-      deleteClientCertificate: bindOperation(
-        deleteClientCertificateOperation(),
-      ),
-      /** Deletes a Deployment resource. Deleting a deployment will only succeed if there are no Stage resources associated with it. Success means AWS accepted the request. */
-      deleteDeployment: bindOperation(deleteDeploymentOperation()),
-      /** Deletes a documentation part Success means AWS accepted the request. */
-      deleteDocumentationPart: bindOperation(
-        deleteDocumentationPartOperation(),
-      ),
-      /** Deletes a documentation version. Success means AWS accepted the request. */
-      deleteDocumentationVersion: bindOperation(
-        deleteDocumentationVersionOperation(),
-      ),
-      /** Deletes the DomainName resource. Success means AWS accepted the request. */
-      deleteDomainName: bindOperation(deleteDomainNameOperation()),
-      /** Deletes the DomainNameAccessAssociation resource. Success means AWS accepted the request. */
-      deleteDomainNameAccessAssociation: bindOperation(
-        deleteDomainNameAccessAssociationOperation(),
-      ),
-      /** Clears any customization of a GatewayResponse of a specified response type on the given RestApi and resets it with the default settings. Success means AWS accepted the request. */
-      deleteGatewayResponse: bindOperation(deleteGatewayResponseOperation()),
-      /** Represents a delete integration. Success means AWS accepted the request. */
-      deleteIntegration: bindOperation(deleteIntegrationOperation()),
-      /** Represents a delete integration response. Success means AWS accepted the request. */
-      deleteIntegrationResponse: bindOperation(
-        deleteIntegrationResponseOperation(),
-      ),
-      /** Deletes an existing Method resource. Success means AWS accepted the request. */
-      deleteMethod: bindOperation(deleteMethodOperation()),
-      /** Deletes an existing MethodResponse resource. Success means AWS accepted the request. */
-      deleteMethodResponse: bindOperation(deleteMethodResponseOperation()),
-      /** Deletes a model. Success means AWS accepted the request. */
-      deleteModel: bindOperation(deleteModelOperation()),
-      /** Deletes a RequestValidator of a given RestApi. Success means AWS accepted the request. */
-      deleteRequestValidator: bindOperation(deleteRequestValidatorOperation()),
-      /** Deletes a Resource resource. Success means AWS accepted the request. */
-      deleteResource: bindOperation(deleteResourceOperation()),
-      /** Deletes the specified API. Success means AWS accepted the request. */
-      deleteRestApi: bindOperation(deleteRestApiOperation()),
-      /** Deletes a Stage resource. Success means AWS accepted the request. */
-      deleteStage: bindOperation(deleteStageOperation()),
-      /** Deletes a usage plan of a given plan Id. Success means AWS accepted the request. */
-      deleteUsagePlan: bindOperation(deleteUsagePlanOperation()),
-      /** Deletes a usage plan key and remove the underlying API key from the associated usage plan. Success means AWS accepted the request. */
-      deleteUsagePlanKey: bindOperation(deleteUsagePlanKeyOperation()),
-      /** Deletes an existing VpcLink of a specified identifier. Success means AWS accepted the request. */
-      deleteVpcLink: bindOperation(deleteVpcLinkOperation()),
-      /** Flushes all authorizer cache entries on a stage. Success means AWS accepted the request. */
-      flushStageAuthorizersCache: bindOperation(
-        flushStageAuthorizersCacheOperation(),
-      ),
-      /** Flushes a stage's cache. Success means AWS accepted the request. */
-      flushStageCache: bindOperation(flushStageCacheOperation()),
-      /** Generates a ClientCertificate resource. */
-      generateClientCertificate: bindOperation(
-        generateClientCertificateOperation(),
-      ),
-      /** Gets information about the current Account resource. */
-      getAccount: bindOperation(getAccountOperation()),
-      /** Gets information about the current ApiKey resource. */
-      getApiKey: bindOperation(getApiKeyOperation()),
-      /** Gets information about the current ApiKeys resource. This call returns one page. Use getApiKeysPages to read subsequent pages. */
-      getApiKeys: bindOperation(getApiKeysOperationDefinition),
-      /** Describe an existing Authorizer resource. */
-      getAuthorizer: bindOperation(getAuthorizerOperation()),
-      /** Describe an existing Authorizers resource. */
-      getAuthorizers: bindOperation(getAuthorizersOperation()),
-      /** Describe a BasePathMapping resource. */
-      getBasePathMapping: bindOperation(getBasePathMappingOperation()),
-      /** Represents a collection of BasePathMapping resources. This call returns one page. Use getBasePathMappingsPages to read subsequent pages. */
-      getBasePathMappings: bindOperation(
-        getBasePathMappingsOperationDefinition,
-      ),
-      /** Gets information about the current ClientCertificate resource. */
-      getClientCertificate: bindOperation(getClientCertificateOperation()),
-      /** Gets a collection of ClientCertificate resources. This call returns one page. Use getClientCertificatesPages to read subsequent pages. */
-      getClientCertificates: bindOperation(
-        getClientCertificatesOperationDefinition,
-      ),
-      /** Gets information about a Deployment resource. */
-      getDeployment: bindOperation(getDeploymentOperation()),
-      /** Gets information about a Deployments collection. This call returns one page. Use getDeploymentsPages to read subsequent pages. */
-      getDeployments: bindOperation(getDeploymentsOperationDefinition),
-      /** Gets a documentation part. */
-      getDocumentationPart: bindOperation(getDocumentationPartOperation()),
-      /** Gets documentation parts. */
-      getDocumentationParts: bindOperation(getDocumentationPartsOperation()),
-      /** Gets a documentation version. */
-      getDocumentationVersion: bindOperation(
-        getDocumentationVersionOperation(),
-      ),
-      /** Gets documentation versions. */
-      getDocumentationVersions: bindOperation(
-        getDocumentationVersionsOperation(),
-      ),
-      /** Represents a domain name that is contained in a simpler, more intuitive URL that can be called. */
-      getDomainName: bindOperation(getDomainNameOperation()),
-      /** Represents a collection on DomainNameAccessAssociations resources. */
-      getDomainNameAccessAssociations: bindOperation(
-        getDomainNameAccessAssociationsOperation(),
-      ),
-      /** Represents a collection of DomainName resources. This call returns one page. Use getDomainNamesPages to read subsequent pages. */
-      getDomainNames: bindOperation(getDomainNamesOperationDefinition),
-      /** Exports a deployed version of a RestApi in a specified format. */
-      getExport: bindOperation(getExportOperation()),
-      /** Gets a GatewayResponse of a specified response type on the given RestApi. */
-      getGatewayResponse: bindOperation(getGatewayResponseOperation()),
-      /** Gets the GatewayResponses collection on the given RestApi. If an API developer has not added any definitions for gateway responses, the result will be the API Gateway-generated default GatewayResponses collection for the supported response types. */
-      getGatewayResponses: bindOperation(getGatewayResponsesOperation()),
-      /** Get the integration settings. */
-      getIntegration: bindOperation(getIntegrationOperation()),
-      /** Represents a get integration response. */
-      getIntegrationResponse: bindOperation(getIntegrationResponseOperation()),
-      /** Describe an existing Method resource. */
-      getMethod: bindOperation(getMethodOperation()),
-      /** Describes a MethodResponse resource. */
-      getMethodResponse: bindOperation(getMethodResponseOperation()),
-      /** Describes an existing model defined for a RestApi resource. */
-      getModel: bindOperation(getModelOperation()),
-      /** Generates a sample mapping template that can be used to transform a payload into the structure of a model. */
-      getModelTemplate: bindOperation(getModelTemplateOperation()),
-      /** Describes existing Models defined for a RestApi resource. This call returns one page. Use getModelsPages to read subsequent pages. */
-      getModels: bindOperation(getModelsOperationDefinition),
-      /** Gets a RequestValidator of a given RestApi. */
-      getRequestValidator: bindOperation(getRequestValidatorOperation()),
-      /** Gets the RequestValidators collection of a given RestApi. */
-      getRequestValidators: bindOperation(getRequestValidatorsOperation()),
-      /** Lists information about a resource. */
-      getResource: bindOperation(getResourceOperation()),
-      /** Lists information about a collection of Resource resources. This call returns one page. Use getResourcesPages to read subsequent pages. */
-      getResources: bindOperation(getResourcesOperationDefinition),
-      /** Lists the RestApi resource in the collection. */
-      getRestApi: bindOperation(getRestApiOperation()),
-      /** Lists the RestApis resources for your collection. This call returns one page. Use getRestApisPages to read subsequent pages. */
-      getRestApis: bindOperation(getRestApisOperationDefinition),
-      /** Generates a client SDK for a RestApi and Stage. */
-      getSdk: bindOperation(getSdkOperation()),
-      /** Gets an SDK type. */
-      getSdkType: bindOperation(getSdkTypeOperation()),
-      /** Gets SDK types */
-      getSdkTypes: bindOperation(getSdkTypesOperation()),
-      /** Gets information about a Stage resource. */
-      getStage: bindOperation(getStageOperation()),
-      /** Gets information about one or more Stage resources. */
-      getStages: bindOperation(getStagesOperation()),
-      /** Gets the Tags collection for a given resource. */
-      getTags: bindOperation(getTagsOperation()),
-      /** Gets the usage data of a usage plan in a specified time interval. This call returns one page. Use getUsagePages to read subsequent pages. */
-      getUsage: bindOperation(getUsageOperationDefinition),
-      /** Gets a usage plan of a given plan identifier. */
-      getUsagePlan: bindOperation(getUsagePlanOperation()),
-      /** Gets a usage plan key of a given key identifier. */
-      getUsagePlanKey: bindOperation(getUsagePlanKeyOperation()),
-      /** Gets all the usage plan keys representing the API keys added to a specified usage plan. This call returns one page. Use getUsagePlanKeysPages to read subsequent pages. */
-      getUsagePlanKeys: bindOperation(getUsagePlanKeysOperationDefinition),
-      /** Gets all the usage plans of the caller's account. This call returns one page. Use getUsagePlansPages to read subsequent pages. */
-      getUsagePlans: bindOperation(getUsagePlansOperationDefinition),
-      /** Gets a specified VPC link under the caller's account in a region. */
-      getVpcLink: bindOperation(getVpcLinkOperation()),
-      /** Gets the VpcLinks collection under the caller's account in a selected region. This call returns one page. Use getVpcLinksPages to read subsequent pages. */
-      getVpcLinks: bindOperation(getVpcLinksOperationDefinition),
-      /** Import API keys from an external source, such as a CSV-formatted file. */
-      importApiKeys: bindOperation(importApiKeysOperation()),
-      /** Imports documentation parts */
-      importDocumentationParts: bindOperation(
-        importDocumentationPartsOperation(),
-      ),
-      /** A feature of the API Gateway control service for creating a new API from an external API definition file. */
-      importRestApi: bindOperation(importRestApiOperation()),
-      /** Creates a customization of a GatewayResponse of a specified response type and status code on the given RestApi. */
-      putGatewayResponse: bindOperation(putGatewayResponseOperation()),
-      /** Sets up a method's integration. */
-      putIntegration: bindOperation(putIntegrationOperation()),
-      /** Represents a put integration. */
-      putIntegrationResponse: bindOperation(putIntegrationResponseOperation()),
-      /** Add a method to an existing Resource resource. */
-      putMethod: bindOperation(putMethodOperation()),
-      /** Adds a MethodResponse to an existing Method resource. */
-      putMethodResponse: bindOperation(putMethodResponseOperation()),
-      /** A feature of the API Gateway control service for updating an existing API with an input of external API definitions. The update can take the form of merging the supplied definition into the existing API or overwriting the existing API. */
-      putRestApi: bindOperation(putRestApiOperation()),
-      /** Rejects a domain name access association with a private custom domain name. Success means AWS accepted the request. */
-      rejectDomainNameAccessAssociation: bindOperation(
-        rejectDomainNameAccessAssociationOperation(),
-      ),
-      /** Adds or updates a tag on a given resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Simulate the execution of an Authorizer in your RestApi with headers, parameters, and an incoming request body. */
-      testInvokeAuthorizer: bindOperation(testInvokeAuthorizerOperation()),
-      /** Simulate the invocation of a Method in your RestApi with headers, parameters, and an incoming request body. */
-      testInvokeMethod: bindOperation(testInvokeMethodOperation()),
-      /** Removes a tag from a given resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Changes information about the current Account resource. */
-      updateAccount: bindOperation(updateAccountOperation()),
-      /** Changes information about an ApiKey resource. */
-      updateApiKey: bindOperation(updateApiKeyOperation()),
-      /** Updates an existing Authorizer resource. */
-      updateAuthorizer: bindOperation(updateAuthorizerOperation()),
-      /** Changes information about the BasePathMapping resource. */
-      updateBasePathMapping: bindOperation(updateBasePathMappingOperation()),
-      /** Changes information about an ClientCertificate resource. */
-      updateClientCertificate: bindOperation(
-        updateClientCertificateOperation(),
-      ),
-      /** Changes information about a Deployment resource. */
-      updateDeployment: bindOperation(updateDeploymentOperation()),
-      /** Updates a documentation part. */
-      updateDocumentationPart: bindOperation(
-        updateDocumentationPartOperation(),
-      ),
-      /** Updates a documentation version. */
-      updateDocumentationVersion: bindOperation(
-        updateDocumentationVersionOperation(),
-      ),
-      /** Changes information about the DomainName resource. */
-      updateDomainName: bindOperation(updateDomainNameOperation()),
-      /** Updates a GatewayResponse of a specified response type on the given RestApi. */
-      updateGatewayResponse: bindOperation(updateGatewayResponseOperation()),
-      /** Represents an update integration. */
-      updateIntegration: bindOperation(updateIntegrationOperation()),
-      /** Represents an update integration response. */
-      updateIntegrationResponse: bindOperation(
-        updateIntegrationResponseOperation(),
-      ),
-      /** Updates an existing Method resource. */
-      updateMethod: bindOperation(updateMethodOperation()),
-      /** Updates an existing MethodResponse resource. */
-      updateMethodResponse: bindOperation(updateMethodResponseOperation()),
-      /** Changes information about a model. The maximum size of the model is 400 KB. */
-      updateModel: bindOperation(updateModelOperation()),
-      /** Updates a RequestValidator of a given RestApi. */
-      updateRequestValidator: bindOperation(updateRequestValidatorOperation()),
-      /** Changes information about a Resource resource. */
-      updateResource: bindOperation(updateResourceOperation()),
-      /** Changes information about the specified API. */
-      updateRestApi: bindOperation(updateRestApiOperation()),
-      /** Changes information about a Stage resource. */
-      updateStage: bindOperation(updateStageOperation()),
-      /** Grants a temporary extension to the remaining quota of a usage plan associated with a specified API key. */
-      updateUsage: bindOperation(updateUsageOperation()),
-      /** Updates a usage plan of a given plan Id. */
-      updateUsagePlan: bindOperation(updateUsagePlanOperation()),
-      /** Updates an existing VpcLink of a specified identifier. */
-      updateVpcLink: bindOperation(updateVpcLinkOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getApiKeysPages: bindOperationPages(getApiKeysOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getBasePathMappingsPages: bindOperationPages(
-        getBasePathMappingsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getClientCertificatesPages: bindOperationPages(
-        getClientCertificatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getDeploymentsPages: bindOperationPages(
-        getDeploymentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getDomainNamesPages: bindOperationPages(
-        getDomainNamesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getModelsPages: bindOperationPages(getModelsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getResourcesPages: bindOperationPages(getResourcesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getRestApisPages: bindOperationPages(getRestApisOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getUsagePages: bindOperationPages(getUsageOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getUsagePlanKeysPages: bindOperationPages(
-        getUsagePlanKeysOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getUsagePlansPages: bindOperationPages(getUsagePlansOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getVpcLinksPages: bindOperationPages(getVpcLinksOperationDefinition),
-    };
-  },
-);
+export const makeAPIGatewayClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(apiGatewayService);
+  const bindOperationPages = aws.bindOperationPages(apiGatewayService);
+  const getApiKeysOperationDefinition = getApiKeysOperation();
+  const getBasePathMappingsOperationDefinition = getBasePathMappingsOperation();
+  const getClientCertificatesOperationDefinition =
+    getClientCertificatesOperation();
+  const getDeploymentsOperationDefinition = getDeploymentsOperation();
+  const getDomainNamesOperationDefinition = getDomainNamesOperation();
+  const getModelsOperationDefinition = getModelsOperation();
+  const getResourcesOperationDefinition = getResourcesOperation();
+  const getRestApisOperationDefinition = getRestApisOperation();
+  const getUsageOperationDefinition = getUsageOperation();
+  const getUsagePlanKeysOperationDefinition = getUsagePlanKeysOperation();
+  const getUsagePlansOperationDefinition = getUsagePlansOperation();
+  const getVpcLinksOperationDefinition = getVpcLinksOperation();
+  return {
+    /** Create an ApiKey resource. */
+    createApiKey: bindOperation(createApiKeyOperation()),
+    /** Adds a new Authorizer resource to an existing RestApi resource. */
+    createAuthorizer: bindOperation(createAuthorizerOperation()),
+    /** Creates a new BasePathMapping resource. */
+    createBasePathMapping: bindOperation(createBasePathMappingOperation()),
+    /** Creates a Deployment resource, which makes a specified RestApi callable over the internet. */
+    createDeployment: bindOperation(createDeploymentOperation()),
+    /** Creates a documentation part. */
+    createDocumentationPart: bindOperation(createDocumentationPartOperation()),
+    /** Creates a documentation version */
+    createDocumentationVersion: bindOperation(
+      createDocumentationVersionOperation(),
+    ),
+    /** Creates a new domain name. */
+    createDomainName: bindOperation(createDomainNameOperation()),
+    /** Creates a domain name access association resource between an access association source and a private custom domain name. */
+    createDomainNameAccessAssociation: bindOperation(
+      createDomainNameAccessAssociationOperation(),
+    ),
+    /** Adds a new Model resource to an existing RestApi resource. */
+    createModel: bindOperation(createModelOperation()),
+    /** Creates a RequestValidator of a given RestApi. */
+    createRequestValidator: bindOperation(createRequestValidatorOperation()),
+    /** Creates a Resource resource. */
+    createResource: bindOperation(createResourceOperation()),
+    /** Creates a new RestApi resource. */
+    createRestApi: bindOperation(createRestApiOperation()),
+    /** Creates a new Stage resource that references a pre-existing Deployment for the API. */
+    createStage: bindOperation(createStageOperation()),
+    /** Creates a usage plan with the throttle and quota limits, as well as the associated API stages, specified in the payload. */
+    createUsagePlan: bindOperation(createUsagePlanOperation()),
+    /** Creates a usage plan key for adding an existing API key to a usage plan. */
+    createUsagePlanKey: bindOperation(createUsagePlanKeyOperation()),
+    /** Creates a VPC link, under the caller's account in a selected region, in an asynchronous operation that typically takes 2-4 minutes to complete and become operational. The caller must have permissions to create and update VPC Endpoint services. */
+    createVpcLink: bindOperation(createVpcLinkOperation()),
+    /** Deletes the ApiKey resource. Success means AWS accepted the request. */
+    deleteApiKey: bindOperation(deleteApiKeyOperation()),
+    /** Deletes an existing Authorizer resource. Success means AWS accepted the request. */
+    deleteAuthorizer: bindOperation(deleteAuthorizerOperation()),
+    /** Deletes the BasePathMapping resource. Success means AWS accepted the request. */
+    deleteBasePathMapping: bindOperation(deleteBasePathMappingOperation()),
+    /** Deletes the ClientCertificate resource. Success means AWS accepted the request. */
+    deleteClientCertificate: bindOperation(deleteClientCertificateOperation()),
+    /** Deletes a Deployment resource. Deleting a deployment will only succeed if there are no Stage resources associated with it. Success means AWS accepted the request. */
+    deleteDeployment: bindOperation(deleteDeploymentOperation()),
+    /** Deletes a documentation part Success means AWS accepted the request. */
+    deleteDocumentationPart: bindOperation(deleteDocumentationPartOperation()),
+    /** Deletes a documentation version. Success means AWS accepted the request. */
+    deleteDocumentationVersion: bindOperation(
+      deleteDocumentationVersionOperation(),
+    ),
+    /** Deletes the DomainName resource. Success means AWS accepted the request. */
+    deleteDomainName: bindOperation(deleteDomainNameOperation()),
+    /** Deletes the DomainNameAccessAssociation resource. Success means AWS accepted the request. */
+    deleteDomainNameAccessAssociation: bindOperation(
+      deleteDomainNameAccessAssociationOperation(),
+    ),
+    /** Clears any customization of a GatewayResponse of a specified response type on the given RestApi and resets it with the default settings. Success means AWS accepted the request. */
+    deleteGatewayResponse: bindOperation(deleteGatewayResponseOperation()),
+    /** Represents a delete integration. Success means AWS accepted the request. */
+    deleteIntegration: bindOperation(deleteIntegrationOperation()),
+    /** Represents a delete integration response. Success means AWS accepted the request. */
+    deleteIntegrationResponse: bindOperation(
+      deleteIntegrationResponseOperation(),
+    ),
+    /** Deletes an existing Method resource. Success means AWS accepted the request. */
+    deleteMethod: bindOperation(deleteMethodOperation()),
+    /** Deletes an existing MethodResponse resource. Success means AWS accepted the request. */
+    deleteMethodResponse: bindOperation(deleteMethodResponseOperation()),
+    /** Deletes a model. Success means AWS accepted the request. */
+    deleteModel: bindOperation(deleteModelOperation()),
+    /** Deletes a RequestValidator of a given RestApi. Success means AWS accepted the request. */
+    deleteRequestValidator: bindOperation(deleteRequestValidatorOperation()),
+    /** Deletes a Resource resource. Success means AWS accepted the request. */
+    deleteResource: bindOperation(deleteResourceOperation()),
+    /** Deletes the specified API. Success means AWS accepted the request. */
+    deleteRestApi: bindOperation(deleteRestApiOperation()),
+    /** Deletes a Stage resource. Success means AWS accepted the request. */
+    deleteStage: bindOperation(deleteStageOperation()),
+    /** Deletes a usage plan of a given plan Id. Success means AWS accepted the request. */
+    deleteUsagePlan: bindOperation(deleteUsagePlanOperation()),
+    /** Deletes a usage plan key and remove the underlying API key from the associated usage plan. Success means AWS accepted the request. */
+    deleteUsagePlanKey: bindOperation(deleteUsagePlanKeyOperation()),
+    /** Deletes an existing VpcLink of a specified identifier. Success means AWS accepted the request. */
+    deleteVpcLink: bindOperation(deleteVpcLinkOperation()),
+    /** Flushes all authorizer cache entries on a stage. Success means AWS accepted the request. */
+    flushStageAuthorizersCache: bindOperation(
+      flushStageAuthorizersCacheOperation(),
+    ),
+    /** Flushes a stage's cache. Success means AWS accepted the request. */
+    flushStageCache: bindOperation(flushStageCacheOperation()),
+    /** Generates a ClientCertificate resource. */
+    generateClientCertificate: bindOperation(
+      generateClientCertificateOperation(),
+    ),
+    /** Gets information about the current Account resource. */
+    getAccount: bindOperation(getAccountOperation()),
+    /** Gets information about the current ApiKey resource. */
+    getApiKey: bindOperation(getApiKeyOperation()),
+    /** Gets information about the current ApiKeys resource. This call returns one page. Use getApiKeysPages to read subsequent pages. */
+    getApiKeys: bindOperation(getApiKeysOperationDefinition),
+    /** Describe an existing Authorizer resource. */
+    getAuthorizer: bindOperation(getAuthorizerOperation()),
+    /** Describe an existing Authorizers resource. */
+    getAuthorizers: bindOperation(getAuthorizersOperation()),
+    /** Describe a BasePathMapping resource. */
+    getBasePathMapping: bindOperation(getBasePathMappingOperation()),
+    /** Represents a collection of BasePathMapping resources. This call returns one page. Use getBasePathMappingsPages to read subsequent pages. */
+    getBasePathMappings: bindOperation(getBasePathMappingsOperationDefinition),
+    /** Gets information about the current ClientCertificate resource. */
+    getClientCertificate: bindOperation(getClientCertificateOperation()),
+    /** Gets a collection of ClientCertificate resources. This call returns one page. Use getClientCertificatesPages to read subsequent pages. */
+    getClientCertificates: bindOperation(
+      getClientCertificatesOperationDefinition,
+    ),
+    /** Gets information about a Deployment resource. */
+    getDeployment: bindOperation(getDeploymentOperation()),
+    /** Gets information about a Deployments collection. This call returns one page. Use getDeploymentsPages to read subsequent pages. */
+    getDeployments: bindOperation(getDeploymentsOperationDefinition),
+    /** Gets a documentation part. */
+    getDocumentationPart: bindOperation(getDocumentationPartOperation()),
+    /** Gets documentation parts. */
+    getDocumentationParts: bindOperation(getDocumentationPartsOperation()),
+    /** Gets a documentation version. */
+    getDocumentationVersion: bindOperation(getDocumentationVersionOperation()),
+    /** Gets documentation versions. */
+    getDocumentationVersions: bindOperation(
+      getDocumentationVersionsOperation(),
+    ),
+    /** Represents a domain name that is contained in a simpler, more intuitive URL that can be called. */
+    getDomainName: bindOperation(getDomainNameOperation()),
+    /** Represents a collection on DomainNameAccessAssociations resources. */
+    getDomainNameAccessAssociations: bindOperation(
+      getDomainNameAccessAssociationsOperation(),
+    ),
+    /** Represents a collection of DomainName resources. This call returns one page. Use getDomainNamesPages to read subsequent pages. */
+    getDomainNames: bindOperation(getDomainNamesOperationDefinition),
+    /** Exports a deployed version of a RestApi in a specified format. */
+    getExport: bindOperation(getExportOperation()),
+    /** Gets a GatewayResponse of a specified response type on the given RestApi. */
+    getGatewayResponse: bindOperation(getGatewayResponseOperation()),
+    /** Gets the GatewayResponses collection on the given RestApi. If an API developer has not added any definitions for gateway responses, the result will be the API Gateway-generated default GatewayResponses collection for the supported response types. */
+    getGatewayResponses: bindOperation(getGatewayResponsesOperation()),
+    /** Get the integration settings. */
+    getIntegration: bindOperation(getIntegrationOperation()),
+    /** Represents a get integration response. */
+    getIntegrationResponse: bindOperation(getIntegrationResponseOperation()),
+    /** Describe an existing Method resource. */
+    getMethod: bindOperation(getMethodOperation()),
+    /** Describes a MethodResponse resource. */
+    getMethodResponse: bindOperation(getMethodResponseOperation()),
+    /** Describes an existing model defined for a RestApi resource. */
+    getModel: bindOperation(getModelOperation()),
+    /** Generates a sample mapping template that can be used to transform a payload into the structure of a model. */
+    getModelTemplate: bindOperation(getModelTemplateOperation()),
+    /** Describes existing Models defined for a RestApi resource. This call returns one page. Use getModelsPages to read subsequent pages. */
+    getModels: bindOperation(getModelsOperationDefinition),
+    /** Gets a RequestValidator of a given RestApi. */
+    getRequestValidator: bindOperation(getRequestValidatorOperation()),
+    /** Gets the RequestValidators collection of a given RestApi. */
+    getRequestValidators: bindOperation(getRequestValidatorsOperation()),
+    /** Lists information about a resource. */
+    getResource: bindOperation(getResourceOperation()),
+    /** Lists information about a collection of Resource resources. This call returns one page. Use getResourcesPages to read subsequent pages. */
+    getResources: bindOperation(getResourcesOperationDefinition),
+    /** Lists the RestApi resource in the collection. */
+    getRestApi: bindOperation(getRestApiOperation()),
+    /** Lists the RestApis resources for your collection. This call returns one page. Use getRestApisPages to read subsequent pages. */
+    getRestApis: bindOperation(getRestApisOperationDefinition),
+    /** Generates a client SDK for a RestApi and Stage. */
+    getSdk: bindOperation(getSdkOperation()),
+    /** Gets an SDK type. */
+    getSdkType: bindOperation(getSdkTypeOperation()),
+    /** Gets SDK types */
+    getSdkTypes: bindOperation(getSdkTypesOperation()),
+    /** Gets information about a Stage resource. */
+    getStage: bindOperation(getStageOperation()),
+    /** Gets information about one or more Stage resources. */
+    getStages: bindOperation(getStagesOperation()),
+    /** Gets the Tags collection for a given resource. */
+    getTags: bindOperation(getTagsOperation()),
+    /** Gets the usage data of a usage plan in a specified time interval. This call returns one page. Use getUsagePages to read subsequent pages. */
+    getUsage: bindOperation(getUsageOperationDefinition),
+    /** Gets a usage plan of a given plan identifier. */
+    getUsagePlan: bindOperation(getUsagePlanOperation()),
+    /** Gets a usage plan key of a given key identifier. */
+    getUsagePlanKey: bindOperation(getUsagePlanKeyOperation()),
+    /** Gets all the usage plan keys representing the API keys added to a specified usage plan. This call returns one page. Use getUsagePlanKeysPages to read subsequent pages. */
+    getUsagePlanKeys: bindOperation(getUsagePlanKeysOperationDefinition),
+    /** Gets all the usage plans of the caller's account. This call returns one page. Use getUsagePlansPages to read subsequent pages. */
+    getUsagePlans: bindOperation(getUsagePlansOperationDefinition),
+    /** Gets a specified VPC link under the caller's account in a region. */
+    getVpcLink: bindOperation(getVpcLinkOperation()),
+    /** Gets the VpcLinks collection under the caller's account in a selected region. This call returns one page. Use getVpcLinksPages to read subsequent pages. */
+    getVpcLinks: bindOperation(getVpcLinksOperationDefinition),
+    /** Import API keys from an external source, such as a CSV-formatted file. */
+    importApiKeys: bindOperation(importApiKeysOperation()),
+    /** Imports documentation parts */
+    importDocumentationParts: bindOperation(
+      importDocumentationPartsOperation(),
+    ),
+    /** A feature of the API Gateway control service for creating a new API from an external API definition file. */
+    importRestApi: bindOperation(importRestApiOperation()),
+    /** Creates a customization of a GatewayResponse of a specified response type and status code on the given RestApi. */
+    putGatewayResponse: bindOperation(putGatewayResponseOperation()),
+    /** Sets up a method's integration. */
+    putIntegration: bindOperation(putIntegrationOperation()),
+    /** Represents a put integration. */
+    putIntegrationResponse: bindOperation(putIntegrationResponseOperation()),
+    /** Add a method to an existing Resource resource. */
+    putMethod: bindOperation(putMethodOperation()),
+    /** Adds a MethodResponse to an existing Method resource. */
+    putMethodResponse: bindOperation(putMethodResponseOperation()),
+    /** A feature of the API Gateway control service for updating an existing API with an input of external API definitions. The update can take the form of merging the supplied definition into the existing API or overwriting the existing API. */
+    putRestApi: bindOperation(putRestApiOperation()),
+    /** Rejects a domain name access association with a private custom domain name. Success means AWS accepted the request. */
+    rejectDomainNameAccessAssociation: bindOperation(
+      rejectDomainNameAccessAssociationOperation(),
+    ),
+    /** Adds or updates a tag on a given resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Simulate the execution of an Authorizer in your RestApi with headers, parameters, and an incoming request body. */
+    testInvokeAuthorizer: bindOperation(testInvokeAuthorizerOperation()),
+    /** Simulate the invocation of a Method in your RestApi with headers, parameters, and an incoming request body. */
+    testInvokeMethod: bindOperation(testInvokeMethodOperation()),
+    /** Removes a tag from a given resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Changes information about the current Account resource. */
+    updateAccount: bindOperation(updateAccountOperation()),
+    /** Changes information about an ApiKey resource. */
+    updateApiKey: bindOperation(updateApiKeyOperation()),
+    /** Updates an existing Authorizer resource. For a JWT authorizer, the only JWT patch operation is replace on the path /jwtConfiguration. Its value is the complete configuration as a JSON string in the JwtConfigurationInput shape. This replaces the entire configuration; nothing from the previous configuration is retained. A replace operation on the path /type is supported in both directions. */
+    updateAuthorizer: bindOperation(updateAuthorizerOperation()),
+    /** Changes information about the BasePathMapping resource. */
+    updateBasePathMapping: bindOperation(updateBasePathMappingOperation()),
+    /** Changes information about an ClientCertificate resource. */
+    updateClientCertificate: bindOperation(updateClientCertificateOperation()),
+    /** Changes information about a Deployment resource. */
+    updateDeployment: bindOperation(updateDeploymentOperation()),
+    /** Updates a documentation part. */
+    updateDocumentationPart: bindOperation(updateDocumentationPartOperation()),
+    /** Updates a documentation version. */
+    updateDocumentationVersion: bindOperation(
+      updateDocumentationVersionOperation(),
+    ),
+    /** Changes information about the DomainName resource. */
+    updateDomainName: bindOperation(updateDomainNameOperation()),
+    /** Updates a GatewayResponse of a specified response type on the given RestApi. */
+    updateGatewayResponse: bindOperation(updateGatewayResponseOperation()),
+    /** Represents an update integration. */
+    updateIntegration: bindOperation(updateIntegrationOperation()),
+    /** Represents an update integration response. */
+    updateIntegrationResponse: bindOperation(
+      updateIntegrationResponseOperation(),
+    ),
+    /** Updates an existing Method resource. */
+    updateMethod: bindOperation(updateMethodOperation()),
+    /** Updates an existing MethodResponse resource. */
+    updateMethodResponse: bindOperation(updateMethodResponseOperation()),
+    /** Changes information about a model. The maximum size of the model is 400 KB. */
+    updateModel: bindOperation(updateModelOperation()),
+    /** Updates a RequestValidator of a given RestApi. */
+    updateRequestValidator: bindOperation(updateRequestValidatorOperation()),
+    /** Changes information about a Resource resource. */
+    updateResource: bindOperation(updateResourceOperation()),
+    /** Changes information about the specified API. */
+    updateRestApi: bindOperation(updateRestApiOperation()),
+    /** Changes information about a Stage resource. */
+    updateStage: bindOperation(updateStageOperation()),
+    /** Grants a temporary extension to the remaining quota of a usage plan associated with a specified API key. */
+    updateUsage: bindOperation(updateUsageOperation()),
+    /** Updates a usage plan of a given plan Id. */
+    updateUsagePlan: bindOperation(updateUsagePlanOperation()),
+    /** Updates an existing VpcLink of a specified identifier. */
+    updateVpcLink: bindOperation(updateVpcLinkOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getApiKeysPages: bindOperationPages(getApiKeysOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getBasePathMappingsPages: bindOperationPages(
+      getBasePathMappingsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getClientCertificatesPages: bindOperationPages(
+      getClientCertificatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDeploymentsPages: bindOperationPages(getDeploymentsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDomainNamesPages: bindOperationPages(getDomainNamesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getModelsPages: bindOperationPages(getModelsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getResourcesPages: bindOperationPages(getResourcesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getRestApisPages: bindOperationPages(getRestApisOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getUsagePages: bindOperationPages(getUsageOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getUsagePlanKeysPages: bindOperationPages(
+      getUsagePlanKeysOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getUsagePlansPages: bindOperationPages(getUsagePlansOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getVpcLinksPages: bindOperationPages(getVpcLinksOperationDefinition),
+  };
+});

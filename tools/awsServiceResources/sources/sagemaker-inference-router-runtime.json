@@ -1,0 +1,56 @@
+{
+  "serviceName": "SageMakerInferenceRouterRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-inference-router-runtime/service/2026-01-01/sagemaker-inference-router-runtime-2026-01-01.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "30ecb4f4312373a9c90f501f7f006112349667fc8ccf987fcbf2804e29d2cdb1",
+    "serviceId": "com.amazonaws.sagemakerinferencerouterruntime#SageMakerInferenceRouterRuntime",
+    "corrections": [
+      {
+        "id": "invokeinferencerouterasyncinput-inferenceid-unicode-pattern",
+        "reason": "The Java POSIX Print class covers printable ASCII by default. Express that range in ECMAScript syntax.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakerinferencerouterruntime#InvokeInferenceRouterAsyncInput",
+          "members",
+          "InferenceId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\S[\\p{Print}]*$",
+        "value": "^\\S[\\x20-\\x7E]*$"
+      },
+      {
+        "id": "invokeinferencerouterinput-inferenceid-unicode-pattern",
+        "reason": "The Java POSIX Print class covers printable ASCII by default. Express that range in ECMAScript syntax.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakerinferencerouterruntime#InvokeInferenceRouterInput",
+          "members",
+          "InferenceId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\S[\\p{Print}]*$",
+        "value": "^\\S[\\x20-\\x7E]*$"
+      },
+      {
+        "id": "invokeinferencerouterinput-prefixawareid-unicode-pattern",
+        "reason": "The Java POSIX Print class covers printable ASCII by default. Express that range in ECMAScript syntax.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.sagemakerinferencerouterruntime#InvokeInferenceRouterInput",
+          "members",
+          "PrefixAwareId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^\\S[\\p{Print}]*$",
+        "value": "^\\S[\\x20-\\x7E]*$"
+      }
+    ]
+  }
+}

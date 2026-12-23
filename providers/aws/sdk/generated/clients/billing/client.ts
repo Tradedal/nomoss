@@ -4,74 +4,78 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateContractRequest as Schemas_AssociateContractRequest,
-  AssociateSourceViewsRequest as Schemas_AssociateSourceViewsRequest,
-  AssociateSourceViewsResponse as Schemas_AssociateSourceViewsResponse,
-  BillingViewHealthStatusException as Schemas_BillingViewHealthStatusException,
-  CancelContractualInvestmentAttestationRequest as Schemas_CancelContractualInvestmentAttestationRequest,
-  ConflictException as Schemas_ConflictException,
-  CreateBillingViewRequest as Schemas_CreateBillingViewRequest,
-  CreateBillingViewResponse as Schemas_CreateBillingViewResponse,
-  CreateContractualInvestmentAttestationRequest as Schemas_CreateContractualInvestmentAttestationRequest,
-  CreateContractualInvestmentAttestationResponse as Schemas_CreateContractualInvestmentAttestationResponse,
-  DeleteBillingViewRequest as Schemas_DeleteBillingViewRequest,
-  DeleteBillingViewResponse as Schemas_DeleteBillingViewResponse,
-  DisassociateContractRequest as Schemas_DisassociateContractRequest,
-  DisassociateSourceViewsRequest as Schemas_DisassociateSourceViewsRequest,
-  DisassociateSourceViewsResponse as Schemas_DisassociateSourceViewsResponse,
-  GetBillingPreferencesRequest as Schemas_GetBillingPreferencesRequest,
-  GetBillingPreferencesResponse as Schemas_GetBillingPreferencesResponse,
-  GetBillingViewRequest as Schemas_GetBillingViewRequest,
-  GetBillingViewResponse as Schemas_GetBillingViewResponse,
-  GetContractInformationRequest as Schemas_GetContractInformationRequest,
-  GetContractInformationResponse as Schemas_GetContractInformationResponse,
-  GetCreditAllocationHistoryRequest as Schemas_GetCreditAllocationHistoryRequest,
-  GetCreditAllocationHistoryResponse as Schemas_GetCreditAllocationHistoryResponse,
-  GetCreditsRequest as Schemas_GetCreditsRequest,
-  GetCreditsResponse as Schemas_GetCreditsResponse,
-  GetEnterpriseSupportChargeSummaryRequest as Schemas_GetEnterpriseSupportChargeSummaryRequest,
-  GetEnterpriseSupportChargeSummaryResponse as Schemas_GetEnterpriseSupportChargeSummaryResponse,
-  GetEnterpriseSupportContractDetailsRequest as Schemas_GetEnterpriseSupportContractDetailsRequest,
-  GetEnterpriseSupportContractDetailsResponse as Schemas_GetEnterpriseSupportContractDetailsResponse,
-  GetResourcePolicyRequest as Schemas_GetResourcePolicyRequest,
-  GetResourcePolicyResponse as Schemas_GetResourcePolicyResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListBillingViewSegmentsRequest as Schemas_ListBillingViewSegmentsRequest,
-  ListBillingViewSegmentsResponse as Schemas_ListBillingViewSegmentsResponse,
-  ListBillingViewsRequest as Schemas_ListBillingViewsRequest,
-  ListBillingViewsResponse as Schemas_ListBillingViewsResponse,
-  ListBusinessSupportAccountChargesRequest as Schemas_ListBusinessSupportAccountChargesRequest,
-  ListBusinessSupportAccountChargesResponse as Schemas_ListBusinessSupportAccountChargesResponse,
-  ListBusinessSupportSubscriptionHistoryRequest as Schemas_ListBusinessSupportSubscriptionHistoryRequest,
-  ListBusinessSupportSubscriptionHistoryResponse as Schemas_ListBusinessSupportSubscriptionHistoryResponse,
-  ListContractsRequest as Schemas_ListContractsRequest,
-  ListContractsResponse as Schemas_ListContractsResponse,
-  ListContractualInvestmentAttestationsRequest as Schemas_ListContractualInvestmentAttestationsRequest,
-  ListContractualInvestmentAttestationsResponse as Schemas_ListContractualInvestmentAttestationsResponse,
-  ListContractualInvestmentSummariesRequest as Schemas_ListContractualInvestmentSummariesRequest,
-  ListContractualInvestmentSummariesResponse as Schemas_ListContractualInvestmentSummariesResponse,
-  ListContractualInvestmentsRequest as Schemas_ListContractualInvestmentsRequest,
-  ListContractualInvestmentsResponse as Schemas_ListContractualInvestmentsResponse,
-  ListEnterpriseSupportLinkedAccountChargesRequest as Schemas_ListEnterpriseSupportLinkedAccountChargesRequest,
-  ListEnterpriseSupportLinkedAccountChargesResponse as Schemas_ListEnterpriseSupportLinkedAccountChargesResponse,
-  ListSourceViewsForBillingViewRequest as Schemas_ListSourceViewsForBillingViewRequest,
-  ListSourceViewsForBillingViewResponse as Schemas_ListSourceViewsForBillingViewResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  RedeemCreditsRequest as Schemas_RedeemCreditsRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateBillingPreferencesRequest as Schemas_UpdateBillingPreferencesRequest,
-  UpdateBillingViewRequest as Schemas_UpdateBillingViewRequest,
-  UpdateBillingViewResponse as Schemas_UpdateBillingViewResponse,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AssociateContractRequest,
+  AssociateSourceViewsRequest,
+  AssociateSourceViewsResponse,
+  BillingViewHealthStatusException,
+  CancelContractualInvestmentAttestationRequest,
+  ConflictException,
+  CreateBillingViewRequest,
+  CreateBillingViewResponse,
+  CreateContractualInvestmentAttestationRequest,
+  CreateContractualInvestmentAttestationResponse,
+  DeleteBillingViewRequest,
+  DeleteBillingViewResponse,
+  DisassociateContractRequest,
+  DisassociateSourceViewsRequest,
+  DisassociateSourceViewsResponse,
+  GetBillingPreferencesRequest,
+  GetBillingPreferencesResponse,
+  GetBillingViewRequest,
+  GetBillingViewResponse,
+  GetContractInformationRequest,
+  GetContractInformationResponse,
+  GetCreditAllocationHistoryRequest,
+  GetCreditAllocationHistoryResponse,
+  GetCreditsRequest,
+  GetCreditsResponse,
+  GetEnterpriseSupportChargeSummaryRequest,
+  GetEnterpriseSupportChargeSummaryResponse,
+  GetEnterpriseSupportContractDetailsRequest,
+  GetEnterpriseSupportContractDetailsResponse,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponse,
+  InternalServerException,
+  ListBillingViewSegmentsRequest,
+  ListBillingViewSegmentsResponse,
+  ListBillingViewsRequest,
+  ListBillingViewsResponse,
+  ListBusinessSupportAccountChargesRequest,
+  ListBusinessSupportAccountChargesResponse,
+  ListBusinessSupportSubscriptionHistoryRequest,
+  ListBusinessSupportSubscriptionHistoryResponse,
+  ListContractsRequest,
+  ListContractsResponse,
+  ListContractualInvestmentAttestationsRequest,
+  ListContractualInvestmentAttestationsResponse,
+  ListContractualInvestmentSummariesRequest,
+  ListContractualInvestmentSummariesResponse,
+  ListContractualInvestmentsRequest,
+  ListContractualInvestmentsResponse,
+  ListEnterpriseSupportLinkedAccountChargesRequest,
+  ListEnterpriseSupportLinkedAccountChargesResponse,
+  ListSourceViewsForBillingViewRequest,
+  ListSourceViewsForBillingViewResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  RedeemCreditsRequest,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  SplitCreditRequest,
+  SplitCreditResponse,
+  TagResourceRequest,
+  ThrottlingException,
+  TransferCreditRequest,
+  TransferCreditResponse,
+  UntagResourceRequest,
+  UpdateBillingPreferencesRequest,
+  UpdateBillingViewRequest,
+  UpdateBillingViewResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const billingService: AwsServiceDefinition = {
@@ -329,55 +333,55 @@ const billingErrorValidationException = {
   name: "ValidationException",
   code: "BillingValidation",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const billingErrorAccessDeniedException = {
   name: "AccessDeniedException",
   code: "BillingAccessDenied",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const billingErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   code: "BillingResourceNotFound",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const billingErrorConflictException = {
   name: "ConflictException",
   code: "BillingConflict",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const billingErrorThrottlingException = {
   name: "ThrottlingException",
   code: "BillingThrottling",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const billingErrorInternalServerException = {
   name: "InternalServerException",
   code: "BillingInternalServer",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const billingErrorBillingViewHealthStatusException = {
   name: "BillingViewHealthStatusException",
   retryable: null,
-  schema: Schemas_BillingViewHealthStatusException,
+  schema: BillingViewHealthStatusException,
 };
 
 const billingErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   code: "BillingServiceQuotaExceeded",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const associateContractOperation = () =>
@@ -390,13 +394,13 @@ const associateContractOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AssociateContractRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateContractRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateContractRequest,
+    input: AssociateContractRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
@@ -418,14 +422,14 @@ const associateSourceViewsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AssociateSourceViewsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateSourceViewsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateSourceViewsRequest,
-    output: Schemas_AssociateSourceViewsResponse,
+    input: AssociateSourceViewsRequest,
+    output: AssociateSourceViewsResponse,
     errors: [
       billingErrorBillingViewHealthStatusException,
       billingErrorValidationException,
@@ -448,13 +452,13 @@ const cancelContractualInvestmentAttestationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CancelContractualInvestmentAttestationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelContractualInvestmentAttestationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CancelContractualInvestmentAttestationRequest,
+    input: CancelContractualInvestmentAttestationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
@@ -477,14 +481,14 @@ const createBillingViewOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateBillingViewRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBillingViewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateBillingViewRequest,
-    output: Schemas_CreateBillingViewResponse,
+    input: CreateBillingViewRequest,
+    output: CreateBillingViewResponse,
     errors: [
       billingErrorBillingViewHealthStatusException,
       billingErrorValidationException,
@@ -508,14 +512,14 @@ const createContractualInvestmentAttestationOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateContractualInvestmentAttestationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContractualInvestmentAttestationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateContractualInvestmentAttestationRequest,
-    output: Schemas_CreateContractualInvestmentAttestationResponse,
+    input: CreateContractualInvestmentAttestationRequest,
+    output: CreateContractualInvestmentAttestationResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -536,14 +540,14 @@ const deleteBillingViewOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteBillingViewRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBillingViewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteBillingViewRequest,
-    output: Schemas_DeleteBillingViewResponse,
+    input: DeleteBillingViewRequest,
+    output: DeleteBillingViewResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -563,13 +567,13 @@ const disassociateContractOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DisassociateContractRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateContractRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateContractRequest,
+    input: DisassociateContractRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
@@ -590,14 +594,14 @@ const disassociateSourceViewsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DisassociateSourceViewsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateSourceViewsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateSourceViewsRequest,
-    output: Schemas_DisassociateSourceViewsResponse,
+    input: DisassociateSourceViewsRequest,
+    output: DisassociateSourceViewsResponse,
     errors: [
       billingErrorBillingViewHealthStatusException,
       billingErrorValidationException,
@@ -619,14 +623,14 @@ const getBillingPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetBillingPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBillingPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetBillingPreferencesRequest,
-    output: Schemas_GetBillingPreferencesResponse,
+    input: GetBillingPreferencesRequest,
+    output: GetBillingPreferencesResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -645,14 +649,14 @@ const getBillingViewOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetBillingViewRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBillingViewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetBillingViewRequest,
-    output: Schemas_GetBillingViewResponse,
+    input: GetBillingViewRequest,
+    output: GetBillingViewResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -672,14 +676,14 @@ const getContractInformationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetContractInformationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetContractInformationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetContractInformationRequest,
-    output: Schemas_GetContractInformationResponse,
+    input: GetContractInformationRequest,
+    output: GetContractInformationResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -703,14 +707,14 @@ const getCreditAllocationHistoryOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetCreditAllocationHistoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCreditAllocationHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetCreditAllocationHistoryRequest,
-    output: Schemas_GetCreditAllocationHistoryResponse,
+    input: GetCreditAllocationHistoryRequest,
+    output: GetCreditAllocationHistoryResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -729,14 +733,14 @@ const getCreditsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetCreditsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCreditsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetCreditsRequest,
-    output: Schemas_GetCreditsResponse,
+    input: GetCreditsRequest,
+    output: GetCreditsResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -755,14 +759,14 @@ const getEnterpriseSupportChargeSummaryOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEnterpriseSupportChargeSummaryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnterpriseSupportChargeSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnterpriseSupportChargeSummaryRequest,
-    output: Schemas_GetEnterpriseSupportChargeSummaryResponse,
+    input: GetEnterpriseSupportChargeSummaryRequest,
+    output: GetEnterpriseSupportChargeSummaryResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -782,14 +786,14 @@ const getEnterpriseSupportContractDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEnterpriseSupportContractDetailsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnterpriseSupportContractDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnterpriseSupportContractDetailsRequest,
-    output: Schemas_GetEnterpriseSupportContractDetailsResponse,
+    input: GetEnterpriseSupportContractDetailsRequest,
+    output: GetEnterpriseSupportContractDetailsResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -809,14 +813,14 @@ const getResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetResourcePolicyRequest,
-    output: Schemas_GetResourcePolicyResponse,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -840,14 +844,14 @@ const listBillingViewSegmentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillingViewSegmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillingViewSegmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillingViewSegmentsRequest,
-    output: Schemas_ListBillingViewSegmentsResponse,
+    input: ListBillingViewSegmentsRequest,
+    output: ListBillingViewSegmentsResponse,
     errors: [
       billingErrorBillingViewHealthStatusException,
       billingErrorValidationException,
@@ -872,14 +876,14 @@ const listBillingViewsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillingViewsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillingViewsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillingViewsRequest,
-    output: Schemas_ListBillingViewsResponse,
+    input: ListBillingViewsRequest,
+    output: ListBillingViewsResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -902,14 +906,14 @@ const listBusinessSupportAccountChargesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBusinessSupportAccountChargesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBusinessSupportAccountChargesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBusinessSupportAccountChargesRequest,
-    output: Schemas_ListBusinessSupportAccountChargesResponse,
+    input: ListBusinessSupportAccountChargesRequest,
+    output: ListBusinessSupportAccountChargesResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -933,14 +937,14 @@ const listBusinessSupportSubscriptionHistoryOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBusinessSupportSubscriptionHistoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBusinessSupportSubscriptionHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBusinessSupportSubscriptionHistoryRequest,
-    output: Schemas_ListBusinessSupportSubscriptionHistoryResponse,
+    input: ListBusinessSupportSubscriptionHistoryRequest,
+    output: ListBusinessSupportSubscriptionHistoryResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -964,14 +968,14 @@ const listContractsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListContractsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContractsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListContractsRequest,
-    output: Schemas_ListContractsResponse,
+    input: ListContractsRequest,
+    output: ListContractsResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -994,14 +998,14 @@ const listContractualInvestmentAttestationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListContractualInvestmentAttestationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContractualInvestmentAttestationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListContractualInvestmentAttestationsRequest,
-    output: Schemas_ListContractualInvestmentAttestationsResponse,
+    input: ListContractualInvestmentAttestationsRequest,
+    output: ListContractualInvestmentAttestationsResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -1025,14 +1029,14 @@ const listContractualInvestmentSummariesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListContractualInvestmentSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContractualInvestmentSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListContractualInvestmentSummariesRequest,
-    output: Schemas_ListContractualInvestmentSummariesResponse,
+    input: ListContractualInvestmentSummariesRequest,
+    output: ListContractualInvestmentSummariesResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -1056,14 +1060,14 @@ const listContractualInvestmentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListContractualInvestmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContractualInvestmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListContractualInvestmentsRequest,
-    output: Schemas_ListContractualInvestmentsResponse,
+    input: ListContractualInvestmentsRequest,
+    output: ListContractualInvestmentsResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -1087,14 +1091,14 @@ const listEnterpriseSupportLinkedAccountChargesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEnterpriseSupportLinkedAccountChargesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEnterpriseSupportLinkedAccountChargesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListEnterpriseSupportLinkedAccountChargesRequest,
-    output: Schemas_ListEnterpriseSupportLinkedAccountChargesResponse,
+    input: ListEnterpriseSupportLinkedAccountChargesRequest,
+    output: ListEnterpriseSupportLinkedAccountChargesResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -1118,14 +1122,14 @@ const listSourceViewsForBillingViewOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListSourceViewsForBillingViewRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSourceViewsForBillingViewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListSourceViewsForBillingViewRequest,
-    output: Schemas_ListSourceViewsForBillingViewResponse,
+    input: ListSourceViewsForBillingViewRequest,
+    output: ListSourceViewsForBillingViewResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -1145,14 +1149,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
@@ -1172,17 +1176,47 @@ const redeemCreditsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RedeemCreditsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RedeemCreditsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RedeemCreditsRequest,
+    input: RedeemCreditsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
       billingErrorAccessDeniedException,
+      billingErrorThrottlingException,
+      billingErrorInternalServerException,
+    ],
+  }) as const;
+
+const splitCreditOperation = () =>
+  ({
+    name: "SplitCredit",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSBilling.SplitCredit",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: SplitCreditRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: SplitCreditRequest,
+    output: SplitCreditResponse,
+    errors: [
+      billingErrorValidationException,
+      billingErrorServiceQuotaExceededException,
+      billingErrorAccessDeniedException,
+      billingErrorResourceNotFoundException,
+      billingErrorConflictException,
       billingErrorThrottlingException,
       billingErrorInternalServerException,
     ],
@@ -1198,18 +1232,49 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
+      billingErrorServiceQuotaExceededException,
       billingErrorAccessDeniedException,
       billingErrorResourceNotFoundException,
+      billingErrorThrottlingException,
+      billingErrorInternalServerException,
+    ],
+  }) as const;
+
+const transferCreditOperation = () =>
+  ({
+    name: "TransferCredit",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSBilling.TransferCredit",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: TransferCreditRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: TransferCreditRequest,
+    output: TransferCreditResponse,
+    errors: [
+      billingErrorValidationException,
+      billingErrorServiceQuotaExceededException,
+      billingErrorAccessDeniedException,
+      billingErrorResourceNotFoundException,
+      billingErrorConflictException,
       billingErrorThrottlingException,
       billingErrorInternalServerException,
     ],
@@ -1225,13 +1290,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
@@ -1252,13 +1317,13 @@ const updateBillingPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateBillingPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBillingPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateBillingPreferencesRequest,
+    input: UpdateBillingPreferencesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       billingErrorValidationException,
@@ -1278,14 +1343,14 @@ const updateBillingViewOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateBillingViewRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBillingViewRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateBillingViewRequest,
-    output: Schemas_UpdateBillingViewResponse,
+    input: UpdateBillingViewRequest,
+    output: UpdateBillingViewResponse,
     errors: [
       billingErrorBillingViewHealthStatusException,
       billingErrorValidationException,
@@ -1300,19 +1365,19 @@ const updateBillingViewOperation = () =>
 
 /** Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe. Success means AWS accepted the request. */
 export const makeAssociateContract = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(associateContractOperation()),
   );
 
 /** Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources. */
 export const makeAssociateSourceViews = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(associateSourceViewsOperation()),
   );
 
 /** Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its isCancellable value is true). Success means AWS accepted the request. */
 export const makeCancelContractualInvestmentAttestation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       cancelContractualInvestmentAttestationOperation(),
     ),
@@ -1320,13 +1385,13 @@ export const makeCancelContractualInvestmentAttestation = () =>
 
 /** Creates a billing view with the specified billing view attributes. */
 export const makeCreateBillingView = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(createBillingViewOperation()),
   );
 
 /** Creates an attestation that claims an investment award for a completed milestone or outcome within a private pricing contract. Supply a clientToken to make the request idempotent so a safe retry does not create a duplicate attestation. This operation starts an asynchronous review and returns an attestationId while the attestation is pending. */
 export const makeCreateContractualInvestmentAttestation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       createContractualInvestmentAttestationOperation(),
     ),
@@ -1334,55 +1399,55 @@ export const makeCreateContractualInvestmentAttestation = () =>
 
 /** Deletes the specified billing view. */
 export const makeDeleteBillingView = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(deleteBillingViewOperation()),
   );
 
 /** Removes the association between a private pricing contract and your Amazon Web Services account. The account must have been associated with the contract previously. This operation is idempotent, so retrying is safe. Success means AWS accepted the request. */
 export const makeDisassociateContract = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(disassociateContractOperation()),
   );
 
 /** Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views. */
 export const makeDisassociateSourceViews = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(disassociateSourceViewsOperation()),
   );
 
-/** Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, and per-credit options. */
+/** Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, per-credit options, and which accounts an individual Reserved Instance or Savings Plan is shared with. */
 export const makeGetBillingPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(getBillingPreferencesOperation()),
   );
 
 /** Returns the metadata associated to the specified billing view ARN. */
 export const makeGetBillingView = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(getBillingViewOperation()),
   );
 
 /** Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only. */
 export const makeGetContractInformation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(getContractInformationOperation()),
   );
 
 /** Returns the per-billing-month allocation history for credits applied to an Amazon Web Services account's bills. Traverses the consolidated billing family to capture cross-account credit applications. Supports pagination and optional filtering to a single credit. This call returns one page. Use getCreditAllocationHistoryPages to read subsequent pages. */
 export const makeGetCreditAllocationHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(getCreditAllocationHistoryOperation()),
   );
 
 /** Returns the list of Amazon Web Services account credits for the specified account. Each credit includes its identifier, type, monetary amounts, applicable products, expiration, sharing configuration, and current enabled status. */
 export const makeGetCredits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(getCreditsOperation()),
   );
 
 /** Returns a summary of Enterprise Support data aggregated across all accounts in the Enterprise Support profile. */
 export const makeGetEnterpriseSupportChargeSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       getEnterpriseSupportChargeSummaryOperation(),
     ),
@@ -1390,7 +1455,7 @@ export const makeGetEnterpriseSupportChargeSummary = () =>
 
 /** Returns Enterprise Support contract details. */
 export const makeGetEnterpriseSupportContractDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       getEnterpriseSupportContractDetailsOperation(),
     ),
@@ -1398,25 +1463,25 @@ export const makeGetEnterpriseSupportContractDetails = () =>
 
 /** Returns the resource-based policy document attached to the resource in JSON format. */
 export const makeGetResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(getResourcePolicyOperation()),
   );
 
 /** Lists the segments of a billing view over a given time period. Each segment identifies the billing domain (PRO_FORMA or BILLABLE) and the account relationships that apply during its time range. This call returns one page. Use listBillingViewSegmentsPages to read subsequent pages. */
 export const makeListBillingViewSegments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(listBillingViewSegmentsOperation()),
   );
 
 /** Lists the billing views available for a given time period. This call returns one page. Use listBillingViewsPages to read subsequent pages. */
 export const makeListBillingViews = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(listBillingViewsOperation()),
   );
 
 /** Returns Business Support charges broken down at the linked account level for a given billing month. This call returns one page. Use listBusinessSupportAccountChargesPages to read subsequent pages. */
 export const makeListBusinessSupportAccountCharges = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       listBusinessSupportAccountChargesOperation(),
     ),
@@ -1424,7 +1489,7 @@ export const makeListBusinessSupportAccountCharges = () =>
 
 /** Returns the history of Business Support subscription contracts across accounts. This call returns one page. Use listBusinessSupportSubscriptionHistoryPages to read subsequent pages. */
 export const makeListBusinessSupportSubscriptionHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       listBusinessSupportSubscriptionHistoryOperation(),
     ),
@@ -1432,13 +1497,13 @@ export const makeListBusinessSupportSubscriptionHistory = () =>
 
 /** Lists the private pricing contracts that your Amazon Web Services account is an eligible payer account of. This operation is read-only and paginated. This call returns one page. Use listContractsPages to read subsequent pages. */
 export const makeListContracts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(listContractsOperation()),
   );
 
 /** Lists the investment attestations submitted under a specific private pricing contract. Use this operation to track attestation status, including the terminal statuses DISBURSED, REJECTED, and CANCELLED. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentAttestationsPages to read subsequent pages. */
 export const makeListContractualInvestmentAttestations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       listContractualInvestmentAttestationsOperation(),
     ),
@@ -1446,7 +1511,7 @@ export const makeListContractualInvestmentAttestations = () =>
 
 /** Lists the investment summaries within a specific private pricing contract. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentSummariesPages to read subsequent pages. */
 export const makeListContractualInvestmentSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       listContractualInvestmentSummariesOperation(),
     ),
@@ -1454,13 +1519,13 @@ export const makeListContractualInvestmentSummaries = () =>
 
 /** Lists the investments within a specific investment summary. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentsPages to read subsequent pages. */
 export const makeListContractualInvestments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(listContractualInvestmentsOperation()),
   );
 
 /** Returns Support-eligible spend broken down at linked account level. This call returns one page. Use listEnterpriseSupportLinkedAccountChargesPages to read subsequent pages. */
 export const makeListEnterpriseSupportLinkedAccountCharges = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(
       listEnterpriseSupportLinkedAccountChargesOperation(),
     ),
@@ -1468,209 +1533,220 @@ export const makeListEnterpriseSupportLinkedAccountCharges = () =>
 
 /** Lists the source views (managed Amazon Web Services billing views) associated with the billing view. This call returns one page. Use listSourceViewsForBillingViewPages to read subsequent pages. */
 export const makeListSourceViewsForBillingView = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(listSourceViewsForBillingViewOperation()),
   );
 
 /** Lists tags associated with the billing view resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(listTagsForResourceOperation()),
   );
 
 /** Redeems an Amazon Web Services promotional credit code on behalf of the calling account. On success, a new credit is added to the account's credit ledger with the amount, validity period, and applicable products defined by the promotion. The credit is then automatically applied to subsequent bills according to the standard credit application order. Success means AWS accepted the request. */
 export const makeRedeemCredits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(redeemCreditsOperation()),
+  );
+
+/** Splits the available balance of a credit into 2 to 99 new credits in the same account, and cancels the original credit. The new credits keep the original credit's end date and applicable products. */
+export const makeSplitCredit = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(billingService)(splitCreditOperation()),
   );
 
 /** An API operation for adding one or more tags (key-value pairs) to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(tagResourceOperation()),
+  );
+
+/** Moves a credit to another account in the same consolidated billing family. The credit keeps its ID, balance, end date, and applicable products. Only the account that owns the credit changes. */
+export const makeTransferCredit = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(billingService)(transferCreditOperation()),
   );
 
 /** Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(untagResourceOperation()),
   );
 
 /** Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. Success means AWS accepted the request. */
 export const makeUpdateBillingPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(updateBillingPreferencesOperation()),
   );
 
 /** An API to update the attributes of the billing view. */
 export const makeUpdateBillingView = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(billingService)(updateBillingViewOperation()),
   );
 
 /** The makeBillingClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBillingClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(billingService);
-    const bindOperationPages = aws.bindOperationPages(billingService);
-    const getCreditAllocationHistoryOperationDefinition =
-      getCreditAllocationHistoryOperation();
-    const listBillingViewSegmentsOperationDefinition =
-      listBillingViewSegmentsOperation();
-    const listBillingViewsOperationDefinition = listBillingViewsOperation();
-    const listBusinessSupportAccountChargesOperationDefinition =
-      listBusinessSupportAccountChargesOperation();
-    const listBusinessSupportSubscriptionHistoryOperationDefinition =
-      listBusinessSupportSubscriptionHistoryOperation();
-    const listContractsOperationDefinition = listContractsOperation();
-    const listContractualInvestmentAttestationsOperationDefinition =
-      listContractualInvestmentAttestationsOperation();
-    const listContractualInvestmentSummariesOperationDefinition =
-      listContractualInvestmentSummariesOperation();
-    const listContractualInvestmentsOperationDefinition =
-      listContractualInvestmentsOperation();
-    const listEnterpriseSupportLinkedAccountChargesOperationDefinition =
-      listEnterpriseSupportLinkedAccountChargesOperation();
-    const listSourceViewsForBillingViewOperationDefinition =
-      listSourceViewsForBillingViewOperation();
-    return {
-      /** Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe. Success means AWS accepted the request. */
-      associateContract: bindOperation(associateContractOperation()),
-      /** Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources. */
-      associateSourceViews: bindOperation(associateSourceViewsOperation()),
-      /** Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its isCancellable value is true). Success means AWS accepted the request. */
-      cancelContractualInvestmentAttestation: bindOperation(
-        cancelContractualInvestmentAttestationOperation(),
-      ),
-      /** Creates a billing view with the specified billing view attributes. */
-      createBillingView: bindOperation(createBillingViewOperation()),
-      /** Creates an attestation that claims an investment award for a completed milestone or outcome within a private pricing contract. Supply a clientToken to make the request idempotent so a safe retry does not create a duplicate attestation. This operation starts an asynchronous review and returns an attestationId while the attestation is pending. */
-      createContractualInvestmentAttestation: bindOperation(
-        createContractualInvestmentAttestationOperation(),
-      ),
-      /** Deletes the specified billing view. */
-      deleteBillingView: bindOperation(deleteBillingViewOperation()),
-      /** Removes the association between a private pricing contract and your Amazon Web Services account. The account must have been associated with the contract previously. This operation is idempotent, so retrying is safe. Success means AWS accepted the request. */
-      disassociateContract: bindOperation(disassociateContractOperation()),
-      /** Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views. */
-      disassociateSourceViews: bindOperation(
-        disassociateSourceViewsOperation(),
-      ),
-      /** Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, and per-credit options. */
-      getBillingPreferences: bindOperation(getBillingPreferencesOperation()),
-      /** Returns the metadata associated to the specified billing view ARN. */
-      getBillingView: bindOperation(getBillingViewOperation()),
-      /** Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only. */
-      getContractInformation: bindOperation(getContractInformationOperation()),
-      /** Returns the per-billing-month allocation history for credits applied to an Amazon Web Services account's bills. Traverses the consolidated billing family to capture cross-account credit applications. Supports pagination and optional filtering to a single credit. This call returns one page. Use getCreditAllocationHistoryPages to read subsequent pages. */
-      getCreditAllocationHistory: bindOperation(
-        getCreditAllocationHistoryOperationDefinition,
-      ),
-      /** Returns the list of Amazon Web Services account credits for the specified account. Each credit includes its identifier, type, monetary amounts, applicable products, expiration, sharing configuration, and current enabled status. */
-      getCredits: bindOperation(getCreditsOperation()),
-      /** Returns a summary of Enterprise Support data aggregated across all accounts in the Enterprise Support profile. */
-      getEnterpriseSupportChargeSummary: bindOperation(
-        getEnterpriseSupportChargeSummaryOperation(),
-      ),
-      /** Returns Enterprise Support contract details. */
-      getEnterpriseSupportContractDetails: bindOperation(
-        getEnterpriseSupportContractDetailsOperation(),
-      ),
-      /** Returns the resource-based policy document attached to the resource in JSON format. */
-      getResourcePolicy: bindOperation(getResourcePolicyOperation()),
-      /** Lists the segments of a billing view over a given time period. Each segment identifies the billing domain (PRO_FORMA or BILLABLE) and the account relationships that apply during its time range. This call returns one page. Use listBillingViewSegmentsPages to read subsequent pages. */
-      listBillingViewSegments: bindOperation(
-        listBillingViewSegmentsOperationDefinition,
-      ),
-      /** Lists the billing views available for a given time period. This call returns one page. Use listBillingViewsPages to read subsequent pages. */
-      listBillingViews: bindOperation(listBillingViewsOperationDefinition),
-      /** Returns Business Support charges broken down at the linked account level for a given billing month. This call returns one page. Use listBusinessSupportAccountChargesPages to read subsequent pages. */
-      listBusinessSupportAccountCharges: bindOperation(
-        listBusinessSupportAccountChargesOperationDefinition,
-      ),
-      /** Returns the history of Business Support subscription contracts across accounts. This call returns one page. Use listBusinessSupportSubscriptionHistoryPages to read subsequent pages. */
-      listBusinessSupportSubscriptionHistory: bindOperation(
-        listBusinessSupportSubscriptionHistoryOperationDefinition,
-      ),
-      /** Lists the private pricing contracts that your Amazon Web Services account is an eligible payer account of. This operation is read-only and paginated. This call returns one page. Use listContractsPages to read subsequent pages. */
-      listContracts: bindOperation(listContractsOperationDefinition),
-      /** Lists the investment attestations submitted under a specific private pricing contract. Use this operation to track attestation status, including the terminal statuses DISBURSED, REJECTED, and CANCELLED. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentAttestationsPages to read subsequent pages. */
-      listContractualInvestmentAttestations: bindOperation(
-        listContractualInvestmentAttestationsOperationDefinition,
-      ),
-      /** Lists the investment summaries within a specific private pricing contract. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentSummariesPages to read subsequent pages. */
-      listContractualInvestmentSummaries: bindOperation(
-        listContractualInvestmentSummariesOperationDefinition,
-      ),
-      /** Lists the investments within a specific investment summary. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentsPages to read subsequent pages. */
-      listContractualInvestments: bindOperation(
-        listContractualInvestmentsOperationDefinition,
-      ),
-      /** Returns Support-eligible spend broken down at linked account level. This call returns one page. Use listEnterpriseSupportLinkedAccountChargesPages to read subsequent pages. */
-      listEnterpriseSupportLinkedAccountCharges: bindOperation(
-        listEnterpriseSupportLinkedAccountChargesOperationDefinition,
-      ),
-      /** Lists the source views (managed Amazon Web Services billing views) associated with the billing view. This call returns one page. Use listSourceViewsForBillingViewPages to read subsequent pages. */
-      listSourceViewsForBillingView: bindOperation(
-        listSourceViewsForBillingViewOperationDefinition,
-      ),
-      /** Lists tags associated with the billing view resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Redeems an Amazon Web Services promotional credit code on behalf of the calling account. On success, a new credit is added to the account's credit ledger with the amount, validity period, and applicable products defined by the promotion. The credit is then automatically applied to subsequent bills according to the standard credit application order. Success means AWS accepted the request. */
-      redeemCredits: bindOperation(redeemCreditsOperation()),
-      /** An API operation for adding one or more tags (key-value pairs) to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. Success means AWS accepted the request. */
-      updateBillingPreferences: bindOperation(
-        updateBillingPreferencesOperation(),
-      ),
-      /** An API to update the attributes of the billing view. */
-      updateBillingView: bindOperation(updateBillingViewOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getCreditAllocationHistoryPages: bindOperationPages(
-        getCreditAllocationHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBillingViewSegmentsPages: bindOperationPages(
-        listBillingViewSegmentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBillingViewsPages: bindOperationPages(
-        listBillingViewsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBusinessSupportAccountChargesPages: bindOperationPages(
-        listBusinessSupportAccountChargesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBusinessSupportSubscriptionHistoryPages: bindOperationPages(
-        listBusinessSupportSubscriptionHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContractsPages: bindOperationPages(listContractsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContractualInvestmentAttestationsPages: bindOperationPages(
-        listContractualInvestmentAttestationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContractualInvestmentSummariesPages: bindOperationPages(
-        listContractualInvestmentSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContractualInvestmentsPages: bindOperationPages(
-        listContractualInvestmentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnterpriseSupportLinkedAccountChargesPages: bindOperationPages(
-        listEnterpriseSupportLinkedAccountChargesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSourceViewsForBillingViewPages: bindOperationPages(
-        listSourceViewsForBillingViewOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeBillingClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(billingService);
+  const bindOperationPages = aws.bindOperationPages(billingService);
+  const getCreditAllocationHistoryOperationDefinition =
+    getCreditAllocationHistoryOperation();
+  const listBillingViewSegmentsOperationDefinition =
+    listBillingViewSegmentsOperation();
+  const listBillingViewsOperationDefinition = listBillingViewsOperation();
+  const listBusinessSupportAccountChargesOperationDefinition =
+    listBusinessSupportAccountChargesOperation();
+  const listBusinessSupportSubscriptionHistoryOperationDefinition =
+    listBusinessSupportSubscriptionHistoryOperation();
+  const listContractsOperationDefinition = listContractsOperation();
+  const listContractualInvestmentAttestationsOperationDefinition =
+    listContractualInvestmentAttestationsOperation();
+  const listContractualInvestmentSummariesOperationDefinition =
+    listContractualInvestmentSummariesOperation();
+  const listContractualInvestmentsOperationDefinition =
+    listContractualInvestmentsOperation();
+  const listEnterpriseSupportLinkedAccountChargesOperationDefinition =
+    listEnterpriseSupportLinkedAccountChargesOperation();
+  const listSourceViewsForBillingViewOperationDefinition =
+    listSourceViewsForBillingViewOperation();
+  return {
+    /** Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe. Success means AWS accepted the request. */
+    associateContract: bindOperation(associateContractOperation()),
+    /** Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources. */
+    associateSourceViews: bindOperation(associateSourceViewsOperation()),
+    /** Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its isCancellable value is true). Success means AWS accepted the request. */
+    cancelContractualInvestmentAttestation: bindOperation(
+      cancelContractualInvestmentAttestationOperation(),
+    ),
+    /** Creates a billing view with the specified billing view attributes. */
+    createBillingView: bindOperation(createBillingViewOperation()),
+    /** Creates an attestation that claims an investment award for a completed milestone or outcome within a private pricing contract. Supply a clientToken to make the request idempotent so a safe retry does not create a duplicate attestation. This operation starts an asynchronous review and returns an attestationId while the attestation is pending. */
+    createContractualInvestmentAttestation: bindOperation(
+      createContractualInvestmentAttestationOperation(),
+    ),
+    /** Deletes the specified billing view. */
+    deleteBillingView: bindOperation(deleteBillingViewOperation()),
+    /** Removes the association between a private pricing contract and your Amazon Web Services account. The account must have been associated with the contract previously. This operation is idempotent, so retrying is safe. Success means AWS accepted the request. */
+    disassociateContract: bindOperation(disassociateContractOperation()),
+    /** Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views. */
+    disassociateSourceViews: bindOperation(disassociateSourceViewsOperation()),
+    /** Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, per-credit options, and which accounts an individual Reserved Instance or Savings Plan is shared with. */
+    getBillingPreferences: bindOperation(getBillingPreferencesOperation()),
+    /** Returns the metadata associated to the specified billing view ARN. */
+    getBillingView: bindOperation(getBillingViewOperation()),
+    /** Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only. */
+    getContractInformation: bindOperation(getContractInformationOperation()),
+    /** Returns the per-billing-month allocation history for credits applied to an Amazon Web Services account's bills. Traverses the consolidated billing family to capture cross-account credit applications. Supports pagination and optional filtering to a single credit. This call returns one page. Use getCreditAllocationHistoryPages to read subsequent pages. */
+    getCreditAllocationHistory: bindOperation(
+      getCreditAllocationHistoryOperationDefinition,
+    ),
+    /** Returns the list of Amazon Web Services account credits for the specified account. Each credit includes its identifier, type, monetary amounts, applicable products, expiration, sharing configuration, and current enabled status. */
+    getCredits: bindOperation(getCreditsOperation()),
+    /** Returns a summary of Enterprise Support data aggregated across all accounts in the Enterprise Support profile. */
+    getEnterpriseSupportChargeSummary: bindOperation(
+      getEnterpriseSupportChargeSummaryOperation(),
+    ),
+    /** Returns Enterprise Support contract details. */
+    getEnterpriseSupportContractDetails: bindOperation(
+      getEnterpriseSupportContractDetailsOperation(),
+    ),
+    /** Returns the resource-based policy document attached to the resource in JSON format. */
+    getResourcePolicy: bindOperation(getResourcePolicyOperation()),
+    /** Lists the segments of a billing view over a given time period. Each segment identifies the billing domain (PRO_FORMA or BILLABLE) and the account relationships that apply during its time range. This call returns one page. Use listBillingViewSegmentsPages to read subsequent pages. */
+    listBillingViewSegments: bindOperation(
+      listBillingViewSegmentsOperationDefinition,
+    ),
+    /** Lists the billing views available for a given time period. This call returns one page. Use listBillingViewsPages to read subsequent pages. */
+    listBillingViews: bindOperation(listBillingViewsOperationDefinition),
+    /** Returns Business Support charges broken down at the linked account level for a given billing month. This call returns one page. Use listBusinessSupportAccountChargesPages to read subsequent pages. */
+    listBusinessSupportAccountCharges: bindOperation(
+      listBusinessSupportAccountChargesOperationDefinition,
+    ),
+    /** Returns the history of Business Support subscription contracts across accounts. This call returns one page. Use listBusinessSupportSubscriptionHistoryPages to read subsequent pages. */
+    listBusinessSupportSubscriptionHistory: bindOperation(
+      listBusinessSupportSubscriptionHistoryOperationDefinition,
+    ),
+    /** Lists the private pricing contracts that your Amazon Web Services account is an eligible payer account of. This operation is read-only and paginated. This call returns one page. Use listContractsPages to read subsequent pages. */
+    listContracts: bindOperation(listContractsOperationDefinition),
+    /** Lists the investment attestations submitted under a specific private pricing contract. Use this operation to track attestation status, including the terminal statuses DISBURSED, REJECTED, and CANCELLED. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentAttestationsPages to read subsequent pages. */
+    listContractualInvestmentAttestations: bindOperation(
+      listContractualInvestmentAttestationsOperationDefinition,
+    ),
+    /** Lists the investment summaries within a specific private pricing contract. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentSummariesPages to read subsequent pages. */
+    listContractualInvestmentSummaries: bindOperation(
+      listContractualInvestmentSummariesOperationDefinition,
+    ),
+    /** Lists the investments within a specific investment summary. This operation is read-only and paginated. This call returns one page. Use listContractualInvestmentsPages to read subsequent pages. */
+    listContractualInvestments: bindOperation(
+      listContractualInvestmentsOperationDefinition,
+    ),
+    /** Returns Support-eligible spend broken down at linked account level. This call returns one page. Use listEnterpriseSupportLinkedAccountChargesPages to read subsequent pages. */
+    listEnterpriseSupportLinkedAccountCharges: bindOperation(
+      listEnterpriseSupportLinkedAccountChargesOperationDefinition,
+    ),
+    /** Lists the source views (managed Amazon Web Services billing views) associated with the billing view. This call returns one page. Use listSourceViewsForBillingViewPages to read subsequent pages. */
+    listSourceViewsForBillingView: bindOperation(
+      listSourceViewsForBillingViewOperationDefinition,
+    ),
+    /** Lists tags associated with the billing view resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Redeems an Amazon Web Services promotional credit code on behalf of the calling account. On success, a new credit is added to the account's credit ledger with the amount, validity period, and applicable products defined by the promotion. The credit is then automatically applied to subsequent bills according to the standard credit application order. Success means AWS accepted the request. */
+    redeemCredits: bindOperation(redeemCreditsOperation()),
+    /** Splits the available balance of a credit into 2 to 99 new credits in the same account, and cancels the original credit. The new credits keep the original credit's end date and applicable products. */
+    splitCredit: bindOperation(splitCreditOperation()),
+    /** An API operation for adding one or more tags (key-value pairs) to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Moves a credit to another account in the same consolidated billing family. The credit keeps its ID, balance, end date, and applicable products. Only the account that owns the credit changes. */
+    transferCredit: bindOperation(transferCreditOperation()),
+    /** Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. Success means AWS accepted the request. */
+    updateBillingPreferences: bindOperation(
+      updateBillingPreferencesOperation(),
+    ),
+    /** An API to update the attributes of the billing view. */
+    updateBillingView: bindOperation(updateBillingViewOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCreditAllocationHistoryPages: bindOperationPages(
+      getCreditAllocationHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBillingViewSegmentsPages: bindOperationPages(
+      listBillingViewSegmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBillingViewsPages: bindOperationPages(
+      listBillingViewsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBusinessSupportAccountChargesPages: bindOperationPages(
+      listBusinessSupportAccountChargesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBusinessSupportSubscriptionHistoryPages: bindOperationPages(
+      listBusinessSupportSubscriptionHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContractsPages: bindOperationPages(listContractsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContractualInvestmentAttestationsPages: bindOperationPages(
+      listContractualInvestmentAttestationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContractualInvestmentSummariesPages: bindOperationPages(
+      listContractualInvestmentSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContractualInvestmentsPages: bindOperationPages(
+      listContractualInvestmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnterpriseSupportLinkedAccountChargesPages: bindOperationPages(
+      listEnterpriseSupportLinkedAccountChargesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSourceViewsForBillingViewPages: bindOperationPages(
+      listSourceViewsForBillingViewOperationDefinition,
+    ),
+  };
+});

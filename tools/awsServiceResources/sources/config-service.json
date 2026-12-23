@@ -2,8 +2,8 @@
   "serviceName": "ConfigService",
   "smithy": {
     "specification": "refs/aws-api-models/models/config-service/service/2014-11-12/config-service-2014-11-12.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "140b2f862c302d6d747c170e61f22a3108d517b42af3623c3e329027d373862b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "18c37f27ad142f2e237c48f37199322d5c17600afbe33ec8698d82f7f545b074",
     "serviceId": "com.amazonaws.configservice#StarlingDoveService",
     "corrections": [
       {

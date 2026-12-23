@@ -3,37 +3,37 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CreateCliTokenRequest as Schemas_CreateCliTokenRequest,
-  CreateCliTokenResponseContent as Schemas_CreateCliTokenResponseContent,
-  CreateEnvironmentInput as Schemas_CreateEnvironmentInput,
-  CreateEnvironmentResponseContent as Schemas_CreateEnvironmentResponseContent,
-  CreateWebLoginTokenRequest as Schemas_CreateWebLoginTokenRequest,
-  CreateWebLoginTokenResponseContent as Schemas_CreateWebLoginTokenResponseContent,
-  DeleteEnvironmentInput as Schemas_DeleteEnvironmentInput,
-  GetEnvironmentInput as Schemas_GetEnvironmentInput,
-  GetEnvironmentResponseContent as Schemas_GetEnvironmentResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  InvokeRestApiRequest as Schemas_InvokeRestApiRequest,
-  InvokeRestApiResponseContent as Schemas_InvokeRestApiResponseContent,
-  ListEnvironmentsInput as Schemas_ListEnvironmentsInput,
-  ListEnvironmentsResponseContent as Schemas_ListEnvironmentsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PublishMetricsInput as Schemas_PublishMetricsInput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestApiClientException as Schemas_RestApiClientException,
-  RestApiServerException as Schemas_RestApiServerException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  TagResourceInput as Schemas_TagResourceInput,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateEnvironmentInput as Schemas_UpdateEnvironmentInput,
-  UpdateEnvironmentResponseContent as Schemas_UpdateEnvironmentResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  CreateCliTokenRequest,
+  CreateCliTokenResponseContent,
+  CreateEnvironmentInput,
+  CreateEnvironmentResponseContent,
+  CreateWebLoginTokenRequest,
+  CreateWebLoginTokenResponseContent,
+  DeleteEnvironmentInput,
+  GetEnvironmentInput,
+  GetEnvironmentResponseContent,
+  InternalServerException,
+  InvokeRestApiRequest,
+  InvokeRestApiResponseContent,
+  ListEnvironmentsInput,
+  ListEnvironmentsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  PublishMetricsInput,
+  ResourceNotFoundException,
+  RestApiClientException,
+  RestApiServerException,
+  ServiceUnavailableException,
+  TagResourceInput,
+  UntagResourceInput,
+  UpdateEnvironmentInput,
+  UpdateEnvironmentResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const mwaaService: AwsServiceDefinition = {
@@ -166,43 +166,43 @@ export const mwaaService: AwsServiceDefinition = {
 const mwaaErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const mwaaErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const mwaaErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const mwaaErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const mwaaErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const mwaaErrorRestApiClientException = {
   name: "RestApiClientException",
   retryable: null,
-  schema: Schemas_RestApiClientException,
+  schema: RestApiClientException,
 };
 
 const mwaaErrorRestApiServerException = {
   name: "RestApiServerException",
   retryable: null,
-  schema: Schemas_RestApiServerException,
+  schema: RestApiServerException,
 };
 
 const createCliTokenOperation = () =>
@@ -215,10 +215,10 @@ const createCliTokenOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateCliTokenRequest.mapFields(FxStruct_pick(["Name"])),
+      params: CreateCliTokenRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_CreateCliTokenRequest,
-    output: Schemas_CreateCliTokenResponseContent,
+    input: CreateCliTokenRequest,
+    output: CreateCliTokenResponseContent,
     errors: [mwaaErrorResourceNotFoundException],
   }) as const;
 
@@ -232,9 +232,9 @@ const createEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateEnvironmentInput.mapFields(FxStruct_pick(["Name"])),
-      payload: Schemas_CreateEnvironmentInput.mapFields(
-        FxStruct_pick([
+      params: CreateEnvironmentInput.mapFields(pick(["Name"])),
+      payload: CreateEnvironmentInput.mapFields(
+        pick([
           "AirflowConfigurationOptions",
           "PluginsS3Path",
           "StartupScriptS3Path",
@@ -243,7 +243,9 @@ const createEnvironmentOperation = () =>
           "DagS3Path",
           "LoggingConfiguration",
           "WebserverAccessMode",
+          "Teams",
           "NetworkConfiguration",
+          "IdentityCenterConfiguration",
           "KmsKey",
           "Tags",
           "MaxWorkers",
@@ -262,8 +264,8 @@ const createEnvironmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEnvironmentInput,
-    output: Schemas_CreateEnvironmentResponseContent,
+    input: CreateEnvironmentInput,
+    output: CreateEnvironmentResponseContent,
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorServiceUnavailableException,
@@ -281,12 +283,10 @@ const createWebLoginTokenOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateWebLoginTokenRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
+      params: CreateWebLoginTokenRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_CreateWebLoginTokenRequest,
-    output: Schemas_CreateWebLoginTokenResponseContent,
+    input: CreateWebLoginTokenRequest,
+    output: CreateWebLoginTokenResponseContent,
     errors: [
       mwaaErrorAccessDeniedException,
       mwaaErrorInternalServerException,
@@ -305,10 +305,10 @@ const deleteEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteEnvironmentInput.mapFields(FxStruct_pick(["Name"])),
+      params: DeleteEnvironmentInput.mapFields(pick(["Name"])),
     },
-    input: Schemas_DeleteEnvironmentInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteEnvironmentInput,
+    output: Empty(200),
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorResourceNotFoundException,
@@ -327,10 +327,10 @@ const getEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentInput.mapFields(FxStruct_pick(["Name"])),
+      params: GetEnvironmentInput.mapFields(pick(["Name"])),
     },
-    input: Schemas_GetEnvironmentInput,
-    output: Schemas_GetEnvironmentResponseContent,
+    input: GetEnvironmentInput,
+    output: GetEnvironmentResponseContent,
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorResourceNotFoundException,
@@ -348,13 +348,13 @@ const invokeRestApiOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_InvokeRestApiRequest.mapFields(FxStruct_pick(["Name"])),
-      payload: Schemas_InvokeRestApiRequest.mapFields(
-        FxStruct_pick(["Path", "Method", "QueryParameters", "Body"]),
+      params: InvokeRestApiRequest.mapFields(pick(["Name"])),
+      payload: InvokeRestApiRequest.mapFields(
+        pick(["Path", "Method", "QueryParameters", "Body"]),
       ),
     },
-    input: Schemas_InvokeRestApiRequest,
-    output: Schemas_InvokeRestApiResponseContent,
+    input: InvokeRestApiRequest,
+    output: InvokeRestApiResponseContent,
     errors: [
       mwaaErrorAccessDeniedException,
       mwaaErrorInternalServerException,
@@ -379,12 +379,10 @@ const listEnvironmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEnvironmentsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListEnvironmentsInput.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListEnvironmentsInput,
-    output: Schemas_ListEnvironmentsResponseContent,
+    input: ListEnvironmentsInput,
+    output: ListEnvironmentsResponseContent,
     errors: [mwaaErrorInternalServerException, mwaaErrorValidationException],
   }) as const;
 
@@ -398,12 +396,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorResourceNotFoundException,
@@ -421,15 +417,11 @@ const publishMetricsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PublishMetricsInput.mapFields(
-        FxStruct_pick(["EnvironmentName"]),
-      ),
-      payload: Schemas_PublishMetricsInput.mapFields(
-        FxStruct_pick(["MetricData"]),
-      ),
+      params: PublishMetricsInput.mapFields(pick(["EnvironmentName"])),
+      payload: PublishMetricsInput.mapFields(pick(["MetricData"])),
     },
-    input: Schemas_PublishMetricsInput,
-    output: HttpApiSchema_Empty(200),
+    input: PublishMetricsInput,
+    output: Empty(200),
     errors: [mwaaErrorInternalServerException, mwaaErrorValidationException],
   }) as const;
 
@@ -443,13 +435,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceInput.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorResourceNotFoundException,
@@ -467,13 +457,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorResourceNotFoundException,
@@ -491,36 +479,38 @@ const updateEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEnvironmentInput.mapFields(FxStruct_pick(["Name"])),
-      payload: Schemas_UpdateEnvironmentInput.mapFields(
-        FxStruct_pick([
+      params: UpdateEnvironmentInput.mapFields(pick(["Name"])),
+      payload: UpdateEnvironmentInput.mapFields(
+        pick([
           "AirflowConfigurationOptions",
+          "PluginsS3Path",
+          "WorkerReplacementStrategy",
+          "StartupScriptS3Path",
+          "ExecutionRoleArn",
+          "StartupScriptS3ObjectVersion",
+          "DagS3Path",
+          "LoggingConfiguration",
+          "WebserverAccessMode",
+          "Teams",
+          "NetworkConfiguration",
+          "IdentityCenterConfiguration",
           "MaxWorkers",
           "EnvironmentClass",
           "Schedulers",
           "RequirementsS3Path",
           "MinWorkers",
-          "PluginsS3Path",
           "AirflowVersion",
-          "WorkerReplacementStrategy",
-          "StartupScriptS3Path",
           "RequirementsS3ObjectVersion",
           "SourceBucketArn",
-          "ExecutionRoleArn",
           "WeeklyMaintenanceWindowStart",
           "PluginsS3ObjectVersion",
-          "StartupScriptS3ObjectVersion",
-          "DagS3Path",
-          "LoggingConfiguration",
           "MaxWebservers",
           "MinWebservers",
-          "WebserverAccessMode",
-          "NetworkConfiguration",
         ]),
       ),
     },
-    input: Schemas_UpdateEnvironmentInput,
-    output: Schemas_UpdateEnvironmentResponseContent,
+    input: UpdateEnvironmentInput,
+    output: UpdateEnvironmentResponseContent,
     errors: [
       mwaaErrorInternalServerException,
       mwaaErrorResourceNotFoundException,
@@ -531,78 +521,78 @@ const updateEnvironmentOperation = () =>
 
 /** Creates a CLI token for the Airflow CLI. To learn more, see Creating an Apache Airflow CLI token. */
 export const makeCreateCliToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(createCliTokenOperation()),
   );
 
 /** Creates an Amazon Managed Workflows for Apache Airflow (Amazon MWAA) environment. */
 export const makeCreateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(createEnvironmentOperation()),
   );
 
 /** Creates a web login token for the Airflow Web UI. To learn more, see Creating an Apache Airflow web login token. */
 export const makeCreateWebLoginToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(createWebLoginTokenOperation()),
   );
 
 /** Deletes an Amazon Managed Workflows for Apache Airflow (Amazon MWAA) environment. Success means AWS accepted the request. */
 export const makeDeleteEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(deleteEnvironmentOperation()),
   );
 
 /** Describes an Amazon Managed Workflows for Apache Airflow (MWAA) environment. */
 export const makeGetEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(getEnvironmentOperation()),
   );
 
 /** Invokes the Apache Airflow REST API on the webserver with the specified inputs. To learn more, see Using the Apache Airflow REST API */
 export const makeInvokeRestApi = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(invokeRestApiOperation()),
   );
 
 /** Lists the Amazon Managed Workflows for Apache Airflow (MWAA) environments. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
 export const makeListEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(listEnvironmentsOperation()),
   );
 
 /** Lists the key-value tag pairs associated to the Amazon Managed Workflows for Apache Airflow (MWAA) environment. For example, "Environment": "Staging". */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(listTagsForResourceOperation()),
   );
 
 /** Internal only. Publishes environment health metrics to Amazon CloudWatch. Success means AWS accepted the request. */
 export const makePublishMetrics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(publishMetricsOperation()),
   );
 
 /** Associates key-value tag pairs to your Amazon Managed Workflows for Apache Airflow (MWAA) environment. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(tagResourceOperation()),
   );
 
 /** Removes key-value tag pairs associated to your Amazon Managed Workflows for Apache Airflow (MWAA) environment. For example, "Environment": "Staging". Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(untagResourceOperation()),
   );
 
 /** Updates an Amazon Managed Workflows for Apache Airflow (MWAA) environment. */
 export const makeUpdateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mwaaService)(updateEnvironmentOperation()),
   );
 
 /** The makeMWAAClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMWAAClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeMWAAClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(mwaaService);
   const bindOperationPages = aws.bindOperationPages(mwaaService);
   const listEnvironmentsOperationDefinition = listEnvironmentsOperation();

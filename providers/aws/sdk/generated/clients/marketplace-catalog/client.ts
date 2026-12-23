@@ -3,45 +3,47 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchDescribeEntitiesRequest as Schemas_BatchDescribeEntitiesRequest,
-  BatchDescribeEntitiesResponseContent as Schemas_BatchDescribeEntitiesResponseContent,
-  CancelChangeSetRequest as Schemas_CancelChangeSetRequest,
-  CancelChangeSetResponseContent as Schemas_CancelChangeSetResponseContent,
-  DeleteResourcePolicyRequest as Schemas_DeleteResourcePolicyRequest,
-  DescribeAssessmentRequest as Schemas_DescribeAssessmentRequest,
-  DescribeAssessmentResponseContent as Schemas_DescribeAssessmentResponseContent,
-  DescribeChangeSetRequest as Schemas_DescribeChangeSetRequest,
-  DescribeChangeSetResponseContent as Schemas_DescribeChangeSetResponseContent,
-  DescribeEntityRequest as Schemas_DescribeEntityRequest,
-  DescribeEntityResponseContent as Schemas_DescribeEntityResponseContent,
-  GetResourcePolicyRequest as Schemas_GetResourcePolicyRequest,
-  GetResourcePolicyResponseContent as Schemas_GetResourcePolicyResponseContent,
-  InternalServiceException as Schemas_InternalServiceException,
-  ListAssessmentsRequest as Schemas_ListAssessmentsRequest,
-  ListAssessmentsResponseContent as Schemas_ListAssessmentsResponseContent,
-  ListChangeSetsRequest as Schemas_ListChangeSetsRequest,
-  ListChangeSetsResponseContent as Schemas_ListChangeSetsResponseContent,
-  ListEntitiesRequest as Schemas_ListEntitiesRequest,
-  ListEntitiesResponseContent as Schemas_ListEntitiesResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutResourcePolicyRequest as Schemas_PutResourcePolicyRequest,
-  ResourceInUseException as Schemas_ResourceInUseException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceNotSupportedException as Schemas_ResourceNotSupportedException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartChangeSetRequest as Schemas_StartChangeSetRequest,
-  StartChangeSetResponseContent as Schemas_StartChangeSetResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchDescribeEntitiesRequest,
+  BatchDescribeEntitiesResponseContent,
+  CancelChangeSetRequest,
+  CancelChangeSetResponseContent,
+  DeleteResourcePolicyRequest,
+  DescribeAssessmentRequest,
+  DescribeAssessmentResponseContent,
+  DescribeChangeSetRequest,
+  DescribeChangeSetResponseContent,
+  DescribeEntityRequest,
+  DescribeEntityResponseContent,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponseContent,
+  InternalServiceException,
+  ListAssessmentsRequest,
+  ListAssessmentsResponseContent,
+  ListChangeSetsRequest,
+  ListChangeSetsResponseContent,
+  ListEntitiesRequest,
+  ListEntitiesResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutResourcePolicyRequest,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  ResourceNotSupportedException,
+  ServiceQuotaExceededException,
+  StartAssessmentRequest,
+  StartAssessmentResponseContent,
+  StartChangeSetRequest,
+  StartChangeSetResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const marketplaceCatalogService: AwsServiceDefinition = {
@@ -178,49 +180,49 @@ export const marketplaceCatalogService: AwsServiceDefinition = {
 const marketplaceCatalogErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const marketplaceCatalogErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const marketplaceCatalogErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const marketplaceCatalogErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const marketplaceCatalogErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas_ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const marketplaceCatalogErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const marketplaceCatalogErrorResourceNotSupportedException = {
   name: "ResourceNotSupportedException",
   retryable: null,
-  schema: Schemas_ResourceNotSupportedException,
+  schema: ResourceNotSupportedException,
 };
 
 const marketplaceCatalogErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const batchDescribeEntitiesOperation = () =>
@@ -232,12 +234,12 @@ const batchDescribeEntitiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchDescribeEntitiesRequest.mapFields(
-        FxStruct_pick(["EntityRequestList"]),
+      payload: BatchDescribeEntitiesRequest.mapFields(
+        pick(["EntityRequestList"]),
       ),
     },
-    input: Schemas_BatchDescribeEntitiesRequest,
-    output: Schemas_BatchDescribeEntitiesResponseContent,
+    input: BatchDescribeEntitiesRequest,
+    output: BatchDescribeEntitiesResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -255,17 +257,17 @@ const cancelChangeSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_CancelChangeSetRequest.mapFields(
-        FxStruct_pick(["ChangeSetId", "Catalog"]),
+      query: CancelChangeSetRequest.mapFields(
+        pick(["ChangeSetId", "Catalog"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ChangeSetId: "changeSetId",
           Catalog: "catalog",
         }),
       ),
     },
-    input: Schemas_CancelChangeSetRequest,
-    output: Schemas_CancelChangeSetResponseContent,
+    input: CancelChangeSetRequest,
+    output: CancelChangeSetResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -285,16 +287,14 @@ const deleteResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DeleteResourcePolicyRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: DeleteResourcePolicyRequest.mapFields(pick(["ResourceArn"])).pipe(
+        encodeKeys({
           ResourceArn: "resourceArn",
         }),
       ),
     },
-    input: Schemas_DeleteResourcePolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteResourcePolicyRequest,
+    output: Empty(200),
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -317,17 +317,12 @@ const describeAssessmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeAssessmentRequest.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "MaxResults",
-          "AssessmentIdentifier",
-          "Catalog",
-        ]),
+      payload: DescribeAssessmentRequest.mapFields(
+        pick(["NextToken", "MaxResults", "AssessmentIdentifier", "Catalog"]),
       ),
     },
-    input: Schemas_DescribeAssessmentRequest,
-    output: Schemas_DescribeAssessmentResponseContent,
+    input: DescribeAssessmentRequest,
+    output: DescribeAssessmentResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -346,17 +341,17 @@ const describeChangeSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DescribeChangeSetRequest.mapFields(
-        FxStruct_pick(["ChangeSetId", "Catalog"]),
+      query: DescribeChangeSetRequest.mapFields(
+        pick(["ChangeSetId", "Catalog"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ChangeSetId: "changeSetId",
           Catalog: "catalog",
         }),
       ),
     },
-    input: Schemas_DescribeChangeSetRequest,
-    output: Schemas_DescribeChangeSetResponseContent,
+    input: DescribeChangeSetRequest,
+    output: DescribeChangeSetResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -375,17 +370,17 @@ const describeEntityOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DescribeEntityRequest.mapFields(
-        FxStruct_pick(["EntityId", "Catalog"]),
+      query: DescribeEntityRequest.mapFields(
+        pick(["EntityId", "Catalog"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           EntityId: "entityId",
           Catalog: "catalog",
         }),
       ),
     },
-    input: Schemas_DescribeEntityRequest,
-    output: Schemas_DescribeEntityResponseContent,
+    input: DescribeEntityRequest,
+    output: DescribeEntityResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -405,16 +400,14 @@ const getResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetResourcePolicyRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: GetResourcePolicyRequest.mapFields(pick(["ResourceArn"])).pipe(
+        encodeKeys({
           ResourceArn: "resourceArn",
         }),
       ),
     },
-    input: Schemas_GetResourcePolicyRequest,
-    output: Schemas_GetResourcePolicyResponseContent,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -437,8 +430,8 @@ const listAssessmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListAssessmentsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListAssessmentsRequest.mapFields(
+        pick([
           "NextToken",
           "FrameworkFilters",
           "AssessmentTargetFilter",
@@ -448,8 +441,8 @@ const listAssessmentsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListAssessmentsRequest,
-    output: Schemas_ListAssessmentsResponseContent,
+    input: ListAssessmentsRequest,
+    output: ListAssessmentsResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -471,18 +464,12 @@ const listChangeSetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListChangeSetsRequest.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "MaxResults",
-          "Sort",
-          "FilterList",
-          "Catalog",
-        ]),
+      payload: ListChangeSetsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "Sort", "FilterList", "Catalog"]),
       ),
     },
-    input: Schemas_ListChangeSetsRequest,
-    output: Schemas_ListChangeSetsResponseContent,
+    input: ListChangeSetsRequest,
+    output: ListChangeSetsResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -504,8 +491,8 @@ const listEntitiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListEntitiesRequest.mapFields(
-        FxStruct_pick([
+      payload: ListEntitiesRequest.mapFields(
+        pick([
           "EntityType",
           "OwnershipType",
           "EntityTypeSort",
@@ -518,8 +505,8 @@ const listEntitiesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListEntitiesRequest,
-    output: Schemas_ListEntitiesResponseContent,
+    input: ListEntitiesRequest,
+    output: ListEntitiesResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -538,12 +525,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      payload: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -562,16 +547,50 @@ const putResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutResourcePolicyRequest.mapFields(
-        FxStruct_pick(["Policy", "ResourceArn"]),
+      payload: PutResourcePolicyRequest.mapFields(
+        pick(["Policy", "ResourceArn"]),
       ),
     },
-    input: Schemas_PutResourcePolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutResourcePolicyRequest,
+    output: Empty(200),
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
       marketplaceCatalogErrorResourceNotFoundException,
+      marketplaceCatalogErrorThrottlingException,
+      marketplaceCatalogErrorValidationException,
+    ],
+  }) as const;
+
+const startAssessmentOperation = () =>
+  ({
+    name: "StartAssessment",
+    method: "POST",
+    path: "/StartAssessment",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: StartAssessmentRequest.mapFields(
+        pick([
+          "EntityId",
+          "Controls",
+          "FrameworkId",
+          "ClientToken",
+          "Catalog",
+          "Tags",
+        ]),
+      ),
+    },
+    input: StartAssessmentRequest,
+    output: StartAssessmentResponseContent,
+    errors: [
+      marketplaceCatalogErrorAccessDeniedException,
+      marketplaceCatalogErrorInternalServiceException,
+      marketplaceCatalogErrorResourceInUseException,
+      marketplaceCatalogErrorResourceNotFoundException,
+      marketplaceCatalogErrorServiceQuotaExceededException,
       marketplaceCatalogErrorThrottlingException,
       marketplaceCatalogErrorValidationException,
     ],
@@ -587,8 +606,8 @@ const startChangeSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartChangeSetRequest.mapFields(
-        FxStruct_pick([
+      payload: StartChangeSetRequest.mapFields(
+        pick([
           "ClientRequestToken",
           "Intent",
           "ChangeSetName",
@@ -598,8 +617,8 @@ const startChangeSetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartChangeSetRequest,
-    output: Schemas_StartChangeSetResponseContent,
+    input: StartChangeSetRequest,
+    output: StartChangeSetResponseContent,
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -620,12 +639,10 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn", "Tags"]),
-      ),
+      payload: TagResourceRequest.mapFields(pick(["ResourceArn", "Tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -644,12 +661,10 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn", "TagKeys"]),
-      ),
+      payload: UntagResourceRequest.mapFields(pick(["ResourceArn", "TagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       marketplaceCatalogErrorAccessDeniedException,
       marketplaceCatalogErrorInternalServiceException,
@@ -661,7 +676,7 @@ const untagResourceOperation = () =>
 
 /** Returns metadata and content for multiple entities. This is the Batch version of the DescribeEntity API and uses the same IAM permission action as DescribeEntity API. */
 export const makeBatchDescribeEntities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(
       batchDescribeEntitiesOperation(),
     ),
@@ -669,13 +684,13 @@ export const makeBatchDescribeEntities = () =>
 
 /** Used to cancel an open change request. Must be sent before the status of the request changes to APPLYING, the final stage of completing your change request. You can describe a change during the 60-day request history retention period for API calls. */
 export const makeCancelChangeSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(cancelChangeSetOperation()),
   );
 
 /** Deletes a resource-based policy on an entity that is identified by its resource ARN. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(
       deleteResourcePolicyOperation(),
     ),
@@ -683,49 +698,49 @@ export const makeDeleteResourcePolicy = () =>
 
 /** Returns the metadata and detailed results of a single assessment, including the framework that was evaluated, the overall assessment result, and a paginated list of individual control evaluation results. This call returns one page. Use describeAssessmentPages to read subsequent pages. */
 export const makeDescribeAssessment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(describeAssessmentOperation()),
   );
 
 /** Provides information about a given change set. */
 export const makeDescribeChangeSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(describeChangeSetOperation()),
   );
 
 /** Returns the metadata and content of the entity. */
 export const makeDescribeEntity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(describeEntityOperation()),
   );
 
 /** Gets a resource-based policy of an entity that is identified by its resource ARN. */
 export const makeGetResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(getResourcePolicyOperation()),
   );
 
 /** Returns a paginated list of assessments associated with an entity or change set in AWS Marketplace. An assessment is the result of evaluating a product or change set against a framework, such as AMI Security or Container Security. This call returns one page. Use listAssessmentsPages to read subsequent pages. */
 export const makeListAssessments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(listAssessmentsOperation()),
   );
 
 /** Returns the list of change sets owned by the account being used to make the call. You can filter this list by providing any combination of entityId, ChangeSetName, and status. If you provide more than one filter, the API operation applies a logical AND between the filters. This call returns one page. Use listChangeSetsPages to read subsequent pages. */
 export const makeListChangeSets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(listChangeSetsOperation()),
   );
 
 /** Provides the list of entities of a given type. This call returns one page. Use listEntitiesPages to read subsequent pages. */
 export const makeListEntities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(listEntitiesOperation()),
   );
 
 /** Lists all tags that have been added to a resource (either an entity or change set). */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(
       listTagsForResourceOperation(),
     ),
@@ -733,30 +748,36 @@ export const makeListTagsForResource = () =>
 
 /** Attaches a resource-based policy to an entity. Examples of an entity include: AmiProduct and ContainerProduct. Success means AWS accepted the request. */
 export const makePutResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(putResourcePolicyOperation()),
+  );
+
+/** Starts an assessment of a product entity against a framework. An assessment is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs. */
+export const makeStartAssessment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceCatalogService)(startAssessmentOperation()),
   );
 
 /** Allows you to request changes for your entities. Within a single ChangeSet, you can't start the same change type against the same entity multiple times. Additionally, when a ChangeSet is running, all the entities targeted by the different changes are locked until the change set has completed (either succeeded, cancelled, or failed). If you try to start a change set containing a change against an entity that is already locked, you will receive a ResourceInUseException error. */
 export const makeStartChangeSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(startChangeSetOperation()),
   );
 
 /** Tags a resource (either an entity or change set). Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(tagResourceOperation()),
   );
 
 /** Removes a tag or list of tags from a resource (either an entity or change set). Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceCatalogService)(untagResourceOperation()),
   );
 
 /** The makeMarketplaceCatalogClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMarketplaceCatalogClient = /* @__PURE__ */ FxEffect_map(
+export const makeMarketplaceCatalogClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(marketplaceCatalogService);
@@ -792,6 +813,8 @@ export const makeMarketplaceCatalogClient = /* @__PURE__ */ FxEffect_map(
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Attaches a resource-based policy to an entity. Examples of an entity include: AmiProduct and ContainerProduct. Success means AWS accepted the request. */
       putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+      /** Starts an assessment of a product entity against a framework. An assessment is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs. */
+      startAssessment: bindOperation(startAssessmentOperation()),
       /** Allows you to request changes for your entities. Within a single ChangeSet, you can't start the same change type against the same entity multiple times. Additionally, when a ChangeSet is running, all the entities targeted by the different changes are locked until the change set has completed (either succeeded, cancelled, or failed). If you try to start a change set containing a change against an entity that is already locked, you will receive a ResourceInUseException error. */
       startChangeSet: bindOperation(startChangeSetOperation()),
       /** Tags a resource (either an entity or change set). Success means AWS accepted the request. */

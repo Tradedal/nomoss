@@ -2,7 +2,7 @@
   "serviceName": "ChimeSDKMediaPipelines",
   "smithy": {
     "specification": "refs/aws-api-models/models/chime-sdk-media-pipelines/service/2021-07-15/chime-sdk-media-pipelines-2021-07-15.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "251918ed38214f2ce08f24acab3d185b8f974494d89b79807f882bc5ad2b9dae",
     "serviceId": "com.amazonaws.chimesdkmediapipelines#ChimeSDKMediaPipelinesService",
     "corrections": [

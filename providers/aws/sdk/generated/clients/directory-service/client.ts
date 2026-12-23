@@ -4,177 +4,177 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptSharedDirectoryRequest as Schemas_AcceptSharedDirectoryRequest,
-  AcceptSharedDirectoryResult as Schemas_AcceptSharedDirectoryResult,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ADAssessmentLimitExceededException as Schemas_ADAssessmentLimitExceededException,
-  AddIpRoutesRequest as Schemas_AddIpRoutesRequest,
-  AddRegionRequest as Schemas_AddRegionRequest,
-  AddTagsToResourceRequest as Schemas_AddTagsToResourceRequest,
-  AuthenticationFailedException as Schemas_AuthenticationFailedException,
-  CancelSchemaExtensionRequest as Schemas_CancelSchemaExtensionRequest,
-  CertificateAlreadyExistsException as Schemas_CertificateAlreadyExistsException,
-  CertificateDoesNotExistException as Schemas_CertificateDoesNotExistException,
-  CertificateInUseException as Schemas_CertificateInUseException,
-  CertificateLimitExceededException as Schemas_CertificateLimitExceededException,
-  ClientException as Schemas_ClientException,
-  ConnectDirectoryRequest as Schemas_ConnectDirectoryRequest,
-  ConnectDirectoryResult as Schemas_ConnectDirectoryResult,
-  CreateAliasRequest as Schemas_CreateAliasRequest,
-  CreateAliasResult as Schemas_CreateAliasResult,
-  CreateComputerRequest as Schemas_CreateComputerRequest,
-  CreateComputerResult as Schemas_CreateComputerResult,
-  CreateConditionalForwarderRequest as Schemas_CreateConditionalForwarderRequest,
-  CreateDirectoryRequest as Schemas_CreateDirectoryRequest,
-  CreateDirectoryResult as Schemas_CreateDirectoryResult,
-  CreateHybridADRequest as Schemas_CreateHybridADRequest,
-  CreateHybridADResult as Schemas_CreateHybridADResult,
-  CreateLogSubscriptionRequest as Schemas_CreateLogSubscriptionRequest,
-  CreateMicrosoftADRequest as Schemas_CreateMicrosoftADRequest,
-  CreateMicrosoftADResult as Schemas_CreateMicrosoftADResult,
-  CreateSnapshotRequest as Schemas_CreateSnapshotRequest,
-  CreateSnapshotResult as Schemas_CreateSnapshotResult,
-  CreateTrustRequest as Schemas_CreateTrustRequest,
-  CreateTrustResult as Schemas_CreateTrustResult,
-  DeleteADAssessmentRequest as Schemas_DeleteADAssessmentRequest,
-  DeleteADAssessmentResult as Schemas_DeleteADAssessmentResult,
-  DeleteConditionalForwarderRequest as Schemas_DeleteConditionalForwarderRequest,
-  DeleteDirectoryRequest as Schemas_DeleteDirectoryRequest,
-  DeleteDirectoryResult as Schemas_DeleteDirectoryResult,
-  DeleteLogSubscriptionRequest as Schemas_DeleteLogSubscriptionRequest,
-  DeleteSnapshotRequest as Schemas_DeleteSnapshotRequest,
-  DeleteSnapshotResult as Schemas_DeleteSnapshotResult,
-  DeleteTrustRequest as Schemas_DeleteTrustRequest,
-  DeleteTrustResult as Schemas_DeleteTrustResult,
-  DeregisterCertificateRequest as Schemas_DeregisterCertificateRequest,
-  DeregisterEventTopicRequest as Schemas_DeregisterEventTopicRequest,
-  DescribeADAssessmentRequest as Schemas_DescribeADAssessmentRequest,
-  DescribeADAssessmentResult as Schemas_DescribeADAssessmentResult,
-  DescribeCAEnrollmentPolicyRequest as Schemas_DescribeCAEnrollmentPolicyRequest,
-  DescribeCAEnrollmentPolicyResult as Schemas_DescribeCAEnrollmentPolicyResult,
-  DescribeCertificateRequest as Schemas_DescribeCertificateRequest,
-  DescribeCertificateResult as Schemas_DescribeCertificateResult,
-  DescribeClientAuthenticationSettingsRequest as Schemas_DescribeClientAuthenticationSettingsRequest,
-  DescribeClientAuthenticationSettingsResult as Schemas_DescribeClientAuthenticationSettingsResult,
-  DescribeConditionalForwardersRequest as Schemas_DescribeConditionalForwardersRequest,
-  DescribeConditionalForwardersResult as Schemas_DescribeConditionalForwardersResult,
-  DescribeDirectoriesRequest as Schemas_DescribeDirectoriesRequest,
-  DescribeDirectoriesResult as Schemas_DescribeDirectoriesResult,
-  DescribeDirectoryDataAccessRequest as Schemas_DescribeDirectoryDataAccessRequest,
-  DescribeDirectoryDataAccessResult as Schemas_DescribeDirectoryDataAccessResult,
-  DescribeDomainControllersRequest as Schemas_DescribeDomainControllersRequest,
-  DescribeDomainControllersResult as Schemas_DescribeDomainControllersResult,
-  DescribeEventTopicsRequest as Schemas_DescribeEventTopicsRequest,
-  DescribeEventTopicsResult as Schemas_DescribeEventTopicsResult,
-  DescribeHybridADUpdateRequest as Schemas_DescribeHybridADUpdateRequest,
-  DescribeHybridADUpdateResult as Schemas_DescribeHybridADUpdateResult,
-  DescribeLDAPSSettingsRequest as Schemas_DescribeLDAPSSettingsRequest,
-  DescribeLDAPSSettingsResult as Schemas_DescribeLDAPSSettingsResult,
-  DescribeRegionsRequest as Schemas_DescribeRegionsRequest,
-  DescribeRegionsResult as Schemas_DescribeRegionsResult,
-  DescribeSettingsRequest as Schemas_DescribeSettingsRequest,
-  DescribeSettingsResult as Schemas_DescribeSettingsResult,
-  DescribeSharedDirectoriesRequest as Schemas_DescribeSharedDirectoriesRequest,
-  DescribeSharedDirectoriesResult as Schemas_DescribeSharedDirectoriesResult,
-  DescribeSnapshotsRequest as Schemas_DescribeSnapshotsRequest,
-  DescribeSnapshotsResult as Schemas_DescribeSnapshotsResult,
-  DescribeTrustsRequest as Schemas_DescribeTrustsRequest,
-  DescribeTrustsResult as Schemas_DescribeTrustsResult,
-  DescribeUpdateDirectoryRequest as Schemas_DescribeUpdateDirectoryRequest,
-  DescribeUpdateDirectoryResult as Schemas_DescribeUpdateDirectoryResult,
-  DirectoryAlreadyInRegionException as Schemas_DirectoryAlreadyInRegionException,
-  DirectoryAlreadySharedException as Schemas_DirectoryAlreadySharedException,
-  DirectoryDoesNotExistException as Schemas_DirectoryDoesNotExistException,
-  DirectoryInDesiredStateException as Schemas_DirectoryInDesiredStateException,
-  DirectoryLimitExceededException as Schemas_DirectoryLimitExceededException,
-  DirectoryNotSharedException as Schemas_DirectoryNotSharedException,
-  DirectoryUnavailableException as Schemas_DirectoryUnavailableException,
-  DisableAlreadyInProgressException as Schemas_DisableAlreadyInProgressException,
-  DisableCAEnrollmentPolicyRequest as Schemas_DisableCAEnrollmentPolicyRequest,
-  DisableClientAuthenticationRequest as Schemas_DisableClientAuthenticationRequest,
-  DisableDirectoryDataAccessRequest as Schemas_DisableDirectoryDataAccessRequest,
-  DisableLDAPSRequest as Schemas_DisableLDAPSRequest,
-  DisableRadiusRequest as Schemas_DisableRadiusRequest,
-  DisableSsoRequest as Schemas_DisableSsoRequest,
-  DomainControllerLimitExceededException as Schemas_DomainControllerLimitExceededException,
-  EnableAlreadyInProgressException as Schemas_EnableAlreadyInProgressException,
-  EnableCAEnrollmentPolicyRequest as Schemas_EnableCAEnrollmentPolicyRequest,
-  EnableClientAuthenticationRequest as Schemas_EnableClientAuthenticationRequest,
-  EnableDirectoryDataAccessRequest as Schemas_EnableDirectoryDataAccessRequest,
-  EnableLDAPSRequest as Schemas_EnableLDAPSRequest,
-  EnableRadiusRequest as Schemas_EnableRadiusRequest,
-  EnableSsoRequest as Schemas_EnableSsoRequest,
-  EntityAlreadyExistsException as Schemas_EntityAlreadyExistsException,
-  EntityDoesNotExistException as Schemas_EntityDoesNotExistException,
-  GetDirectoryLimitsRequest as Schemas_GetDirectoryLimitsRequest,
-  GetDirectoryLimitsResult as Schemas_GetDirectoryLimitsResult,
-  GetSnapshotLimitsRequest as Schemas_GetSnapshotLimitsRequest,
-  GetSnapshotLimitsResult as Schemas_GetSnapshotLimitsResult,
-  IncompatibleSettingsException as Schemas_IncompatibleSettingsException,
-  InsufficientPermissionsException as Schemas_InsufficientPermissionsException,
-  InvalidCertificateException as Schemas_InvalidCertificateException,
-  InvalidClientAuthStatusException as Schemas_InvalidClientAuthStatusException,
-  InvalidLDAPSStatusException as Schemas_InvalidLDAPSStatusException,
-  InvalidNextTokenException as Schemas_InvalidNextTokenException,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  InvalidPasswordException as Schemas_InvalidPasswordException,
-  InvalidTargetException as Schemas_InvalidTargetException,
-  IpRouteLimitExceededException as Schemas_IpRouteLimitExceededException,
-  ListADAssessmentsRequest as Schemas_ListADAssessmentsRequest,
-  ListADAssessmentsResult as Schemas_ListADAssessmentsResult,
-  ListCertificatesRequest as Schemas_ListCertificatesRequest,
-  ListCertificatesResult as Schemas_ListCertificatesResult,
-  ListIpRoutesRequest as Schemas_ListIpRoutesRequest,
-  ListIpRoutesResult as Schemas_ListIpRoutesResult,
-  ListLogSubscriptionsRequest as Schemas_ListLogSubscriptionsRequest,
-  ListLogSubscriptionsResult as Schemas_ListLogSubscriptionsResult,
-  ListSchemaExtensionsRequest as Schemas_ListSchemaExtensionsRequest,
-  ListSchemaExtensionsResult as Schemas_ListSchemaExtensionsResult,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResult as Schemas_ListTagsForResourceResult,
-  NoAvailableCertificateException as Schemas_NoAvailableCertificateException,
-  OrganizationsException as Schemas_OrganizationsException,
-  RegionLimitExceededException as Schemas_RegionLimitExceededException,
-  RegisterCertificateRequest as Schemas_RegisterCertificateRequest,
-  RegisterCertificateResult as Schemas_RegisterCertificateResult,
-  RegisterEventTopicRequest as Schemas_RegisterEventTopicRequest,
-  RejectSharedDirectoryRequest as Schemas_RejectSharedDirectoryRequest,
-  RejectSharedDirectoryResult as Schemas_RejectSharedDirectoryResult,
-  RemoveIpRoutesRequest as Schemas_RemoveIpRoutesRequest,
-  RemoveRegionRequest as Schemas_RemoveRegionRequest,
-  RemoveTagsFromResourceRequest as Schemas_RemoveTagsFromResourceRequest,
-  ResetUserPasswordRequest as Schemas_ResetUserPasswordRequest,
-  RestoreFromSnapshotRequest as Schemas_RestoreFromSnapshotRequest,
-  ServiceException as Schemas_ServiceException,
-  ShareDirectoryRequest as Schemas_ShareDirectoryRequest,
-  ShareDirectoryResult as Schemas_ShareDirectoryResult,
-  ShareLimitExceededException as Schemas_ShareLimitExceededException,
-  SnapshotLimitExceededException as Schemas_SnapshotLimitExceededException,
-  StartADAssessmentRequest as Schemas_StartADAssessmentRequest,
-  StartADAssessmentResult as Schemas_StartADAssessmentResult,
-  StartSchemaExtensionRequest as Schemas_StartSchemaExtensionRequest,
-  StartSchemaExtensionResult as Schemas_StartSchemaExtensionResult,
-  TagLimitExceededException as Schemas_TagLimitExceededException,
-  UnshareDirectoryRequest as Schemas_UnshareDirectoryRequest,
-  UnshareDirectoryResult as Schemas_UnshareDirectoryResult,
-  UnsupportedOperationException as Schemas_UnsupportedOperationException,
-  UnsupportedSettingsException as Schemas_UnsupportedSettingsException,
-  UpdateConditionalForwarderRequest as Schemas_UpdateConditionalForwarderRequest,
-  UpdateDirectorySetupRequest as Schemas_UpdateDirectorySetupRequest,
-  UpdateHybridADRequest as Schemas_UpdateHybridADRequest,
-  UpdateHybridADResult as Schemas_UpdateHybridADResult,
-  UpdateNumberOfDomainControllersRequest as Schemas_UpdateNumberOfDomainControllersRequest,
-  UpdateRadiusRequest as Schemas_UpdateRadiusRequest,
-  UpdateSettingsRequest as Schemas_UpdateSettingsRequest,
-  UpdateSettingsResult as Schemas_UpdateSettingsResult,
-  UpdateTrustRequest as Schemas_UpdateTrustRequest,
-  UpdateTrustResult as Schemas_UpdateTrustResult,
-  UserDoesNotExistException as Schemas_UserDoesNotExistException,
-  VerifyTrustRequest as Schemas_VerifyTrustRequest,
-  VerifyTrustResult as Schemas_VerifyTrustResult,
+  AcceptSharedDirectoryRequest,
+  AcceptSharedDirectoryResult,
+  AccessDeniedException,
+  ADAssessmentLimitExceededException,
+  AddIpRoutesRequest,
+  AddRegionRequest,
+  AddTagsToResourceRequest,
+  AuthenticationFailedException,
+  CancelSchemaExtensionRequest,
+  CertificateAlreadyExistsException,
+  CertificateDoesNotExistException,
+  CertificateInUseException,
+  CertificateLimitExceededException,
+  ClientException,
+  ConnectDirectoryRequest,
+  ConnectDirectoryResult,
+  CreateAliasRequest,
+  CreateAliasResult,
+  CreateComputerRequest,
+  CreateComputerResult,
+  CreateConditionalForwarderRequest,
+  CreateDirectoryRequest,
+  CreateDirectoryResult,
+  CreateHybridADRequest,
+  CreateHybridADResult,
+  CreateLogSubscriptionRequest,
+  CreateMicrosoftADRequest,
+  CreateMicrosoftADResult,
+  CreateSnapshotRequest,
+  CreateSnapshotResult,
+  CreateTrustRequest,
+  CreateTrustResult,
+  DeleteADAssessmentRequest,
+  DeleteADAssessmentResult,
+  DeleteConditionalForwarderRequest,
+  DeleteDirectoryRequest,
+  DeleteDirectoryResult,
+  DeleteLogSubscriptionRequest,
+  DeleteSnapshotRequest,
+  DeleteSnapshotResult,
+  DeleteTrustRequest,
+  DeleteTrustResult,
+  DeregisterCertificateRequest,
+  DeregisterEventTopicRequest,
+  DescribeADAssessmentRequest,
+  DescribeADAssessmentResult,
+  DescribeCAEnrollmentPolicyRequest,
+  DescribeCAEnrollmentPolicyResult,
+  DescribeCertificateRequest,
+  DescribeCertificateResult,
+  DescribeClientAuthenticationSettingsRequest,
+  DescribeClientAuthenticationSettingsResult,
+  DescribeConditionalForwardersRequest,
+  DescribeConditionalForwardersResult,
+  DescribeDirectoriesRequest,
+  DescribeDirectoriesResult,
+  DescribeDirectoryDataAccessRequest,
+  DescribeDirectoryDataAccessResult,
+  DescribeDomainControllersRequest,
+  DescribeDomainControllersResult,
+  DescribeEventTopicsRequest,
+  DescribeEventTopicsResult,
+  DescribeHybridADUpdateRequest,
+  DescribeHybridADUpdateResult,
+  DescribeLDAPSSettingsRequest,
+  DescribeLDAPSSettingsResult,
+  DescribeRegionsRequest,
+  DescribeRegionsResult,
+  DescribeSettingsRequest,
+  DescribeSettingsResult,
+  DescribeSharedDirectoriesRequest,
+  DescribeSharedDirectoriesResult,
+  DescribeSnapshotsRequest,
+  DescribeSnapshotsResult,
+  DescribeTrustsRequest,
+  DescribeTrustsResult,
+  DescribeUpdateDirectoryRequest,
+  DescribeUpdateDirectoryResult,
+  DirectoryAlreadyInRegionException,
+  DirectoryAlreadySharedException,
+  DirectoryDoesNotExistException,
+  DirectoryInDesiredStateException,
+  DirectoryLimitExceededException,
+  DirectoryNotSharedException,
+  DirectoryUnavailableException,
+  DisableAlreadyInProgressException,
+  DisableCAEnrollmentPolicyRequest,
+  DisableClientAuthenticationRequest,
+  DisableDirectoryDataAccessRequest,
+  DisableLDAPSRequest,
+  DisableRadiusRequest,
+  DisableSsoRequest,
+  DomainControllerLimitExceededException,
+  EnableAlreadyInProgressException,
+  EnableCAEnrollmentPolicyRequest,
+  EnableClientAuthenticationRequest,
+  EnableDirectoryDataAccessRequest,
+  EnableLDAPSRequest,
+  EnableRadiusRequest,
+  EnableSsoRequest,
+  EntityAlreadyExistsException,
+  EntityDoesNotExistException,
+  GetDirectoryLimitsRequest,
+  GetDirectoryLimitsResult,
+  GetSnapshotLimitsRequest,
+  GetSnapshotLimitsResult,
+  IncompatibleSettingsException,
+  InsufficientPermissionsException,
+  InvalidCertificateException,
+  InvalidClientAuthStatusException,
+  InvalidLDAPSStatusException,
+  InvalidNextTokenException,
+  InvalidParameterException,
+  InvalidPasswordException,
+  InvalidTargetException,
+  IpRouteLimitExceededException,
+  ListADAssessmentsRequest,
+  ListADAssessmentsResult,
+  ListCertificatesRequest,
+  ListCertificatesResult,
+  ListIpRoutesRequest,
+  ListIpRoutesResult,
+  ListLogSubscriptionsRequest,
+  ListLogSubscriptionsResult,
+  ListSchemaExtensionsRequest,
+  ListSchemaExtensionsResult,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResult,
+  NoAvailableCertificateException,
+  OrganizationsException,
+  RegionLimitExceededException,
+  RegisterCertificateRequest,
+  RegisterCertificateResult,
+  RegisterEventTopicRequest,
+  RejectSharedDirectoryRequest,
+  RejectSharedDirectoryResult,
+  RemoveIpRoutesRequest,
+  RemoveRegionRequest,
+  RemoveTagsFromResourceRequest,
+  ResetUserPasswordRequest,
+  RestoreFromSnapshotRequest,
+  ServiceException,
+  ShareDirectoryRequest,
+  ShareDirectoryResult,
+  ShareLimitExceededException,
+  SnapshotLimitExceededException,
+  StartADAssessmentRequest,
+  StartADAssessmentResult,
+  StartSchemaExtensionRequest,
+  StartSchemaExtensionResult,
+  TagLimitExceededException,
+  UnshareDirectoryRequest,
+  UnshareDirectoryResult,
+  UnsupportedOperationException,
+  UnsupportedSettingsException,
+  UpdateConditionalForwarderRequest,
+  UpdateDirectorySetupRequest,
+  UpdateHybridADRequest,
+  UpdateHybridADResult,
+  UpdateNumberOfDomainControllersRequest,
+  UpdateRadiusRequest,
+  UpdateSettingsRequest,
+  UpdateSettingsResult,
+  UpdateTrustRequest,
+  UpdateTrustResult,
+  UserDoesNotExistException,
+  VerifyTrustRequest,
+  VerifyTrustResult,
 } from "./schemas.js";
 
 export const directoryServiceService: AwsServiceDefinition = {
@@ -307,241 +307,241 @@ export const directoryServiceService: AwsServiceDefinition = {
 const directoryServiceErrorClientException = {
   name: "ClientException",
   retryable: null,
-  schema: Schemas_ClientException,
+  schema: ClientException,
 };
 
 const directoryServiceErrorDirectoryAlreadySharedException = {
   name: "DirectoryAlreadySharedException",
   retryable: null,
-  schema: Schemas_DirectoryAlreadySharedException,
+  schema: DirectoryAlreadySharedException,
 };
 
 const directoryServiceErrorEntityDoesNotExistException = {
   name: "EntityDoesNotExistException",
   retryable: null,
-  schema: Schemas_EntityDoesNotExistException,
+  schema: EntityDoesNotExistException,
 };
 
 const directoryServiceErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const directoryServiceErrorServiceException = {
   name: "ServiceException",
   retryable: null,
-  schema: Schemas_ServiceException,
+  schema: ServiceException,
 };
 
 const directoryServiceErrorDirectoryUnavailableException = {
   name: "DirectoryUnavailableException",
   retryable: null,
-  schema: Schemas_DirectoryUnavailableException,
+  schema: DirectoryUnavailableException,
 };
 
 const directoryServiceErrorEntityAlreadyExistsException = {
   name: "EntityAlreadyExistsException",
   retryable: null,
-  schema: Schemas_EntityAlreadyExistsException,
+  schema: EntityAlreadyExistsException,
 };
 
 const directoryServiceErrorIpRouteLimitExceededException = {
   name: "IpRouteLimitExceededException",
   retryable: null,
-  schema: Schemas_IpRouteLimitExceededException,
+  schema: IpRouteLimitExceededException,
 };
 
 const directoryServiceErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const directoryServiceErrorDirectoryAlreadyInRegionException = {
   name: "DirectoryAlreadyInRegionException",
   retryable: null,
-  schema: Schemas_DirectoryAlreadyInRegionException,
+  schema: DirectoryAlreadyInRegionException,
 };
 
 const directoryServiceErrorDirectoryDoesNotExistException = {
   name: "DirectoryDoesNotExistException",
   retryable: null,
-  schema: Schemas_DirectoryDoesNotExistException,
+  schema: DirectoryDoesNotExistException,
 };
 
 const directoryServiceErrorRegionLimitExceededException = {
   name: "RegionLimitExceededException",
   retryable: null,
-  schema: Schemas_RegionLimitExceededException,
+  schema: RegionLimitExceededException,
 };
 
 const directoryServiceErrorUnsupportedOperationException = {
   name: "UnsupportedOperationException",
   retryable: null,
-  schema: Schemas_UnsupportedOperationException,
+  schema: UnsupportedOperationException,
 };
 
 const directoryServiceErrorTagLimitExceededException = {
   name: "TagLimitExceededException",
   retryable: null,
-  schema: Schemas_TagLimitExceededException,
+  schema: TagLimitExceededException,
 };
 
 const directoryServiceErrorDirectoryLimitExceededException = {
   name: "DirectoryLimitExceededException",
   retryable: null,
-  schema: Schemas_DirectoryLimitExceededException,
+  schema: DirectoryLimitExceededException,
 };
 
 const directoryServiceErrorAuthenticationFailedException = {
   name: "AuthenticationFailedException",
   retryable: null,
-  schema: Schemas_AuthenticationFailedException,
+  schema: AuthenticationFailedException,
 };
 
 const directoryServiceErrorADAssessmentLimitExceededException = {
   name: "ADAssessmentLimitExceededException",
   retryable: null,
-  schema: Schemas_ADAssessmentLimitExceededException,
+  schema: ADAssessmentLimitExceededException,
 };
 
 const directoryServiceErrorInsufficientPermissionsException = {
   name: "InsufficientPermissionsException",
   retryable: null,
-  schema: Schemas_InsufficientPermissionsException,
+  schema: InsufficientPermissionsException,
 };
 
 const directoryServiceErrorSnapshotLimitExceededException = {
   name: "SnapshotLimitExceededException",
   retryable: null,
-  schema: Schemas_SnapshotLimitExceededException,
+  schema: SnapshotLimitExceededException,
 };
 
 const directoryServiceErrorCertificateDoesNotExistException = {
   name: "CertificateDoesNotExistException",
   retryable: null,
-  schema: Schemas_CertificateDoesNotExistException,
+  schema: CertificateDoesNotExistException,
 };
 
 const directoryServiceErrorCertificateInUseException = {
   name: "CertificateInUseException",
   retryable: null,
-  schema: Schemas_CertificateInUseException,
+  schema: CertificateInUseException,
 };
 
 const directoryServiceErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas_InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const directoryServiceErrorDisableAlreadyInProgressException = {
   name: "DisableAlreadyInProgressException",
   retryable: null,
-  schema: Schemas_DisableAlreadyInProgressException,
+  schema: DisableAlreadyInProgressException,
 };
 
 const directoryServiceErrorInvalidClientAuthStatusException = {
   name: "InvalidClientAuthStatusException",
   retryable: null,
-  schema: Schemas_InvalidClientAuthStatusException,
+  schema: InvalidClientAuthStatusException,
 };
 
 const directoryServiceErrorDirectoryInDesiredStateException = {
   name: "DirectoryInDesiredStateException",
   retryable: null,
-  schema: Schemas_DirectoryInDesiredStateException,
+  schema: DirectoryInDesiredStateException,
 };
 
 const directoryServiceErrorInvalidLDAPSStatusException = {
   name: "InvalidLDAPSStatusException",
   retryable: null,
-  schema: Schemas_InvalidLDAPSStatusException,
+  schema: InvalidLDAPSStatusException,
 };
 
 const directoryServiceErrorEnableAlreadyInProgressException = {
   name: "EnableAlreadyInProgressException",
   retryable: null,
-  schema: Schemas_EnableAlreadyInProgressException,
+  schema: EnableAlreadyInProgressException,
 };
 
 const directoryServiceErrorNoAvailableCertificateException = {
   name: "NoAvailableCertificateException",
   retryable: null,
-  schema: Schemas_NoAvailableCertificateException,
+  schema: NoAvailableCertificateException,
 };
 
 const directoryServiceErrorCertificateAlreadyExistsException = {
   name: "CertificateAlreadyExistsException",
   retryable: null,
-  schema: Schemas_CertificateAlreadyExistsException,
+  schema: CertificateAlreadyExistsException,
 };
 
 const directoryServiceErrorCertificateLimitExceededException = {
   name: "CertificateLimitExceededException",
   retryable: null,
-  schema: Schemas_CertificateLimitExceededException,
+  schema: CertificateLimitExceededException,
 };
 
 const directoryServiceErrorInvalidCertificateException = {
   name: "InvalidCertificateException",
   retryable: null,
-  schema: Schemas_InvalidCertificateException,
+  schema: InvalidCertificateException,
 };
 
 const directoryServiceErrorInvalidPasswordException = {
   name: "InvalidPasswordException",
   retryable: null,
-  schema: Schemas_InvalidPasswordException,
+  schema: InvalidPasswordException,
 };
 
 const directoryServiceErrorUserDoesNotExistException = {
   name: "UserDoesNotExistException",
   retryable: null,
-  schema: Schemas_UserDoesNotExistException,
+  schema: UserDoesNotExistException,
 };
 
 const directoryServiceErrorInvalidTargetException = {
   name: "InvalidTargetException",
   retryable: null,
-  schema: Schemas_InvalidTargetException,
+  schema: InvalidTargetException,
 };
 
 const directoryServiceErrorOrganizationsException = {
   name: "OrganizationsException",
   retryable: null,
-  schema: Schemas_OrganizationsException,
+  schema: OrganizationsException,
 };
 
 const directoryServiceErrorShareLimitExceededException = {
   name: "ShareLimitExceededException",
   retryable: null,
-  schema: Schemas_ShareLimitExceededException,
+  schema: ShareLimitExceededException,
 };
 
 const directoryServiceErrorDirectoryNotSharedException = {
   name: "DirectoryNotSharedException",
   retryable: null,
-  schema: Schemas_DirectoryNotSharedException,
+  schema: DirectoryNotSharedException,
 };
 
 const directoryServiceErrorDomainControllerLimitExceededException = {
   name: "DomainControllerLimitExceededException",
   retryable: null,
-  schema: Schemas_DomainControllerLimitExceededException,
+  schema: DomainControllerLimitExceededException,
 };
 
 const directoryServiceErrorIncompatibleSettingsException = {
   name: "IncompatibleSettingsException",
   retryable: null,
-  schema: Schemas_IncompatibleSettingsException,
+  schema: IncompatibleSettingsException,
 };
 
 const directoryServiceErrorUnsupportedSettingsException = {
   name: "UnsupportedSettingsException",
   retryable: null,
-  schema: Schemas_UnsupportedSettingsException,
+  schema: UnsupportedSettingsException,
 };
 
 const acceptSharedDirectoryOperation = () =>
@@ -554,14 +554,14 @@ const acceptSharedDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AcceptSharedDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptSharedDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AcceptSharedDirectoryRequest,
-    output: Schemas_AcceptSharedDirectoryResult,
+    input: AcceptSharedDirectoryRequest,
+    output: AcceptSharedDirectoryResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryAlreadySharedException,
@@ -581,13 +581,13 @@ const addIpRoutesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddIpRoutesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddIpRoutesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddIpRoutesRequest,
+    input: AddIpRoutesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -610,13 +610,13 @@ const addRegionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddRegionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddRegionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddRegionRequest,
+    input: AddRegionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -642,13 +642,13 @@ const addTagsToResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddTagsToResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddTagsToResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddTagsToResourceRequest,
+    input: AddTagsToResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -669,13 +669,13 @@ const cancelSchemaExtensionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CancelSchemaExtensionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelSchemaExtensionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CancelSchemaExtensionRequest,
+    input: CancelSchemaExtensionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -694,14 +694,14 @@ const connectDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ConnectDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ConnectDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ConnectDirectoryRequest,
-    output: Schemas_ConnectDirectoryResult,
+    input: ConnectDirectoryRequest,
+    output: ConnectDirectoryResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryLimitExceededException,
@@ -720,14 +720,14 @@ const createAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateAliasRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAliasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAliasRequest,
-    output: Schemas_CreateAliasResult,
+    input: CreateAliasRequest,
+    output: CreateAliasResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityAlreadyExistsException,
@@ -747,14 +747,14 @@ const createComputerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateComputerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateComputerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateComputerRequest,
-    output: Schemas_CreateComputerResult,
+    input: CreateComputerRequest,
+    output: CreateComputerResult,
     errors: [
       directoryServiceErrorAuthenticationFailedException,
       directoryServiceErrorClientException,
@@ -777,13 +777,13 @@ const createConditionalForwarderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateConditionalForwarderRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConditionalForwarderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateConditionalForwarderRequest,
+    input: CreateConditionalForwarderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -806,14 +806,14 @@ const createDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDirectoryRequest,
-    output: Schemas_CreateDirectoryResult,
+    input: CreateDirectoryRequest,
+    output: CreateDirectoryResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryLimitExceededException,
@@ -832,14 +832,14 @@ const createHybridADOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateHybridADRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateHybridADRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateHybridADRequest,
-    output: Schemas_CreateHybridADResult,
+    input: CreateHybridADRequest,
+    output: CreateHybridADResult,
     errors: [
       directoryServiceErrorADAssessmentLimitExceededException,
       directoryServiceErrorClientException,
@@ -861,13 +861,13 @@ const createLogSubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLogSubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLogSubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLogSubscriptionRequest,
+    input: CreateLogSubscriptionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -889,14 +889,14 @@ const createMicrosoftADOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateMicrosoftADRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateMicrosoftADRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateMicrosoftADRequest,
-    output: Schemas_CreateMicrosoftADResult,
+    input: CreateMicrosoftADRequest,
+    output: CreateMicrosoftADResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryLimitExceededException,
@@ -916,14 +916,14 @@ const createSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSnapshotRequest,
-    output: Schemas_CreateSnapshotResult,
+    input: CreateSnapshotRequest,
+    output: CreateSnapshotResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -943,14 +943,14 @@ const createTrustOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateTrustRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateTrustRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateTrustRequest,
-    output: Schemas_CreateTrustResult,
+    input: CreateTrustRequest,
+    output: CreateTrustResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityAlreadyExistsException,
@@ -971,14 +971,14 @@ const deleteADAssessmentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteADAssessmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteADAssessmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteADAssessmentRequest,
-    output: Schemas_DeleteADAssessmentResult,
+    input: DeleteADAssessmentRequest,
+    output: DeleteADAssessmentResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -998,13 +998,13 @@ const deleteConditionalForwarderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteConditionalForwarderRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteConditionalForwarderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteConditionalForwarderRequest,
+    input: DeleteConditionalForwarderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -1026,14 +1026,14 @@ const deleteDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDirectoryRequest,
-    output: Schemas_DeleteDirectoryResult,
+    input: DeleteDirectoryRequest,
+    output: DeleteDirectoryResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1051,13 +1051,13 @@ const deleteLogSubscriptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLogSubscriptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLogSubscriptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLogSubscriptionRequest,
+    input: DeleteLogSubscriptionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -1077,14 +1077,14 @@ const deleteSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSnapshotRequest,
-    output: Schemas_DeleteSnapshotResult,
+    input: DeleteSnapshotRequest,
+    output: DeleteSnapshotResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1103,14 +1103,14 @@ const deleteTrustOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteTrustRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteTrustRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteTrustRequest,
-    output: Schemas_DeleteTrustResult,
+    input: DeleteTrustRequest,
+    output: DeleteTrustResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1130,13 +1130,13 @@ const deregisterCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeregisterCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeregisterCertificateRequest,
+    input: DeregisterCertificateRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorCertificateDoesNotExistException,
@@ -1160,13 +1160,13 @@ const deregisterEventTopicOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeregisterEventTopicRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterEventTopicRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeregisterEventTopicRequest,
+    input: DeregisterEventTopicRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -1186,14 +1186,14 @@ const describeADAssessmentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeADAssessmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeADAssessmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeADAssessmentRequest,
-    output: Schemas_DescribeADAssessmentResult,
+    input: DescribeADAssessmentRequest,
+    output: DescribeADAssessmentResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1213,14 +1213,14 @@ const describeCAEnrollmentPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCAEnrollmentPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCAEnrollmentPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCAEnrollmentPolicyRequest,
-    output: Schemas_DescribeCAEnrollmentPolicyResult,
+    input: DescribeCAEnrollmentPolicyRequest,
+    output: DescribeCAEnrollmentPolicyResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -1239,14 +1239,14 @@ const describeCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCertificateRequest,
-    output: Schemas_DescribeCertificateResult,
+    input: DescribeCertificateRequest,
+    output: DescribeCertificateResult,
     errors: [
       directoryServiceErrorCertificateDoesNotExistException,
       directoryServiceErrorClientException,
@@ -1272,14 +1272,14 @@ const describeClientAuthenticationSettingsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeClientAuthenticationSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeClientAuthenticationSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeClientAuthenticationSettingsRequest,
-    output: Schemas_DescribeClientAuthenticationSettingsResult,
+    input: DescribeClientAuthenticationSettingsRequest,
+    output: DescribeClientAuthenticationSettingsResult,
     errors: [
       directoryServiceErrorAccessDeniedException,
       directoryServiceErrorClientException,
@@ -1300,14 +1300,14 @@ const describeConditionalForwardersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeConditionalForwardersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeConditionalForwardersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeConditionalForwardersRequest,
-    output: Schemas_DescribeConditionalForwardersResult,
+    input: DescribeConditionalForwardersRequest,
+    output: DescribeConditionalForwardersResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryUnavailableException,
@@ -1332,14 +1332,14 @@ const describeDirectoriesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeDirectoriesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDirectoriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDirectoriesRequest,
-    output: Schemas_DescribeDirectoriesResult,
+    input: DescribeDirectoriesRequest,
+    output: DescribeDirectoriesResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1359,14 +1359,14 @@ const describeDirectoryDataAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeDirectoryDataAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDirectoryDataAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDirectoryDataAccessRequest,
-    output: Schemas_DescribeDirectoryDataAccessResult,
+    input: DescribeDirectoryDataAccessRequest,
+    output: DescribeDirectoryDataAccessResult,
     errors: [
       directoryServiceErrorAccessDeniedException,
       directoryServiceErrorClientException,
@@ -1390,14 +1390,14 @@ const describeDomainControllersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeDomainControllersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDomainControllersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDomainControllersRequest,
-    output: Schemas_DescribeDomainControllersResult,
+    input: DescribeDomainControllersRequest,
+    output: DescribeDomainControllersResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1418,14 +1418,14 @@ const describeEventTopicsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEventTopicsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEventTopicsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEventTopicsRequest,
-    output: Schemas_DescribeEventTopicsResult,
+    input: DescribeEventTopicsRequest,
+    output: DescribeEventTopicsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1444,14 +1444,14 @@ const describeHybridADUpdateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeHybridADUpdateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeHybridADUpdateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeHybridADUpdateRequest,
-    output: Schemas_DescribeHybridADUpdateResult,
+    input: DescribeHybridADUpdateRequest,
+    output: DescribeHybridADUpdateResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -1476,14 +1476,14 @@ const describeLDAPSSettingsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeLDAPSSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeLDAPSSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeLDAPSSettingsRequest,
-    output: Schemas_DescribeLDAPSSettingsResult,
+    input: DescribeLDAPSSettingsRequest,
+    output: DescribeLDAPSSettingsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -1508,14 +1508,14 @@ const describeRegionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeRegionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeRegionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeRegionsRequest,
-    output: Schemas_DescribeRegionsResult,
+    input: DescribeRegionsRequest,
+    output: DescribeRegionsResult,
     errors: [
       directoryServiceErrorAccessDeniedException,
       directoryServiceErrorClientException,
@@ -1537,14 +1537,14 @@ const describeSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSettingsRequest,
-    output: Schemas_DescribeSettingsResult,
+    input: DescribeSettingsRequest,
+    output: DescribeSettingsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -1569,14 +1569,14 @@ const describeSharedDirectoriesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeSharedDirectoriesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSharedDirectoriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSharedDirectoriesRequest,
-    output: Schemas_DescribeSharedDirectoriesResult,
+    input: DescribeSharedDirectoriesRequest,
+    output: DescribeSharedDirectoriesResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1601,14 +1601,14 @@ const describeSnapshotsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSnapshotsRequest,
-    output: Schemas_DescribeSnapshotsResult,
+    input: DescribeSnapshotsRequest,
+    output: DescribeSnapshotsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1632,14 +1632,14 @@ const describeTrustsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeTrustsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeTrustsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeTrustsRequest,
-    output: Schemas_DescribeTrustsResult,
+    input: DescribeTrustsRequest,
+    output: DescribeTrustsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -1664,14 +1664,14 @@ const describeUpdateDirectoryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeUpdateDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeUpdateDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeUpdateDirectoryRequest,
-    output: Schemas_DescribeUpdateDirectoryResult,
+    input: DescribeUpdateDirectoryRequest,
+    output: DescribeUpdateDirectoryResult,
     errors: [
       directoryServiceErrorAccessDeniedException,
       directoryServiceErrorClientException,
@@ -1692,13 +1692,13 @@ const disableCAEnrollmentPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableCAEnrollmentPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableCAEnrollmentPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableCAEnrollmentPolicyRequest,
+    input: DisableCAEnrollmentPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -1722,13 +1722,13 @@ const disableClientAuthenticationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableClientAuthenticationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableClientAuthenticationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableClientAuthenticationRequest,
+    input: DisableClientAuthenticationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -1750,13 +1750,13 @@ const disableDirectoryDataAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableDirectoryDataAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableDirectoryDataAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableDirectoryDataAccessRequest,
+    input: DisableDirectoryDataAccessRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -1779,13 +1779,13 @@ const disableLDAPSOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableLDAPSRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableLDAPSRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableLDAPSRequest,
+    input: DisableLDAPSRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -1808,13 +1808,13 @@ const disableRadiusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableRadiusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableRadiusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableRadiusRequest,
+    input: DisableRadiusRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -1833,13 +1833,13 @@ const disableSsoOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableSsoRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableSsoRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableSsoRequest,
+    input: DisableSsoRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAuthenticationFailedException,
@@ -1860,13 +1860,13 @@ const enableCAEnrollmentPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableCAEnrollmentPolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableCAEnrollmentPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableCAEnrollmentPolicyRequest,
+    input: EnableCAEnrollmentPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -1891,13 +1891,13 @@ const enableClientAuthenticationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableClientAuthenticationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableClientAuthenticationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableClientAuthenticationRequest,
+    input: EnableClientAuthenticationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -1920,13 +1920,13 @@ const enableDirectoryDataAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableDirectoryDataAccessRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableDirectoryDataAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableDirectoryDataAccessRequest,
+    input: EnableDirectoryDataAccessRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -1949,13 +1949,13 @@ const enableLDAPSOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableLDAPSRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableLDAPSRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableLDAPSRequest,
+    input: EnableLDAPSRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -1979,13 +1979,13 @@ const enableRadiusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableRadiusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableRadiusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableRadiusRequest,
+    input: EnableRadiusRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2006,13 +2006,13 @@ const enableSsoOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableSsoRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableSsoRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableSsoRequest,
+    input: EnableSsoRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAuthenticationFailedException,
@@ -2033,14 +2033,14 @@ const getDirectoryLimitsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetDirectoryLimitsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDirectoryLimitsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetDirectoryLimitsRequest,
-    output: Schemas_GetDirectoryLimitsResult,
+    input: GetDirectoryLimitsRequest,
+    output: GetDirectoryLimitsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2058,14 +2058,14 @@ const getSnapshotLimitsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetSnapshotLimitsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetSnapshotLimitsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetSnapshotLimitsRequest,
-    output: Schemas_GetSnapshotLimitsResult,
+    input: GetSnapshotLimitsRequest,
+    output: GetSnapshotLimitsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2087,14 +2087,14 @@ const listADAssessmentsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListADAssessmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListADAssessmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListADAssessmentsRequest,
-    output: Schemas_ListADAssessmentsResult,
+    input: ListADAssessmentsRequest,
+    output: ListADAssessmentsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -2118,14 +2118,14 @@ const listCertificatesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCertificatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCertificatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCertificatesRequest,
-    output: Schemas_ListCertificatesResult,
+    input: ListCertificatesRequest,
+    output: ListCertificatesResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -2150,14 +2150,14 @@ const listIpRoutesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListIpRoutesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListIpRoutesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListIpRoutesRequest,
-    output: Schemas_ListIpRoutesResult,
+    input: ListIpRoutesRequest,
+    output: ListIpRoutesResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2181,14 +2181,14 @@ const listLogSubscriptionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListLogSubscriptionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLogSubscriptionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLogSubscriptionsRequest,
-    output: Schemas_ListLogSubscriptionsResult,
+    input: ListLogSubscriptionsRequest,
+    output: ListLogSubscriptionsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2211,14 +2211,14 @@ const listSchemaExtensionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListSchemaExtensionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSchemaExtensionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSchemaExtensionsRequest,
-    output: Schemas_ListSchemaExtensionsResult,
+    input: ListSchemaExtensionsRequest,
+    output: ListSchemaExtensionsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2241,14 +2241,14 @@ const listTagsForResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResult,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2268,14 +2268,14 @@ const registerCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterCertificateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterCertificateRequest,
-    output: Schemas_RegisterCertificateResult,
+    input: RegisterCertificateRequest,
+    output: RegisterCertificateResult,
     errors: [
       directoryServiceErrorCertificateAlreadyExistsException,
       directoryServiceErrorCertificateLimitExceededException,
@@ -2299,13 +2299,13 @@ const registerEventTopicOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterEventTopicRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterEventTopicRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterEventTopicRequest,
+    input: RegisterEventTopicRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2325,14 +2325,14 @@ const rejectSharedDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RejectSharedDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RejectSharedDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RejectSharedDirectoryRequest,
-    output: Schemas_RejectSharedDirectoryResult,
+    input: RejectSharedDirectoryRequest,
+    output: RejectSharedDirectoryResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryAlreadySharedException,
@@ -2352,13 +2352,13 @@ const removeIpRoutesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveIpRoutesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveIpRoutesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveIpRoutesRequest,
+    input: RemoveIpRoutesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2379,13 +2379,13 @@ const removeRegionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveRegionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveRegionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveRegionRequest,
+    input: RemoveRegionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -2407,13 +2407,13 @@ const removeTagsFromResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveTagsFromResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveTagsFromResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveTagsFromResourceRequest,
+    input: RemoveTagsFromResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2433,13 +2433,13 @@ const resetUserPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ResetUserPasswordRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ResetUserPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ResetUserPasswordRequest,
+    input: ResetUserPasswordRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2462,13 +2462,13 @@ const restoreFromSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RestoreFromSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreFromSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RestoreFromSnapshotRequest,
+    input: RestoreFromSnapshotRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2488,14 +2488,14 @@ const shareDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ShareDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ShareDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ShareDirectoryRequest,
-    output: Schemas_ShareDirectoryResult,
+    input: ShareDirectoryRequest,
+    output: ShareDirectoryResult,
     errors: [
       directoryServiceErrorAccessDeniedException,
       directoryServiceErrorClientException,
@@ -2520,14 +2520,14 @@ const startADAssessmentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartADAssessmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartADAssessmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartADAssessmentRequest,
-    output: Schemas_StartADAssessmentResult,
+    input: StartADAssessmentRequest,
+    output: StartADAssessmentResult,
     errors: [
       directoryServiceErrorADAssessmentLimitExceededException,
       directoryServiceErrorClientException,
@@ -2548,14 +2548,14 @@ const startSchemaExtensionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartSchemaExtensionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartSchemaExtensionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartSchemaExtensionRequest,
-    output: Schemas_StartSchemaExtensionResult,
+    input: StartSchemaExtensionRequest,
+    output: StartSchemaExtensionResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryUnavailableException,
@@ -2576,14 +2576,14 @@ const unshareDirectoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UnshareDirectoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UnshareDirectoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UnshareDirectoryRequest,
-    output: Schemas_UnshareDirectoryResult,
+    input: UnshareDirectoryRequest,
+    output: UnshareDirectoryResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryNotSharedException,
@@ -2603,13 +2603,13 @@ const updateConditionalForwarderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateConditionalForwarderRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateConditionalForwarderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateConditionalForwarderRequest,
+    input: UpdateConditionalForwarderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2631,13 +2631,13 @@ const updateDirectorySetupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateDirectorySetupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateDirectorySetupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateDirectorySetupRequest,
+    input: UpdateDirectorySetupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorAccessDeniedException,
@@ -2662,14 +2662,14 @@ const updateHybridADOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateHybridADRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateHybridADRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateHybridADRequest,
-    output: Schemas_UpdateHybridADResult,
+    input: UpdateHybridADRequest,
+    output: UpdateHybridADResult,
     errors: [
       directoryServiceErrorADAssessmentLimitExceededException,
       directoryServiceErrorClientException,
@@ -2691,13 +2691,13 @@ const updateNumberOfDomainControllersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateNumberOfDomainControllersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateNumberOfDomainControllersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateNumberOfDomainControllersRequest,
+    input: UpdateNumberOfDomainControllersRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2720,13 +2720,13 @@ const updateRadiusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateRadiusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRadiusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateRadiusRequest,
+    input: UpdateRadiusRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       directoryServiceErrorClientException,
@@ -2746,14 +2746,14 @@ const updateSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateSettingsRequest,
-    output: Schemas_UpdateSettingsResult,
+    input: UpdateSettingsRequest,
+    output: UpdateSettingsResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorDirectoryDoesNotExistException,
@@ -2776,14 +2776,14 @@ const updateTrustOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateTrustRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateTrustRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateTrustRequest,
-    output: Schemas_UpdateTrustResult,
+    input: UpdateTrustRequest,
+    output: UpdateTrustResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2802,14 +2802,14 @@ const verifyTrustOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_VerifyTrustRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: VerifyTrustRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_VerifyTrustRequest,
-    output: Schemas_VerifyTrustResult,
+    input: VerifyTrustRequest,
+    output: VerifyTrustResult,
     errors: [
       directoryServiceErrorClientException,
       directoryServiceErrorEntityDoesNotExistException,
@@ -2821,7 +2821,7 @@ const verifyTrustOperation = () =>
 
 /** Accepts a directory sharing request that was sent from the directory owner account. */
 export const makeAcceptSharedDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       acceptSharedDirectoryOperation(),
     ),
@@ -2829,25 +2829,25 @@ export const makeAcceptSharedDirectory = () =>
 
 /** If the DNS server for your self-managed domain uses a publicly addressable IP address, you must add a CIDR address block to correctly route traffic to and from your Microsoft AD on Amazon Web Services. AddIpRoutes adds this address block. You can also use AddIpRoutes to facilitate routing traffic that uses public IP ranges from your Microsoft AD on Amazon Web Services to a peer VPC. Success means AWS accepted the request. */
 export const makeAddIpRoutes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(addIpRoutesOperation()),
   );
 
 /** Adds two domain controllers in the specified Region for the specified directory. Success means AWS accepted the request. */
 export const makeAddRegion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(addRegionOperation()),
   );
 
 /** Adds or overwrites one or more tags for the specified directory. Each directory can have a maximum of 50 tags. Each tag consists of a key and optional value. Tag keys must be unique to each resource. Success means AWS accepted the request. */
 export const makeAddTagsToResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(addTagsToResourceOperation()),
   );
 
 /** Cancels an in-progress schema extension to a Microsoft AD directory. Once a schema extension has started replicating to all domain controllers, the task can no longer be canceled. A schema extension can be canceled during any of the following states; Initializing, CreatingSnapshot, and UpdatingSchema. Success means AWS accepted the request. */
 export const makeCancelSchemaExtension = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       cancelSchemaExtensionOperation(),
     ),
@@ -2855,25 +2855,25 @@ export const makeCancelSchemaExtension = () =>
 
 /** Creates an AD Connector to connect to a self-managed directory. */
 export const makeConnectDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(connectDirectoryOperation()),
   );
 
 /** Creates an alias for a directory and assigns the alias to the directory. The alias is used to construct the access URL for the directory, such as http://.awsapps.com. */
 export const makeCreateAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createAliasOperation()),
   );
 
 /** Creates an Active Directory computer object in the specified directory. */
 export const makeCreateComputer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createComputerOperation()),
   );
 
 /** Creates a conditional forwarder associated with your Amazon Web Services directory. Conditional forwarders are required in order to set up a trust relationship with another domain. The conditional forwarder points to the trusted domain. Success means AWS accepted the request. */
 export const makeCreateConditionalForwarder = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       createConditionalForwarderOperation(),
     ),
@@ -2881,19 +2881,19 @@ export const makeCreateConditionalForwarder = () =>
 
 /** Creates a Simple AD directory. For more information, see Simple Active Directory in the Directory Service Admin Guide. */
 export const makeCreateDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createDirectoryOperation()),
   );
 
 /** Creates a hybrid directory that connects your self-managed Active Directory (AD) infrastructure and Amazon Web Services. */
 export const makeCreateHybridAD = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createHybridADOperation()),
   );
 
 /** Creates a subscription to forward real-time Directory Service domain controller security logs to the specified Amazon CloudWatch log group in your Amazon Web Services account. Success means AWS accepted the request. */
 export const makeCreateLogSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       createLogSubscriptionOperation(),
     ),
@@ -2901,31 +2901,31 @@ export const makeCreateLogSubscription = () =>
 
 /** Creates a Microsoft AD directory in the Amazon Web Services Cloud. For more information, see Managed Microsoft AD in the Directory Service Admin Guide. */
 export const makeCreateMicrosoftAD = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createMicrosoftADOperation()),
   );
 
 /** Creates a snapshot of a Simple AD or Microsoft AD directory in the Amazon Web Services cloud. */
 export const makeCreateSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createSnapshotOperation()),
   );
 
 /** Directory Service for Microsoft Active Directory allows you to configure trust relationships. For example, you can establish a trust between your Managed Microsoft AD directory, and your existing self-managed Microsoft Active Directory. This would allow you to provide users and groups access to resources in either domain, with a single set of credentials. */
 export const makeCreateTrust = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(createTrustOperation()),
   );
 
 /** Deletes a directory assessment and all associated data. This operation permanently removes the assessment results, validation reports, and configuration information. */
 export const makeDeleteADAssessment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(deleteADAssessmentOperation()),
   );
 
 /** Deletes a conditional forwarder that has been set up for your Amazon Web Services directory. Success means AWS accepted the request. */
 export const makeDeleteConditionalForwarder = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       deleteConditionalForwarderOperation(),
     ),
@@ -2933,13 +2933,13 @@ export const makeDeleteConditionalForwarder = () =>
 
 /** Deletes an Directory Service directory. */
 export const makeDeleteDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(deleteDirectoryOperation()),
   );
 
 /** Deletes the specified log subscription. Success means AWS accepted the request. */
 export const makeDeleteLogSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       deleteLogSubscriptionOperation(),
     ),
@@ -2947,19 +2947,19 @@ export const makeDeleteLogSubscription = () =>
 
 /** Deletes a directory snapshot. */
 export const makeDeleteSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(deleteSnapshotOperation()),
   );
 
 /** Deletes an existing trust relationship between your Managed Microsoft AD directory and an external domain. */
 export const makeDeleteTrust = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(deleteTrustOperation()),
   );
 
 /** Deletes from the system the certificate that was registered for secure LDAP or client certificate authentication. Success means AWS accepted the request. */
 export const makeDeregisterCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       deregisterCertificateOperation(),
     ),
@@ -2967,19 +2967,19 @@ export const makeDeregisterCertificate = () =>
 
 /** Removes the specified directory as a publisher to the specified Amazon SNS topic. Success means AWS accepted the request. */
 export const makeDeregisterEventTopic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(deregisterEventTopicOperation()),
   );
 
 /** Retrieves detailed information about a directory assessment, including its current status, validation results, and configuration details. Use this operation to monitor assessment progress and review results. */
 export const makeDescribeADAssessment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeADAssessmentOperation()),
   );
 
 /** Retrieves detailed information about the certificate authority (CA) enrollment policy for the specified directory. This policy determines how client certificates are automatically enrolled and managed through Amazon Web Services Private Certificate Authority. */
 export const makeDescribeCAEnrollmentPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeCAEnrollmentPolicyOperation(),
     ),
@@ -2987,13 +2987,13 @@ export const makeDescribeCAEnrollmentPolicy = () =>
 
 /** Displays information about the certificate registered for secure LDAP or client certificate authentication. */
 export const makeDescribeCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeCertificateOperation()),
   );
 
 /** Retrieves information about the type of client authentication for the specified directory, if the type is specified. If no type is specified, information about all client authentication types that are supported for the specified directory is retrieved. Currently, only SmartCard is supported. This call returns one page. Use describeClientAuthenticationSettingsPages to read subsequent pages. */
 export const makeDescribeClientAuthenticationSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeClientAuthenticationSettingsOperation(),
     ),
@@ -3001,7 +3001,7 @@ export const makeDescribeClientAuthenticationSettings = () =>
 
 /** Obtains information about the conditional forwarders for this account. */
 export const makeDescribeConditionalForwarders = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeConditionalForwardersOperation(),
     ),
@@ -3009,13 +3009,13 @@ export const makeDescribeConditionalForwarders = () =>
 
 /** Obtains information about the directories that belong to this account. This call returns one page. Use describeDirectoriesPages to read subsequent pages. */
 export const makeDescribeDirectories = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeDirectoriesOperation()),
   );
 
 /** Obtains status of directory data access enablement through the Directory Service Data API for the specified directory. */
 export const makeDescribeDirectoryDataAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeDirectoryDataAccessOperation(),
     ),
@@ -3023,7 +3023,7 @@ export const makeDescribeDirectoryDataAccess = () =>
 
 /** Provides information about any domain controllers in your directory. This call returns one page. Use describeDomainControllersPages to read subsequent pages. */
 export const makeDescribeDomainControllers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeDomainControllersOperation(),
     ),
@@ -3031,13 +3031,13 @@ export const makeDescribeDomainControllers = () =>
 
 /** Obtains information about which Amazon SNS topics receive status messages from the specified directory. */
 export const makeDescribeEventTopics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeEventTopicsOperation()),
   );
 
 /** Retrieves information about update activities for a hybrid directory. This operation provides details about configuration changes, administrator account updates, and self-managed instance settings (IDs and DNS IPs). */
 export const makeDescribeHybridADUpdate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeHybridADUpdateOperation(),
     ),
@@ -3045,7 +3045,7 @@ export const makeDescribeHybridADUpdate = () =>
 
 /** Describes the status of LDAP security for the specified directory. This call returns one page. Use describeLDAPSSettingsPages to read subsequent pages. */
 export const makeDescribeLDAPSSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeLDAPSSettingsOperation(),
     ),
@@ -3053,19 +3053,19 @@ export const makeDescribeLDAPSSettings = () =>
 
 /** Provides information about the Regions that are configured for multi-Region replication. This call returns one page. Use describeRegionsPages to read subsequent pages. */
 export const makeDescribeRegions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeRegionsOperation()),
   );
 
 /** Retrieves information about the configurable settings for the specified directory. */
 export const makeDescribeSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeSettingsOperation()),
   );
 
 /** Returns the shared directories in your account. This call returns one page. Use describeSharedDirectoriesPages to read subsequent pages. */
 export const makeDescribeSharedDirectories = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeSharedDirectoriesOperation(),
     ),
@@ -3073,19 +3073,19 @@ export const makeDescribeSharedDirectories = () =>
 
 /** Obtains information about the directory snapshots that belong to this account. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
 export const makeDescribeSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeSnapshotsOperation()),
   );
 
 /** Obtains information about the trust relationships for this account. This call returns one page. Use describeTrustsPages to read subsequent pages. */
 export const makeDescribeTrusts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(describeTrustsOperation()),
   );
 
 /** Describes the updates of a directory for a particular update type. This call returns one page. Use describeUpdateDirectoryPages to read subsequent pages. */
 export const makeDescribeUpdateDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       describeUpdateDirectoryOperation(),
     ),
@@ -3093,7 +3093,7 @@ export const makeDescribeUpdateDirectory = () =>
 
 /** Disables the certificate authority (CA) enrollment policy for the specified directory. This stops automatic certificate enrollment and management for domain-joined clients, but does not affect existing certificates. Success means AWS accepted the request. */
 export const makeDisableCAEnrollmentPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       disableCAEnrollmentPolicyOperation(),
     ),
@@ -3101,7 +3101,7 @@ export const makeDisableCAEnrollmentPolicy = () =>
 
 /** Disables alternative client authentication methods for the specified directory. Success means AWS accepted the request. */
 export const makeDisableClientAuthentication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       disableClientAuthenticationOperation(),
     ),
@@ -3109,7 +3109,7 @@ export const makeDisableClientAuthentication = () =>
 
 /** Deactivates access to directory data via the Directory Service Data API for the specified directory. For more information, see Directory Service Data API Reference. Success means AWS accepted the request. */
 export const makeDisableDirectoryDataAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       disableDirectoryDataAccessOperation(),
     ),
@@ -3117,25 +3117,25 @@ export const makeDisableDirectoryDataAccess = () =>
 
 /** Deactivates LDAP secure calls for the specified directory. Success means AWS accepted the request. */
 export const makeDisableLDAPS = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(disableLDAPSOperation()),
   );
 
 /** Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory. Success means AWS accepted the request. */
 export const makeDisableRadius = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(disableRadiusOperation()),
   );
 
 /** Disables single-sign on for a directory. Success means AWS accepted the request. */
 export const makeDisableSso = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(disableSsoOperation()),
   );
 
 /** Enables certificate authority (CA) enrollment policy for the specified directory. This allows domain-joined clients to automatically request and receive certificates from the specified Amazon Web Services Private Certificate Authority. Success means AWS accepted the request. */
 export const makeEnableCAEnrollmentPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       enableCAEnrollmentPolicyOperation(),
     ),
@@ -3143,7 +3143,7 @@ export const makeEnableCAEnrollmentPolicy = () =>
 
 /** Enables alternative client authentication methods for the specified directory. Success means AWS accepted the request. */
 export const makeEnableClientAuthentication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       enableClientAuthenticationOperation(),
     ),
@@ -3151,7 +3151,7 @@ export const makeEnableClientAuthentication = () =>
 
 /** Enables access to directory data via the Directory Service Data API for the specified directory. For more information, see Directory Service Data API Reference. Success means AWS accepted the request. */
 export const makeEnableDirectoryDataAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       enableDirectoryDataAccessOperation(),
     ),
@@ -3159,85 +3159,85 @@ export const makeEnableDirectoryDataAccess = () =>
 
 /** Activates the switch for the specific directory to always use LDAP secure calls. Success means AWS accepted the request. */
 export const makeEnableLDAPS = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(enableLDAPSOperation()),
   );
 
 /** Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory. Success means AWS accepted the request. */
 export const makeEnableRadius = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(enableRadiusOperation()),
   );
 
 /** Enables single sign-on for a directory. Single sign-on allows users in your directory to access certain Amazon Web Services services from a computer joined to the directory without having to enter their credentials separately. Success means AWS accepted the request. */
 export const makeEnableSso = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(enableSsoOperation()),
   );
 
 /** Obtains directory limit information for the current Region. */
 export const makeGetDirectoryLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(getDirectoryLimitsOperation()),
   );
 
 /** Obtains the manual snapshot limits for a directory. */
 export const makeGetSnapshotLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(getSnapshotLimitsOperation()),
   );
 
 /** Retrieves a list of directory assessments for the specified directory or all assessments in your account. Use this operation to monitor assessment status and manage multiple assessments. This call returns one page. Use listADAssessmentsPages to read subsequent pages. */
 export const makeListADAssessments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(listADAssessmentsOperation()),
   );
 
 /** For the specified directory, lists all the certificates registered for a secure LDAP or client certificate authentication. This call returns one page. Use listCertificatesPages to read subsequent pages. */
 export const makeListCertificates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(listCertificatesOperation()),
   );
 
 /** Lists the address blocks that you have added to a directory. This call returns one page. Use listIpRoutesPages to read subsequent pages. */
 export const makeListIpRoutes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(listIpRoutesOperation()),
   );
 
 /** Lists the active log subscriptions for the Amazon Web Services account. This call returns one page. Use listLogSubscriptionsPages to read subsequent pages. */
 export const makeListLogSubscriptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(listLogSubscriptionsOperation()),
   );
 
 /** Lists all schema extensions applied to a Microsoft AD Directory. This call returns one page. Use listSchemaExtensionsPages to read subsequent pages. */
 export const makeListSchemaExtensions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(listSchemaExtensionsOperation()),
   );
 
 /** Lists all tags on a directory. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(listTagsForResourceOperation()),
   );
 
 /** Registers a certificate for a secure LDAP or client certificate authentication. */
 export const makeRegisterCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(registerCertificateOperation()),
   );
 
 /** Associates a directory with an Amazon SNS topic. This establishes the directory as a publisher to the specified Amazon SNS topic. You can then receive email or text (SMS) messages when the status of your directory changes. You get notified if your directory goes from an Active status to an Impaired or Inoperable status. You also receive a notification when the directory returns to an Active status. Success means AWS accepted the request. */
 export const makeRegisterEventTopic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(registerEventTopicOperation()),
   );
 
 /** Rejects a directory sharing request that was sent from the directory owner account. */
 export const makeRejectSharedDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       rejectSharedDirectoryOperation(),
     ),
@@ -3245,19 +3245,19 @@ export const makeRejectSharedDirectory = () =>
 
 /** Removes IP address blocks from a directory. Success means AWS accepted the request. */
 export const makeRemoveIpRoutes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(removeIpRoutesOperation()),
   );
 
 /** Stops all replication and removes the domain controllers from the specified Region. You cannot remove the primary Region with this operation. Instead, use the DeleteDirectory API. Success means AWS accepted the request. */
 export const makeRemoveRegion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(removeRegionOperation()),
   );
 
 /** Removes tags from a directory. Success means AWS accepted the request. */
 export const makeRemoveTagsFromResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       removeTagsFromResourceOperation(),
     ),
@@ -3265,43 +3265,43 @@ export const makeRemoveTagsFromResource = () =>
 
 /** Resets the password for any user in your Managed Microsoft AD or Simple AD directory. Disabled users will become enabled and can be authenticated following the API call. Success means AWS accepted the request. */
 export const makeResetUserPassword = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(resetUserPasswordOperation()),
   );
 
 /** Restores a directory using an existing directory snapshot. Success means AWS accepted the request. */
 export const makeRestoreFromSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(restoreFromSnapshotOperation()),
   );
 
 /** Shares a specified directory (DirectoryId) in your Amazon Web Services account (directory owner) with another Amazon Web Services account (directory consumer). With this operation you can use your directory from any Amazon Web Services account and from any Amazon VPC within an Amazon Web Services Region. */
 export const makeShareDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(shareDirectoryOperation()),
   );
 
 /** Initiates a directory assessment to validate your self-managed AD environment for hybrid domain join. The assessment checks compatibility and connectivity of the self-managed AD environment. */
 export const makeStartADAssessment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(startADAssessmentOperation()),
   );
 
 /** Applies a schema extension to a Microsoft AD directory. */
 export const makeStartSchemaExtension = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(startSchemaExtensionOperation()),
   );
 
 /** Stops the directory sharing between the directory owner and consumer accounts. */
 export const makeUnshareDirectory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(unshareDirectoryOperation()),
   );
 
 /** Updates a conditional forwarder that has been set up for your Amazon Web Services directory. Success means AWS accepted the request. */
 export const makeUpdateConditionalForwarder = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       updateConditionalForwarderOperation(),
     ),
@@ -3309,19 +3309,19 @@ export const makeUpdateConditionalForwarder = () =>
 
 /** Updates directory configuration for the specified update type. Success means AWS accepted the request. */
 export const makeUpdateDirectorySetup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(updateDirectorySetupOperation()),
   );
 
 /** Updates the configuration of an existing hybrid directory. You can recover hybrid directory administrator account or modify self-managed instance settings. */
 export const makeUpdateHybridAD = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(updateHybridADOperation()),
   );
 
 /** Adds or removes domain controllers to or from the directory. Based on the difference between current value and new value (provided through this API call), domain controllers will be added or removed. It may take up to 45 minutes for any new domain controllers to become fully active once the requested number of domain controllers is updated. During this time, you cannot make another update request. Success means AWS accepted the request. */
 export const makeUpdateNumberOfDomainControllers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(
       updateNumberOfDomainControllersOperation(),
     ),
@@ -3329,30 +3329,30 @@ export const makeUpdateNumberOfDomainControllers = () =>
 
 /** Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD Connector or Microsoft AD directory. Success means AWS accepted the request. */
 export const makeUpdateRadius = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(updateRadiusOperation()),
   );
 
 /** Updates the configurable settings for the specified directory. */
 export const makeUpdateSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(updateSettingsOperation()),
   );
 
 /** Updates the trust that has been set up between your Managed Microsoft AD directory and an self-managed Active Directory. */
 export const makeUpdateTrust = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(updateTrustOperation()),
   );
 
 /** Directory Service for Microsoft Active Directory allows you to configure and verify trust relationships. */
 export const makeVerifyTrust = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(directoryServiceService)(verifyTrustOperation()),
   );
 
 /** The makeDirectoryServiceClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeDirectoryServiceClient = /* @__PURE__ */ FxEffect_map(
+export const makeDirectoryServiceClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(directoryServiceService);

@@ -3,32 +3,32 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):.+:[0-9]{12}:host\\/.+$",
       "u",
@@ -37,21 +37,24 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp(".*", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp(".*", "u")),
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):[a-z0-9\\-]+:[0-9]{12}:connection\\/[\\w\\-]+$",
+      "u",
+    ),
+  ),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.*$", "u")),
+  isPattern(new globalThis.RegExp("^.*$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[\\w]+)*:kms:[a-z\\-0-9]+:\\d{12}:key\\/[a-zA-Z0-9\\-]+$",
       "u",
@@ -60,7 +63,7 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[0-9a-fA-F]{8}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{12}$",
       "u",
@@ -69,13 +72,11 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[0-9A-Za-z]+[0-9A-Za-z_\\\\-]*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z]+[0-9A-Za-z_\\\\-]*$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[\\w]+)*:iam::\\d{12}:role\\/[a-zA-Z_0-9+=,.@\\-_/]+$",
       "u",
@@ -84,19 +85,25 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^vpc-\\w{8}(\\w{9})?$", "u")),
+  isPattern(
+    new globalThis.RegExp("^arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+$", "u"),
+  ),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^subnet-\\w{8}(\\w{9})?$", "u")),
+  isPattern(new globalThis.RegExp("^vpc-\\w{8}(\\w{9})?$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^sg-\\w{8}(\\w{9})?$", "u")),
+  isPattern(new globalThis.RegExp("^subnet-\\w{8}(\\w{9})?$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^sg-\\w{8}(\\w{9})?$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(?:-[a-z]+)*:(codestar-connections|codeconnections):[a-z\\-0-9]+:\\d{12}:repository-link\\/[a-zA-Z0-9\\-:/]+$",
       "u",
@@ -104,18 +111,19 @@ const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 export const ProviderType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Bitbucket"),
-    Schema_Literal("GitHub"),
-    Schema_Literal("GitHubEnterpriseServer"),
-    Schema_Literal("GitLab"),
-    Schema_Literal("GitLabSelfManaged"),
-    Schema_Literal("AzureDevOps"),
+  Union([
+    Literal("Bitbucket"),
+    Literal("GitHub"),
+    Literal("GitHubEnterpriseServer"),
+    Literal("GitLab"),
+    Literal("GitLabSelfManaged"),
+    Literal("AzureDevOps"),
+    Literal("GitHubEnterpriseCloudDataResidency"),
   ]).annotate({ identifier: "ProviderType" }),
 );
 
@@ -123,8 +131,8 @@ export type ProviderType = typeof ProviderType.Type;
 
 export const ConnectionName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(32),
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern.annotate({ identifier: "ConnectionName" }),
   ),
 );
@@ -133,19 +141,29 @@ export type ConnectionName = typeof ConnectionName.Type;
 
 export const HostArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_2.annotate({ identifier: "HostArn" }),
   ),
 );
 
 export type HostArn = typeof HostArn.Type;
 
+export const Url = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(512),
+    schemaPattern_3.annotate({ identifier: "Url" }),
+  ),
+);
+
+export type Url = typeof Url.Type;
+
 export const ConnectionArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_3.annotate({ identifier: "ConnectionArn" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
+    schemaPattern_4.annotate({ identifier: "ConnectionArn" }),
   ),
 );
 
@@ -153,8 +171,8 @@ export type ConnectionArn = typeof ConnectionArn.Type;
 
 export const ErrorMessage = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(600).annotate({ identifier: "ErrorMessage" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(600).annotate({ identifier: "ErrorMessage" }),
   ),
 );
 
@@ -162,28 +180,18 @@ export type ErrorMessage = typeof ErrorMessage.Type;
 
 export const HostName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64),
-    schemaPattern_4.annotate({ identifier: "HostName" }),
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_3.annotate({ identifier: "HostName" }),
   ),
 );
 
 export type HostName = typeof HostName.Type;
 
-export const Url = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(512),
-    schemaPattern_4.annotate({ identifier: "Url" }),
-  ),
-);
-
-export type Url = typeof Url.Type;
-
 export const OwnerId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_5.annotate({ identifier: "OwnerId" }),
   ),
 );
@@ -192,8 +200,8 @@ export type OwnerId = typeof OwnerId.Type;
 
 export const RepositoryName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_5.annotate({ identifier: "RepositoryName" }),
   ),
 );
@@ -202,8 +210,8 @@ export type RepositoryName = typeof RepositoryName.Type;
 
 export const KmsKeyArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024),
+    isMinLength(1),
+    isMaxCodePoints(1024),
     schemaPattern_6.annotate({ identifier: "KmsKeyArn" }),
   ),
 );
@@ -212,8 +220,8 @@ export type KmsKeyArn = typeof KmsKeyArn.Type;
 
 export const BranchName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_5.annotate({ identifier: "BranchName" }),
   ),
 );
@@ -230,8 +238,8 @@ export type RepositoryLinkId = typeof RepositoryLinkId.Type;
 
 export const ResourceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_8.annotate({ identifier: "ResourceName" }),
   ),
 );
@@ -240,8 +248,8 @@ export type ResourceName = typeof ResourceName.Type;
 
 export const IamRoleArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024),
+    isMinLength(1),
+    isMaxCodePoints(1024),
     schemaPattern_9.annotate({ identifier: "IamRoleArn" }),
   ),
 );
@@ -249,45 +257,40 @@ export const IamRoleArn = /* @__PURE__ */ initializeSchema(() =>
 export type IamRoleArn = typeof IamRoleArn.Type;
 
 export const SyncConfigurationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CFN_STACK_SYNC").annotate({
-    identifier: "SyncConfigurationType",
-  }),
+  Literal("CFN_STACK_SYNC").annotate({ identifier: "SyncConfigurationType" }),
 );
 
 export type SyncConfigurationType = typeof SyncConfigurationType.Type;
 
 export const PublishDeploymentStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ENABLED"),
-    Schema_Literal("DISABLED"),
-  ]).annotate({ identifier: "PublishDeploymentStatus" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "PublishDeploymentStatus",
+  }),
 );
 
 export type PublishDeploymentStatus = typeof PublishDeploymentStatus.Type;
 
 export const TriggerResourceUpdateOn = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ANY_CHANGE"),
-    Schema_Literal("FILE_CHANGE"),
-  ]).annotate({ identifier: "TriggerResourceUpdateOn" }),
+  Union([Literal("ANY_CHANGE"), Literal("FILE_CHANGE")]).annotate({
+    identifier: "TriggerResourceUpdateOn",
+  }),
 );
 
 export type TriggerResourceUpdateOn = typeof TriggerResourceUpdateOn.Type;
 
 export const PullRequestComment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ENABLED"),
-    Schema_Literal("DISABLED"),
-  ]).annotate({ identifier: "PullRequestComment" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "PullRequestComment",
+  }),
 );
 
 export type PullRequestComment = typeof PullRequestComment.Type;
 
 export const HostStatus = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64),
-    schemaPattern_4.annotate({ identifier: "HostStatus" }),
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_3.annotate({ identifier: "HostStatus" }),
   ),
 );
 
@@ -295,8 +298,8 @@ export type HostStatus = typeof HostStatus.Type;
 
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024),
+    isMinLength(1),
+    isMaxCodePoints(2048),
     schemaPattern_5.annotate({ identifier: "NextToken" }),
   ),
 );
@@ -305,8 +308,8 @@ export type NextToken = typeof NextToken.Type;
 
 export const SharpNextToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048),
+    isMinLength(1),
+    isMaxCodePoints(2048),
     schemaPattern_5.annotate({ identifier: "SharpNextToken" }),
   ),
 );
@@ -315,9 +318,9 @@ export type SharpNextToken = typeof SharpNextToken.Type;
 
 export const AmazonResourceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1011),
-    schemaPattern_3.annotate({ identifier: "AmazonResourceName" }),
+    isMinLength(1),
+    isMaxCodePoints(1011),
+    schemaPattern_10.annotate({ identifier: "AmazonResourceName" }),
   ),
 );
 
@@ -325,9 +328,9 @@ export type AmazonResourceName = typeof AmazonResourceName.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
-    schemaPattern_4.annotate({ identifier: "TagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_3.annotate({ identifier: "TagKey" }),
   ),
 );
 
@@ -335,8 +338,8 @@ export type TagKey = typeof TagKey.Type;
 
 export const Id = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(50).annotate({ identifier: "Id" }),
+    isMinLength(1),
+    isMaxCodePoints(50).annotate({ identifier: "Id" }),
   ),
 );
 
@@ -344,8 +347,8 @@ export type Id = typeof Id.Type;
 
 export const ResolvedReason = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(250).annotate({ identifier: "ResolvedReason" }),
+    isMinLength(1),
+    isMaxCodePoints(250).annotate({ identifier: "ResolvedReason" }),
   ),
 );
 
@@ -353,9 +356,9 @@ export type ResolvedReason = typeof ResolvedReason.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_4.annotate({ identifier: "TagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
+    schemaPattern_3.annotate({ identifier: "TagValue" }),
   ),
 );
 
@@ -363,9 +366,9 @@ export type TagValue = typeof TagValue.Type;
 
 export const VpcId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(21),
-    schemaPattern_10.annotate({ identifier: "VpcId" }),
+    isMinCodePoints(12),
+    isMaxCodePoints(21),
+    schemaPattern_11.annotate({ identifier: "VpcId" }),
   ),
 );
 
@@ -373,9 +376,9 @@ export type VpcId = typeof VpcId.Type;
 
 export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(15),
-    Schema_isMaxCodePoints(24),
-    schemaPattern_11.annotate({ identifier: "SubnetId" }),
+    isMinCodePoints(15),
+    isMaxCodePoints(24),
+    schemaPattern_12.annotate({ identifier: "SubnetId" }),
   ),
 );
 
@@ -383,9 +386,9 @@ export type SubnetId = typeof SubnetId.Type;
 
 export const SecurityGroupId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(11),
-    Schema_isMaxCodePoints(20),
-    schemaPattern_12.annotate({ identifier: "SecurityGroupId" }),
+    isMinCodePoints(11),
+    isMaxCodePoints(20),
+    schemaPattern_13.annotate({ identifier: "SecurityGroupId" }),
   ),
 );
 
@@ -393,8 +396,8 @@ export type SecurityGroupId = typeof SecurityGroupId.Type;
 
 export const TlsCertificate = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(16384),
+    isMinLength(1),
+    isMaxCodePoints(16384),
     schemaPattern.annotate({ identifier: "TlsCertificate" }),
   ),
 );
@@ -403,7 +406,7 @@ export type TlsCertificate = typeof TlsCertificate.Type;
 
 export const RepositoryLinkArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    schemaPattern_13.annotate({ identifier: "RepositoryLinkArn" }),
+    schemaPattern_14.annotate({ identifier: "RepositoryLinkArn" }),
   ),
 );
 
@@ -411,40 +414,38 @@ export type RepositoryLinkArn = typeof RepositoryLinkArn.Type;
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(12),
-    schemaPattern_14.annotate({ identifier: "AccountId" }),
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
+    schemaPattern_15.annotate({ identifier: "AccountId" }),
   ),
 );
 
 export type AccountId = typeof AccountId.Type;
 
 export const ConnectionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING"),
-    Schema_Literal("AVAILABLE"),
-    Schema_Literal("ERROR"),
-  ]).annotate({ identifier: "ConnectionStatus" }),
+  Union([Literal("PENDING"), Literal("AVAILABLE"), Literal("ERROR")]).annotate({
+    identifier: "ConnectionStatus",
+  }),
 );
 
 export type ConnectionStatus = typeof ConnectionStatus.Type;
 
 export const RepositorySyncStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("FAILED"),
-    Schema_Literal("INITIATED"),
-    Schema_Literal("IN_PROGRESS"),
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("QUEUED"),
+  Union([
+    Literal("FAILED"),
+    Literal("INITIATED"),
+    Literal("IN_PROGRESS"),
+    Literal("SUCCEEDED"),
+    Literal("QUEUED"),
   ]).annotate({ identifier: "RepositorySyncStatus" }),
 );
 
 export type RepositorySyncStatus = typeof RepositorySyncStatus.Type;
 
 export const RepositorySyncEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Event: Schema_String,
-    ExternalId: Schema_optionalKey(Schema_String),
+    ExternalId: optionalKey(Schema_String),
     Time: Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     Type: Schema_String,
   }).annotate({ identifier: "RepositorySyncEvent" }),
@@ -454,17 +455,17 @@ export type RepositorySyncEvent = typeof RepositorySyncEvent.Type;
 
 export const SHA = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "SHA" }),
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "SHA" }),
   ),
 );
 
 export type SHA = typeof SHA.Type;
 
 export const ResourceSyncEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Event: Schema_String,
-    ExternalId: Schema_optionalKey(Schema_String),
+    ExternalId: optionalKey(Schema_String),
     Time: Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     Type: Schema_String,
   }).annotate({ identifier: "ResourceSyncEvent" }),
@@ -473,32 +474,32 @@ export const ResourceSyncEvent = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceSyncEvent = typeof ResourceSyncEvent.Type;
 
 export const ResourceSyncStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("FAILED"),
-    Schema_Literal("INITIATED"),
-    Schema_Literal("IN_PROGRESS"),
-    Schema_Literal("SUCCEEDED"),
+  Union([
+    Literal("FAILED"),
+    Literal("INITIATED"),
+    Literal("IN_PROGRESS"),
+    Literal("SUCCEEDED"),
   ]).annotate({ identifier: "ResourceSyncStatus" }),
 );
 
 export type ResourceSyncStatus = typeof ResourceSyncStatus.Type;
 
 export const BlockerType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("AUTOMATED").annotate({ identifier: "BlockerType" }),
+  Literal("AUTOMATED").annotate({ identifier: "BlockerType" }),
 );
 
 export type BlockerType = typeof BlockerType.Type;
 
 export const BlockerStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("ACTIVE"), Schema_Literal("RESOLVED")]).annotate(
-    { identifier: "BlockerStatus" },
-  ),
+  Union([Literal("ACTIVE"), Literal("RESOLVED")]).annotate({
+    identifier: "BlockerStatus",
+  }),
 );
 
 export type BlockerStatus = typeof BlockerStatus.Type;
 
 export const SyncBlockerContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: Schema_String,
     Value: Schema_String,
   }).annotate({ identifier: "SyncBlockerContext" }),
@@ -507,7 +508,7 @@ export const SyncBlockerContext = /* @__PURE__ */ initializeSchema(() =>
 export type SyncBlockerContext = typeof SyncBlockerContext.Type;
 
 export const DeleteHostInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     HostArn: HostArn,
   }),
 );
@@ -519,7 +520,7 @@ export const GetHostInput = DeleteHostInput;
 export type GetHostInput = typeof GetHostInput.Type;
 
 export const DeleteConnectionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ConnectionArn: ConnectionArn,
   }),
 );
@@ -530,91 +531,89 @@ export const GetConnectionInput = DeleteConnectionInput;
 
 export type GetConnectionInput = typeof GetConnectionInput.Type;
 
-export const ResourceUnavailableException = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Message: Schema_optionalKey(ErrorMessage),
-    }),
+export const InvalidInputException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Message: optionalKey(ErrorMessage),
+  }),
 );
+
+export type InvalidInputException = typeof InvalidInputException.Type;
+
+export const ResourceUnavailableException = InvalidInputException;
 
 export type ResourceUnavailableException =
   typeof ResourceUnavailableException.Type;
 
-export const ResourceNotFoundException = ResourceUnavailableException;
-
-export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
-
-export const LimitExceededException = ResourceUnavailableException;
-
-export type LimitExceededException = typeof LimitExceededException.Type;
-
-export const InvalidInputException = ResourceUnavailableException;
-
-export type InvalidInputException = typeof InvalidInputException.Type;
-
-export const AccessDeniedException = ResourceUnavailableException;
-
-export type AccessDeniedException = typeof AccessDeniedException.Type;
-
-export const ConcurrentModificationException = ResourceUnavailableException;
-
-export type ConcurrentModificationException =
-  typeof ConcurrentModificationException.Type;
-
-export const ResourceAlreadyExistsException = ResourceUnavailableException;
-
-export type ResourceAlreadyExistsException =
-  typeof ResourceAlreadyExistsException.Type;
-
-export const ThrottlingException = ResourceUnavailableException;
-
-export type ThrottlingException = typeof ThrottlingException.Type;
-
-export const InternalServerException = ResourceUnavailableException;
-
-export type InternalServerException = typeof InternalServerException.Type;
-
-export const UnsupportedProviderTypeException = ResourceUnavailableException;
+export const UnsupportedProviderTypeException = InvalidInputException;
 
 export type UnsupportedProviderTypeException =
   typeof UnsupportedProviderTypeException.Type;
 
-export const SyncConfigurationStillExistsException =
-  ResourceUnavailableException;
+export const ResourceNotFoundException = InvalidInputException;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+
+export const LimitExceededException = InvalidInputException;
+
+export type LimitExceededException = typeof LimitExceededException.Type;
+
+export const AccessDeniedException = InvalidInputException;
+
+export type AccessDeniedException = typeof AccessDeniedException.Type;
+
+export const ConcurrentModificationException = InvalidInputException;
+
+export type ConcurrentModificationException =
+  typeof ConcurrentModificationException.Type;
+
+export const ResourceAlreadyExistsException = InvalidInputException;
+
+export type ResourceAlreadyExistsException =
+  typeof ResourceAlreadyExistsException.Type;
+
+export const ThrottlingException = InvalidInputException;
+
+export type ThrottlingException = typeof ThrottlingException.Type;
+
+export const InternalServerException = InvalidInputException;
+
+export type InternalServerException = typeof InternalServerException.Type;
+
+export const SyncConfigurationStillExistsException = InvalidInputException;
 
 export type SyncConfigurationStillExistsException =
   typeof SyncConfigurationStillExistsException.Type;
 
-export const UnsupportedOperationException = ResourceUnavailableException;
+export const UnsupportedOperationException = InvalidInputException;
 
 export type UnsupportedOperationException =
   typeof UnsupportedOperationException.Type;
 
-export const ConflictException = ResourceUnavailableException;
+export const ConflictException = InvalidInputException;
 
 export type ConflictException = typeof ConflictException.Type;
 
-export const ConditionalCheckFailedException = ResourceUnavailableException;
+export const ConditionalCheckFailedException = InvalidInputException;
 
 export type ConditionalCheckFailedException =
   typeof ConditionalCheckFailedException.Type;
 
-export const UpdateOutOfSyncException = ResourceUnavailableException;
+export const UpdateOutOfSyncException = InvalidInputException;
 
 export type UpdateOutOfSyncException = typeof UpdateOutOfSyncException.Type;
 
-export const SyncBlockerDoesNotExistException = ResourceUnavailableException;
+export const SyncBlockerDoesNotExistException = InvalidInputException;
 
 export type SyncBlockerDoesNotExistException =
   typeof SyncBlockerDoesNotExistException.Type;
 
-export const RetryLatestCommitFailedException = ResourceUnavailableException;
+export const RetryLatestCommitFailedException = InvalidInputException;
 
 export type RetryLatestCommitFailedException =
   typeof RetryLatestCommitFailedException.Type;
 
 export const RepositorySyncDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Branch: BranchName,
     Directory: Schema_String,
     Parent: Schema_String,
@@ -625,7 +624,7 @@ export const RepositorySyncDefinition = /* @__PURE__ */ initializeSchema(() =>
 export type RepositorySyncDefinition = typeof RepositorySyncDefinition.Type;
 
 export const DeleteRepositoryLinkInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RepositoryLinkId: RepositoryLinkId,
   }),
 );
@@ -637,9 +636,9 @@ export const GetRepositoryLinkInput = DeleteRepositoryLinkInput;
 export type GetRepositoryLinkInput = typeof GetRepositoryLinkInput.Type;
 
 export const UpdateRepositoryLinkInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ConnectionArn: Schema_optionalKey(ConnectionArn),
-    EncryptionKeyArn: Schema_optionalKey(KmsKeyArn),
+  Struct({
+    ConnectionArn: optionalKey(ConnectionArn),
+    EncryptionKeyArn: optionalKey(KmsKeyArn),
     RepositoryLinkId: RepositoryLinkId,
   }),
 );
@@ -648,7 +647,7 @@ export type UpdateRepositoryLinkInput = typeof UpdateRepositoryLinkInput.Type;
 
 export const DeleteSyncConfigurationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SyncType: SyncConfigurationType,
       ResourceName: ResourceName,
     }),
@@ -659,7 +658,7 @@ export type DeleteSyncConfigurationInput =
 
 export const GetRepositorySyncStatusInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Branch: BranchName,
       RepositoryLinkId: RepositoryLinkId,
       SyncType: SyncConfigurationType,
@@ -670,7 +669,7 @@ export type GetRepositorySyncStatusInput =
   typeof GetRepositorySyncStatusInput.Type;
 
 export const GetResourceSyncStatusInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceName: ResourceName,
     SyncType: SyncConfigurationType,
   }),
@@ -688,7 +687,7 @@ export type GetSyncConfigurationInput = typeof GetSyncConfigurationInput.Type;
 
 export const ListRepositorySyncDefinitionsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RepositoryLinkId: RepositoryLinkId,
       SyncType: SyncConfigurationType,
     }),
@@ -699,16 +698,16 @@ export type ListRepositorySyncDefinitionsInput =
 
 export const CreateSyncConfigurationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Branch: BranchName,
       ConfigFile: Schema_String,
       RepositoryLinkId: RepositoryLinkId,
       ResourceName: ResourceName,
       RoleArn: IamRoleArn,
       SyncType: SyncConfigurationType,
-      PublishDeploymentStatus: Schema_optionalKey(PublishDeploymentStatus),
-      TriggerResourceUpdateOn: Schema_optionalKey(TriggerResourceUpdateOn),
-      PullRequestComment: Schema_optionalKey(PullRequestComment),
+      PublishDeploymentStatus: optionalKey(PublishDeploymentStatus),
+      TriggerResourceUpdateOn: optionalKey(TriggerResourceUpdateOn),
+      PullRequestComment: optionalKey(PullRequestComment),
     }),
 );
 
@@ -717,16 +716,16 @@ export type CreateSyncConfigurationInput =
 
 export const UpdateSyncConfigurationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Branch: Schema_optionalKey(BranchName),
-      ConfigFile: Schema_optionalKey(Schema_String),
-      RepositoryLinkId: Schema_optionalKey(RepositoryLinkId),
+    Struct({
+      Branch: optionalKey(BranchName),
+      ConfigFile: optionalKey(Schema_String),
+      RepositoryLinkId: optionalKey(RepositoryLinkId),
       ResourceName: ResourceName,
-      RoleArn: Schema_optionalKey(IamRoleArn),
+      RoleArn: optionalKey(IamRoleArn),
       SyncType: SyncConfigurationType,
-      PublishDeploymentStatus: Schema_optionalKey(PublishDeploymentStatus),
-      TriggerResourceUpdateOn: Schema_optionalKey(TriggerResourceUpdateOn),
-      PullRequestComment: Schema_optionalKey(PullRequestComment),
+      PublishDeploymentStatus: optionalKey(PublishDeploymentStatus),
+      TriggerResourceUpdateOn: optionalKey(TriggerResourceUpdateOn),
+      PullRequestComment: optionalKey(PullRequestComment),
     }),
 );
 
@@ -734,9 +733,9 @@ export type UpdateSyncConfigurationInput =
   typeof UpdateSyncConfigurationInput.Type;
 
 export const SyncConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Branch: BranchName,
-    ConfigFile: Schema_optionalKey(Schema_String),
+    ConfigFile: optionalKey(Schema_String),
     OwnerId: OwnerId,
     ProviderType: ProviderType,
     RepositoryLinkId: RepositoryLinkId,
@@ -744,68 +743,68 @@ export const SyncConfiguration = /* @__PURE__ */ initializeSchema(() =>
     ResourceName: ResourceName,
     RoleArn: IamRoleArn,
     SyncType: SyncConfigurationType,
-    PublishDeploymentStatus: Schema_optionalKey(PublishDeploymentStatus),
-    TriggerResourceUpdateOn: Schema_optionalKey(TriggerResourceUpdateOn),
-    PullRequestComment: Schema_optionalKey(PullRequestComment),
+    PublishDeploymentStatus: optionalKey(PublishDeploymentStatus),
+    TriggerResourceUpdateOn: optionalKey(TriggerResourceUpdateOn),
+    PullRequestComment: optionalKey(PullRequestComment),
   }).annotate({ identifier: "SyncConfiguration" }),
 );
 
 export type SyncConfiguration = typeof SyncConfiguration.Type;
 
 export const ListConnectionsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ProviderTypeFilter: Schema_optionalKey(ProviderType),
-    HostArnFilter: Schema_optionalKey(HostArn),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    HostArnFilter: optionalKey(HostArn),
+    ProviderTypeFilter: optionalKey(ProviderType),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema_optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type ListConnectionsInput = typeof ListConnectionsInput.Type;
 
 export const ListHostsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema_optionalKey(NextToken),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
 export type ListHostsInput = typeof ListHostsInput.Type;
 
 export const ListRepositoryLinksInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema_optionalKey(SharpNextToken),
+    NextToken: optionalKey(SharpNextToken),
   }),
 );
 
@@ -813,19 +812,19 @@ export type ListRepositoryLinksInput = typeof ListRepositoryLinksInput.Type;
 
 export const ListSyncConfigurationsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(SharpNextToken),
+      NextToken: optionalKey(SharpNextToken),
       RepositoryLinkId: RepositoryLinkId,
       SyncType: SyncConfigurationType,
     }),
@@ -835,7 +834,7 @@ export type ListSyncConfigurationsInput =
   typeof ListSyncConfigurationsInput.Type;
 
 export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: AmazonResourceName,
   }),
 );
@@ -843,19 +842,16 @@ export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceInput = typeof ListTagsForResourceInput.Type;
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: AmazonResourceName,
-    TagKeys: Schema_Array(TagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
-    ),
+    TagKeys: Schema_Array(TagKey).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
 export type UntagResourceInput = typeof UntagResourceInput.Type;
 
 export const UpdateSyncBlockerInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Id: Id,
     SyncType: SyncConfigurationType,
     ResourceName: ResourceName,
@@ -866,7 +862,7 @@ export const UpdateSyncBlockerInput = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateSyncBlockerInput = typeof UpdateSyncBlockerInput.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: TagKey,
     Value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -875,26 +871,23 @@ export const Tag = /* @__PURE__ */ initializeSchema(() =>
 export type Tag = typeof Tag.Type;
 
 export const VpcConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VpcId: VpcId,
-    SubnetIds: Schema_Array(SubnetId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
+    SubnetIds: Schema_Array(SubnetId).check(isMinLength(1), isMaxLength(10)),
     SecurityGroupIds: Schema_Array(SecurityGroupId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
+      isMinLength(1),
+      isMaxLength(10),
     ),
-    TlsCertificate: Schema_optionalKey(TlsCertificate),
+    TlsCertificate: optionalKey(TlsCertificate),
   }).annotate({ identifier: "VpcConfiguration" }),
 );
 
 export type VpcConfiguration = typeof VpcConfiguration.Type;
 
 export const RepositoryLinkInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ConnectionArn: ConnectionArn,
-    EncryptionKeyArn: Schema_optionalKey(KmsKeyArn),
+    EncryptionKeyArn: optionalKey(KmsKeyArn),
     OwnerId: OwnerId,
     ProviderType: ProviderType,
     RepositoryLinkArn: RepositoryLinkArn,
@@ -906,20 +899,21 @@ export const RepositoryLinkInfo = /* @__PURE__ */ initializeSchema(() =>
 export type RepositoryLinkInfo = typeof RepositoryLinkInfo.Type;
 
 export const Connection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ConnectionName: Schema_optionalKey(ConnectionName),
-    ConnectionArn: Schema_optionalKey(ConnectionArn),
-    ProviderType: Schema_optionalKey(ProviderType),
-    OwnerAccountId: Schema_optionalKey(AccountId),
-    ConnectionStatus: Schema_optionalKey(ConnectionStatus),
-    HostArn: Schema_optionalKey(HostArn),
+  Struct({
+    ConnectionName: optionalKey(ConnectionName),
+    ConnectionArn: optionalKey(ConnectionArn),
+    ProviderType: optionalKey(ProviderType),
+    OwnerAccountId: optionalKey(AccountId),
+    ConnectionStatus: optionalKey(ConnectionStatus),
+    HostArn: optionalKey(HostArn),
+    ProviderEndpoint: optionalKey(Url),
   }).annotate({ identifier: "Connection" }),
 );
 
 export type Connection = typeof Connection.Type;
 
 export const RepositorySyncAttempt = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StartedAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -931,7 +925,7 @@ export const RepositorySyncAttempt = /* @__PURE__ */ initializeSchema(() =>
 export type RepositorySyncAttempt = typeof RepositorySyncAttempt.Type;
 
 export const Revision = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Branch: BranchName,
     Directory: Schema_String,
     OwnerId: OwnerId,
@@ -944,7 +938,7 @@ export const Revision = /* @__PURE__ */ initializeSchema(() =>
 export type Revision = typeof Revision.Type;
 
 export const SyncBlocker = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Id: Id,
     Type: BlockerType,
     Status: BlockerStatus,
@@ -952,9 +946,9 @@ export const SyncBlocker = /* @__PURE__ */ initializeSchema(() =>
     CreatedAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    Contexts: Schema_optionalKey(Schema_Array(SyncBlockerContext)),
-    ResolvedReason: Schema_optionalKey(ResolvedReason),
-    ResolvedAt: Schema_optionalKey(
+    Contexts: optionalKey(Schema_Array(SyncBlockerContext)),
+    ResolvedReason: optionalKey(ResolvedReason),
+    ResolvedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "SyncBlocker" }),
@@ -964,9 +958,9 @@ export type SyncBlocker = typeof SyncBlocker.Type;
 
 export const ListRepositorySyncDefinitionsOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       RepositorySyncDefinitions: Schema_Array(RepositorySyncDefinition),
-      NextToken: Schema_optionalKey(SharpNextToken),
+      NextToken: optionalKey(SharpNextToken),
     }),
   );
 
@@ -975,7 +969,7 @@ export type ListRepositorySyncDefinitionsOutput =
 
 export const CreateSyncConfigurationOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SyncConfiguration: SyncConfiguration,
     }),
 );
@@ -989,9 +983,9 @@ export type GetSyncConfigurationOutput = typeof GetSyncConfigurationOutput.Type;
 
 export const ListSyncConfigurationsOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SyncConfigurations: Schema_Array(SyncConfiguration),
-      NextToken: Schema_optionalKey(SharpNextToken),
+      NextToken: optionalKey(SharpNextToken),
     }),
 );
 
@@ -1004,23 +998,24 @@ export type UpdateSyncConfigurationOutput =
   typeof UpdateSyncConfigurationOutput.Type;
 
 export const CreateConnectionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ProviderType: Schema_optionalKey(ProviderType),
+  Struct({
+    ProviderType: optionalKey(ProviderType),
     ConnectionName: ConnectionName,
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
-    HostArn: Schema_optionalKey(HostArn),
+    HostArn: optionalKey(HostArn),
+    ProviderEndpoint: optionalKey(Url),
   }),
 );
 
 export type CreateConnectionInput = typeof CreateConnectionInput.Type;
 
 export const CreateConnectionOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ConnectionArn: ConnectionArn,
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1028,10 +1023,10 @@ export const CreateConnectionOutput = /* @__PURE__ */ initializeSchema(() =>
 export type CreateConnectionOutput = typeof CreateConnectionOutput.Type;
 
 export const CreateHostOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    HostArn: Schema_optionalKey(HostArn),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+  Struct({
+    HostArn: optionalKey(HostArn),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1039,13 +1034,13 @@ export const CreateHostOutput = /* @__PURE__ */ initializeSchema(() =>
 export type CreateHostOutput = typeof CreateHostOutput.Type;
 
 export const CreateRepositoryLinkInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ConnectionArn: ConnectionArn,
     OwnerId: OwnerId,
     RepositoryName: RepositoryName,
-    EncryptionKeyArn: Schema_optionalKey(KmsKeyArn),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    EncryptionKeyArn: optionalKey(KmsKeyArn),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1053,9 +1048,9 @@ export const CreateRepositoryLinkInput = /* @__PURE__ */ initializeSchema(() =>
 export type CreateRepositoryLinkInput = typeof CreateRepositoryLinkInput.Type;
 
 export const ListTagsForResourceOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+  Struct({
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1063,25 +1058,22 @@ export const ListTagsForResourceOutput = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceOutput = typeof ListTagsForResourceOutput.Type;
 
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: AmazonResourceName,
-    Tags: Schema_Array(Tag).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
-    ),
+    Tags: Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
 export type TagResourceInput = typeof TagResourceInput.Type;
 
 export const CreateHostInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: HostName,
     ProviderType: ProviderType,
     ProviderEndpoint: Url,
-    VpcConfiguration: Schema_optionalKey(VpcConfiguration),
-    Tags: Schema_optionalKey(
-      Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+    VpcConfiguration: optionalKey(VpcConfiguration),
+    Tags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1089,43 +1081,43 @@ export const CreateHostInput = /* @__PURE__ */ initializeSchema(() =>
 export type CreateHostInput = typeof CreateHostInput.Type;
 
 export const GetHostOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(HostName),
-    Status: Schema_optionalKey(HostStatus),
-    ProviderType: Schema_optionalKey(ProviderType),
-    ProviderEndpoint: Schema_optionalKey(Url),
-    VpcConfiguration: Schema_optionalKey(VpcConfiguration),
+  Struct({
+    Name: optionalKey(HostName),
+    Status: optionalKey(HostStatus),
+    ProviderType: optionalKey(ProviderType),
+    ProviderEndpoint: optionalKey(Url),
+    VpcConfiguration: optionalKey(VpcConfiguration),
   }),
 );
 
 export type GetHostOutput = typeof GetHostOutput.Type;
 
 export const UpdateHostInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     HostArn: HostArn,
-    ProviderEndpoint: Schema_optionalKey(Url),
-    VpcConfiguration: Schema_optionalKey(VpcConfiguration),
+    ProviderEndpoint: optionalKey(Url),
+    VpcConfiguration: optionalKey(VpcConfiguration),
   }),
 );
 
 export type UpdateHostInput = typeof UpdateHostInput.Type;
 
 export const Host = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(HostName),
-    HostArn: Schema_optionalKey(HostArn),
-    ProviderType: Schema_optionalKey(ProviderType),
-    ProviderEndpoint: Schema_optionalKey(Url),
-    VpcConfiguration: Schema_optionalKey(VpcConfiguration),
-    Status: Schema_optionalKey(HostStatus),
-    StatusMessage: Schema_optionalKey(Schema_String),
+  Struct({
+    Name: optionalKey(HostName),
+    HostArn: optionalKey(HostArn),
+    ProviderType: optionalKey(ProviderType),
+    ProviderEndpoint: optionalKey(Url),
+    VpcConfiguration: optionalKey(VpcConfiguration),
+    Status: optionalKey(HostStatus),
+    StatusMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "Host" }),
 );
 
 export type Host = typeof Host.Type;
 
 export const CreateRepositoryLinkOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RepositoryLinkInfo: RepositoryLinkInfo,
   }),
 );
@@ -1137,9 +1129,9 @@ export const GetRepositoryLinkOutput = CreateRepositoryLinkOutput;
 export type GetRepositoryLinkOutput = typeof GetRepositoryLinkOutput.Type;
 
 export const ListRepositoryLinksOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RepositoryLinks: Schema_Array(RepositoryLinkInfo),
-    NextToken: Schema_optionalKey(SharpNextToken),
+    NextToken: optionalKey(SharpNextToken),
   }),
 );
 
@@ -1150,17 +1142,17 @@ export const UpdateRepositoryLinkOutput = CreateRepositoryLinkOutput;
 export type UpdateRepositoryLinkOutput = typeof UpdateRepositoryLinkOutput.Type;
 
 export const GetConnectionOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Connection: Schema_optionalKey(Connection),
+  Struct({
+    Connection: optionalKey(Connection),
   }),
 );
 
 export type GetConnectionOutput = typeof GetConnectionOutput.Type;
 
 export const ListConnectionsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Connections: Schema_optionalKey(Schema_Array(Connection)),
-    NextToken: Schema_optionalKey(NextToken),
+  Struct({
+    Connections: optionalKey(Schema_Array(Connection)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -1168,7 +1160,7 @@ export type ListConnectionsOutput = typeof ListConnectionsOutput.Type;
 
 export const GetRepositorySyncStatusOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       LatestSync: RepositorySyncAttempt,
     }),
 );
@@ -1177,7 +1169,7 @@ export type GetRepositorySyncStatusOutput =
   typeof GetRepositorySyncStatusOutput.Type;
 
 export const ResourceSyncAttempt = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Events: Schema_Array(ResourceSyncEvent),
     InitialRevision: Revision,
     StartedAt: Schema_Number.annotate({ format: "double" }).check(
@@ -1192,9 +1184,9 @@ export const ResourceSyncAttempt = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceSyncAttempt = typeof ResourceSyncAttempt.Type;
 
 export const UpdateSyncBlockerOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceName: ResourceName,
-    ParentResourceName: Schema_optionalKey(ResourceName),
+    ParentResourceName: optionalKey(ResourceName),
     SyncBlocker: SyncBlocker,
   }),
 );
@@ -1202,19 +1194,19 @@ export const UpdateSyncBlockerOutput = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateSyncBlockerOutput = typeof UpdateSyncBlockerOutput.Type;
 
 export const SyncBlockerSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceName: ResourceName,
-    ParentResourceName: Schema_optionalKey(ResourceName),
-    LatestBlockers: Schema_optionalKey(Schema_Array(SyncBlocker)),
+    ParentResourceName: optionalKey(ResourceName),
+    LatestBlockers: optionalKey(Schema_Array(SyncBlocker)),
   }).annotate({ identifier: "SyncBlockerSummary" }),
 );
 
 export type SyncBlockerSummary = typeof SyncBlockerSummary.Type;
 
 export const ListHostsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Hosts: Schema_optionalKey(Schema_Array(Host)),
-    NextToken: Schema_optionalKey(NextToken),
+  Struct({
+    Hosts: optionalKey(Schema_Array(Host)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -1222,9 +1214,9 @@ export type ListHostsOutput = typeof ListHostsOutput.Type;
 
 export const GetResourceSyncStatusOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DesiredState: Schema_optionalKey(Revision),
-      LatestSuccessfulSync: Schema_optionalKey(ResourceSyncAttempt),
+    Struct({
+      DesiredState: optionalKey(Revision),
+      LatestSuccessfulSync: optionalKey(ResourceSyncAttempt),
       LatestSync: ResourceSyncAttempt,
     }),
 );
@@ -1234,7 +1226,7 @@ export type GetResourceSyncStatusOutput =
 
 export const GetSyncBlockerSummaryOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SyncBlockerSummary: SyncBlockerSummary,
     }),
 );

@@ -3,33 +3,34 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
+  Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[a-z]+(-[a-z]+)?)?:health:[^:]*:[^:]*:event(?:\\/[\\w-]+){3}$",
       "u",
@@ -38,58 +39,68 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9=/+_.-]{4,10000}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9=/+_.-]{4,10000}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\S+$", "u")),
+  isPattern(new globalThis.RegExp("^\\S+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.{2,256}$", "u")),
+  isPattern(new globalThis.RegExp("^.{2,256}$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.{0,1600}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.{0,1224}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.:/=+\\-@]{1,127}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.{0,127}$", "u")),
+  isPattern(new globalThis.RegExp("^.{0,1600}$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[^:/]{3,100}$", "u")),
+  isPattern(new globalThis.RegExp("^.{0,1224}$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[^:/]{2,30}$", "u")),
+  isPattern(new globalThis.RegExp("^[^:/]{3,100}$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[^:/]{2,25}$", "u")),
+  isPattern(new globalThis.RegExp("^[^:/]{2,30}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-z]{2,4}-[0-9a-z\\-]{4,16}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[^:/]{2,25}$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-]{3,100}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-z]{2,4}-[0-9a-z\\-]{4,16}$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^.{0,255}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-]{3,100}$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^.{0,127}$", "u")),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^.{0,255}$", "u")),
+);
+
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9 _.:\\/=+\\-@]{0,255}$", "u")),
 );
 
 export const InvalidPaginationToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(Schema_String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -100,16 +111,15 @@ export const UnsupportedLocale = InvalidPaginationToken;
 export type UnsupportedLocale = typeof UnsupportedLocale.Type;
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = typeof Unit.Type;
 
 export const DescribeHealthServiceStatusForOrganizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      healthServiceAccessStatusForOrganization:
-        Schema_optionalKey(Schema_String),
+    Struct({
+      healthServiceAccessStatusForOrganization: optionalKey(Schema_String),
     }),
   );
 
@@ -123,8 +133,8 @@ export type ConcurrentModificationException =
 
 export const EventArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1600),
+    isMinCodePoints(0),
+    isMaxCodePoints(1600),
     schemaPattern.annotate({ identifier: "eventArn" }),
   ),
 );
@@ -133,8 +143,8 @@ export type EventArn = typeof EventArn.Type;
 
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(10000),
+    isMinCodePoints(4),
+    isMaxCodePoints(10000),
     schemaPattern_2.annotate({ identifier: "nextToken" }),
   ),
 );
@@ -143,8 +153,8 @@ export type NextToken = typeof NextToken.Type;
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(12),
+    isMinCodePoints(0),
+    isMaxCodePoints(12),
     schemaPattern_3.annotate({ identifier: "accountId" }),
   ),
 );
@@ -152,10 +162,10 @@ export const AccountId = /* @__PURE__ */ initializeSchema(() =>
 export type AccountId = typeof AccountId.Type;
 
 export const EventScopeCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PUBLIC"),
-    Schema_Literal("ACCOUNT_SPECIFIC"),
-    Schema_Literal("NONE"),
+  Union([
+    Literal("PUBLIC"),
+    Literal("ACCOUNT_SPECIFIC"),
+    Literal("NONE"),
   ]).annotate({ identifier: "eventScopeCode" }),
 );
 
@@ -163,8 +173,8 @@ export type EventScopeCode = typeof EventScopeCode.Type;
 
 export const Locale = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(2),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(2),
+    isMaxCodePoints(256),
     schemaPattern_4.annotate({ identifier: "locale" }),
   ),
 );
@@ -172,31 +182,73 @@ export const Locale = /* @__PURE__ */ initializeSchema(() =>
 export type Locale = typeof Locale.Type;
 
 export const EventAggregateField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("eventTypeCategory").annotate({
-    identifier: "eventAggregateField",
-  }),
+  Literal("eventTypeCategory").annotate({ identifier: "eventAggregateField" }),
 );
 
 export type EventAggregateField = typeof EventAggregateField.Type;
 
 export const EventAggregate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    aggregateValue: Schema_optionalKey(Schema_String),
-    count: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-      ),
+  Struct({
+    aggregateValue: optionalKey(Schema_String),
+    count: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
   }).annotate({ identifier: "EventAggregate" }),
 );
 
 export type EventAggregate = typeof EventAggregate.Type;
 
+export const TagsOnboardingStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "TagsOnboardingStatus",
+  }),
+);
+
+export type TagsOnboardingStatus = typeof TagsOnboardingStatus.Type;
+
+export const TagsOnboardingStatusForOrganization =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+      identifier: "TagsOnboardingStatusForOrganization",
+    }),
+  );
+
+export type TagsOnboardingStatusForOrganization =
+  typeof TagsOnboardingStatusForOrganization.Type;
+
+export const ResourceTagKey2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(127),
+    schemaPattern_5.annotate({ identifier: "ResourceTagKey2" }),
+  ),
+);
+
+export type ResourceTagKey2 = typeof ResourceTagKey2.Type;
+
+export const TagKeyStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("PENDING"), Literal("ACTIVE")]).annotate({
+    identifier: "TagKeyStatus",
+  }),
+);
+
+export type TagKeyStatus = typeof TagKeyStatus.Type;
+
+export const OrganizationTagKey2 = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(127),
+    schemaPattern_6.annotate({ identifier: "OrganizationTagKey2" }),
+  ),
+);
+
+export type OrganizationTagKey2 = typeof OrganizationTagKey2.Type;
+
 export const EntityArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1600),
-    schemaPattern_5.annotate({ identifier: "entityArn" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1600),
+    schemaPattern_7.annotate({ identifier: "entityArn" }),
   ),
 );
 
@@ -204,20 +256,20 @@ export type EntityArn = typeof EntityArn.Type;
 
 export const EntityValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1224),
-    schemaPattern_6.annotate({ identifier: "entityValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1224),
+    schemaPattern_8.annotate({ identifier: "entityValue" }),
   ),
 );
 
 export type EntityValue = typeof EntityValue.Type;
 
 export const DateTimeRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    from: Schema_optionalKey(
+  Struct({
+    from: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    to: Schema_optionalKey(
+    to: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DateTimeRange" }),
@@ -226,12 +278,12 @@ export const DateTimeRange = /* @__PURE__ */ initializeSchema(() =>
 export type DateTimeRange = typeof DateTimeRange.Type;
 
 export const EntityStatusCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("IMPAIRED"),
-    Schema_Literal("UNIMPAIRED"),
-    Schema_Literal("UNKNOWN"),
-    Schema_Literal("PENDING"),
-    Schema_Literal("RESOLVED"),
+  Union([
+    Literal("IMPAIRED"),
+    Literal("UNIMPAIRED"),
+    Literal("UNKNOWN"),
+    Literal("PENDING"),
+    Literal("RESOLVED"),
   ]).annotate({ identifier: "entityStatusCode" }),
 );
 
@@ -240,17 +292,15 @@ export type EntityStatusCode = typeof EntityStatusCode.Type;
 export const EntityStatuses = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Number.annotate({ format: "int32", default: 0 }).check(
-      Schema_isInt(),
-    ),
+    Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
   ).check(
-    Schema_isPropertyNames(
-      Schema_Union([
-        Schema_Literal("IMPAIRED"),
-        Schema_Literal("UNIMPAIRED"),
-        Schema_Literal("UNKNOWN"),
-        Schema_Literal("PENDING"),
-        Schema_Literal("RESOLVED"),
+    isPropertyNames(
+      Union([
+        Literal("IMPAIRED"),
+        Literal("UNIMPAIRED"),
+        Literal("UNKNOWN"),
+        Literal("PENDING"),
+        Literal("RESOLVED"),
       ]),
     ).annotate({
       identifier: "entityStatuses",
@@ -262,10 +312,10 @@ export const EntityStatuses = /* @__PURE__ */ initializeSchema(() =>
 export type EntityStatuses = typeof EntityStatuses.Type;
 
 export const EventActionability = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ACTION_REQUIRED"),
-    Schema_Literal("ACTION_MAY_BE_REQUIRED"),
-    Schema_Literal("INFORMATIONAL"),
+  Union([
+    Literal("ACTION_REQUIRED"),
+    Literal("ACTION_MAY_BE_REQUIRED"),
+    Literal("INFORMATIONAL"),
   ]).annotate({ identifier: "EventActionability" }),
 );
 
@@ -273,9 +323,9 @@ export type EventActionability = typeof EventActionability.Type;
 
 export const EventType2 = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(100),
-    schemaPattern_8.annotate({ identifier: "EventType2" }),
+    isMinCodePoints(3),
+    isMaxCodePoints(100),
+    schemaPattern_9.annotate({ identifier: "EventType2" }),
   ),
 );
 
@@ -283,9 +333,9 @@ export type EventType2 = typeof EventType2.Type;
 
 export const Service = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(2),
-    Schema_isMaxCodePoints(30),
-    schemaPattern_9.annotate({ identifier: "service" }),
+    isMinCodePoints(2),
+    isMaxCodePoints(30),
+    schemaPattern_10.annotate({ identifier: "service" }),
   ),
 );
 
@@ -293,9 +343,9 @@ export type Service = typeof Service.Type;
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(2),
-    Schema_isMaxCodePoints(25),
-    schemaPattern_10.annotate({ identifier: "region" }),
+    isMinCodePoints(2),
+    isMaxCodePoints(25),
+    schemaPattern_11.annotate({ identifier: "region" }),
   ),
 );
 
@@ -303,48 +353,46 @@ export type Region = typeof Region.Type;
 
 export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(6),
-    Schema_isMaxCodePoints(18),
-    schemaPattern_11.annotate({ identifier: "availabilityZone" }),
+    isMinCodePoints(6),
+    isMaxCodePoints(18),
+    schemaPattern_12.annotate({ identifier: "availabilityZone" }),
   ),
 );
 
 export type AvailabilityZone = typeof AvailabilityZone.Type;
 
 export const EventTypeCategory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("issue"),
-    Schema_Literal("accountNotification"),
-    Schema_Literal("scheduledChange"),
-    Schema_Literal("investigation"),
+  Union([
+    Literal("issue"),
+    Literal("accountNotification"),
+    Literal("scheduledChange"),
+    Literal("investigation"),
   ]).annotate({ identifier: "eventTypeCategory" }),
 );
 
 export type EventTypeCategory = typeof EventTypeCategory.Type;
 
 export const EventStatusCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("open"),
-    Schema_Literal("closed"),
-    Schema_Literal("upcoming"),
-  ]).annotate({ identifier: "eventStatusCode" }),
+  Union([Literal("open"), Literal("closed"), Literal("upcoming")]).annotate({
+    identifier: "eventStatusCode",
+  }),
 );
 
 export type EventStatusCode = typeof EventStatusCode.Type;
 
 export const EventPersona = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OPERATIONS"),
-    Schema_Literal("SECURITY"),
-    Schema_Literal("BILLING"),
+  Union([
+    Literal("OPERATIONS"),
+    Literal("SECURITY"),
+    Literal("BILLING"),
   ]).annotate({ identifier: "EventPersona" }),
 );
 
 export type EventPersona = typeof EventPersona.Type;
 
 export const EventDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    latestDescription: Schema_optionalKey(Schema_String),
+  Struct({
+    latestDescription: optionalKey(Schema_String),
   }).annotate({ identifier: "EventDescription" }),
 );
 
@@ -352,50 +400,103 @@ export type EventDescription = typeof EventDescription.Type;
 
 export const EventTypeCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(100),
-    schemaPattern_12.annotate({ identifier: "eventTypeCode" }),
+    isMinCodePoints(3),
+    isMaxCodePoints(100),
+    schemaPattern_13.annotate({ identifier: "eventTypeCode" }),
   ),
 );
 
 export type EventTypeCode = typeof EventTypeCode.Type;
 
 export const EventTypeActionability = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ACTION_REQUIRED"),
-    Schema_Literal("ACTION_MAY_BE_REQUIRED"),
-    Schema_Literal("INFORMATIONAL"),
+  Union([
+    Literal("ACTION_REQUIRED"),
+    Literal("ACTION_MAY_BE_REQUIRED"),
+    Literal("INFORMATIONAL"),
   ]).annotate({ identifier: "EventTypeActionability" }),
 );
 
 export type EventTypeActionability = typeof EventTypeActionability.Type;
 
 export const EventTypePersona = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OPERATIONS"),
-    Schema_Literal("SECURITY"),
-    Schema_Literal("BILLING"),
+  Union([
+    Literal("OPERATIONS"),
+    Literal("SECURITY"),
+    Literal("BILLING"),
   ]).annotate({ identifier: "EventTypePersona" }),
 );
 
 export type EventTypePersona = typeof EventTypePersona.Type;
 
+export const TagKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(127),
+    schemaPattern_14.annotate({ identifier: "tagKey" }),
+  ),
+);
+
+export type TagKey = typeof TagKey.Type;
+
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255),
-    schemaPattern_13.annotate({ identifier: "tagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(255),
+    schemaPattern_15.annotate({ identifier: "tagValue" }),
   ),
 );
 
 export type TagValue = typeof TagValue.Type;
 
+export const AccountTagType = /* @__PURE__ */ initializeSchema(() =>
+  Literal("ACCOUNT_RESOURCE_TAG").annotate({ identifier: "AccountTagType" }),
+);
+
+export type AccountTagType = typeof AccountTagType.Type;
+
+export const OrganizationTagType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ORGANIZATION_RESOURCE_TAG"),
+    Literal("ORGANIZATION_ACCOUNT_TAG"),
+  ]).annotate({ identifier: "OrganizationTagType" }),
+);
+
+export type OrganizationTagType = typeof OrganizationTagType.Type;
+
+export const TagFilterValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(255),
+    schemaPattern_16.annotate({ identifier: "TagFilterValue" }),
+  ),
+);
+
+export type TagFilterValue = typeof TagFilterValue.Type;
+
+export const AccountTagValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(255),
+    schemaPattern_16.annotate({ identifier: "AccountTagValue" }),
+  ),
+);
+
+export type AccountTagValue = typeof AccountTagValue.Type;
+
+export const ResourceTagValue = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(255),
+    schemaPattern_16.annotate({ identifier: "ResourceTagValue" }),
+  ),
+);
+
+export type ResourceTagValue = typeof ResourceTagValue.Type;
+
 export const EntityMetadataValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024).annotate({
-      identifier: "entityMetadataValue",
-    }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "entityMetadataValue" }),
   ),
 );
 
@@ -403,83 +504,46 @@ export type EntityMetadataValue = typeof EntityMetadataValue.Type;
 
 export const MetadataValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(32766).annotate({ identifier: "metadataValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(32766).annotate({ identifier: "metadataValue" }),
   ),
 );
 
 export type MetadataValue = typeof MetadataValue.Type;
 
-export const DescribeEntityAggregatesRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      eventArns: Schema_optionalKey(
-        Schema_Array(EventArn).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(50),
-        ),
-      ),
-    }),
-);
-
-export type DescribeEntityAggregatesRequest =
-  typeof DescribeEntityAggregatesRequest.Type;
-
 export const EventDetailsErrorItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventArn: Schema_optionalKey(EventArn),
-    errorName: Schema_optionalKey(Schema_String),
-    errorMessage: Schema_optionalKey(Schema_String),
+  Struct({
+    eventArn: optionalKey(EventArn),
+    errorName: optionalKey(Schema_String),
+    errorMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "EventDetailsErrorItem" }),
 );
 
 export type EventDetailsErrorItem = typeof EventDetailsErrorItem.Type;
 
-export const DescribeAffectedAccountsForOrganizationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      eventArn: EventArn,
-      nextToken: Schema_optionalKey(NextToken),
-      maxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(10).annotate({
-            expected: "a value greater than or equal to 10",
-          }),
-          Schema_isLessThanOrEqualTo(100).annotate({
-            expected: "a value less than or equal to 100",
-          }),
-        ),
+export const DescribeTagsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    nextToken: optionalKey(NextToken),
+    maxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
       ),
-    }),
-  );
+    ),
+  }),
+);
 
-export type DescribeAffectedAccountsForOrganizationRequest =
-  typeof DescribeAffectedAccountsForOrganizationRequest.Type;
-
-export const DescribeEntityAggregatesForOrganizationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      eventArns: Schema_Array(EventArn).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(25),
-      ),
-      awsAccountIds: Schema_optionalKey(
-        Schema_Array(AccountId).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(25),
-        ),
-      ),
-    }),
-  );
-
-export type DescribeEntityAggregatesForOrganizationRequest =
-  typeof DescribeEntityAggregatesForOrganizationRequest.Type;
+export type DescribeTagsRequest = typeof DescribeTagsRequest.Type;
 
 export const EventAccountFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     eventArn: EventArn,
-    awsAccountId: Schema_optionalKey(AccountId),
+    awsAccountId: optionalKey(AccountId),
   }).annotate({ identifier: "EventAccountFilter" }),
 );
 
@@ -487,11 +551,11 @@ export type EventAccountFilter = typeof EventAccountFilter.Type;
 
 export const OrganizationAffectedEntitiesErrorItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      awsAccountId: Schema_optionalKey(AccountId),
-      eventArn: Schema_optionalKey(EventArn),
-      errorName: Schema_optionalKey(Schema_String),
-      errorMessage: Schema_optionalKey(Schema_String),
+    Struct({
+      awsAccountId: optionalKey(AccountId),
+      eventArn: optionalKey(EventArn),
+      errorName: optionalKey(Schema_String),
+      errorMessage: optionalKey(Schema_String),
     }).annotate({ identifier: "OrganizationAffectedEntitiesErrorItem" }),
   );
 
@@ -500,37 +564,22 @@ export type OrganizationAffectedEntitiesErrorItem =
 
 export const OrganizationEventDetailsErrorItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      awsAccountId: Schema_optionalKey(AccountId),
-      eventArn: Schema_optionalKey(EventArn),
-      errorName: Schema_optionalKey(Schema_String),
-      errorMessage: Schema_optionalKey(Schema_String),
+    Struct({
+      awsAccountId: optionalKey(AccountId),
+      eventArn: optionalKey(EventArn),
+      errorName: optionalKey(Schema_String),
+      errorMessage: optionalKey(Schema_String),
     }).annotate({ identifier: "OrganizationEventDetailsErrorItem" }),
   );
 
 export type OrganizationEventDetailsErrorItem =
   typeof OrganizationEventDetailsErrorItem.Type;
 
-export const DescribeAffectedAccountsForOrganizationResponse =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      affectedAccounts: Schema_optionalKey(Schema_Array(AccountId)),
-      eventScopeCode: Schema_optionalKey(EventScopeCode),
-      nextToken: Schema_optionalKey(NextToken),
-    }),
-  );
-
-export type DescribeAffectedAccountsForOrganizationResponse =
-  typeof DescribeAffectedAccountsForOrganizationResponse.Type;
-
 export const DescribeEventDetailsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      eventArns: Schema_Array(EventArn).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
-      locale: Schema_optionalKey(Locale),
+    Struct({
+      eventArns: Schema_Array(EventArn).check(isMinLength(1), isMaxLength(10)),
+      locale: optionalKey(Locale),
     }),
 );
 
@@ -539,174 +588,151 @@ export type DescribeEventDetailsRequest =
 
 export const DescribeEventAggregatesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      eventAggregates: Schema_optionalKey(Schema_Array(EventAggregate)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      eventAggregates: optionalKey(Schema_Array(EventAggregate)),
+      nextToken: optionalKey(NextToken),
     }),
 );
 
 export type DescribeEventAggregatesResponse =
   typeof DescribeEventAggregatesResponse.Type;
 
-export const EntityAccountFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventArn: EventArn,
-    awsAccountId: Schema_optionalKey(AccountId),
-    statusCodes: Schema_optionalKey(
-      Schema_Array(EntityStatusCode).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(5),
-      ),
+export const DescribeTagsOnboardingStatusResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      status: optionalKey(TagsOnboardingStatus),
+    }),
+  );
+
+export type DescribeTagsOnboardingStatusResponse =
+  typeof DescribeTagsOnboardingStatusResponse.Type;
+
+export const DescribeTagsOnboardingStatusForOrganizationResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      status: optionalKey(TagsOnboardingStatusForOrganization),
+    }),
+  );
+
+export type DescribeTagsOnboardingStatusForOrganizationResponse =
+  typeof DescribeTagsOnboardingStatusForOrganizationResponse.Type;
+
+export const ConfigureTagsTagKey = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    key: ResourceTagKey2,
+    enabledForEventBridge: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-  }).annotate({ identifier: "EntityAccountFilter" }),
+  }).annotate({ identifier: "ConfigureTagsTagKey" }),
 );
 
-export type EntityAccountFilter = typeof EntityAccountFilter.Type;
+export type ConfigureTagsTagKey = typeof ConfigureTagsTagKey.Type;
+
+export const ResourceTagKey = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    key: optionalKey(ResourceTagKey2),
+    enabledForEventBridge: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
+    ),
+    status: optionalKey(TagKeyStatus),
+  }).annotate({ identifier: "ResourceTagKey" }),
+);
+
+export type ResourceTagKey = typeof ResourceTagKey.Type;
+
+export const TagKeyForOrganization = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    key: OrganizationTagKey2,
+    enabledForEventBridge: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
+    ),
+  }).annotate({ identifier: "TagKeyForOrganization" }),
+);
+
+export type TagKeyForOrganization = typeof TagKeyForOrganization.Type;
+
+export const OrganizationTagKey = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    key: optionalKey(OrganizationTagKey2),
+    enabledForEventBridge: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
+    ),
+    status: optionalKey(TagKeyStatus),
+  }).annotate({ identifier: "OrganizationTagKey" }),
+);
+
+export type OrganizationTagKey = typeof OrganizationTagKey.Type;
 
 export const EntityAggregate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventArn: Schema_optionalKey(EventArn),
-    count: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-      ),
+  Struct({
+    eventArn: optionalKey(EventArn),
+    count: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    statuses: Schema_optionalKey(EntityStatuses),
+    statuses: optionalKey(EntityStatuses),
   }).annotate({ identifier: "EntityAggregate" }),
 );
 
 export type EntityAggregate = typeof EntityAggregate.Type;
 
 export const AccountEntityAggregate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accountId: Schema_optionalKey(EventArn),
-    count: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-      ),
+  Struct({
+    accountId: optionalKey(EventArn),
+    count: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    statuses: Schema_optionalKey(EntityStatuses),
+    statuses: optionalKey(EntityStatuses),
   }).annotate({ identifier: "AccountEntityAggregate" }),
 );
 
 export type AccountEntityAggregate = typeof AccountEntityAggregate.Type;
 
 export const ServiceLifecycleFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    service: Schema_optionalKey(Service),
+  Struct({
+    service: optionalKey(Service),
   }).annotate({ identifier: "ServiceLifecycleFilter" }),
 );
 
 export type ServiceLifecycleFilter = typeof ServiceLifecycleFilter.Type;
 
 export const LifecycleEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    lifecycleEventType: Schema_optionalKey(Schema_String),
-    date: Schema_optionalKey(
+  Struct({
+    lifecycleEventType: optionalKey(Schema_String),
+    date: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    regions: Schema_optionalKey(
-      Schema_Array(Region).check(Schema_isMinLength(1), Schema_isMaxLength(10)),
+    regions: optionalKey(
+      Schema_Array(Region).check(isMinLength(1), isMaxLength(10)),
     ),
-    impactRisks: Schema_optionalKey(Schema_Array(Schema_String)),
-    description: Schema_optionalKey(Schema_String),
+    impactRisks: optionalKey(Schema_Array(Schema_String)),
+    description: optionalKey(Schema_String),
   }).annotate({ identifier: "LifecycleEvent" }),
 );
 
 export type LifecycleEvent = typeof LifecycleEvent.Type;
 
-export const OrganizationEventFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    actionabilities: Schema_optionalKey(
-      Schema_Array(EventActionability).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
-    ),
-    eventTypeCodes: Schema_optionalKey(
-      Schema_Array(EventType2).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
-    ),
-    awsAccountIds: Schema_optionalKey(
-      Schema_Array(AccountId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(50),
-      ),
-    ),
-    services: Schema_optionalKey(
-      Schema_Array(Service).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
-    ),
-    regions: Schema_optionalKey(
-      Schema_Array(Region).check(Schema_isMinLength(1), Schema_isMaxLength(10)),
-    ),
-    startTime: Schema_optionalKey(DateTimeRange),
-    endTime: Schema_optionalKey(DateTimeRange),
-    lastUpdatedTime: Schema_optionalKey(DateTimeRange),
-    entityArns: Schema_optionalKey(
-      Schema_Array(EntityArn).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(99),
-      ),
-    ),
-    entityValues: Schema_optionalKey(
-      Schema_Array(EntityValue).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(99),
-      ),
-    ),
-    eventTypeCategories: Schema_optionalKey(
-      Schema_Array(EventTypeCategory).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
-    ),
-    eventStatusCodes: Schema_optionalKey(
-      Schema_Array(EventStatusCode).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(6),
-      ),
-    ),
-    personas: Schema_optionalKey(
-      Schema_Array(EventPersona).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
-    ),
-  }).annotate({ identifier: "OrganizationEventFilter" }),
-);
-
-export type OrganizationEventFilter = typeof OrganizationEventFilter.Type;
-
 export const Event = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(EventArn),
-    service: Schema_optionalKey(Service),
-    eventTypeCode: Schema_optionalKey(EventTypeCode),
-    eventTypeCategory: Schema_optionalKey(EventTypeCategory),
-    region: Schema_optionalKey(Region),
-    availabilityZone: Schema_optionalKey(AvailabilityZone),
-    startTime: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(EventArn),
+    service: optionalKey(Service),
+    eventTypeCode: optionalKey(EventTypeCode),
+    eventTypeCategory: optionalKey(EventTypeCategory),
+    region: optionalKey(Region),
+    availabilityZone: optionalKey(AvailabilityZone),
+    startTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastUpdatedTime: Schema_optionalKey(
+    lastUpdatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    statusCode: Schema_optionalKey(EventStatusCode),
-    eventScopeCode: Schema_optionalKey(EventScopeCode),
-    actionability: Schema_optionalKey(EventActionability),
-    personas: Schema_optionalKey(
-      Schema_Array(EventPersona).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+    statusCode: optionalKey(EventStatusCode),
+    eventScopeCode: optionalKey(EventScopeCode),
+    actionability: optionalKey(EventActionability),
+    personas: optionalKey(
+      Schema_Array(EventPersona).check(isMinLength(1), isMaxLength(3)),
     ),
   }).annotate({ identifier: "Event" }),
 );
@@ -714,29 +740,26 @@ export const Event = /* @__PURE__ */ initializeSchema(() =>
 export type Event = typeof Event.Type;
 
 export const OrganizationEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(EventArn),
-    service: Schema_optionalKey(Service),
-    eventTypeCode: Schema_optionalKey(EventTypeCode),
-    eventTypeCategory: Schema_optionalKey(EventTypeCategory),
-    eventScopeCode: Schema_optionalKey(EventScopeCode),
-    region: Schema_optionalKey(Region),
-    startTime: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(EventArn),
+    service: optionalKey(Service),
+    eventTypeCode: optionalKey(EventTypeCode),
+    eventTypeCategory: optionalKey(EventTypeCategory),
+    eventScopeCode: optionalKey(EventScopeCode),
+    region: optionalKey(Region),
+    startTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastUpdatedTime: Schema_optionalKey(
+    lastUpdatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    statusCode: Schema_optionalKey(EventStatusCode),
-    actionability: Schema_optionalKey(EventActionability),
-    personas: Schema_optionalKey(
-      Schema_Array(EventPersona).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+    statusCode: optionalKey(EventStatusCode),
+    actionability: optionalKey(EventActionability),
+    personas: optionalKey(
+      Schema_Array(EventPersona).check(isMinLength(1), isMaxLength(3)),
     ),
   }).annotate({ identifier: "OrganizationEvent" }),
 );
@@ -744,36 +767,24 @@ export const OrganizationEvent = /* @__PURE__ */ initializeSchema(() =>
 export type OrganizationEvent = typeof OrganizationEvent.Type;
 
 export const EventTypeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventTypeCodes: Schema_optionalKey(
-      Schema_Array(EventTypeCode).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+  Struct({
+    eventTypeCodes: optionalKey(
+      Schema_Array(EventTypeCode).check(isMinLength(1), isMaxLength(10)),
     ),
-    services: Schema_optionalKey(
-      Schema_Array(Service).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    services: optionalKey(
+      Schema_Array(Service).check(isMinLength(1), isMaxLength(10)),
     ),
-    eventTypeCategories: Schema_optionalKey(
-      Schema_Array(EventTypeCategory).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    eventTypeCategories: optionalKey(
+      Schema_Array(EventTypeCategory).check(isMinLength(1), isMaxLength(10)),
     ),
-    actionabilities: Schema_optionalKey(
+    actionabilities: optionalKey(
       Schema_Array(EventTypeActionability).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
+        isMinLength(1),
+        isMaxLength(3),
       ),
     ),
-    personas: Schema_optionalKey(
-      Schema_Array(EventTypePersona).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+    personas: optionalKey(
+      Schema_Array(EventTypePersona).check(isMinLength(1), isMaxLength(3)),
     ),
   }).annotate({ identifier: "EventTypeFilter" }),
 );
@@ -781,52 +792,293 @@ export const EventTypeFilter = /* @__PURE__ */ initializeSchema(() =>
 export type EventTypeFilter = typeof EventTypeFilter.Type;
 
 export const EventType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    service: Schema_optionalKey(Service),
-    code: Schema_optionalKey(EventTypeCode),
-    category: Schema_optionalKey(EventTypeCategory),
-    actionability: Schema_optionalKey(EventTypeActionability),
-    personas: Schema_optionalKey(
-      Schema_Array(EventTypePersona).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+  Struct({
+    service: optionalKey(Service),
+    code: optionalKey(EventTypeCode),
+    category: optionalKey(EventTypeCategory),
+    actionability: optionalKey(EventTypeActionability),
+    personas: optionalKey(
+      Schema_Array(EventTypePersona).check(isMinLength(1), isMaxLength(3)),
     ),
   }).annotate({ identifier: "EventType" }),
 );
 
 export type EventType = typeof EventType.Type;
 
-export const TagSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, TagValue).check(
-    Schema_isMinProperties(0).annotate({
+export const AccountTag = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    key: optionalKey(TagKey),
+    value: optionalKey(TagValue),
+    type: optionalKey(AccountTagType),
+  }).annotate({ identifier: "AccountTag" }),
+);
+
+export type AccountTag = typeof AccountTag.Type;
+
+export const DescribeTagsForOrganizationFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      tagTypes: optionalKey(
+        Schema_Array(OrganizationTagType).check(isMinLength(1), isMaxLength(2)),
+      ),
+    }).annotate({ identifier: "DescribeTagsForOrganizationFilter" }),
+  );
+
+export type DescribeTagsForOrganizationFilter =
+  typeof DescribeTagsForOrganizationFilter.Type;
+
+export const OrganizationTag = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    key: optionalKey(TagKey),
+    value: optionalKey(TagValue),
+    type: optionalKey(OrganizationTagType),
+  }).annotate({ identifier: "OrganizationTag" }),
+);
+
+export type OrganizationTag = typeof OrganizationTag.Type;
+
+export const AffectedAccountsForOrganizationTagFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+    ).check(
+      isMinProperties(0).annotate({
+        expected: "a value with at least 0 entries",
+      }),
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(127),
+          schemaPattern_5,
+        ),
+      ).annotate({
+        identifier: "AffectedAccountsForOrganizationTagFilter",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type AffectedAccountsForOrganizationTagFilter =
+  typeof AffectedAccountsForOrganizationTagFilter.Type;
+
+export const DescribeAffectedEntitiesTagFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+    ).check(
+      isMinProperties(0).annotate({
+        expected: "a value with at least 0 entries",
+      }),
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(127),
+          schemaPattern_5,
+        ),
+      ).annotate({
+        identifier: "DescribeAffectedEntitiesTagFilter",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type DescribeAffectedEntitiesTagFilter =
+  typeof DescribeAffectedEntitiesTagFilter.Type;
+
+export const AffectedEntitiesForOrganizationTagFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+    ).check(
+      isMinProperties(0).annotate({
+        expected: "a value with at least 0 entries",
+      }),
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(127),
+          schemaPattern_5,
+        ),
+      ).annotate({
+        identifier: "AffectedEntitiesForOrganizationTagFilter",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type AffectedEntitiesForOrganizationTagFilter =
+  typeof AffectedEntitiesForOrganizationTagFilter.Type;
+
+export const DescribeEntityAggregatesTagFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+    ).check(
+      isMinProperties(0).annotate({
+        expected: "a value with at least 0 entries",
+      }),
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(127),
+          schemaPattern_5,
+        ),
+      ).annotate({
+        identifier: "DescribeEntityAggregatesTagFilter",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type DescribeEntityAggregatesTagFilter =
+  typeof DescribeEntityAggregatesTagFilter.Type;
+
+export const OrganizationEntityAggregateTagFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+    ).check(
+      isMinProperties(0).annotate({
+        expected: "a value with at least 0 entries",
+      }),
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(127),
+          schemaPattern_5,
+        ),
+      ).annotate({
+        identifier: "OrganizationEntityAggregateTagFilter",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+  );
+
+export type OrganizationEntityAggregateTagFilter =
+  typeof OrganizationEntityAggregateTagFilter.Type;
+
+export const DescribeEventsTagFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+  ).check(
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(50).annotate({
-      expected: "a value with at most 50 entries",
+    isMaxProperties(10).annotate({
+      expected: "a value with at most 10 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(127),
-        schemaPattern_7,
+        isMinLength(1),
+        isMaxCodePoints(127),
+        schemaPattern_5,
       ),
     ).annotate({
-      identifier: "tagSet",
+      identifier: "DescribeEventsTagFilter",
       expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type TagSet = typeof TagSet.Type;
+export type DescribeEventsTagFilter = typeof DescribeEventsTagFilter.Type;
+
+export const OrganizationEventTagFilter = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Schema_Array(TagFilterValue).check(isMinLength(1), isMaxLength(50)),
+  ).check(
+    isMinProperties(0).annotate({
+      expected: "a value with at least 0 entries",
+    }),
+    isMaxProperties(10).annotate({
+      expected: "a value with at most 10 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(127),
+        schemaPattern_5,
+      ),
+    ).annotate({
+      identifier: "OrganizationEventTagFilter",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type OrganizationEventTagFilter = typeof OrganizationEventTagFilter.Type;
+
+export const AccountTagSet = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, AccountTagValue).check(
+    isMinProperties(0).annotate({
+      expected: "a value with at least 0 entries",
+    }),
+    isMaxProperties(10).annotate({
+      expected: "a value with at most 10 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(127),
+        schemaPattern_5,
+      ),
+    ).annotate({
+      identifier: "AccountTagSet",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type AccountTagSet = typeof AccountTagSet.Type;
+
+export const ResourceTagSet = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, ResourceTagValue).check(
+    isMinProperties(0).annotate({
+      expected: "a value with at least 0 entries",
+    }),
+    isMaxProperties(10).annotate({
+      expected: "a value with at most 10 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(127),
+        schemaPattern_5,
+      ),
+    ).annotate({
+      identifier: "ResourceTagSet",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type ResourceTagSet = typeof ResourceTagSet.Type;
 
 export const EntityMetadata = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, EntityMetadataValue).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(1024),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
     ).annotate({
       identifier: "entityMetadata",
       expected: "an object with property names matching the schema",
@@ -838,11 +1090,8 @@ export type EntityMetadata = typeof EntityMetadata.Type;
 
 export const EventMetadata = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, MetadataValue).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(32766),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32766)),
     ).annotate({
       identifier: "eventMetadata",
       expected: "an object with property names matching the schema",
@@ -854,56 +1103,86 @@ export type EventMetadata = typeof EventMetadata.Type;
 
 export const DescribeEventDetailsForOrganizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       organizationEventDetailFilters: Schema_Array(EventAccountFilter).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
+        isMinLength(1),
+        isMaxLength(10),
       ),
-      locale: Schema_optionalKey(Locale),
+      locale: optionalKey(Locale),
     }),
   );
 
 export type DescribeEventDetailsForOrganizationRequest =
   typeof DescribeEventDetailsForOrganizationRequest.Type;
 
-export const DescribeAffectedEntitiesForOrganizationRequest =
+export const ConfigureTagsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    tagKeys: Schema_Array(ConfigureTagsTagKey).check(
+      isMinLength(1),
+      isMaxLength(10),
+    ),
+  }),
+);
+
+export type ConfigureTagsRequest = typeof ConfigureTagsRequest.Type;
+
+export const ConfigureTagsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    configuredTagKeys: optionalKey(
+      Schema_Array(ResourceTagKey).check(isMinLength(1), isMaxLength(10)),
+    ),
+  }),
+);
+
+export type ConfigureTagsResponse = typeof ConfigureTagsResponse.Type;
+
+export const DescribeTagKeysResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    keys: optionalKey(Schema_Array(ResourceTagKey)),
+  }),
+);
+
+export type DescribeTagKeysResponse = typeof DescribeTagKeysResponse.Type;
+
+export const ConfigureTagsForOrganizationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      organizationEntityFilters: Schema_optionalKey(
-        Schema_Array(EventAccountFilter).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
-        ),
-      ),
-      locale: Schema_optionalKey(Locale),
-      nextToken: Schema_optionalKey(NextToken),
-      maxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(100).annotate({
-            expected: "a value less than or equal to 100",
-          }),
-        ),
-      ),
-      organizationEntityAccountFilters: Schema_optionalKey(
-        Schema_Array(EntityAccountFilter).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
-        ),
+    Struct({
+      tagKeys: Schema_Array(TagKeyForOrganization).check(
+        isMinLength(1),
+        isMaxLength(10),
       ),
     }),
   );
 
-export type DescribeAffectedEntitiesForOrganizationRequest =
-  typeof DescribeAffectedEntitiesForOrganizationRequest.Type;
+export type ConfigureTagsForOrganizationRequest =
+  typeof ConfigureTagsForOrganizationRequest.Type;
+
+export const ConfigureTagsForOrganizationResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      configuredTagKeys: optionalKey(
+        Schema_Array(OrganizationTagKey).check(isMinLength(1), isMaxLength(10)),
+      ),
+    }),
+  );
+
+export type ConfigureTagsForOrganizationResponse =
+  typeof ConfigureTagsForOrganizationResponse.Type;
+
+export const DescribeTagKeysForOrganizationResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      keys: optionalKey(Schema_Array(OrganizationTagKey)),
+    }),
+  );
+
+export type DescribeTagKeysForOrganizationResponse =
+  typeof DescribeTagKeysForOrganizationResponse.Type;
 
 export const DescribeEntityAggregatesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entityAggregates: Schema_optionalKey(Schema_Array(EntityAggregate)),
+    Struct({
+      entityAggregates: optionalKey(Schema_Array(EntityAggregate)),
     }),
   );
 
@@ -912,15 +1191,13 @@ export type DescribeEntityAggregatesResponse =
 
 export const OrganizationEntityAggregate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      eventArn: Schema_optionalKey(EventArn),
-      count: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-        ),
+    Struct({
+      eventArn: optionalKey(EventArn),
+      count: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
       ),
-      statuses: Schema_optionalKey(EntityStatuses),
-      accounts: Schema_optionalKey(Schema_Array(AccountEntityAggregate)),
+      statuses: optionalKey(EntityStatuses),
+      accounts: optionalKey(Schema_Array(AccountEntityAggregate)),
     }).annotate({ identifier: "OrganizationEntityAggregate" }),
 );
 
@@ -929,16 +1206,16 @@ export type OrganizationEntityAggregate =
 
 export const DescribeServiceLifecycleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      filter: Schema_optionalKey(ServiceLifecycleFilter),
-      nextToken: Schema_optionalKey(NextToken),
-      maxResults: Schema_optionalKey(
+    Struct({
+      filter: optionalKey(ServiceLifecycleFilter),
+      nextToken: optionalKey(NextToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
@@ -950,44 +1227,21 @@ export type DescribeServiceLifecycleRequest =
   typeof DescribeServiceLifecycleRequest.Type;
 
 export const ServiceLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    service: Schema_optionalKey(Service),
-    version: Schema_optionalKey(Schema_String),
-    title: Schema_optionalKey(Schema_String),
-    recommendedVersion: Schema_optionalKey(Schema_String),
-    lifecycleEvents: Schema_optionalKey(Schema_Array(LifecycleEvent)),
+  Struct({
+    service: optionalKey(Service),
+    version: optionalKey(Schema_String),
+    title: optionalKey(Schema_String),
+    recommendedVersion: optionalKey(Schema_String),
+    lifecycleEvents: optionalKey(Schema_Array(LifecycleEvent)),
   }).annotate({ identifier: "ServiceLifecycle" }),
 );
 
 export type ServiceLifecycle = typeof ServiceLifecycle.Type;
 
-export const DescribeEventsForOrganizationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      filter: Schema_optionalKey(OrganizationEventFilter),
-      nextToken: Schema_optionalKey(NextToken),
-      maxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(100).annotate({
-            expected: "a value less than or equal to 100",
-          }),
-        ),
-      ),
-      locale: Schema_optionalKey(Locale),
-    }),
-  );
-
-export type DescribeEventsForOrganizationRequest =
-  typeof DescribeEventsForOrganizationRequest.Type;
-
 export const DescribeEventsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    events: Schema_optionalKey(Schema_Array(Event)),
-    nextToken: Schema_optionalKey(NextToken),
+  Struct({
+    events: optionalKey(Schema_Array(Event)),
+    nextToken: optionalKey(NextToken),
   }),
 );
 
@@ -995,9 +1249,9 @@ export type DescribeEventsResponse = typeof DescribeEventsResponse.Type;
 
 export const DescribeEventsForOrganizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      events: Schema_optionalKey(Schema_Array(OrganizationEvent)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      events: optionalKey(Schema_Array(OrganizationEvent)),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1005,17 +1259,17 @@ export type DescribeEventsForOrganizationResponse =
   typeof DescribeEventsForOrganizationResponse.Type;
 
 export const DescribeEventTypesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filter: Schema_optionalKey(EventTypeFilter),
-    locale: Schema_optionalKey(Locale),
-    nextToken: Schema_optionalKey(NextToken),
-    maxResults: Schema_optionalKey(
+  Struct({
+    filter: optionalKey(EventTypeFilter),
+    locale: optionalKey(Locale),
+    nextToken: optionalKey(NextToken),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -1026,172 +1280,250 @@ export const DescribeEventTypesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeEventTypesRequest = typeof DescribeEventTypesRequest.Type;
 
 export const DescribeEventTypesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventTypes: Schema_optionalKey(Schema_Array(EventType)),
-    nextToken: Schema_optionalKey(NextToken),
+  Struct({
+    eventTypes: optionalKey(Schema_Array(EventType)),
+    nextToken: optionalKey(NextToken),
   }),
 );
 
 export type DescribeEventTypesResponse = typeof DescribeEventTypesResponse.Type;
 
+export const DescribeTagsResponse = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    tags: optionalKey(Schema_Array(AccountTag)),
+    nextToken: optionalKey(NextToken),
+  }),
+);
+
+export type DescribeTagsResponse = typeof DescribeTagsResponse.Type;
+
+export const DescribeTagsForOrganizationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      filter: optionalKey(DescribeTagsForOrganizationFilter),
+      nextToken: optionalKey(NextToken),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+    }),
+  );
+
+export type DescribeTagsForOrganizationRequest =
+  typeof DescribeTagsForOrganizationRequest.Type;
+
+export const DescribeTagsForOrganizationResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      tags: optionalKey(Schema_Array(OrganizationTag)),
+      nextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeTagsForOrganizationResponse =
+  typeof DescribeTagsForOrganizationResponse.Type;
+
+export const AffectedAccountFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    eventArn: optionalKey(EventArn),
+    tags: optionalKey(AffectedAccountsForOrganizationTagFilter),
+  }).annotate({ identifier: "AffectedAccountFilter" }),
+);
+
+export type AffectedAccountFilter = typeof AffectedAccountFilter.Type;
+
 export const EntityFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventArns: Schema_Array(EventArn).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
+  Struct({
+    eventArns: Schema_Array(EventArn).check(isMinLength(1), isMaxLength(10)),
+    entityArns: optionalKey(
+      Schema_Array(EntityArn).check(isMinLength(1), isMaxLength(99)),
     ),
-    entityArns: Schema_optionalKey(
-      Schema_Array(EntityArn).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(99),
-      ),
+    entityValues: optionalKey(
+      Schema_Array(EntityValue).check(isMinLength(1), isMaxLength(99)),
     ),
-    entityValues: Schema_optionalKey(
-      Schema_Array(EntityValue).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(99),
-      ),
+    lastUpdatedTimes: optionalKey(
+      Schema_Array(DateTimeRange).check(isMinLength(1), isMaxLength(10)),
     ),
-    lastUpdatedTimes: Schema_optionalKey(
-      Schema_Array(DateTimeRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
-    ),
-    tags: Schema_optionalKey(
-      Schema_Array(TagSet).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
-    ),
-    statusCodes: Schema_optionalKey(
-      Schema_Array(EntityStatusCode).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(5),
-      ),
+    tags: optionalKey(DescribeAffectedEntitiesTagFilter),
+    statusCodes: optionalKey(
+      Schema_Array(EntityStatusCode).check(isMinLength(1), isMaxLength(5)),
     ),
   }).annotate({ identifier: "EntityFilter" }),
 );
 
 export type EntityFilter = typeof EntityFilter.Type;
 
+export const EntityAccountFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    eventArn: EventArn,
+    awsAccountId: optionalKey(AccountId),
+    statusCodes: optionalKey(
+      Schema_Array(EntityStatusCode).check(isMinLength(1), isMaxLength(5)),
+    ),
+    tags: optionalKey(AffectedEntitiesForOrganizationTagFilter),
+  }).annotate({ identifier: "EntityAccountFilter" }),
+);
+
+export type EntityAccountFilter = typeof EntityAccountFilter.Type;
+
+export const EntityAggregateFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    tags: optionalKey(DescribeEntityAggregatesTagFilter),
+  }).annotate({ identifier: "EntityAggregateFilter" }),
+);
+
+export type EntityAggregateFilter = typeof EntityAggregateFilter.Type;
+
+export const OrganizationEntityAggregateFilter =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      tags: optionalKey(OrganizationEntityAggregateTagFilter),
+    }).annotate({ identifier: "OrganizationEntityAggregateFilter" }),
+  );
+
+export type OrganizationEntityAggregateFilter =
+  typeof OrganizationEntityAggregateFilter.Type;
+
 export const EventFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    actionabilities: Schema_optionalKey(
-      Schema_Array(EventActionability).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+  Struct({
+    actionabilities: optionalKey(
+      Schema_Array(EventActionability).check(isMinLength(1), isMaxLength(3)),
     ),
-    eventArns: Schema_optionalKey(
-      Schema_Array(EventArn).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    eventArns: optionalKey(
+      Schema_Array(EventArn).check(isMinLength(1), isMaxLength(10)),
     ),
-    eventTypeCodes: Schema_optionalKey(
-      Schema_Array(EventType2).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    eventTypeCodes: optionalKey(
+      Schema_Array(EventType2).check(isMinLength(1), isMaxLength(10)),
     ),
-    services: Schema_optionalKey(
-      Schema_Array(Service).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    services: optionalKey(
+      Schema_Array(Service).check(isMinLength(1), isMaxLength(10)),
     ),
-    regions: Schema_optionalKey(
-      Schema_Array(Region).check(Schema_isMinLength(1), Schema_isMaxLength(10)),
+    regions: optionalKey(
+      Schema_Array(Region).check(isMinLength(1), isMaxLength(10)),
     ),
-    availabilityZones: Schema_optionalKey(Schema_Array(AvailabilityZone)),
-    startTimes: Schema_optionalKey(
-      Schema_Array(DateTimeRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    availabilityZones: optionalKey(Schema_Array(AvailabilityZone)),
+    startTimes: optionalKey(
+      Schema_Array(DateTimeRange).check(isMinLength(1), isMaxLength(10)),
     ),
-    endTimes: Schema_optionalKey(
-      Schema_Array(DateTimeRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    endTimes: optionalKey(
+      Schema_Array(DateTimeRange).check(isMinLength(1), isMaxLength(10)),
     ),
-    lastUpdatedTimes: Schema_optionalKey(
-      Schema_Array(DateTimeRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    lastUpdatedTimes: optionalKey(
+      Schema_Array(DateTimeRange).check(isMinLength(1), isMaxLength(10)),
     ),
-    entityArns: Schema_optionalKey(
-      Schema_Array(EntityArn).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(99),
-      ),
+    entityArns: optionalKey(
+      Schema_Array(EntityArn).check(isMinLength(1), isMaxLength(99)),
     ),
-    entityValues: Schema_optionalKey(
-      Schema_Array(EntityValue).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(99),
-      ),
+    entityValues: optionalKey(
+      Schema_Array(EntityValue).check(isMinLength(1), isMaxLength(99)),
     ),
-    eventTypeCategories: Schema_optionalKey(
-      Schema_Array(EventTypeCategory).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    eventTypeCategories: optionalKey(
+      Schema_Array(EventTypeCategory).check(isMinLength(1), isMaxLength(10)),
     ),
-    tags: Schema_optionalKey(
-      Schema_Array(TagSet).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+    tags: optionalKey(DescribeEventsTagFilter),
+    eventStatusCodes: optionalKey(
+      Schema_Array(EventStatusCode).check(isMinLength(1), isMaxLength(6)),
     ),
-    eventStatusCodes: Schema_optionalKey(
-      Schema_Array(EventStatusCode).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(6),
-      ),
-    ),
-    personas: Schema_optionalKey(
-      Schema_Array(EventPersona).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
-      ),
+    personas: optionalKey(
+      Schema_Array(EventPersona).check(isMinLength(1), isMaxLength(3)),
     ),
   }).annotate({ identifier: "EventFilter" }),
 );
 
 export type EventFilter = typeof EventFilter.Type;
 
+export const OrganizationEventFilter = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    actionabilities: optionalKey(
+      Schema_Array(EventActionability).check(isMinLength(1), isMaxLength(3)),
+    ),
+    eventTypeCodes: optionalKey(
+      Schema_Array(EventType2).check(isMinLength(1), isMaxLength(10)),
+    ),
+    awsAccountIds: optionalKey(
+      Schema_Array(AccountId).check(isMinLength(1), isMaxLength(50)),
+    ),
+    services: optionalKey(
+      Schema_Array(Service).check(isMinLength(1), isMaxLength(10)),
+    ),
+    regions: optionalKey(
+      Schema_Array(Region).check(isMinLength(1), isMaxLength(10)),
+    ),
+    startTime: optionalKey(DateTimeRange),
+    endTime: optionalKey(DateTimeRange),
+    lastUpdatedTime: optionalKey(DateTimeRange),
+    entityArns: optionalKey(
+      Schema_Array(EntityArn).check(isMinLength(1), isMaxLength(99)),
+    ),
+    entityValues: optionalKey(
+      Schema_Array(EntityValue).check(isMinLength(1), isMaxLength(99)),
+    ),
+    eventTypeCategories: optionalKey(
+      Schema_Array(EventTypeCategory).check(isMinLength(1), isMaxLength(10)),
+    ),
+    eventStatusCodes: optionalKey(
+      Schema_Array(EventStatusCode).check(isMinLength(1), isMaxLength(6)),
+    ),
+    personas: optionalKey(
+      Schema_Array(EventPersona).check(isMinLength(1), isMaxLength(3)),
+    ),
+    tags: optionalKey(OrganizationEventTagFilter),
+  }).annotate({ identifier: "OrganizationEventFilter" }),
+);
+
+export type OrganizationEventFilter = typeof OrganizationEventFilter.Type;
+
+export const AccountEntity = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    accountId: optionalKey(AccountId),
+    accountTags: optionalKey(AccountTagSet),
+  }).annotate({ identifier: "AccountEntity" }),
+);
+
+export type AccountEntity = typeof AccountEntity.Type;
+
 export const AffectedEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    entityArn: Schema_optionalKey(EntityArn),
-    eventArn: Schema_optionalKey(EventArn),
-    entityValue: Schema_optionalKey(EntityValue),
-    entityUrl: Schema_optionalKey(Schema_String),
-    awsAccountId: Schema_optionalKey(AccountId),
-    lastUpdatedTime: Schema_optionalKey(
+  Struct({
+    entityArn: optionalKey(EntityArn),
+    eventArn: optionalKey(EventArn),
+    entityValue: optionalKey(EntityValue),
+    entityUrl: optionalKey(Schema_String),
+    awsAccountId: optionalKey(AccountId),
+    lastUpdatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    statusCode: Schema_optionalKey(EntityStatusCode),
-    tags: Schema_optionalKey(TagSet),
-    entityMetadata: Schema_optionalKey(EntityMetadata),
+    statusCode: optionalKey(EntityStatusCode),
+    resourceTags: optionalKey(ResourceTagSet),
+    accountTags: optionalKey(AccountTagSet),
+    entityMetadata: optionalKey(EntityMetadata),
   }).annotate({ identifier: "AffectedEntity" }),
 );
 
 export type AffectedEntity = typeof AffectedEntity.Type;
 
 export const EventDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    event: Schema_optionalKey(Event),
-    eventDescription: Schema_optionalKey(EventDescription),
-    eventMetadata: Schema_optionalKey(EventMetadata),
+  Struct({
+    event: optionalKey(Event),
+    eventDescription: optionalKey(EventDescription),
+    eventMetadata: optionalKey(EventMetadata),
   }).annotate({ identifier: "EventDetails" }),
 );
 
 export type EventDetails = typeof EventDetails.Type;
 
 export const OrganizationEventDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    awsAccountId: Schema_optionalKey(AccountId),
-    event: Schema_optionalKey(Event),
-    eventDescription: Schema_optionalKey(EventDescription),
-    eventMetadata: Schema_optionalKey(EventMetadata),
+  Struct({
+    awsAccountId: optionalKey(AccountId),
+    event: optionalKey(Event),
+    eventDescription: optionalKey(EventDescription),
+    eventMetadata: optionalKey(EventMetadata),
   }).annotate({ identifier: "OrganizationEventDetails" }),
 );
 
@@ -1199,8 +1531,8 @@ export type OrganizationEventDetails = typeof OrganizationEventDetails.Type;
 
 export const DescribeEntityAggregatesForOrganizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      organizationEntityAggregates: Schema_optionalKey(
+    Struct({
+      organizationEntityAggregates: optionalKey(
         Schema_Array(OrganizationEntityAggregate),
       ),
     }),
@@ -1211,28 +1543,51 @@ export type DescribeEntityAggregatesForOrganizationResponse =
 
 export const DescribeServiceLifecycleResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      serviceLifecycles: Schema_optionalKey(Schema_Array(ServiceLifecycle)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      serviceLifecycles: optionalKey(Schema_Array(ServiceLifecycle)),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
 export type DescribeServiceLifecycleResponse =
   typeof DescribeServiceLifecycleResponse.Type;
 
+export const DescribeAffectedAccountsForOrganizationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      eventArn: EventArn,
+      nextToken: optionalKey(NextToken),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(10).annotate({
+            expected: "a value greater than or equal to 10",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      filter: optionalKey(AffectedAccountFilter),
+    }),
+  );
+
+export type DescribeAffectedAccountsForOrganizationRequest =
+  typeof DescribeAffectedAccountsForOrganizationRequest.Type;
+
 export const DescribeAffectedEntitiesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       filter: EntityFilter,
-      locale: Schema_optionalKey(Locale),
-      nextToken: Schema_optionalKey(NextToken),
-      maxResults: Schema_optionalKey(
+      locale: optionalKey(Locale),
+      nextToken: optionalKey(NextToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1243,23 +1598,81 @@ export const DescribeAffectedEntitiesRequest = /* @__PURE__ */ initializeSchema(
 export type DescribeAffectedEntitiesRequest =
   typeof DescribeAffectedEntitiesRequest.Type;
 
-export const DescribeEventAggregatesRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      filter: Schema_optionalKey(EventFilter),
-      aggregateField: EventAggregateField,
-      maxResults: Schema_optionalKey(
+export const DescribeAffectedEntitiesForOrganizationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      organizationEntityFilters: optionalKey(
+        Schema_Array(EventAccountFilter).check(isMinLength(1), isMaxLength(10)),
+      ),
+      locale: optionalKey(Locale),
+      nextToken: optionalKey(NextToken),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(10).annotate({
-            expected: "a value greater than or equal to 10",
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      organizationEntityAccountFilters: optionalKey(
+        Schema_Array(EntityAccountFilter).check(
+          isMinLength(1),
+          isMaxLength(10),
+        ),
+      ),
+    }),
+  );
+
+export type DescribeAffectedEntitiesForOrganizationRequest =
+  typeof DescribeAffectedEntitiesForOrganizationRequest.Type;
+
+export const DescribeEntityAggregatesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      eventArns: optionalKey(
+        Schema_Array(EventArn).check(isMinLength(1), isMaxLength(50)),
+      ),
+      filter: optionalKey(EntityAggregateFilter),
+    }),
+);
+
+export type DescribeEntityAggregatesRequest =
+  typeof DescribeEntityAggregatesRequest.Type;
+
+export const DescribeEntityAggregatesForOrganizationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      eventArns: Schema_Array(EventArn).check(isMinLength(1), isMaxLength(25)),
+      awsAccountIds: optionalKey(
+        Schema_Array(AccountId).check(isMinLength(1), isMaxLength(25)),
+      ),
+      filter: optionalKey(OrganizationEntityAggregateFilter),
+    }),
+  );
+
+export type DescribeEntityAggregatesForOrganizationRequest =
+  typeof DescribeEntityAggregatesForOrganizationRequest.Type;
+
+export const DescribeEventAggregatesRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      filter: optionalKey(EventFilter),
+      aggregateField: EventAggregateField,
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(10).annotate({
+            expected: "a value greater than or equal to 10",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      nextToken: optionalKey(NextToken),
     }),
 );
 
@@ -1267,31 +1680,67 @@ export type DescribeEventAggregatesRequest =
   typeof DescribeEventAggregatesRequest.Type;
 
 export const DescribeEventsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filter: Schema_optionalKey(EventFilter),
-    nextToken: Schema_optionalKey(NextToken),
-    maxResults: Schema_optionalKey(
+  Struct({
+    filter: optionalKey(EventFilter),
+    nextToken: optionalKey(NextToken),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    locale: Schema_optionalKey(Locale),
+    locale: optionalKey(Locale),
   }),
 );
 
 export type DescribeEventsRequest = typeof DescribeEventsRequest.Type;
 
+export const DescribeEventsForOrganizationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      filter: optionalKey(OrganizationEventFilter),
+      nextToken: optionalKey(NextToken),
+      maxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      locale: optionalKey(Locale),
+    }),
+  );
+
+export type DescribeEventsForOrganizationRequest =
+  typeof DescribeEventsForOrganizationRequest.Type;
+
+export const DescribeAffectedAccountsForOrganizationResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      affectedAccounts: optionalKey(Schema_Array(AccountId)),
+      affectedAccountEntities: optionalKey(Schema_Array(AccountEntity)),
+      eventScopeCode: optionalKey(EventScopeCode),
+      nextToken: optionalKey(NextToken),
+    }),
+  );
+
+export type DescribeAffectedAccountsForOrganizationResponse =
+  typeof DescribeAffectedAccountsForOrganizationResponse.Type;
+
 export const DescribeAffectedEntitiesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entities: Schema_optionalKey(Schema_Array(AffectedEntity)),
-      nextToken: Schema_optionalKey(NextToken),
+    Struct({
+      entities: optionalKey(Schema_Array(AffectedEntity)),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1300,12 +1749,12 @@ export type DescribeAffectedEntitiesResponse =
 
 export const DescribeAffectedEntitiesForOrganizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entities: Schema_optionalKey(Schema_Array(AffectedEntity)),
-      failedSet: Schema_optionalKey(
+    Struct({
+      entities: optionalKey(Schema_Array(AffectedEntity)),
+      failedSet: optionalKey(
         Schema_Array(OrganizationAffectedEntitiesErrorItem),
       ),
-      nextToken: Schema_optionalKey(NextToken),
+      nextToken: optionalKey(NextToken),
     }),
   );
 
@@ -1314,9 +1763,9 @@ export type DescribeAffectedEntitiesForOrganizationResponse =
 
 export const DescribeEventDetailsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      successfulSet: Schema_optionalKey(Schema_Array(EventDetails)),
-      failedSet: Schema_optionalKey(Schema_Array(EventDetailsErrorItem)),
+    Struct({
+      successfulSet: optionalKey(Schema_Array(EventDetails)),
+      failedSet: optionalKey(Schema_Array(EventDetailsErrorItem)),
     }),
 );
 
@@ -1325,11 +1774,9 @@ export type DescribeEventDetailsResponse =
 
 export const DescribeEventDetailsForOrganizationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      successfulSet: Schema_optionalKey(Schema_Array(OrganizationEventDetails)),
-      failedSet: Schema_optionalKey(
-        Schema_Array(OrganizationEventDetailsErrorItem),
-      ),
+    Struct({
+      successfulSet: optionalKey(Schema_Array(OrganizationEventDetails)),
+      failedSet: optionalKey(Schema_Array(OrganizationEventDetailsErrorItem)),
     }),
   );
 

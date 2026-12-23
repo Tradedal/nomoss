@@ -2,7 +2,7 @@
   "serviceName": "QBusiness",
   "smithy": {
     "specification": "refs/aws-api-models/models/qbusiness/service/2023-11-27/qbusiness-2023-11-27.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "0144dc238009cbba58506f2a84055722c4d37ae3ed907116323ddabeef46d57d",
     "serviceId": "com.amazonaws.qbusiness#ExpertQ",
     "corrections": [

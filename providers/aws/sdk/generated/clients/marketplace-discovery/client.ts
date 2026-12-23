@@ -3,32 +3,42 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  GetListingInput as Schemas_GetListingInput,
-  GetListingResponseContent as Schemas_GetListingResponseContent,
-  GetOfferInput as Schemas_GetOfferInput,
-  GetOfferResponseContent as Schemas_GetOfferResponseContent,
-  GetOfferSetInput as Schemas_GetOfferSetInput,
-  GetOfferSetResponseContent as Schemas_GetOfferSetResponseContent,
-  GetOfferTermsInput as Schemas_GetOfferTermsInput,
-  GetOfferTermsResponseContent as Schemas_GetOfferTermsResponseContent,
-  GetProductInput as Schemas_GetProductInput,
-  GetProductResponseContent as Schemas_GetProductResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListFulfillmentOptionsInput as Schemas_ListFulfillmentOptionsInput,
-  ListFulfillmentOptionsResponseContent as Schemas_ListFulfillmentOptionsResponseContent,
-  ListPurchaseOptionsInput as Schemas_ListPurchaseOptionsInput,
-  ListPurchaseOptionsResponseContent as Schemas_ListPurchaseOptionsResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SearchFacetsInput as Schemas_SearchFacetsInput,
-  SearchFacetsResponseContent as Schemas_SearchFacetsResponseContent,
-  SearchListingsInput as Schemas_SearchListingsInput,
-  SearchListingsResponseContent as Schemas_SearchListingsResponseContent,
-  ThrottlingException as Schemas_ThrottlingException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchGetOfferInput,
+  BatchGetOfferResponseContent,
+  BatchGetProductInput,
+  BatchGetProductResponseContent,
+  GetListingInput,
+  GetListingResponseContent,
+  GetOfferInput,
+  GetOfferResponseContent,
+  GetOfferSetInput,
+  GetOfferSetResponseContent,
+  GetOfferTermsInput,
+  GetOfferTermsResponseContent,
+  GetPrincipalOfferInput,
+  GetPrincipalOfferResponseContent,
+  GetPrincipalOfferTermsInput,
+  GetPrincipalOfferTermsResponseContent,
+  GetProductInput,
+  GetProductResponseContent,
+  InternalServerException,
+  ListFulfillmentOptionsInput,
+  ListFulfillmentOptionsResponseContent,
+  ListListingAttributesInput,
+  ListListingAttributesResponseContent,
+  ListPurchaseOptionsInput,
+  ListPurchaseOptionsResponseContent,
+  ResourceNotFoundException,
+  SearchFacetsInput,
+  SearchFacetsResponseContent,
+  SearchListingsInput,
+  SearchListingsResponseContent,
+  ThrottlingException,
+  ValidationException,
 } from "./schemas.js";
 
 export const marketplaceDiscoveryService: AwsServiceDefinition = {
@@ -108,35 +118,77 @@ export const marketplaceDiscoveryService: AwsServiceDefinition = {
   },
 };
 
-const marketplaceDiscoveryErrorResourceNotFoundException = {
-  name: "ResourceNotFoundException",
-  retryable: null,
-  schema: Schemas_ResourceNotFoundException,
-};
-
 const marketplaceDiscoveryErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const marketplaceDiscoveryErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const marketplaceDiscoveryErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const marketplaceDiscoveryErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
+
+const marketplaceDiscoveryErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: ResourceNotFoundException,
+};
+
+const batchGetOfferOperation = () =>
+  ({
+    name: "BatchGetOffer",
+    method: "POST",
+    path: "/2026-02-05/batchGetOffer",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: BatchGetOfferInput.mapFields(pick(["requests"])),
+    },
+    input: BatchGetOfferInput,
+    output: BatchGetOfferResponseContent,
+    errors: [
+      marketplaceDiscoveryErrorAccessDeniedException,
+      marketplaceDiscoveryErrorInternalServerException,
+      marketplaceDiscoveryErrorThrottlingException,
+      marketplaceDiscoveryErrorValidationException,
+    ],
+  }) as const;
+
+const batchGetProductOperation = () =>
+  ({
+    name: "BatchGetProduct",
+    method: "POST",
+    path: "/2026-02-05/batchGetProduct",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: BatchGetProductInput.mapFields(pick(["requests"])),
+    },
+    input: BatchGetProductInput,
+    output: BatchGetProductResponseContent,
+    errors: [
+      marketplaceDiscoveryErrorAccessDeniedException,
+      marketplaceDiscoveryErrorInternalServerException,
+      marketplaceDiscoveryErrorThrottlingException,
+      marketplaceDiscoveryErrorValidationException,
+    ],
+  }) as const;
 
 const getListingOperation = () =>
   ({
@@ -147,12 +199,10 @@ const getListingOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetListingInput.mapFields(
-        FxStruct_pick(["listingId", "locale"]),
-      ),
+      payload: GetListingInput.mapFields(pick(["listingId", "locale"])),
     },
-    input: Schemas_GetListingInput,
-    output: Schemas_GetListingResponseContent,
+    input: GetListingInput,
+    output: GetListingResponseContent,
     errors: [
       marketplaceDiscoveryErrorResourceNotFoundException,
       marketplaceDiscoveryErrorAccessDeniedException,
@@ -171,12 +221,10 @@ const getOfferOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetOfferInput.mapFields(
-        FxStruct_pick(["offerId", "locale"]),
-      ),
+      payload: GetOfferInput.mapFields(pick(["offerId", "locale"])),
     },
-    input: Schemas_GetOfferInput,
-    output: Schemas_GetOfferResponseContent,
+    input: GetOfferInput,
+    output: GetOfferResponseContent,
     errors: [
       marketplaceDiscoveryErrorResourceNotFoundException,
       marketplaceDiscoveryErrorAccessDeniedException,
@@ -195,12 +243,10 @@ const getOfferSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetOfferSetInput.mapFields(
-        FxStruct_pick(["offerSetId", "locale"]),
-      ),
+      payload: GetOfferSetInput.mapFields(pick(["offerSetId", "locale"])),
     },
-    input: Schemas_GetOfferSetInput,
-    output: Schemas_GetOfferSetResponseContent,
+    input: GetOfferSetInput,
+    output: GetOfferSetResponseContent,
     errors: [
       marketplaceDiscoveryErrorResourceNotFoundException,
       marketplaceDiscoveryErrorAccessDeniedException,
@@ -223,12 +269,64 @@ const getOfferTermsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetOfferTermsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "offerId", "locale"]),
+      payload: GetOfferTermsInput.mapFields(
+        pick(["maxResults", "nextToken", "offerId", "locale"]),
       ),
     },
-    input: Schemas_GetOfferTermsInput,
-    output: Schemas_GetOfferTermsResponseContent,
+    input: GetOfferTermsInput,
+    output: GetOfferTermsResponseContent,
+    errors: [
+      marketplaceDiscoveryErrorResourceNotFoundException,
+      marketplaceDiscoveryErrorAccessDeniedException,
+      marketplaceDiscoveryErrorInternalServerException,
+      marketplaceDiscoveryErrorThrottlingException,
+      marketplaceDiscoveryErrorValidationException,
+    ],
+  }) as const;
+
+const getPrincipalOfferOperation = () =>
+  ({
+    name: "GetPrincipalOffer",
+    method: "POST",
+    path: "/2026-02-05/getPrincipalOffer",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetPrincipalOfferInput.mapFields(
+        pick(["principalOfferId", "locale"]),
+      ),
+    },
+    input: GetPrincipalOfferInput,
+    output: GetPrincipalOfferResponseContent,
+    errors: [
+      marketplaceDiscoveryErrorResourceNotFoundException,
+      marketplaceDiscoveryErrorAccessDeniedException,
+      marketplaceDiscoveryErrorInternalServerException,
+      marketplaceDiscoveryErrorThrottlingException,
+      marketplaceDiscoveryErrorValidationException,
+    ],
+  }) as const;
+
+const getPrincipalOfferTermsOperation = () =>
+  ({
+    name: "GetPrincipalOfferTerms",
+    method: "POST",
+    path: "/2026-02-05/getPrincipalOfferTerms",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetPrincipalOfferTermsInput.mapFields(
+        pick(["maxResults", "nextToken", "principalOfferId", "locale"]),
+      ),
+    },
+    input: GetPrincipalOfferTermsInput,
+    output: GetPrincipalOfferTermsResponseContent,
     errors: [
       marketplaceDiscoveryErrorResourceNotFoundException,
       marketplaceDiscoveryErrorAccessDeniedException,
@@ -247,12 +345,10 @@ const getProductOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetProductInput.mapFields(
-        FxStruct_pick(["productId", "locale"]),
-      ),
+      payload: GetProductInput.mapFields(pick(["productId", "locale"])),
     },
-    input: Schemas_GetProductInput,
-    output: Schemas_GetProductResponseContent,
+    input: GetProductInput,
+    output: GetProductResponseContent,
     errors: [
       marketplaceDiscoveryErrorResourceNotFoundException,
       marketplaceDiscoveryErrorAccessDeniedException,
@@ -275,12 +371,46 @@ const listFulfillmentOptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListFulfillmentOptionsInput.mapFields(
-        FxStruct_pick(["productId", "maxResults", "nextToken", "locale"]),
+      payload: ListFulfillmentOptionsInput.mapFields(
+        pick(["productId", "maxResults", "nextToken", "locale"]),
       ),
     },
-    input: Schemas_ListFulfillmentOptionsInput,
-    output: Schemas_ListFulfillmentOptionsResponseContent,
+    input: ListFulfillmentOptionsInput,
+    output: ListFulfillmentOptionsResponseContent,
+    errors: [
+      marketplaceDiscoveryErrorResourceNotFoundException,
+      marketplaceDiscoveryErrorAccessDeniedException,
+      marketplaceDiscoveryErrorInternalServerException,
+      marketplaceDiscoveryErrorThrottlingException,
+      marketplaceDiscoveryErrorValidationException,
+    ],
+  }) as const;
+
+const listListingAttributesOperation = () =>
+  ({
+    name: "ListListingAttributes",
+    method: "POST",
+    path: "/2026-02-05/listListingAttributes",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: ListListingAttributesInput.mapFields(
+        pick([
+          "attributeTypes",
+          "maxResults",
+          "nextToken",
+          "listingId",
+          "locale",
+        ]),
+      ),
+    },
+    input: ListListingAttributesInput,
+    output: ListListingAttributesResponseContent,
     errors: [
       marketplaceDiscoveryErrorResourceNotFoundException,
       marketplaceDiscoveryErrorAccessDeniedException,
@@ -303,12 +433,12 @@ const listPurchaseOptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListPurchaseOptionsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters", "locale"]),
+      payload: ListPurchaseOptionsInput.mapFields(
+        pick(["maxResults", "nextToken", "filters", "locale"]),
       ),
     },
-    input: Schemas_ListPurchaseOptionsInput,
-    output: Schemas_ListPurchaseOptionsResponseContent,
+    input: ListPurchaseOptionsInput,
+    output: ListPurchaseOptionsResponseContent,
     errors: [
       marketplaceDiscoveryErrorAccessDeniedException,
       marketplaceDiscoveryErrorInternalServerException,
@@ -330,18 +460,12 @@ const searchFacetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchFacetsInput.mapFields(
-        FxStruct_pick([
-          "searchText",
-          "nextToken",
-          "facetTypes",
-          "filters",
-          "locale",
-        ]),
+      payload: SearchFacetsInput.mapFields(
+        pick(["searchText", "nextToken", "facetTypes", "filters", "locale"]),
       ),
     },
-    input: Schemas_SearchFacetsInput,
-    output: Schemas_SearchFacetsResponseContent,
+    input: SearchFacetsInput,
+    output: SearchFacetsResponseContent,
     errors: [
       marketplaceDiscoveryErrorAccessDeniedException,
       marketplaceDiscoveryErrorInternalServerException,
@@ -363,8 +487,8 @@ const searchListingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchListingsInput.mapFields(
-        FxStruct_pick([
+      payload: SearchListingsInput.mapFields(
+        pick([
           "searchText",
           "maxResults",
           "nextToken",
@@ -375,8 +499,8 @@ const searchListingsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SearchListingsInput,
-    output: Schemas_SearchListingsResponseContent,
+    input: SearchListingsInput,
+    output: SearchListingsResponseContent,
     errors: [
       marketplaceDiscoveryErrorAccessDeniedException,
       marketplaceDiscoveryErrorInternalServerException,
@@ -385,66 +509,102 @@ const searchListingsOperation = () =>
     ],
   }) as const;
 
+/** Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in offers, and failures for individual offer IDs are in errors. An empty errors list means that every requested offer was returned. */
+export const makeBatchGetOffer = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDiscoveryService)(batchGetOfferOperation()),
+  );
+
+/** Retrieves multiple products in one call. The operation returns partial results: the products that were found are in products, and failures for individual product IDs are in errors. An empty errors list means that every requested product was returned. */
+export const makeBatchGetProduct = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDiscoveryService)(batchGetProductOperation()),
+  );
+
 /** Provides details about a listing, such as descriptions, badges, categories, pricing model summaries, reviews, and associated products and offers. */
 export const makeGetListing = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(getListingOperation()),
   );
 
 /** Provides details about an offer, such as the pricing model, seller of record, availability dates, badges, and associated products. */
 export const makeGetOffer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(getOfferOperation()),
   );
 
 /** Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs. */
 export const makeGetOfferSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(getOfferSetOperation()),
   );
 
-/** Returns the terms attached to an offer, such as pricing terms (usage-based, contract, BYOL, free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. This call returns one page. Use getOfferTermsPages to read subsequent pages. */
+/** Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use getOfferTermsPages to read subsequent pages. */
 export const makeGetOfferTerms = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(getOfferTermsOperation()),
+  );
+
+/** Provides details about a principal offer, such as the seller of record, availability dates, and badges. */
+export const makeGetPrincipalOffer = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDiscoveryService)(
+      getPrincipalOfferOperation(),
+    ),
+  );
+
+/** Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use getPrincipalOfferTermsPages to read subsequent pages. */
+export const makeGetPrincipalOfferTerms = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDiscoveryService)(
+      getPrincipalOfferTermsOperation(),
+    ),
   );
 
 /** Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options. */
 export const makeGetProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(getProductOperation()),
   );
 
-/** Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. This call returns one page. Use listFulfillmentOptionsPages to read subsequent pages. */
+/** Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use listFulfillmentOptionsPages to read subsequent pages. */
 export const makeListFulfillmentOptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(
       listFulfillmentOptionsOperation(),
     ),
   );
 
-/** Returns the purchase options (offers and offer sets) available to the buyer. You can filter results by product, seller, purchase option type, visibility scope, and availability status. This call returns one page. Use listPurchaseOptionsPages to read subsequent pages. */
+/** Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use listListingAttributesPages to read subsequent pages. */
+export const makeListListingAttributes = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(marketplaceDiscoveryService)(
+      listListingAttributesOperation(),
+    ),
+  );
+
+/** Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use listPurchaseOptionsPages to read subsequent pages. */
 export const makeListPurchaseOptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(
       listPurchaseOptionsOperation(),
     ),
   );
 
-/** Returns available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings. This call returns one page. Use searchFacetsPages to read subsequent pages. */
+/** Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings. This call returns one page. Use searchFacetsPages to read subsequent pages. */
 export const makeSearchFacets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(searchFacetsOperation()),
   );
 
-/** Returns a list of product listings based on search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. This call returns one page. Use searchListingsPages to read subsequent pages. */
+/** Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use searchListingsPages to read subsequent pages. */
 export const makeSearchListings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(marketplaceDiscoveryService)(searchListingsOperation()),
   );
 
 /** The makeMarketplaceDiscoveryClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMarketplaceDiscoveryClient = /* @__PURE__ */ FxEffect_map(
+export const makeMarketplaceDiscoveryClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(marketplaceDiscoveryService);
@@ -452,40 +612,66 @@ export const makeMarketplaceDiscoveryClient = /* @__PURE__ */ FxEffect_map(
       marketplaceDiscoveryService,
     );
     const getOfferTermsOperationDefinition = getOfferTermsOperation();
+    const getPrincipalOfferTermsOperationDefinition =
+      getPrincipalOfferTermsOperation();
     const listFulfillmentOptionsOperationDefinition =
       listFulfillmentOptionsOperation();
+    const listListingAttributesOperationDefinition =
+      listListingAttributesOperation();
     const listPurchaseOptionsOperationDefinition =
       listPurchaseOptionsOperation();
     const searchFacetsOperationDefinition = searchFacetsOperation();
     const searchListingsOperationDefinition = searchListingsOperation();
     return {
+      /** Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in offers, and failures for individual offer IDs are in errors. An empty errors list means that every requested offer was returned. */
+      batchGetOffer: bindOperation(batchGetOfferOperation()),
+      /** Retrieves multiple products in one call. The operation returns partial results: the products that were found are in products, and failures for individual product IDs are in errors. An empty errors list means that every requested product was returned. */
+      batchGetProduct: bindOperation(batchGetProductOperation()),
       /** Provides details about a listing, such as descriptions, badges, categories, pricing model summaries, reviews, and associated products and offers. */
       getListing: bindOperation(getListingOperation()),
       /** Provides details about an offer, such as the pricing model, seller of record, availability dates, badges, and associated products. */
       getOffer: bindOperation(getOfferOperation()),
       /** Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs. */
       getOfferSet: bindOperation(getOfferSetOperation()),
-      /** Returns the terms attached to an offer, such as pricing terms (usage-based, contract, BYOL, free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. This call returns one page. Use getOfferTermsPages to read subsequent pages. */
+      /** Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use getOfferTermsPages to read subsequent pages. */
       getOfferTerms: bindOperation(getOfferTermsOperationDefinition),
+      /** Provides details about a principal offer, such as the seller of record, availability dates, and badges. */
+      getPrincipalOffer: bindOperation(getPrincipalOfferOperation()),
+      /** Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use getPrincipalOfferTermsPages to read subsequent pages. */
+      getPrincipalOfferTerms: bindOperation(
+        getPrincipalOfferTermsOperationDefinition,
+      ),
       /** Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options. */
       getProduct: bindOperation(getProductOperation()),
-      /** Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. This call returns one page. Use listFulfillmentOptionsPages to read subsequent pages. */
+      /** Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use listFulfillmentOptionsPages to read subsequent pages. */
       listFulfillmentOptions: bindOperation(
         listFulfillmentOptionsOperationDefinition,
       ),
-      /** Returns the purchase options (offers and offer sets) available to the buyer. You can filter results by product, seller, purchase option type, visibility scope, and availability status. This call returns one page. Use listPurchaseOptionsPages to read subsequent pages. */
+      /** Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use listListingAttributesPages to read subsequent pages. */
+      listListingAttributes: bindOperation(
+        listListingAttributesOperationDefinition,
+      ),
+      /** Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use listPurchaseOptionsPages to read subsequent pages. */
       listPurchaseOptions: bindOperation(
         listPurchaseOptionsOperationDefinition,
       ),
-      /** Returns available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings. This call returns one page. Use searchFacetsPages to read subsequent pages. */
+      /** Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings. This call returns one page. Use searchFacetsPages to read subsequent pages. */
       searchFacets: bindOperation(searchFacetsOperationDefinition),
-      /** Returns a list of product listings based on search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. This call returns one page. Use searchListingsPages to read subsequent pages. */
+      /** Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use nextToken to retrieve the next page. This call returns one page. Use searchListingsPages to read subsequent pages. */
       searchListings: bindOperation(searchListingsOperationDefinition),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       getOfferTermsPages: bindOperationPages(getOfferTermsOperationDefinition),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      getPrincipalOfferTermsPages: bindOperationPages(
+        getPrincipalOfferTermsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listFulfillmentOptionsPages: bindOperationPages(
         listFulfillmentOptionsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listListingAttributesPages: bindOperationPages(
+        listListingAttributesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listPurchaseOptionsPages: bindOperationPages(

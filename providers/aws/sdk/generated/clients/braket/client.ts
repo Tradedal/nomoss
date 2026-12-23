@@ -3,49 +3,49 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CancelJobRequest as Schemas_CancelJobRequest,
-  CancelJobResponseContent as Schemas_CancelJobResponseContent,
-  CancelQuantumTaskRequest as Schemas_CancelQuantumTaskRequest,
-  CancelQuantumTaskResponseContent as Schemas_CancelQuantumTaskResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateJobRequest as Schemas_CreateJobRequest,
-  CreateJobResponseContent as Schemas_CreateJobResponseContent,
-  CreateQuantumTaskRequest as Schemas_CreateQuantumTaskRequest,
-  CreateQuantumTaskResponseContent as Schemas_CreateQuantumTaskResponseContent,
-  CreateSpendingLimitRequest as Schemas_CreateSpendingLimitRequest,
-  CreateSpendingLimitResponseContent as Schemas_CreateSpendingLimitResponseContent,
-  DeleteSpendingLimitRequest as Schemas_DeleteSpendingLimitRequest,
-  DeviceOfflineException as Schemas_DeviceOfflineException,
-  DeviceRetiredException as Schemas_DeviceRetiredException,
-  GetDeviceRequest as Schemas_GetDeviceRequest,
-  GetDeviceResponseContent as Schemas_GetDeviceResponseContent,
-  GetJobRequest as Schemas_GetJobRequest,
-  GetJobResponseContent as Schemas_GetJobResponseContent,
-  GetQuantumTaskRequest as Schemas_GetQuantumTaskRequest,
-  GetQuantumTaskResponseContent as Schemas_GetQuantumTaskResponseContent,
-  InternalServiceException as Schemas_InternalServiceException,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SearchDevicesRequest as Schemas_SearchDevicesRequest,
-  SearchDevicesResponseContent as Schemas_SearchDevicesResponseContent,
-  SearchJobsRequest as Schemas_SearchJobsRequest,
-  SearchJobsResponseContent as Schemas_SearchJobsResponseContent,
-  SearchQuantumTasksRequest as Schemas_SearchQuantumTasksRequest,
-  SearchQuantumTasksResponseContent as Schemas_SearchQuantumTasksResponseContent,
-  SearchSpendingLimitsRequest as Schemas_SearchSpendingLimitsRequest,
-  SearchSpendingLimitsResponseContent as Schemas_SearchSpendingLimitsResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateSpendingLimitRequest as Schemas_UpdateSpendingLimitRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  CancelJobRequest,
+  CancelJobResponseContent,
+  CancelQuantumTaskRequest,
+  CancelQuantumTaskResponseContent,
+  ConflictException,
+  CreateJobRequest,
+  CreateJobResponseContent,
+  CreateQuantumTaskRequest,
+  CreateQuantumTaskResponseContent,
+  CreateSpendingLimitRequest,
+  CreateSpendingLimitResponseContent,
+  DeleteSpendingLimitRequest,
+  DeviceOfflineException,
+  DeviceRetiredException,
+  GetDeviceRequest,
+  GetDeviceResponseContent,
+  GetJobRequest,
+  GetJobResponseContent,
+  GetQuantumTaskRequest,
+  GetQuantumTaskResponseContent,
+  InternalServiceException,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ResourceNotFoundException,
+  SearchDevicesRequest,
+  SearchDevicesResponseContent,
+  SearchJobsRequest,
+  SearchJobsResponseContent,
+  SearchQuantumTasksRequest,
+  SearchQuantumTasksResponseContent,
+  SearchSpendingLimitsRequest,
+  SearchSpendingLimitsResponseContent,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateSpendingLimitRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const braketService: AwsServiceDefinition = {
@@ -178,55 +178,55 @@ export const braketService: AwsServiceDefinition = {
 const braketErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const braketErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const braketErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const braketErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const braketErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const braketErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const braketErrorDeviceOfflineException = {
   name: "DeviceOfflineException",
   retryable: null,
-  schema: Schemas_DeviceOfflineException,
+  schema: DeviceOfflineException,
 };
 
 const braketErrorDeviceRetiredException = {
   name: "DeviceRetiredException",
   retryable: null,
-  schema: Schemas_DeviceRetiredException,
+  schema: DeviceRetiredException,
 };
 
 const braketErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const cancelJobOperation = () =>
@@ -238,10 +238,10 @@ const cancelJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelJobRequest.mapFields(FxStruct_pick(["jobArn"])),
+      params: CancelJobRequest.mapFields(pick(["jobArn"])),
     },
-    input: Schemas_CancelJobRequest,
-    output: Schemas_CancelJobResponseContent,
+    input: CancelJobRequest,
+    output: CancelJobResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorConflictException,
@@ -262,15 +262,11 @@ const cancelQuantumTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelQuantumTaskRequest.mapFields(
-        FxStruct_pick(["quantumTaskArn"]),
-      ),
-      payload: Schemas_CancelQuantumTaskRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      params: CancelQuantumTaskRequest.mapFields(pick(["quantumTaskArn"])),
+      payload: CancelQuantumTaskRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_CancelQuantumTaskRequest,
-    output: Schemas_CancelQuantumTaskResponseContent,
+    input: CancelQuantumTaskRequest,
+    output: CancelQuantumTaskResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorConflictException,
@@ -291,8 +287,8 @@ const createJobOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateJobRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateJobRequest.mapFields(
+        pick([
           "jobName",
           "deviceConfig",
           "associations",
@@ -309,8 +305,8 @@ const createJobOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateJobRequest,
-    output: Schemas_CreateJobResponseContent,
+    input: CreateJobRequest,
+    output: CreateJobResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorConflictException,
@@ -333,8 +329,8 @@ const createQuantumTaskOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateQuantumTaskRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateQuantumTaskRequest.mapFields(
+        pick([
           "outputS3Bucket",
           "associations",
           "jobToken",
@@ -349,8 +345,8 @@ const createQuantumTaskOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateQuantumTaskRequest,
-    output: Schemas_CreateQuantumTaskResponseContent,
+    input: CreateQuantumTaskRequest,
+    output: CreateQuantumTaskResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorDeviceOfflineException,
@@ -372,8 +368,8 @@ const createSpendingLimitOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateSpendingLimitRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateSpendingLimitRequest.mapFields(
+        pick([
           "spendingLimit",
           "clientToken",
           "deviceArn",
@@ -382,8 +378,8 @@ const createSpendingLimitOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSpendingLimitRequest,
-    output: Schemas_CreateSpendingLimitResponseContent,
+    input: CreateSpendingLimitRequest,
+    output: CreateSpendingLimitResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorDeviceRetiredException,
@@ -402,12 +398,10 @@ const deleteSpendingLimitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteSpendingLimitRequest.mapFields(
-        FxStruct_pick(["spendingLimitArn"]),
-      ),
+      params: DeleteSpendingLimitRequest.mapFields(pick(["spendingLimitArn"])),
     },
-    input: Schemas_DeleteSpendingLimitRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteSpendingLimitRequest,
+    output: Empty(200),
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -426,10 +420,10 @@ const getDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDeviceRequest.mapFields(FxStruct_pick(["deviceArn"])),
+      params: GetDeviceRequest.mapFields(pick(["deviceArn"])),
     },
-    input: Schemas_GetDeviceRequest,
-    output: Schemas_GetDeviceResponseContent,
+    input: GetDeviceRequest,
+    output: GetDeviceResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -448,13 +442,11 @@ const getJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetJobRequest.mapFields(FxStruct_pick(["jobArn"])),
-      query: Schemas_GetJobRequest.mapFields(
-        FxStruct_pick(["additionalAttributeNames"]),
-      ),
+      params: GetJobRequest.mapFields(pick(["jobArn"])),
+      query: GetJobRequest.mapFields(pick(["additionalAttributeNames"])),
     },
-    input: Schemas_GetJobRequest,
-    output: Schemas_GetJobResponseContent,
+    input: GetJobRequest,
+    output: GetJobResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -473,15 +465,13 @@ const getQuantumTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetQuantumTaskRequest.mapFields(
-        FxStruct_pick(["quantumTaskArn"]),
-      ),
-      query: Schemas_GetQuantumTaskRequest.mapFields(
-        FxStruct_pick(["additionalAttributeNames"]),
+      params: GetQuantumTaskRequest.mapFields(pick(["quantumTaskArn"])),
+      query: GetQuantumTaskRequest.mapFields(
+        pick(["additionalAttributeNames"]),
       ),
     },
-    input: Schemas_GetQuantumTaskRequest,
-    output: Schemas_GetQuantumTaskResponseContent,
+    input: GetQuantumTaskRequest,
+    output: GetQuantumTaskResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -500,12 +490,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       braketErrorInternalServiceException,
       braketErrorResourceNotFoundException,
@@ -526,12 +514,12 @@ const searchDevicesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchDevicesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "filters"]),
+      payload: SearchDevicesRequest.mapFields(
+        pick(["nextToken", "maxResults", "filters"]),
       ),
     },
-    input: Schemas_SearchDevicesRequest,
-    output: Schemas_SearchDevicesResponseContent,
+    input: SearchDevicesRequest,
+    output: SearchDevicesResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -553,12 +541,12 @@ const searchJobsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchJobsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "filters"]),
+      payload: SearchJobsRequest.mapFields(
+        pick(["nextToken", "maxResults", "filters"]),
       ),
     },
-    input: Schemas_SearchJobsRequest,
-    output: Schemas_SearchJobsResponseContent,
+    input: SearchJobsRequest,
+    output: SearchJobsResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -580,12 +568,12 @@ const searchQuantumTasksOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchQuantumTasksRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "filters"]),
+      payload: SearchQuantumTasksRequest.mapFields(
+        pick(["nextToken", "maxResults", "filters"]),
       ),
     },
-    input: Schemas_SearchQuantumTasksRequest,
-    output: Schemas_SearchQuantumTasksResponseContent,
+    input: SearchQuantumTasksRequest,
+    output: SearchQuantumTasksResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -607,12 +595,12 @@ const searchSpendingLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchSpendingLimitsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "filters"]),
+      payload: SearchSpendingLimitsRequest.mapFields(
+        pick(["nextToken", "maxResults", "filters"]),
       ),
     },
-    input: Schemas_SearchSpendingLimitsRequest,
-    output: Schemas_SearchSpendingLimitsResponseContent,
+    input: SearchSpendingLimitsRequest,
+    output: SearchSpendingLimitsResponseContent,
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -630,13 +618,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       braketErrorInternalServiceException,
       braketErrorResourceNotFoundException,
@@ -653,13 +639,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       braketErrorInternalServiceException,
       braketErrorResourceNotFoundException,
@@ -677,15 +661,13 @@ const updateSpendingLimitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSpendingLimitRequest.mapFields(
-        FxStruct_pick(["spendingLimitArn"]),
-      ),
-      payload: Schemas_UpdateSpendingLimitRequest.mapFields(
-        FxStruct_pick(["spendingLimit", "clientToken", "timePeriod"]),
+      params: UpdateSpendingLimitRequest.mapFields(pick(["spendingLimitArn"])),
+      payload: UpdateSpendingLimitRequest.mapFields(
+        pick(["spendingLimit", "clientToken", "timePeriod"]),
       ),
     },
-    input: Schemas_UpdateSpendingLimitRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateSpendingLimitRequest,
+    output: Empty(200),
     errors: [
       braketErrorAccessDeniedException,
       braketErrorInternalServiceException,
@@ -697,166 +679,163 @@ const updateSpendingLimitOperation = () =>
 
 /** Cancels an Amazon Braket hybrid job. */
 export const makeCancelJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(cancelJobOperation()),
   );
 
 /** Cancels the specified task. */
 export const makeCancelQuantumTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(cancelQuantumTaskOperation()),
   );
 
 /** Creates an Amazon Braket hybrid job. */
 export const makeCreateJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(createJobOperation()),
   );
 
 /** Creates a quantum task. */
 export const makeCreateQuantumTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(createQuantumTaskOperation()),
   );
 
 /** Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits. */
 export const makeCreateSpendingLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(createSpendingLimitOperation()),
   );
 
 /** Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending. Success means AWS accepted the request. */
 export const makeDeleteSpendingLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(deleteSpendingLimitOperation()),
   );
 
 /** Retrieves the devices available in Amazon Braket. */
 export const makeGetDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(getDeviceOperation()),
   );
 
 /** Retrieves the specified Amazon Braket hybrid job. */
 export const makeGetJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(getJobOperation()),
   );
 
 /** Retrieves the specified quantum task. */
 export const makeGetQuantumTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(getQuantumTaskOperation()),
   );
 
 /** Shows the tags associated with this resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(listTagsForResourceOperation()),
   );
 
 /** Searches for devices using the specified filters. This call returns one page. Use searchDevicesPages to read subsequent pages. */
 export const makeSearchDevices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(searchDevicesOperation()),
   );
 
 /** Searches for Amazon Braket hybrid jobs that match the specified filter values. This call returns one page. Use searchJobsPages to read subsequent pages. */
 export const makeSearchJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(searchJobsOperation()),
   );
 
 /** Searches for tasks that match the specified filter values. This call returns one page. Use searchQuantumTasksPages to read subsequent pages. */
 export const makeSearchQuantumTasks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(searchQuantumTasksOperation()),
   );
 
 /** Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use searchSpendingLimitsPages to read subsequent pages. */
 export const makeSearchSpendingLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(searchSpendingLimitsOperation()),
   );
 
 /** Add a tag to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(tagResourceOperation()),
   );
 
 /** Remove tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(untagResourceOperation()),
   );
 
 /** Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately. Success means AWS accepted the request. */
 export const makeUpdateSpendingLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(braketService)(updateSpendingLimitOperation()),
   );
 
 /** The makeBraketClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBraketClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(braketService);
-    const bindOperationPages = aws.bindOperationPages(braketService);
-    const searchDevicesOperationDefinition = searchDevicesOperation();
-    const searchJobsOperationDefinition = searchJobsOperation();
-    const searchQuantumTasksOperationDefinition = searchQuantumTasksOperation();
-    const searchSpendingLimitsOperationDefinition =
-      searchSpendingLimitsOperation();
-    return {
-      /** Cancels an Amazon Braket hybrid job. */
-      cancelJob: bindOperation(cancelJobOperation()),
-      /** Cancels the specified task. */
-      cancelQuantumTask: bindOperation(cancelQuantumTaskOperation()),
-      /** Creates an Amazon Braket hybrid job. */
-      createJob: bindOperation(createJobOperation()),
-      /** Creates a quantum task. */
-      createQuantumTask: bindOperation(createQuantumTaskOperation()),
-      /** Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits. */
-      createSpendingLimit: bindOperation(createSpendingLimitOperation()),
-      /** Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending. Success means AWS accepted the request. */
-      deleteSpendingLimit: bindOperation(deleteSpendingLimitOperation()),
-      /** Retrieves the devices available in Amazon Braket. */
-      getDevice: bindOperation(getDeviceOperation()),
-      /** Retrieves the specified Amazon Braket hybrid job. */
-      getJob: bindOperation(getJobOperation()),
-      /** Retrieves the specified quantum task. */
-      getQuantumTask: bindOperation(getQuantumTaskOperation()),
-      /** Shows the tags associated with this resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Searches for devices using the specified filters. This call returns one page. Use searchDevicesPages to read subsequent pages. */
-      searchDevices: bindOperation(searchDevicesOperationDefinition),
-      /** Searches for Amazon Braket hybrid jobs that match the specified filter values. This call returns one page. Use searchJobsPages to read subsequent pages. */
-      searchJobs: bindOperation(searchJobsOperationDefinition),
-      /** Searches for tasks that match the specified filter values. This call returns one page. Use searchQuantumTasksPages to read subsequent pages. */
-      searchQuantumTasks: bindOperation(searchQuantumTasksOperationDefinition),
-      /** Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use searchSpendingLimitsPages to read subsequent pages. */
-      searchSpendingLimits: bindOperation(
-        searchSpendingLimitsOperationDefinition,
-      ),
-      /** Add a tag to the specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Remove tags from a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately. Success means AWS accepted the request. */
-      updateSpendingLimit: bindOperation(updateSpendingLimitOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchDevicesPages: bindOperationPages(searchDevicesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchJobsPages: bindOperationPages(searchJobsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchQuantumTasksPages: bindOperationPages(
-        searchQuantumTasksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchSpendingLimitsPages: bindOperationPages(
-        searchSpendingLimitsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeBraketClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(braketService);
+  const bindOperationPages = aws.bindOperationPages(braketService);
+  const searchDevicesOperationDefinition = searchDevicesOperation();
+  const searchJobsOperationDefinition = searchJobsOperation();
+  const searchQuantumTasksOperationDefinition = searchQuantumTasksOperation();
+  const searchSpendingLimitsOperationDefinition =
+    searchSpendingLimitsOperation();
+  return {
+    /** Cancels an Amazon Braket hybrid job. */
+    cancelJob: bindOperation(cancelJobOperation()),
+    /** Cancels the specified task. */
+    cancelQuantumTask: bindOperation(cancelQuantumTaskOperation()),
+    /** Creates an Amazon Braket hybrid job. */
+    createJob: bindOperation(createJobOperation()),
+    /** Creates a quantum task. */
+    createQuantumTask: bindOperation(createQuantumTaskOperation()),
+    /** Creates a spending limit for a specified quantum device. Spending limits help you control costs by setting maximum amounts that can be spent on quantum computing tasks within a specified time period. Simulators do not support spending limits. */
+    createSpendingLimit: bindOperation(createSpendingLimitOperation()),
+    /** Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending. Success means AWS accepted the request. */
+    deleteSpendingLimit: bindOperation(deleteSpendingLimitOperation()),
+    /** Retrieves the devices available in Amazon Braket. */
+    getDevice: bindOperation(getDeviceOperation()),
+    /** Retrieves the specified Amazon Braket hybrid job. */
+    getJob: bindOperation(getJobOperation()),
+    /** Retrieves the specified quantum task. */
+    getQuantumTask: bindOperation(getQuantumTaskOperation()),
+    /** Shows the tags associated with this resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Searches for devices using the specified filters. This call returns one page. Use searchDevicesPages to read subsequent pages. */
+    searchDevices: bindOperation(searchDevicesOperationDefinition),
+    /** Searches for Amazon Braket hybrid jobs that match the specified filter values. This call returns one page. Use searchJobsPages to read subsequent pages. */
+    searchJobs: bindOperation(searchJobsOperationDefinition),
+    /** Searches for tasks that match the specified filter values. This call returns one page. Use searchQuantumTasksPages to read subsequent pages. */
+    searchQuantumTasks: bindOperation(searchQuantumTasksOperationDefinition),
+    /** Searches and lists spending limits based on specified filters. This operation supports pagination and allows filtering by various criteria to find specific spending limits. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use searchSpendingLimitsPages to read subsequent pages. */
+    searchSpendingLimits: bindOperation(
+      searchSpendingLimitsOperationDefinition,
+    ),
+    /** Add a tag to the specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Remove tags from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates an existing spending limit. You can modify the spending amount or time period. Changes take effect immediately. Success means AWS accepted the request. */
+    updateSpendingLimit: bindOperation(updateSpendingLimitOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchDevicesPages: bindOperationPages(searchDevicesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchJobsPages: bindOperationPages(searchJobsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchQuantumTasksPages: bindOperationPages(
+      searchQuantumTasksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchSpendingLimitsPages: bindOperationPages(
+      searchSpendingLimitsOperationDefinition,
+    ),
+  };
+});

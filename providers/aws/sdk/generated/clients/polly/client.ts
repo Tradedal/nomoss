@@ -3,72 +3,86 @@ import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
-import { awsHttpBlobBody, awsJsonEventPayload } from "@nomoss/aws-sdk-core/json-codecs";
-import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
 import {
-  Empty as HttpApiSchema_Empty,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-  WithHeaders as HttpApiSchema_WithHeaders,
+  awsHttpBlobBody,
+  awsJsonEventPayload,
+} from "@nomoss/aws-sdk-core/json-codecs";
+import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
+import {
+  Empty,
+  StreamUint8Array,
+  WithHeaders,
 } from "effect/http-api/HttpApiSchema";
 import {
-  encodeKeys as FxSchema_encodeKeys,
-  Literal as FxSchema_Literal,
-  requiredKey as FxSchema_requiredKey,
-  Struct as FxSchema_Struct,
-  toCodecStringTree as FxSchema_toCodecStringTree,
-  toTaggedUnion as FxSchema_toTaggedUnion,
-  Union as FxSchema_Union,
+  encodeKeys,
+  Literal,
+  requiredKey,
+  Struct,
+  toCodecStringTree,
+  toTaggedUnion,
+  Union,
 } from "effect/Schema";
+import { assign, pick } from "effect/Struct";
 import {
-  assign as FxStruct_assign,
-  pick as FxStruct_pick,
-} from "effect/Struct";
-import {
-  DeleteLexiconInput as Schemas_DeleteLexiconInput,
-  DescribeVoicesInput as Schemas_DescribeVoicesInput,
-  DescribeVoicesResponseContent as Schemas_DescribeVoicesResponseContent,
-  EngineNotSupportedException as Schemas_EngineNotSupportedException,
-  GetLexiconInput as Schemas_GetLexiconInput,
-  GetLexiconResponseContent as Schemas_GetLexiconResponseContent,
-  GetSpeechSynthesisTaskInput as Schemas_GetSpeechSynthesisTaskInput,
-  GetSpeechSynthesisTaskResponseContent as Schemas_GetSpeechSynthesisTaskResponseContent,
-  InvalidLexiconException as Schemas_InvalidLexiconException,
-  InvalidNextTokenException as Schemas_InvalidNextTokenException,
-  InvalidS3BucketException as Schemas_InvalidS3BucketException,
-  InvalidS3KeyException as Schemas_InvalidS3KeyException,
-  InvalidSampleRateException as Schemas_InvalidSampleRateException,
-  InvalidSnsTopicArnException as Schemas_InvalidSnsTopicArnException,
-  InvalidSsmlException as Schemas_InvalidSsmlException,
-  InvalidTaskIdException as Schemas_InvalidTaskIdException,
-  LanguageNotSupportedException as Schemas_LanguageNotSupportedException,
-  LexiconNotFoundException as Schemas_LexiconNotFoundException,
-  LexiconSizeExceededException as Schemas_LexiconSizeExceededException,
-  ListLexiconsInput as Schemas_ListLexiconsInput,
-  ListLexiconsResponseContent as Schemas_ListLexiconsResponseContent,
-  ListSpeechSynthesisTasksInput as Schemas_ListSpeechSynthesisTasksInput,
-  ListSpeechSynthesisTasksResponseContent as Schemas_ListSpeechSynthesisTasksResponseContent,
-  MarksNotSupportedForFormatException as Schemas_MarksNotSupportedForFormatException,
-  MaxLexemeLengthExceededException as Schemas_MaxLexemeLengthExceededException,
-  MaxLexiconsNumberExceededException as Schemas_MaxLexiconsNumberExceededException,
-  PutLexiconInput as Schemas_PutLexiconInput,
-  ServiceFailureException as Schemas_ServiceFailureException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  SsmlMarksNotSupportedForTextTypeException as Schemas_SsmlMarksNotSupportedForTextTypeException,
-  StartSpeechSynthesisStreamInput as Schemas_StartSpeechSynthesisStreamInput,
-  StartSpeechSynthesisStreamOutput as Schemas_StartSpeechSynthesisStreamOutput,
-  StartSpeechSynthesisTaskInput as Schemas_StartSpeechSynthesisTaskInput,
-  StartSpeechSynthesisTaskResponseContent as Schemas_StartSpeechSynthesisTaskResponseContent,
-  StreamClosedEvent as Schemas_StreamClosedEvent,
-  SynthesisTaskNotFoundException as Schemas_SynthesisTaskNotFoundException,
-  SynthesizeSpeechInput as Schemas_SynthesizeSpeechInput,
-  SynthesizeSpeechOutput as Schemas_SynthesizeSpeechOutput,
-  TextLengthExceededException as Schemas_TextLengthExceededException,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnsupportedPlsAlphabetException as Schemas_UnsupportedPlsAlphabetException,
-  UnsupportedPlsLanguageException as Schemas_UnsupportedPlsLanguageException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateVoiceInput,
+  CreateVoiceResponseContent,
+  DeleteLexiconInput,
+  DeleteVoiceInput,
+  DescribeVoicesInput,
+  DescribeVoicesResponseContent,
+  EngineNotSupportedException,
+  GetLexiconInput,
+  GetLexiconResponseContent,
+  GetSpeechSynthesisTaskInput,
+  GetSpeechSynthesisTaskResponseContent,
+  GetVoiceInput,
+  GetVoiceResponseContent,
+  InvalidLexiconException,
+  InvalidNextTokenException,
+  InvalidS3BucketException,
+  InvalidS3KeyException,
+  InvalidSampleRateException,
+  InvalidSnsTopicArnException,
+  InvalidSsmlException,
+  InvalidTagParameterException,
+  InvalidTaskIdException,
+  LanguageNotSupportedException,
+  LexiconNotFoundException,
+  LexiconSizeExceededException,
+  ListLexiconsInput,
+  ListLexiconsResponseContent,
+  ListSpeechSynthesisTasksInput,
+  ListSpeechSynthesisTasksResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  MarksNotSupportedForFormatException,
+  MaxLexemeLengthExceededException,
+  MaxLexiconsNumberExceededException,
+  PutLexiconInput,
+  ResourceNotFoundException,
+  ServiceFailureException,
+  ServiceQuotaExceededException,
+  SsmlMarksNotSupportedForTextTypeException,
+  StartSpeechSynthesisStreamInput,
+  StartSpeechSynthesisStreamOutput,
+  StartSpeechSynthesisTaskInput,
+  StartSpeechSynthesisTaskResponseContent,
+  StreamClosedEvent,
+  SynthesisTaskNotFoundException,
+  SynthesizeSpeechInput,
+  SynthesizeSpeechOutput,
+  TagResourceInput,
+  TextLengthExceededException,
+  ThrottlingException,
+  TooManyTagsException,
+  UnsupportedPlsAlphabetException,
+  UnsupportedPlsLanguageException,
+  UntagResourceInput,
+  ValidationException,
 } from "./schemas.js";
 
 export const pollyService: AwsServiceDefinition = {
@@ -198,150 +212,216 @@ export const pollyService: AwsServiceDefinition = {
   },
 };
 
-const pollyErrorLexiconNotFoundException = {
-  name: "LexiconNotFoundException",
+const pollyErrorAccessDeniedException = {
+  name: "AccessDeniedException",
+  code: "AccessDenied",
   retryable: null,
-  schema: Schemas_LexiconNotFoundException,
+  schema: AccessDeniedException,
+};
+
+const pollyErrorInvalidTagParameterException = {
+  name: "InvalidTagParameterException",
+  retryable: null,
+  schema: InvalidTagParameterException,
 };
 
 const pollyErrorServiceFailureException = {
   name: "ServiceFailureException",
   retryable: null,
-  schema: Schemas_ServiceFailureException,
-};
-
-const pollyErrorInvalidNextTokenException = {
-  name: "InvalidNextTokenException",
-  retryable: null,
-  schema: Schemas_InvalidNextTokenException,
-};
-
-const pollyErrorInvalidTaskIdException = {
-  name: "InvalidTaskIdException",
-  retryable: null,
-  schema: Schemas_InvalidTaskIdException,
-};
-
-const pollyErrorSynthesisTaskNotFoundException = {
-  name: "SynthesisTaskNotFoundException",
-  retryable: null,
-  schema: Schemas_SynthesisTaskNotFoundException,
-};
-
-const pollyErrorInvalidLexiconException = {
-  name: "InvalidLexiconException",
-  retryable: null,
-  schema: Schemas_InvalidLexiconException,
-};
-
-const pollyErrorLexiconSizeExceededException = {
-  name: "LexiconSizeExceededException",
-  retryable: null,
-  schema: Schemas_LexiconSizeExceededException,
-};
-
-const pollyErrorMaxLexemeLengthExceededException = {
-  name: "MaxLexemeLengthExceededException",
-  retryable: null,
-  schema: Schemas_MaxLexemeLengthExceededException,
-};
-
-const pollyErrorMaxLexiconsNumberExceededException = {
-  name: "MaxLexiconsNumberExceededException",
-  retryable: null,
-  schema: Schemas_MaxLexiconsNumberExceededException,
-};
-
-const pollyErrorUnsupportedPlsAlphabetException = {
-  name: "UnsupportedPlsAlphabetException",
-  retryable: null,
-  schema: Schemas_UnsupportedPlsAlphabetException,
-};
-
-const pollyErrorUnsupportedPlsLanguageException = {
-  name: "UnsupportedPlsLanguageException",
-  retryable: null,
-  schema: Schemas_UnsupportedPlsLanguageException,
+  schema: ServiceFailureException,
 };
 
 const pollyErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const pollyErrorThrottlingException = {
   name: "ThrottlingException",
   code: "Throttling",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
+};
+
+const pollyErrorTooManyTagsException = {
+  name: "TooManyTagsException",
+  retryable: null,
+  schema: TooManyTagsException,
 };
 
 const pollyErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
+};
+
+const pollyErrorLexiconNotFoundException = {
+  name: "LexiconNotFoundException",
+  retryable: null,
+  schema: LexiconNotFoundException,
+};
+
+const pollyErrorConflictException = {
+  name: "ConflictException",
+  retryable: null,
+  schema: ConflictException,
+};
+
+const pollyErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: ResourceNotFoundException,
+};
+
+const pollyErrorInvalidNextTokenException = {
+  name: "InvalidNextTokenException",
+  retryable: null,
+  schema: InvalidNextTokenException,
+};
+
+const pollyErrorInvalidTaskIdException = {
+  name: "InvalidTaskIdException",
+  retryable: null,
+  schema: InvalidTaskIdException,
+};
+
+const pollyErrorSynthesisTaskNotFoundException = {
+  name: "SynthesisTaskNotFoundException",
+  retryable: null,
+  schema: SynthesisTaskNotFoundException,
+};
+
+const pollyErrorInvalidLexiconException = {
+  name: "InvalidLexiconException",
+  retryable: null,
+  schema: InvalidLexiconException,
+};
+
+const pollyErrorLexiconSizeExceededException = {
+  name: "LexiconSizeExceededException",
+  retryable: null,
+  schema: LexiconSizeExceededException,
+};
+
+const pollyErrorMaxLexemeLengthExceededException = {
+  name: "MaxLexemeLengthExceededException",
+  retryable: null,
+  schema: MaxLexemeLengthExceededException,
+};
+
+const pollyErrorMaxLexiconsNumberExceededException = {
+  name: "MaxLexiconsNumberExceededException",
+  retryable: null,
+  schema: MaxLexiconsNumberExceededException,
+};
+
+const pollyErrorUnsupportedPlsAlphabetException = {
+  name: "UnsupportedPlsAlphabetException",
+  retryable: null,
+  schema: UnsupportedPlsAlphabetException,
+};
+
+const pollyErrorUnsupportedPlsLanguageException = {
+  name: "UnsupportedPlsLanguageException",
+  retryable: null,
+  schema: UnsupportedPlsLanguageException,
 };
 
 const pollyErrorEngineNotSupportedException = {
   name: "EngineNotSupportedException",
   retryable: null,
-  schema: Schemas_EngineNotSupportedException,
+  schema: EngineNotSupportedException,
 };
 
 const pollyErrorInvalidS3BucketException = {
   name: "InvalidS3BucketException",
   retryable: null,
-  schema: Schemas_InvalidS3BucketException,
+  schema: InvalidS3BucketException,
 };
 
 const pollyErrorInvalidS3KeyException = {
   name: "InvalidS3KeyException",
   retryable: null,
-  schema: Schemas_InvalidS3KeyException,
+  schema: InvalidS3KeyException,
 };
 
 const pollyErrorInvalidSampleRateException = {
   name: "InvalidSampleRateException",
   retryable: null,
-  schema: Schemas_InvalidSampleRateException,
+  schema: InvalidSampleRateException,
 };
 
 const pollyErrorInvalidSnsTopicArnException = {
   name: "InvalidSnsTopicArnException",
   retryable: null,
-  schema: Schemas_InvalidSnsTopicArnException,
+  schema: InvalidSnsTopicArnException,
 };
 
 const pollyErrorInvalidSsmlException = {
   name: "InvalidSsmlException",
   retryable: null,
-  schema: Schemas_InvalidSsmlException,
+  schema: InvalidSsmlException,
 };
 
 const pollyErrorLanguageNotSupportedException = {
   name: "LanguageNotSupportedException",
   retryable: null,
-  schema: Schemas_LanguageNotSupportedException,
+  schema: LanguageNotSupportedException,
 };
 
 const pollyErrorMarksNotSupportedForFormatException = {
   name: "MarksNotSupportedForFormatException",
   retryable: null,
-  schema: Schemas_MarksNotSupportedForFormatException,
+  schema: MarksNotSupportedForFormatException,
 };
 
 const pollyErrorSsmlMarksNotSupportedForTextTypeException = {
   name: "SsmlMarksNotSupportedForTextTypeException",
   retryable: null,
-  schema: Schemas_SsmlMarksNotSupportedForTextTypeException,
+  schema: SsmlMarksNotSupportedForTextTypeException,
 };
 
 const pollyErrorTextLengthExceededException = {
   name: "TextLengthExceededException",
   retryable: null,
-  schema: Schemas_TextLengthExceededException,
+  schema: TextLengthExceededException,
 };
+
+const createVoiceOperation = () =>
+  ({
+    name: "CreateVoice",
+    method: "POST",
+    path: "/v1/voices",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateVoiceInput.mapFields(
+        pick([
+          "LanguageCode",
+          "TermsAccepted",
+          "VoiceCreationData",
+          "CustomerManagedEncryption",
+          "ClientToken",
+          "Tags",
+          "Name",
+        ]),
+      ),
+    },
+    input: CreateVoiceInput,
+    output: CreateVoiceResponseContent,
+    errors: [
+      pollyErrorAccessDeniedException,
+      pollyErrorInvalidTagParameterException,
+      pollyErrorServiceFailureException,
+      pollyErrorServiceQuotaExceededException,
+      pollyErrorThrottlingException,
+      pollyErrorTooManyTagsException,
+      pollyErrorValidationException,
+    ],
+  }) as const;
 
 const deleteLexiconOperation = () =>
   ({
@@ -352,13 +432,35 @@ const deleteLexiconOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLexiconInput.mapFields(FxStruct_pick(["Name"])),
+      params: DeleteLexiconInput.mapFields(pick(["Name"])),
     },
-    input: Schemas_DeleteLexiconInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLexiconInput,
+    output: Empty(200),
     errors: [
       pollyErrorLexiconNotFoundException,
       pollyErrorServiceFailureException,
+    ],
+  }) as const;
+
+const deleteVoiceOperation = () =>
+  ({
+    name: "DeleteVoice",
+    method: "DELETE",
+    path: "/v1/voices/:VoiceId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteVoiceInput.mapFields(pick(["VoiceId"])),
+    },
+    input: DeleteVoiceInput,
+    output: Empty(200),
+    errors: [
+      pollyErrorConflictException,
+      pollyErrorResourceNotFoundException,
+      pollyErrorServiceFailureException,
+      pollyErrorThrottlingException,
+      pollyErrorValidationException,
     ],
   }) as const;
 
@@ -371,8 +473,8 @@ const describeVoicesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_DescribeVoicesInput.mapFields(
-        FxStruct_pick([
+      query: DescribeVoicesInput.mapFields(
+        pick([
           "LanguageCode",
           "NextToken",
           "Engine",
@@ -380,8 +482,8 @@ const describeVoicesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_DescribeVoicesInput,
-    output: Schemas_DescribeVoicesResponseContent,
+    input: DescribeVoicesInput,
+    output: DescribeVoicesResponseContent,
     errors: [
       pollyErrorInvalidNextTokenException,
       pollyErrorServiceFailureException,
@@ -397,10 +499,10 @@ const getLexiconOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLexiconInput.mapFields(FxStruct_pick(["Name"])),
+      params: GetLexiconInput.mapFields(pick(["Name"])),
     },
-    input: Schemas_GetLexiconInput,
-    output: Schemas_GetLexiconResponseContent,
+    input: GetLexiconInput,
+    output: GetLexiconResponseContent,
     errors: [
       pollyErrorLexiconNotFoundException,
       pollyErrorServiceFailureException,
@@ -416,16 +518,35 @@ const getSpeechSynthesisTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSpeechSynthesisTaskInput.mapFields(
-        FxStruct_pick(["TaskId"]),
-      ),
+      params: GetSpeechSynthesisTaskInput.mapFields(pick(["TaskId"])),
     },
-    input: Schemas_GetSpeechSynthesisTaskInput,
-    output: Schemas_GetSpeechSynthesisTaskResponseContent,
+    input: GetSpeechSynthesisTaskInput,
+    output: GetSpeechSynthesisTaskResponseContent,
     errors: [
       pollyErrorInvalidTaskIdException,
       pollyErrorServiceFailureException,
       pollyErrorSynthesisTaskNotFoundException,
+    ],
+  }) as const;
+
+const getVoiceOperation = () =>
+  ({
+    name: "GetVoice",
+    method: "GET",
+    path: "/v1/voices/:VoiceId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetVoiceInput.mapFields(pick(["VoiceId"])),
+    },
+    input: GetVoiceInput,
+    output: GetVoiceResponseContent,
+    errors: [
+      pollyErrorResourceNotFoundException,
+      pollyErrorServiceFailureException,
+      pollyErrorThrottlingException,
+      pollyErrorValidationException,
     ],
   }) as const;
 
@@ -438,10 +559,10 @@ const listLexiconsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListLexiconsInput.mapFields(FxStruct_pick(["NextToken"])),
+      query: ListLexiconsInput.mapFields(pick(["NextToken"])),
     },
-    input: Schemas_ListLexiconsInput,
-    output: Schemas_ListLexiconsResponseContent,
+    input: ListLexiconsInput,
+    output: ListLexiconsResponseContent,
     errors: [
       pollyErrorInvalidNextTokenException,
       pollyErrorServiceFailureException,
@@ -461,15 +582,41 @@ const listSpeechSynthesisTasksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSpeechSynthesisTasksInput.mapFields(
-        FxStruct_pick(["Status", "NextToken", "MaxResults"]),
+      query: ListSpeechSynthesisTasksInput.mapFields(
+        pick(["Status", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListSpeechSynthesisTasksInput,
-    output: Schemas_ListSpeechSynthesisTasksResponseContent,
+    input: ListSpeechSynthesisTasksInput,
+    output: ListSpeechSynthesisTasksResponseContent,
     errors: [
       pollyErrorInvalidNextTokenException,
       pollyErrorServiceFailureException,
+    ],
+  }) as const;
+
+const listTagsForResourceOperation = () =>
+  ({
+    name: "ListTagsForResource",
+    method: "GET",
+    path: "/v1/listTagsForResource",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListTagsForResourceInput.mapFields(pick(["ResourceArn"])).pipe(
+        encodeKeys({
+          ResourceArn: "arn",
+        }),
+      ),
+    },
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
+    errors: [
+      pollyErrorInvalidTagParameterException,
+      pollyErrorResourceNotFoundException,
+      pollyErrorServiceFailureException,
+      pollyErrorThrottlingException,
+      pollyErrorValidationException,
     ],
   }) as const;
 
@@ -482,19 +629,22 @@ const putLexiconOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutLexiconInput.mapFields(FxStruct_pick(["Name"])),
-      payload: Schemas_PutLexiconInput.mapFields(FxStruct_pick(["Content"])),
+      params: PutLexiconInput.mapFields(pick(["Name"])),
+      payload: PutLexiconInput.mapFields(pick(["Content", "Tags"])),
     },
-    input: Schemas_PutLexiconInput,
-    output: HttpApiSchema_Empty(200),
+    input: PutLexiconInput,
+    output: Empty(200),
     errors: [
       pollyErrorInvalidLexiconException,
+      pollyErrorInvalidTagParameterException,
       pollyErrorLexiconSizeExceededException,
       pollyErrorMaxLexemeLengthExceededException,
       pollyErrorMaxLexiconsNumberExceededException,
       pollyErrorServiceFailureException,
+      pollyErrorTooManyTagsException,
       pollyErrorUnsupportedPlsAlphabetException,
       pollyErrorUnsupportedPlsLanguageException,
+      pollyErrorValidationException,
     ],
   }) as const;
 
@@ -508,8 +658,8 @@ const startSpeechSynthesisStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      headers: Schemas_StartSpeechSynthesisStreamInput.mapFields(
-        FxStruct_pick([
+      headers: StartSpeechSynthesisStreamInput.mapFields(
+        pick([
           "LanguageCode",
           "SampleRate",
           "OutputFormat",
@@ -518,7 +668,7 @@ const startSpeechSynthesisStreamOperation = () =>
           "Engine",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           LanguageCode: "x-amzn-LanguageCode",
           SampleRate: "x-amzn-SampleRate",
           OutputFormat: "x-amzn-OutputFormat",
@@ -529,27 +679,28 @@ const startSpeechSynthesisStreamOperation = () =>
       ),
       streamPayload: {
         member: "ActionStream",
-        input: Schemas_StartSpeechSynthesisStreamInput,
-        events: FxSchema_requiredKey(
-          Schemas_StartSpeechSynthesisStreamInput.fields.ActionStream,
-        ).event,
-        schema: HttpApiSchema_StreamUint8Array({
+        input: StartSpeechSynthesisStreamInput,
+        events: requiredKey(StartSpeechSynthesisStreamInput.fields.ActionStream)
+          .event,
+        schema: StreamUint8Array({
           contentType: "application/vnd.amazon.eventstream",
         }),
       },
     },
-    input: Schemas_StartSpeechSynthesisStreamInput,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: StartSpeechSynthesisStreamInput,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_StartSpeechSynthesisStreamOutput.mapFields(
-          FxStruct_pick([]),
-        ).pipe(FxSchema_encodeKeys({})),
+      toCodecStringTree(
+        StartSpeechSynthesisStreamOutput.mapFields(pick([])).pipe(
+          encodeKeys({}),
+        ),
       ),
     ),
     errors: [
+      pollyErrorConflictException,
+      pollyErrorResourceNotFoundException,
       pollyErrorServiceFailureException,
       pollyErrorServiceQuotaExceededException,
       pollyErrorThrottlingException,
@@ -566,8 +717,8 @@ const startSpeechSynthesisTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartSpeechSynthesisTaskInput.mapFields(
-        FxStruct_pick([
+      payload: StartSpeechSynthesisTaskInput.mapFields(
+        pick([
           "LanguageCode",
           "OutputS3KeyPrefix",
           "SampleRate",
@@ -583,9 +734,10 @@ const startSpeechSynthesisTaskOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartSpeechSynthesisTaskInput,
-    output: Schemas_StartSpeechSynthesisTaskResponseContent,
+    input: StartSpeechSynthesisTaskInput,
+    output: StartSpeechSynthesisTaskResponseContent,
     errors: [
+      pollyErrorConflictException,
       pollyErrorEngineNotSupportedException,
       pollyErrorInvalidS3BucketException,
       pollyErrorInvalidS3KeyException,
@@ -595,6 +747,7 @@ const startSpeechSynthesisTaskOperation = () =>
       pollyErrorLanguageNotSupportedException,
       pollyErrorLexiconNotFoundException,
       pollyErrorMarksNotSupportedForFormatException,
+      pollyErrorResourceNotFoundException,
       pollyErrorServiceFailureException,
       pollyErrorSsmlMarksNotSupportedForTextTypeException,
       pollyErrorTextLengthExceededException,
@@ -610,8 +763,8 @@ const synthesizeSpeechOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SynthesizeSpeechInput.mapFields(
-        FxStruct_pick([
+      payload: SynthesizeSpeechInput.mapFields(
+        pick([
           "LanguageCode",
           "SampleRate",
           "OutputFormat",
@@ -624,16 +777,16 @@ const synthesizeSpeechOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SynthesizeSpeechInput,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: SynthesizeSpeechInput,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/octet-stream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_SynthesizeSpeechOutput.mapFields(
-          FxStruct_pick(["ContentType", "RequestCharacters"]),
+      toCodecStringTree(
+        SynthesizeSpeechOutput.mapFields(
+          pick(["ContentType", "RequestCharacters"]),
         ).pipe(
-          FxSchema_encodeKeys({
+          encodeKeys({
             ContentType: "content-type",
             RequestCharacters: "x-amzn-requestcharacters",
           }),
@@ -641,198 +794,288 @@ const synthesizeSpeechOperation = () =>
       ),
     ),
     errors: [
+      pollyErrorConflictException,
       pollyErrorEngineNotSupportedException,
       pollyErrorInvalidSampleRateException,
       pollyErrorInvalidSsmlException,
       pollyErrorLanguageNotSupportedException,
       pollyErrorLexiconNotFoundException,
       pollyErrorMarksNotSupportedForFormatException,
+      pollyErrorResourceNotFoundException,
       pollyErrorServiceFailureException,
       pollyErrorSsmlMarksNotSupportedForTextTypeException,
       pollyErrorTextLengthExceededException,
     ],
   }) as const;
 
+const tagResourceOperation = () =>
+  ({
+    name: "TagResource",
+    method: "POST",
+    path: "/v1/tagResource",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: TagResourceInput.mapFields(pick(["ResourceArn", "Tags"])),
+    },
+    input: TagResourceInput,
+    output: Empty(200),
+    errors: [
+      pollyErrorInvalidTagParameterException,
+      pollyErrorResourceNotFoundException,
+      pollyErrorServiceFailureException,
+      pollyErrorThrottlingException,
+      pollyErrorTooManyTagsException,
+      pollyErrorValidationException,
+    ],
+  }) as const;
+
+const untagResourceOperation = () =>
+  ({
+    name: "UntagResource",
+    method: "POST",
+    path: "/v1/untagResource",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: UntagResourceInput.mapFields(pick(["ResourceArn", "TagKeys"])),
+    },
+    input: UntagResourceInput,
+    output: Empty(200),
+    errors: [
+      pollyErrorInvalidTagParameterException,
+      pollyErrorResourceNotFoundException,
+      pollyErrorServiceFailureException,
+      pollyErrorThrottlingException,
+      pollyErrorValidationException,
+    ],
+  }) as const;
+
+/** Creates a custom voice from recordings of a speaker and returns it in pending status. Use GetVoice to check the status. When the status is active, you can use the voice ID in SynthesizeSpeech, StartSpeechSynthesisTask, and StartSpeechSynthesisStream. */
+export const makeCreateVoice = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(pollyService)(createVoiceOperation()),
+  );
+
 /** Deletes the specified pronunciation lexicon stored in an Amazon Web Services Region. A lexicon which has been deleted is not available for speech synthesis, nor is it possible to retrieve it using either the GetLexicon or ListLexicon APIs. Success means AWS accepted the request. */
 export const makeDeleteLexicon = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(deleteLexiconOperation()),
   );
 
-/** Returns the list of voices that are available for use when requesting speech synthesis. Each voice speaks a specified language, is either male or female, and is identified by an ID, which is the ASCII version of the voice name. */
+/** Deletes a custom voice. DescribeVoices and GetVoice stop returning the voice immediately. You can't restore a deleted voice. Success means AWS accepted the request. */
+export const makeDeleteVoice = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(pollyService)(deleteVoiceOperation()),
+  );
+
+/** Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account. Each voice speaks a specified language and is identified by an ID. A voice that Amazon Polly provides is either male or female, and its ID is the ASCII version of the voice name. */
 export const makeDescribeVoices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(describeVoicesOperation()),
   );
 
 /** Returns the content of the specified pronunciation lexicon stored in an Amazon Web Services Region. For more information, see Managing Lexicons. */
 export const makeGetLexicon = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(getLexiconOperation()),
   );
 
 /** Retrieves a specific SpeechSynthesisTask object based on its TaskID. This object contains information about the given speech synthesis task, including the status of the task, and a link to the S3 bucket containing the output of the task. */
 export const makeGetSpeechSynthesisTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(getSpeechSynthesisTaskOperation()),
+  );
+
+/** Returns the status and properties of a custom voice. Use this operation after CreateVoice to check whether the status of the voice is active or failed. Unlike DescribeVoices, GetVoice also returns Arn, VoiceCreationData, CustomerManagedEncryption, and StatusReason. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. */
+export const makeGetVoice = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(pollyService)(getVoiceOperation()),
   );
 
 /** Returns a list of pronunciation lexicons stored in an Amazon Web Services Region. For more information, see Managing Lexicons. */
 export const makeListLexicons = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(listLexiconsOperation()),
   );
 
 /** Returns a list of SpeechSynthesisTask objects ordered by their creation date. This operation can filter the tasks by their status, for example, allowing users to list only tasks that are completed. This call returns one page. Use listSpeechSynthesisTasksPages to read subsequent pages. */
 export const makeListSpeechSynthesisTasks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(listSpeechSynthesisTasksOperation()),
+  );
+
+/** Lists the tags for an Amazon Polly resource. */
+export const makeListTagsForResource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(pollyService)(listTagsForResourceOperation()),
   );
 
 /** Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. Success means AWS accepted the request. */
 export const makePutLexicon = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(putLexiconOperation()),
   );
 
 /** Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeStartSpeechSynthesisStream = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(pollyService)(
         startSpeechSynthesisStreamOperation(),
-        FxSchema_Union([
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("AudioEvent"),
+        Union([
+          Struct({
+            eventType: Literal("AudioEvent"),
             payload: awsHttpBlobBody("AudioChunk"),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("ServiceFailureException"),
-            payload: awsJsonEventPayload(Schemas_ServiceFailureException),
+          Struct({
+            eventType: Literal("ServiceFailureException"),
+            payload: awsJsonEventPayload(ServiceFailureException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("ServiceQuotaExceededException"),
-            payload: awsJsonEventPayload(Schemas_ServiceQuotaExceededException),
+          Struct({
+            eventType: Literal("ServiceQuotaExceededException"),
+            payload: awsJsonEventPayload(ServiceQuotaExceededException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("StreamClosedEvent"),
-            payload: awsJsonEventPayload(Schemas_StreamClosedEvent),
+          Struct({
+            eventType: Literal("StreamClosedEvent"),
+            payload: awsJsonEventPayload(StreamClosedEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("ThrottlingException"),
-            payload: awsJsonEventPayload(Schemas_ThrottlingException),
+          Struct({
+            eventType: Literal("ThrottlingException"),
+            payload: awsJsonEventPayload(ThrottlingException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("ValidationException"),
-            payload: awsJsonEventPayload(Schemas_ValidationException),
+          Struct({
+            eventType: Literal("ValidationException"),
+            payload: awsJsonEventPayload(ValidationException),
           }),
-        ]).pipe(FxSchema_toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { EventStream: response.body }),
+      map((response) =>
+        assign(response.headers, { EventStream: response.body }),
       ),
     ),
   );
 
-/** Allows the creation of an asynchronous synthesis task, by starting a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). Once the synthesis task is created, this operation will return a SpeechSynthesisTask object, which will include an identifier of this task as well as the current status. The SpeechSynthesisTask object is available for 72 hours after starting the asynchronous synthesis task. */
+/** Starts an asynchronous synthesis task by creating a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). After Amazon Polly creates the synthesis task, the operation returns a SpeechSynthesisTask object that includes an identifier for the task and its current status. The SpeechSynthesisTask object is available for 72 hours after you start the asynchronous synthesis task. */
 export const makeStartSpeechSynthesisTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pollyService)(startSpeechSynthesisTaskOperation()),
   );
 
 /** Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeSynthesizeSpeech = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindStreamingOperation(pollyService)(synthesizeSpeechOperation()),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { AudioStream: response.body }),
+      map((response) =>
+        assign(response.headers, { AudioStream: response.body }),
       ),
     ),
   );
 
+/** Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value. Success means AWS accepted the request. */
+export const makeTagResource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(pollyService)(tagResourceOperation()),
+  );
+
+/** Deletes specified tags from a resource. Success means AWS accepted the request. */
+export const makeUntagResource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(pollyService)(untagResourceOperation()),
+  );
+
 /** The makePollyClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePollyClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(pollyService);
-    const bindEventStreamResponseOperation =
-      aws.bindEventStreamResponseOperation(pollyService);
-    const bindStreamingOperation = aws.bindStreamingOperation(pollyService);
-    const bindOperationPages = aws.bindOperationPages(pollyService);
-    const listSpeechSynthesisTasksOperationDefinition =
-      listSpeechSynthesisTasksOperation();
-    return {
-      /** Deletes the specified pronunciation lexicon stored in an Amazon Web Services Region. A lexicon which has been deleted is not available for speech synthesis, nor is it possible to retrieve it using either the GetLexicon or ListLexicon APIs. Success means AWS accepted the request. */
-      deleteLexicon: bindOperation(deleteLexiconOperation()),
-      /** Returns the list of voices that are available for use when requesting speech synthesis. Each voice speaks a specified language, is either male or female, and is identified by an ID, which is the ASCII version of the voice name. */
-      describeVoices: bindOperation(describeVoicesOperation()),
-      /** Returns the content of the specified pronunciation lexicon stored in an Amazon Web Services Region. For more information, see Managing Lexicons. */
-      getLexicon: bindOperation(getLexiconOperation()),
-      /** Retrieves a specific SpeechSynthesisTask object based on its TaskID. This object contains information about the given speech synthesis task, including the status of the task, and a link to the S3 bucket containing the output of the task. */
-      getSpeechSynthesisTask: bindOperation(getSpeechSynthesisTaskOperation()),
-      /** Returns a list of pronunciation lexicons stored in an Amazon Web Services Region. For more information, see Managing Lexicons. */
-      listLexicons: bindOperation(listLexiconsOperation()),
-      /** Returns a list of SpeechSynthesisTask objects ordered by their creation date. This operation can filter the tasks by their status, for example, allowing users to list only tasks that are completed. This call returns one page. Use listSpeechSynthesisTasksPages to read subsequent pages. */
-      listSpeechSynthesisTasks: bindOperation(
-        listSpeechSynthesisTasksOperationDefinition,
+export const makePollyClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(pollyService);
+  const bindEventStreamResponseOperation =
+    aws.bindEventStreamResponseOperation(pollyService);
+  const bindStreamingOperation = aws.bindStreamingOperation(pollyService);
+  const bindOperationPages = aws.bindOperationPages(pollyService);
+  const listSpeechSynthesisTasksOperationDefinition =
+    listSpeechSynthesisTasksOperation();
+  return {
+    /** Creates a custom voice from recordings of a speaker and returns it in pending status. Use GetVoice to check the status. When the status is active, you can use the voice ID in SynthesizeSpeech, StartSpeechSynthesisTask, and StartSpeechSynthesisStream. */
+    createVoice: bindOperation(createVoiceOperation()),
+    /** Deletes the specified pronunciation lexicon stored in an Amazon Web Services Region. A lexicon which has been deleted is not available for speech synthesis, nor is it possible to retrieve it using either the GetLexicon or ListLexicon APIs. Success means AWS accepted the request. */
+    deleteLexicon: bindOperation(deleteLexiconOperation()),
+    /** Deletes a custom voice. DescribeVoices and GetVoice stop returning the voice immediately. You can't restore a deleted voice. Success means AWS accepted the request. */
+    deleteVoice: bindOperation(deleteVoiceOperation()),
+    /** Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account. Each voice speaks a specified language and is identified by an ID. A voice that Amazon Polly provides is either male or female, and its ID is the ASCII version of the voice name. */
+    describeVoices: bindOperation(describeVoicesOperation()),
+    /** Returns the content of the specified pronunciation lexicon stored in an Amazon Web Services Region. For more information, see Managing Lexicons. */
+    getLexicon: bindOperation(getLexiconOperation()),
+    /** Retrieves a specific SpeechSynthesisTask object based on its TaskID. This object contains information about the given speech synthesis task, including the status of the task, and a link to the S3 bucket containing the output of the task. */
+    getSpeechSynthesisTask: bindOperation(getSpeechSynthesisTaskOperation()),
+    /** Returns the status and properties of a custom voice. Use this operation after CreateVoice to check whether the status of the voice is active or failed. Unlike DescribeVoices, GetVoice also returns Arn, VoiceCreationData, CustomerManagedEncryption, and StatusReason. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. */
+    getVoice: bindOperation(getVoiceOperation()),
+    /** Returns a list of pronunciation lexicons stored in an Amazon Web Services Region. For more information, see Managing Lexicons. */
+    listLexicons: bindOperation(listLexiconsOperation()),
+    /** Returns a list of SpeechSynthesisTask objects ordered by their creation date. This operation can filter the tasks by their status, for example, allowing users to list only tasks that are completed. This call returns one page. Use listSpeechSynthesisTasksPages to read subsequent pages. */
+    listSpeechSynthesisTasks: bindOperation(
+      listSpeechSynthesisTasksOperationDefinition,
+    ),
+    /** Lists the tags for an Amazon Polly resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. Success means AWS accepted the request. */
+    putLexicon: bindOperation(putLexiconOperation()),
+    /** Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
+    startSpeechSynthesisStream: flow(
+      bindEventStreamResponseOperation(
+        startSpeechSynthesisStreamOperation(),
+        Union([
+          Struct({
+            eventType: Literal("AudioEvent"),
+            payload: awsHttpBlobBody("AudioChunk"),
+          }),
+          Struct({
+            eventType: Literal("ServiceFailureException"),
+            payload: awsJsonEventPayload(ServiceFailureException),
+          }),
+          Struct({
+            eventType: Literal("ServiceQuotaExceededException"),
+            payload: awsJsonEventPayload(ServiceQuotaExceededException),
+          }),
+          Struct({
+            eventType: Literal("StreamClosedEvent"),
+            payload: awsJsonEventPayload(StreamClosedEvent),
+          }),
+          Struct({
+            eventType: Literal("ThrottlingException"),
+            payload: awsJsonEventPayload(ThrottlingException),
+          }),
+          Struct({
+            eventType: Literal("ValidationException"),
+            payload: awsJsonEventPayload(ValidationException),
+          }),
+        ]).pipe(toTaggedUnion("eventType")),
+        readAwsEventStream,
       ),
-      /** Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. Success means AWS accepted the request. */
-      putLexicon: bindOperation(putLexiconOperation()),
-      /** Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      startSpeechSynthesisStream: FxFunction_flow(
-        bindEventStreamResponseOperation(
-          startSpeechSynthesisStreamOperation(),
-          FxSchema_Union([
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("AudioEvent"),
-              payload: awsHttpBlobBody("AudioChunk"),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("ServiceFailureException"),
-              payload: awsJsonEventPayload(Schemas_ServiceFailureException),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("ServiceQuotaExceededException"),
-              payload: awsJsonEventPayload(
-                Schemas_ServiceQuotaExceededException,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("StreamClosedEvent"),
-              payload: awsJsonEventPayload(Schemas_StreamClosedEvent),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("ThrottlingException"),
-              payload: awsJsonEventPayload(Schemas_ThrottlingException),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("ValidationException"),
-              payload: awsJsonEventPayload(Schemas_ValidationException),
-            }),
-          ]).pipe(FxSchema_toTaggedUnion("eventType")),
-          readAwsEventStream,
-        ),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { EventStream: response.body }),
-        ),
+      map((response) =>
+        assign(response.headers, { EventStream: response.body }),
       ),
-      /** Allows the creation of an asynchronous synthesis task, by starting a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). Once the synthesis task is created, this operation will return a SpeechSynthesisTask object, which will include an identifier of this task as well as the current status. The SpeechSynthesisTask object is available for 72 hours after starting the asynchronous synthesis task. */
-      startSpeechSynthesisTask: bindOperation(
-        startSpeechSynthesisTaskOperation(),
+    ),
+    /** Starts an asynchronous synthesis task by creating a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). After Amazon Polly creates the synthesis task, the operation returns a SpeechSynthesisTask object that includes an identifier for the task and its current status. The SpeechSynthesisTask object is available for 72 hours after you start the asynchronous synthesis task. */
+    startSpeechSynthesisTask: bindOperation(
+      startSpeechSynthesisTaskOperation(),
+    ),
+    /** Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
+    synthesizeSpeech: flow(
+      bindStreamingOperation(synthesizeSpeechOperation()),
+      map((response) =>
+        assign(response.headers, { AudioStream: response.body }),
       ),
-      /** Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      synthesizeSpeech: FxFunction_flow(
-        bindStreamingOperation(synthesizeSpeechOperation()),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { AudioStream: response.body }),
-        ),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSpeechSynthesisTasksPages: bindOperationPages(
-        listSpeechSynthesisTasksOperationDefinition,
-      ),
-    };
-  },
-);
+    ),
+    /** Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Deletes specified tags from a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSpeechSynthesisTasksPages: bindOperationPages(
+      listSpeechSynthesisTasksOperationDefinition,
+    ),
+  };
+});
