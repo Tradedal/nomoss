@@ -2,10 +2,13 @@
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/v0.0.14...v0.0.15) (2026-12-23)
 
-
 ### Features
 
-* preview and deploy example stacks with the Nomoss CLI ([d7da9f9](https://github.com/Tradedal/nomoss/commit/d7da9f92d4c31ccb8fc0ce0e93835014c3f1459c))
+Run the queue, workflow, Items API and Stripe examples through shared CLI commands. Nomoss also supports a local file provider.
+
+### Documentation
+
+Reorganized framework documentation, with separate stack and CLI guides, provider and SDK references, design documentation and benchmarks.
 
 ## [0.0.14](https://github.com/Tradedal/nomoss/compare/v0.0.13...v0.0.14) (2026-12-16)
 
