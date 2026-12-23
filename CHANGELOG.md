@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.0.16 (unreleased)
+
+### Breaking changes in the AWS SDK
+
+Before you upgrade `@nomoss/aws-sdk`, check your imports and calls against the 158 operations that AWS removed from its service models:
+
+- The SDK no longer exports `@nomoss/aws-sdk/proton` (87 operations) or `@nomoss/aws-sdk/lookoutequipment` (49 operations).
+- Network Firewall no longer exposes 20 operations for proxies, proxy configurations and proxy rules.
+- Glue no longer exposes `putAssetType` or `deleteAssetType`.
+
+### AWS
+
+The SDK adds 22 service clients and updates 200 existing clients. The 1,340 new operations include 83 for Amplify Gen 3, 58 for EC2, 50 for Continuum, 48 for App Monetization, 46 for API Portal and 45 for SageMaker.
+
+The S3 Tables client now supports `PutRows`. It reads the account ID from the table ARN and sends the required checksum with each request. The S3 client now signs regional Outposts requests with SigV4a.
+
+The SDK covers 455 of the 457 services in the December 23 AWS catalog. Assurance and Context require CBOR event streams, which the SDK does not yet support.
+
+### Stripe
+
+The Stripe SDK and provider now target `2026-12-16.endive`, up from `2026-10-28.endive`. Applications can now manage Terminal deployment plans and device assets, reverse an account rejection through the v2 API and request account evaluations.
+
+Stripe added 34 operations across 26 new API paths. The SDK adds 32 operations and removes none. The two new account signal operations are absent from the SDK.
+
+### Tastytrade
+
+The Orders specification clarifies when Tastytrade corrects a closing order to an opening order. For example, if there is no position to close, Tastytrade normally routes a sell-to-close order as sell-to-open. Set `strict-position-effect-validation` to `true` to reject the order instead. The default remains `false`.
+
+| Specification | Previous version | New version |
+| --- | --- | --- |
+| Account Status | 7.8.5 | 7.9.0 |
+| Market Sessions | 2.3.0 | 2.5.0 |
+| Orders | 0.0.1 | 0.0.1 (documentation only) |
+| Risk Parameters | 3.72.1 | 3.74.2 |
+| Transactions | 11.9.0 | 11.9.1 |
+
+<details>
+<summary>SDK coverage and source snapshots through December 23, 2026</summary>
+
+| Source | Previous snapshot | Previous coverage | December 23 coverage |
+| --- | --- | --- | --- |
+| AWS service models | October 30, 2026 | 435 clients, 19,463 operations | 455 clients, 20,645 operations |
+| Stripe OpenAPI | October 29, 2026 | 501 paths, 703 operations | 527 paths, 737 operations |
+| Nomoss Stripe SDK | October 29, 2026 | 499 operations | 531 operations |
+| Tastytrade OpenAPI | December 1, 2026 | 16 public specifications | 16 public specifications, 5 updated |
+
+The Tastytrade dates refer to the snapshots Nomoss compared. The SDK refresh changed 1,298 files across all three providers, with about 682,000 lines added and 528,000 removed. Most of those lines belong to generated code.
+
+</details>
+
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/v0.0.14...v0.0.15) (2026-12-23)
 
 ### Features
