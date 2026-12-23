@@ -59,20 +59,35 @@ export const PostCreditNotesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "The integer amount in cents (or local equivalent) representing the total amount of the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     credit_amount: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The integer amount in cents (or local equivalent) representing the amount to credit the customer's balance, which will be automatically applied to their next invoice.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     effective_at: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "The date when this credit note is in effect. Same as `created` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the credit note PDF.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     email_type: Schema.optionalKey(
       Schema.Union([
@@ -104,9 +119,19 @@ export const PostCreditNotesInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.String.check(Schema.isMaxCodePoints(5000)),
             ),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
+            ),
             tax_amounts: Schema.optionalKey(
               Schema.Union([
                 Schema.Array(
@@ -125,7 +150,7 @@ export const PostCreditNotesInput = /* @__PURE__ */ initializeSchema(() =>
                       ),
                     ],
                   ).annotate({ title: "tax_amount_with_tax_rate_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -164,7 +189,10 @@ export const PostCreditNotesInput = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(5000)),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -190,14 +218,24 @@ export const PostCreditNotesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "The integer amount in cents (or local equivalent) representing the amount to refund. If set, a refund will be created for the charge associated with the invoice.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     refunds: Schema.optionalKey(
       Schema.Array(
         Schema.StructWithRest(
           Schema.Struct({
             amount_refunded: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
             ),
             payment_record_refund: Schema.optionalKey(
               Schema.StructWithRest(
@@ -258,10 +296,29 @@ export const PostCreditNotesInput = /* @__PURE__ */ initializeSchema(() =>
 export type PostCreditNotesInput = typeof PostCreditNotesInput.Type;
 export const GetCreditNotesPreviewInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-    credit_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    amount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    ),
+    credit_amount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    ),
     effective_at: Schema.optionalKey(
-      Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+      Schema.Number.annotate({ format: "unix-time" }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     email_type: Schema.optionalKey(
       Schema.Union([Schema.Literal("credit_note"), Schema.Literal("none")]),
@@ -282,9 +339,19 @@ export const GetCreditNotesPreviewInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.String.check(Schema.isMaxCodePoints(5000)),
             ),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
+            ),
             tax_amounts: Schema.optionalKey(
               Schema.Union([
                 Schema.Array(
@@ -303,7 +370,7 @@ export const GetCreditNotesPreviewInput = /* @__PURE__ */ initializeSchema(() =>
                       ),
                     ],
                   ).annotate({ title: "tax_amount_with_tax_rate_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -334,7 +401,12 @@ export const GetCreditNotesPreviewInput = /* @__PURE__ */ initializeSchema(() =>
       ),
     ),
     memo: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(5000))),
-    metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+    metadata: Schema.optionalKey(
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ),
+    ),
     out_of_band_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
     reason: Schema.optionalKey(
       Schema.Union([
@@ -344,13 +416,25 @@ export const GetCreditNotesPreviewInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("product_unsatisfactory"),
       ]),
     ),
-    refund_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    refund_amount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    ),
     refunds: Schema.optionalKey(
       Schema.Array(
         Schema.StructWithRest(
           Schema.Struct({
             amount_refunded: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
             ),
             payment_record_refund: Schema.optionalKey(
               Schema.StructWithRest(
@@ -408,10 +492,29 @@ export type GetCreditNotesPreviewInput = typeof GetCreditNotesPreviewInput.Type;
 export const GetCreditNotesPreviewLinesInput = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.Struct({
-      amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-      credit_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      amount: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
+      credit_amount: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
       effective_at: Schema.optionalKey(
-        Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+        Schema.Number.annotate({ format: "unix-time" }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       email_type: Schema.optionalKey(
         Schema.Union([Schema.Literal("credit_note"), Schema.Literal("none")]),
@@ -436,9 +539,19 @@ export const GetCreditNotesPreviewLinesInput = /* @__PURE__ */ initializeSchema(
                 Schema.String.check(Schema.isMaxCodePoints(5000)),
               ),
               metadata: Schema.optionalKey(
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
               ),
-              quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              quantity: Schema.optionalKey(
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
+              ),
               tax_amounts: Schema.optionalKey(
                 Schema.Union([
                   Schema.Array(
@@ -457,7 +570,7 @@ export const GetCreditNotesPreviewLinesInput = /* @__PURE__ */ initializeSchema(
                         ),
                       ],
                     ).annotate({ title: "tax_amount_with_tax_rate_param" }),
-                  ),
+                  ).check(Schema.isMaxLength(20)),
                   Schema.Literal(""),
                 ]),
               ),
@@ -492,7 +605,12 @@ export const GetCreditNotesPreviewLinesInput = /* @__PURE__ */ initializeSchema(
       memo: Schema.optionalKey(
         Schema.String.check(Schema.isMaxCodePoints(5000)),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
+      ),
       out_of_band_amount: Schema.optionalKey(
         Schema.Number.check(Schema.isInt()),
       ),
@@ -504,13 +622,25 @@ export const GetCreditNotesPreviewLinesInput = /* @__PURE__ */ initializeSchema(
           Schema.Literal("product_unsatisfactory"),
         ]),
       ),
-      refund_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      refund_amount: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
       refunds: Schema.optionalKey(
         Schema.Array(
           Schema.StructWithRest(
             Schema.Struct({
               amount_refunded: Schema.optionalKey(
-                Schema.Number.check(Schema.isInt()),
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
               ),
               payment_record_refund: Schema.optionalKey(
                 Schema.StructWithRest(
@@ -610,7 +740,10 @@ export const PostCreditNotesIdInput = /* @__PURE__ */ initializeSchema(() =>
       ),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),

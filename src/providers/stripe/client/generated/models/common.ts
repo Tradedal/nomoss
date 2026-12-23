@@ -1,6 +1,6 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Preserve the provider pattern source and flags.
 import { Function as Fn, Schema } from "effect";
-import { schemaPattern_14, schemaPattern_54 } from "../schemaPatterns.js";
+import { schemaPattern_14, schemaPattern_58 } from "../schemaPatterns.js";
 import {
   Stripeaccount,
   Stripeaccount_capability_future_requirements,
@@ -204,7 +204,7 @@ export const Stripeapple_pay_domain = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(5000)),
       livemode: Schema.Boolean.annotate({
         description:
-          "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+          "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
       }),
       object: Schema.Literal("apple_pay_domain").annotate({
         description:
@@ -312,14 +312,14 @@ export const Stripeentitlements_feature = /* @__PURE__ */ initializeSchema(() =>
     Schema.Struct({
       active: Schema.Boolean.annotate({
         description:
-          "Inactive features cannot be attached to new products and will not be returned from the features list endpoint.",
+          "Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.",
       }),
       id: Schema.String.annotate({
         description: "Unique identifier for the object.",
       }).check(Schema.isMaxCodePoints(5000)),
       livemode: Schema.Boolean.annotate({
         description:
-          "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+          "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
       }),
       lookup_key: Schema.String.annotate({
         description:
@@ -384,7 +384,7 @@ export const Stripefile_link = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(5000)),
       livemode: Schema.Boolean.annotate({
         description:
-          "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+          "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
       }),
       metadata: Schema.Record(
         Schema.String,
@@ -587,7 +587,7 @@ export const Striperadar_value_list_item = /* @__PURE__ */ initializeSchema(
         }).check(Schema.isMaxCodePoints(5000)),
         livemode: Schema.Boolean.annotate({
           description:
-            "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+            "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
         }),
         object: Schema.Literal("radar.value_list_item").annotate({
           description:
@@ -731,6 +731,35 @@ export const Stripedeleted_terminal_configuration =
   );
 export type Stripedeleted_terminal_configuration =
   typeof Stripedeleted_terminal_configuration.Type;
+export const Stripedeleted_terminal_device_deploy_group =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        deleted: Schema.Literal(true).annotate({
+          description: "Always true for a deleted object",
+        }),
+        id: Schema.String.annotate({
+          description: "Unique identifier for the object.",
+        }).check(Schema.isMaxCodePoints(5000)),
+        object: Schema.Literal("terminal.device_deploy_group").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value.",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripedeleted_terminal.device_deploy_group",
+      title: "TerminalDeviceDeployGroupDeletedDeviceDeployGroup",
+      description: "",
+    }),
+  );
+export type Stripedeleted_terminal_device_deploy_group =
+  typeof Stripedeleted_terminal_device_deploy_group.Type;
 export const Stripedeleted_terminal_location = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.StructWithRest(
@@ -782,13 +811,18 @@ export const Stripedeleted_terminal_reader = /* @__PURE__ */ initializeSchema(
           Schema.Literal("simulated_wisepos_e"),
           Schema.Literal("stripe_m2"),
           Schema.Literal("stripe_s700"),
+          Schema.Literal("stripe_s700_devkit"),
           Schema.Literal("stripe_s710"),
+          Schema.Literal("stripe_s710_devkit"),
           Schema.Literal("stripe_t600"),
+          Schema.Literal("stripe_t600_devkit"),
           Schema.Literal("verifone_P400"),
           Schema.Literal("verifone_m425"),
           Schema.Literal("verifone_p630"),
           Schema.Literal("verifone_ux700"),
+          Schema.Literal("verifone_ux700_devkit"),
           Schema.Literal("verifone_v660p"),
+          Schema.Literal("verifone_v660p_devkit"),
         ]).annotate({ description: "Device type of the reader." }),
         id: Schema.String.annotate({
           description: "Unique identifier for the object.",
@@ -889,7 +923,7 @@ export const Stripewebhook_endpoint = /* @__PURE__ */ initializeSchema(() =>
       }).check(Schema.isMaxCodePoints(5000)),
       livemode: Schema.Boolean.annotate({
         description:
-          "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+          "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
       }),
       metadata: Schema.Record(
         Schema.String,
@@ -1473,7 +1507,7 @@ export const Stripev2_money_management_inbound_transfer =
             }),
             value: Schema.Number.annotate({
               description:
-                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
             }).check(Schema.isInt()),
           }),
           [
@@ -1505,7 +1539,7 @@ export const Stripev2_money_management_inbound_transfer =
                 }),
                 value: Schema.Number.annotate({
                   description:
-                    "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                    "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                 }).check(Schema.isInt()),
               }),
               [
@@ -1559,6 +1593,12 @@ export const Stripev2_money_management_inbound_transfer =
           description:
             "Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.",
         }),
+        metadata: Schema.optionalKey(
+          Schema.Record(Schema.String, Schema.String).annotate({
+            description:
+              "Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.",
+          }),
+        ),
         object: Schema.Literal("v2.money_management.inbound_transfer").annotate(
           {
             description:
@@ -1575,7 +1615,7 @@ export const Stripev2_money_management_inbound_transfer =
                 }),
                 value: Schema.Number.annotate({
                   description:
-                    "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                    "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                 }).check(Schema.isInt()),
               }),
               [
@@ -1744,7 +1784,7 @@ export const Stripev2_money_management_outbound_payment =
             }),
             value: Schema.Number.annotate({
               description:
-                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
             }).check(Schema.isInt()),
           }),
           [
@@ -1789,7 +1829,7 @@ export const Stripev2_money_management_outbound_payment =
                 }),
                 value: Schema.Number.annotate({
                   description:
-                    "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                    "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                 }).check(Schema.isInt()),
               }),
               [
@@ -2017,7 +2057,7 @@ export const Stripev2_money_management_outbound_payment =
                 }),
                 value: Schema.Number.annotate({
                   description:
-                    "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                    "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                 }).check(Schema.isInt()),
               }),
               [
@@ -2028,7 +2068,7 @@ export const Stripev2_money_management_outbound_payment =
               ],
             ).annotate({
               description:
-                "The monetary amount being credited to the destination.",
+                "The monetary amount being credited to the payout method.",
             }),
             payout_method: Schema.optionalKey(
               Schema.String.annotate({
@@ -2097,6 +2137,7 @@ export const Stripev2_money_management_outbound_payment =
                               Schema.Literal("fps"),
                               Schema.Literal("rtp"),
                               Schema.Literal("sepa"),
+                              Schema.Literal("sepa_instant"),
                               Schema.Literal("swift"),
                             ]),
                           ).annotate({
@@ -2233,7 +2274,7 @@ export const Stripev2_money_management_payout_intent =
             }),
             value: Schema.Number.annotate({
               description:
-                "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
             }).check(Schema.isInt()),
           }),
           [
@@ -2273,7 +2314,7 @@ export const Stripev2_money_management_payout_intent =
                     }),
                     value: Schema.Number.annotate({
                       description:
-                        "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                        "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                     }).check(Schema.isInt()),
                   }),
                   [
@@ -2293,6 +2334,7 @@ export const Stripev2_money_management_payout_intent =
                         Schema.Literal("local"),
                         Schema.Literal("rtp"),
                         Schema.Literal("sepa"),
+                        Schema.Literal("sepa_instant"),
                         Schema.Literal("swift"),
                       ]).annotate({
                         description: "The network associated with the fee.",
@@ -2402,7 +2444,7 @@ export const Stripev2_money_management_payout_intent =
                   }),
                   value: Schema.Number.annotate({
                     description:
-                      "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                      "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                   }).check(Schema.isInt()),
                 }),
                 [
@@ -2568,6 +2610,12 @@ export const Stripev2_money_management_payout_intent =
               handle_failure: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
+                    failure_message: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.",
+                      }),
+                    ),
                     failure_reason: Schema.Union([
                       Schema.Literal("account_not_configured_as_recipient"),
                       Schema.Literal("fx_rate_drift_exceeded_after_review"),
@@ -2593,6 +2641,7 @@ export const Stripev2_money_management_payout_intent =
                       Schema.Literal("recalled"),
                       Schema.Literal("recipient_capability_not_active"),
                       Schema.Literal("review_rejected"),
+                      Schema.Literal("transaction_limit_exceeded"),
                       Schema.Literal("unknown_failure"),
                     ]).annotate({
                       description: "Open Enum. The reason for the failure.",
@@ -2808,7 +2857,7 @@ export const Stripev2_money_management_payout_intent =
                   }),
                   value: Schema.Number.annotate({
                     description:
-                      "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                      "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                   }).check(Schema.isInt()),
                 }),
                 [
@@ -2894,6 +2943,7 @@ export const Stripev2_money_management_payout_intent =
                               Schema.Literal("fps"),
                               Schema.Literal("rtp"),
                               Schema.Literal("sepa"),
+                              Schema.Literal("sepa_instant"),
                               Schema.Literal("swift"),
                             ]),
                           ).annotate({
@@ -3126,6 +3176,660 @@ export const Stripev2_money_management_recipient_verification =
   );
 export type Stripev2_money_management_recipient_verification =
   typeof Stripev2_money_management_recipient_verification.Type;
+export const Stripev2_signals_account_activity =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        account_details: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              account: Schema.optionalKey(
+                Schema.String.annotate({
+                  description: "The v2 account ID of the account.",
+                }),
+              ),
+              customer: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    "The v1 customer ID of the account, for users not yet migrated to v2 accounts.",
+                }),
+              ),
+              data: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    contact_email: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description: "The account's contact email.",
+                      }),
+                    ),
+                    defaults: Schema.optionalKey(
+                      Schema.StructWithRest(
+                        Schema.Struct({
+                          profile: Schema.StructWithRest(
+                            Schema.Struct({
+                              business_url: Schema.String.annotate({
+                                description: "The business URL.",
+                              }),
+                              doing_business_as: Schema.optionalKey(
+                                Schema.String.annotate({
+                                  description: "Doing business as (DBA) name.",
+                                }),
+                              ),
+                              product_description: Schema.optionalKey(
+                                Schema.String.annotate({
+                                  description:
+                                    "Description of the account's product or service.",
+                                }),
+                              ),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({ description: "Account profile data." }),
+                        }),
+                        [
+                          Schema.Record(
+                            Schema.String,
+                            Schema.Json.annotate({ expected: "JSON value" }),
+                          ),
+                        ],
+                      ).annotate({ description: "Default account settings." }),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({
+                  description: "Inline account data for the activity.",
+                }),
+              ),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "The account, customer, or inline account data associated with the activity.",
+          }),
+        ),
+        account_evaluation: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              "The account evaluation this activity is associated with, when applicable.",
+          }),
+        ),
+        created: Schema.String.annotate({
+          description: "Timestamp at which the account activity was created.",
+          format: "date-time",
+        }),
+        id: Schema.String.annotate({
+          description: "Unique identifier for the account activity.",
+        }),
+        livemode: Schema.Boolean.annotate({
+          description:
+            "Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.",
+        }),
+        login_attempt: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              client_details: Schema.StructWithRest(
+                Schema.Struct({
+                  data: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        ip: Schema.String.annotate({
+                          description:
+                            "The IP address associated with the activity.",
+                        }),
+                        referrer: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "The referrer associated with the activity.",
+                          }),
+                        ),
+                        user_agent: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "The user agent associated with the activity.",
+                          }),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({
+                      description:
+                        "Raw client details for the activity, when a Radar session is not available.",
+                    }),
+                  ),
+                  radar_session: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description:
+                        "The Radar session ID capturing client details for the activity.",
+                    }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description: "Client details captured for the attempt.",
+              }),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Details for the login attempt. Present only when type is login_attempt.",
+          }),
+        ),
+        login_decision: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              status: Schema.Union([
+                Schema.Literal("allowed"),
+                Schema.Literal("blocked"),
+                Schema.Literal("restricted"),
+              ]).annotate({
+                description:
+                  "The action the merchant took following the evaluation.",
+              }),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Details for the login decision. Present only when type is login_decision.",
+          }),
+        ),
+        object: Schema.Literal("v2.signals.account_activity").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value of the object field.",
+        }),
+        occurred_at: Schema.String.annotate({
+          description:
+            "Timestamp at which the activity occurred. Defaults to the created time if not provided.",
+          format: "date-time",
+        }),
+        registration_attempt: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              client_details: Schema.StructWithRest(
+                Schema.Struct({
+                  data: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        ip: Schema.String.annotate({
+                          description:
+                            "The IP address associated with the activity.",
+                        }),
+                        referrer: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "The referrer associated with the activity.",
+                          }),
+                        ),
+                        user_agent: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "The user agent associated with the activity.",
+                          }),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({
+                      description:
+                        "Raw client details for the activity, when a Radar session is not available.",
+                    }),
+                  ),
+                  radar_session: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description:
+                        "The Radar session ID capturing client details for the activity.",
+                    }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description: "Client details captured for the attempt.",
+              }),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Details for the registration attempt. Present only when type is registration_attempt.",
+          }),
+        ),
+        registration_decision: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              status: Schema.Union([
+                Schema.Literal("allowed"),
+                Schema.Literal("blocked"),
+                Schema.Literal("restricted"),
+              ]).annotate({
+                description:
+                  "The action the merchant took following the evaluation.",
+              }),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Details for the registration decision. Present only when type is registration_decision.",
+          }),
+        ),
+        type: Schema.Union([
+          Schema.Literal("login_attempt"),
+          Schema.Literal("login_decision"),
+          Schema.Literal("registration_attempt"),
+          Schema.Literal("registration_decision"),
+        ]).annotate({ description: "The type of activity." }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.signals.account_activity",
+      title: "Account Activity",
+      description:
+        "Account Activity resource for the Signals API. Account activities are available through the API for 180 days after creation.",
+    }),
+  );
+export type Stripev2_signals_account_activity =
+  typeof Stripev2_signals_account_activity.Type;
+export const Stripev2_signals_account_evaluation =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        account_activity_details: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              account_activity: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    "The ID of the account activity created or associated with the evaluation.",
+                }),
+              ),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Account activity recorded alongside this evaluation, when applicable.",
+          }),
+        ),
+        account_details: Schema.StructWithRest(
+          Schema.Struct({
+            account: Schema.optionalKey(
+              Schema.String.annotate({
+                description: "The v2 account ID of the account.",
+              }),
+            ),
+            customer: Schema.optionalKey(
+              Schema.String.annotate({
+                description:
+                  "The v1 customer ID of the account, for users not yet migrated to v2 accounts.",
+              }),
+            ),
+            data: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  contact_email: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description: "The account's contact email.",
+                    }),
+                  ),
+                  defaults: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        profile: Schema.StructWithRest(
+                          Schema.Struct({
+                            business_url: Schema.String.annotate({
+                              description: "The business URL.",
+                            }),
+                            doing_business_as: Schema.optionalKey(
+                              Schema.String.annotate({
+                                description: "Doing business as (DBA) name.",
+                              }),
+                            ),
+                            product_description: Schema.optionalKey(
+                              Schema.String.annotate({
+                                description:
+                                  "Description of the account's product or service.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({ description: "Account profile data." }),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ description: "Default account settings." }),
+                  ),
+                  identity: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        business_details: Schema.StructWithRest(
+                          Schema.Struct({
+                            registered_name: Schema.optionalKey(
+                              Schema.String.annotate({
+                                description: "Registered business name.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description: "Business details for identity data.",
+                        }),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ description: "Identity data." }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description:
+                  "Inline account data to evaluate without creating a v2 account.",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description:
+            "The account, customer, or inline account data being evaluated.",
+        }),
+        created: Schema.String.annotate({
+          description: "Timestamp at which the evaluation was created.",
+          format: "date-time",
+        }),
+        evaluated_signals: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              fraudulent_website: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    additional_details: Schema.optionalKey(
+                      Schema.StructWithRest(
+                        Schema.Struct({
+                          explanation: Schema.String.annotate({
+                            description:
+                              "Human-readable explanation of the fraudulent website evaluation.",
+                          }),
+                        }),
+                        [
+                          Schema.Record(
+                            Schema.String,
+                            Schema.Json.annotate({ expected: "JSON value" }),
+                          ),
+                        ],
+                      ).annotate({
+                        description:
+                          "Additional information about the fraudulent website evaluation, when available.",
+                      }),
+                    ),
+                    evaluated_at: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "Timestamp at which the signal was evaluated.",
+                        format: "date-time",
+                      }),
+                    ),
+                    risk_level: Schema.Union([
+                      Schema.Literal("elevated"),
+                      Schema.Literal("highest"),
+                      Schema.Literal("low"),
+                      Schema.Literal("normal"),
+                      Schema.Literal("unknown"),
+                    ]).annotate({
+                      description:
+                        "Categorical assessment of the fraudulent website risk.",
+                    }),
+                    signal: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "The account signal ID containing the full fraudulent website signal result.",
+                      }),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({
+                  description:
+                    "Fraudulent website result for the evaluation, when available.",
+                }),
+              ),
+              user_account_sharing: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    evaluated_at: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "Timestamp at which the signal was evaluated.",
+                        format: "date-time",
+                      }),
+                    ),
+                    risk_level: Schema.Union([
+                      Schema.Literal("elevated"),
+                      Schema.Literal("highest"),
+                      Schema.Literal("low"),
+                      Schema.Literal("normal"),
+                      Schema.Literal("unknown"),
+                    ]).annotate({
+                      description:
+                        "Categorical assessment of the account-sharing risk.",
+                    }),
+                    score: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "The specific risk score for the account, between 0.00 and 100.00, when available.",
+                        format: "decimal",
+                      }),
+                    ),
+                    signal: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "The account signal ID containing the full user account-sharing signal result.",
+                      }),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({
+                  description:
+                    "User account-sharing result for the evaluation, when available.",
+                }),
+              ),
+              user_multi_accounting: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    evaluated_at: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "Timestamp at which the signal was evaluated.",
+                        format: "date-time",
+                      }),
+                    ),
+                    risk_level: Schema.Union([
+                      Schema.Literal("elevated"),
+                      Schema.Literal("highest"),
+                      Schema.Literal("low"),
+                      Schema.Literal("normal"),
+                      Schema.Literal("unknown"),
+                    ]).annotate({
+                      description:
+                        "Categorical assessment of the multi-accounting risk.",
+                    }),
+                    score: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "The specific risk score for the account, between 0.00 and 100.00, when available.",
+                        format: "decimal",
+                      }),
+                    ),
+                    signal: Schema.optionalKey(
+                      Schema.String.annotate({
+                        description:
+                          "The account signal ID containing the full user multi-accounting signal result.",
+                      }),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({
+                  description:
+                    "User multi-accounting result for the evaluation, when available.",
+                }),
+              ),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Signal results that are available for the evaluation.",
+          }),
+        ),
+        id: Schema.String.annotate({
+          description: "Unique identifier for the account evaluation.",
+        }),
+        livemode: Schema.Boolean.annotate({
+          description:
+            "Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.",
+        }),
+        object: Schema.Literal("v2.signals.account_evaluation").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value of the object field.",
+        }),
+        pending_signals: Schema.Array(
+          Schema.Union([
+            Schema.Literal("fraudulent_website"),
+            Schema.Literal("user_account_sharing"),
+            Schema.Literal("user_multi_accounting"),
+          ]),
+        ).annotate({
+          description: "List of signals still pending evaluation.",
+        }),
+        requested_signals: Schema.Array(
+          Schema.Union([
+            Schema.Literal("fraudulent_website"),
+            Schema.Literal("user_account_sharing"),
+            Schema.Literal("user_multi_accounting"),
+          ]),
+        ).annotate({
+          description: "List of signals requested for evaluation.",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.signals.account_evaluation",
+      title: "Account Evaluation",
+      description:
+        "Account Evaluation resource for the Signals API. Account evaluations are available through the API for 180 days after creation.",
+    }),
+  );
+export type Stripev2_signals_account_evaluation =
+  typeof Stripev2_signals_account_evaluation.Type;
 export const Stripedeleted_bank_account = /* @__PURE__ */ initializeSchema(() =>
   Schema.StructWithRest(
     Schema.Struct({
@@ -3558,7 +4262,7 @@ export const Stripeapplication = /* @__PURE__ */ initializeSchema(() =>
   ).annotate({
     identifier: "Stripeapplication",
     title: "Application",
-    description: "",
+    description: "A Connect platform application.",
   }),
 );
 export type Stripeapplication = typeof Stripeapplication.Type;
@@ -4056,7 +4760,7 @@ export const Striperecurring = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("metered"),
       ]).annotate({
         description:
-          "Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`.",
+          "Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`.",
       }),
     }),
     [
@@ -4281,6 +4985,11 @@ export const Stripefinancial_reporting_finance_report_run_run_parameters =
               "Category of balance transactions to be included in the report run.",
           }).check(Schema.isMaxCodePoints(5000)),
         ),
+        tax_invoice_month: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "The tax invoice month in YYYY-MM format.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
         timezone: Schema.optionalKey(
           Schema.String.annotate({
             description:
@@ -4406,6 +5115,75 @@ export const Stripeterminal_configuration_configuration_resource_reboot_window =
   );
 export type Stripeterminal_configuration_configuration_resource_reboot_window =
   typeof Stripeterminal_configuration_configuration_resource_reboot_window.Type;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        completed_at: Schema.optionalKey(
+          Schema.Number.annotate({
+            description:
+              "Time at which the rollout stage completed. Measured in seconds since the Unix epoch.",
+            format: "unix-time",
+          }).check(Schema.isInt()),
+        ),
+        connected_device_count: Schema.Number.annotate({
+          description:
+            "Total number of devices in deploy group checking for updates since this stage was activated",
+        }).check(Schema.isInt()),
+        cumulative_served_device_count: Schema.Number.annotate({
+          description: "Total number of devices served for this deploy plan",
+        }).check(Schema.isInt()),
+        rollout_percent: Schema.Number.annotate({
+          description: "Percent value of stage from rollout plan",
+        }).check(Schema.isInt()),
+        served_device_count: Schema.Number.annotate({
+          description:
+            "Total number of devices in deploy group served updates from this deploy plan since the stage was activated",
+        }).check(Schema.isInt()),
+        started_at: Schema.Number.annotate({
+          description:
+            "Time at which the rollout stage started. Measured in seconds since the Unix epoch.",
+          format: "unix-time",
+        }).check(Schema.isInt()),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info",
+      title: "RolloutStageInfo",
+      description: "Rollout state info",
+    }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info =
+  typeof Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info.Type;
+export const Stripeterminal_device_asset_device_asset_resource_android_apk =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        package_name: Schema.String.annotate({
+          description: "Package name of this Android APK",
+        }).check(Schema.isMaxCodePoints(5000)),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripeterminal_device_asset_device_asset_resource_android_apk",
+      title: "TerminalDeviceAssetDeviceAssetResourceAndroidApk",
+      description: "",
+    }),
+  );
+export type Stripeterminal_device_asset_device_asset_resource_android_apk =
+  typeof Stripeterminal_device_asset_device_asset_resource_android_apk.Type;
 export const Stripeaddress_api_resource_terminal =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -4477,6 +5255,39 @@ export const Stripeaddress_api_resource_terminal =
   );
 export type Stripeaddress_api_resource_terminal =
   typeof Stripeaddress_api_resource_terminal.Type;
+export const Stripeterminal_reader_reader_resource_deployment_details =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        completion_status: Schema.Union([
+          Schema.Literal("deferred_battery_insufficient"),
+          Schema.Literal("deferred_user"),
+          Schema.Literal("failed_download"),
+          Schema.Literal("failed_install"),
+          Schema.Literal("failed_unknown"),
+          Schema.Literal("pending"),
+          Schema.Literal("served"),
+          Schema.Literal("success"),
+        ]).annotate({ description: "The result of the update" }),
+        latest_deploy_plan: Schema.String.annotate({
+          description:
+            "The DeployPlan this reader most recently checked for updates against",
+        }).check(Schema.isMaxCodePoints(5000)),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripeterminal_reader_reader_resource_deployment_details",
+      title: "DeploymentDetailsResource",
+      description: "Details about the last deployment for this Reader",
+    }),
+  );
+export type Stripeterminal_reader_reader_resource_deployment_details =
+  typeof Stripeterminal_reader_reader_resource_deployment_details.Type;
 export const Stripethree_d_secure_standalone_resource_acquirer_details =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -4603,7 +5414,8 @@ export const Stripev2_money_management_payout_method =
                 Schema.Literal("savings"),
                 Schema.Literal("toza"),
               ]).annotate({
-                description: "The type of bank account (checking or savings).",
+                description:
+                  "The type of bank account. `futsu` and `toza` are Japan-specific types.",
               }),
               bank_name: Schema.String.annotate({
                 description:
@@ -5280,7 +6092,7 @@ export const Stripeconnect_collection_transfer =
         }).check(Schema.isMaxCodePoints(5000)),
         livemode: Schema.Boolean.annotate({
           description:
-            "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+            "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
         }),
         object: Schema.Literal("connect_collection_transfer").annotate({
           description:
@@ -7299,7 +8111,7 @@ export const Stripeterminal_configuration_configuration_resource_enterprise_peap
         ca_certificate_file: Schema.optionalKey(
           Schema.String.annotate({
             description:
-              "A File ID representing a PEM file containing the server certificate",
+              "A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.",
           }).check(Schema.isMaxCodePoints(5000)),
         ),
         password: Schema.String.annotate({
@@ -7395,6 +8207,163 @@ export const Stripeterminal_configuration_configuration_resource_personal_psk_wi
   );
 export type Stripeterminal_configuration_configuration_resource_personal_psk_wifi =
   typeof Stripeterminal_configuration_configuration_resource_personal_psk_wifi.Type;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_progress =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        applied: Schema.Number.annotate({
+          description:
+            "The number of devices on which the asset version was successfully installed.",
+        }).check(Schema.isInt()),
+        error: Schema.Number.annotate({
+          description:
+            "The number of devices on which the asset version failed to install.",
+        }).check(Schema.isInt()),
+        pending: Schema.Number.annotate({
+          description:
+            "The number of devices that have not yet checked the Terminal backend for updates.",
+        }).check(Schema.isInt()),
+        served: Schema.Number.annotate({
+          description:
+            "The number of devices to which the asset version has been served.",
+        }).check(Schema.isInt()),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripeterminal_deploy_plan_deploy_plan_resource_progress",
+      title: "Progress",
+      description: "",
+    }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_progress =
+  typeof Stripeterminal_deploy_plan_deploy_plan_resource_progress.Type;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        mandatory_at: Schema.Number.annotate({
+          description:
+            "A timestamp (measured in seconds since the Unix epoch) representing when the updates should be enforced.",
+          format: "unix-time",
+        }).check(Schema.isInt()),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripeterminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration",
+      title: "DeferredMandatoryUpdateConfiguration",
+      description:
+        "Configuration for updates that become mandatory at a specified future time.",
+    }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration =
+  typeof Stripeterminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration.Type;
+export const Stripeterminal_preferred_device_assets_v2_resource_android_apk =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        default_launch_app: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description:
+                "ID of the DeviceAsset for the app that launches automatically when the device starts",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripeterminal_preferred_device_assets_v2_resource_android_apk",
+      title: "AndroidApk",
+      description: "Preferred Android APK device assets",
+    }),
+  );
+export type Stripeterminal_preferred_device_assets_v2_resource_android_apk =
+  typeof Stripeterminal_preferred_device_assets_v2_resource_android_apk.Type;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        applied: Schema.Number.annotate({
+          description:
+            "The number of devices on which the asset was successfully uninstalled.",
+        }).check(Schema.isInt()),
+        error: Schema.Number.annotate({
+          description:
+            "The number of devices on which the asset failed to uninstall.",
+        }).check(Schema.isInt()),
+        pending: Schema.Number.annotate({
+          description:
+            "The number of devices that have not yet checked the Terminal backend for the asset uninstallation request.",
+        }).check(Schema.isInt()),
+        served: Schema.Number.annotate({
+          description:
+            "The number of devices to which the asset uninstallation request has been served.",
+        }).check(Schema.isInt()),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress",
+      title: "UninstallationStatusProgress",
+      description: "",
+    }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress =
+  typeof Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress.Type;
+export const Stripeterminal_device_asset_version_device_asset_version_resource_app_review =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        instructions: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              "Optional instructions and test credentials for the app reviewer to complete review",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        p2pe_compliance_status: Schema.Union([
+          Schema.Literal("compliant"),
+          Schema.Literal("non_compliant"),
+          Schema.Literal("unverified"),
+        ]).annotate({ description: "Current P2PE compliance status." }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripeterminal_device_asset_version_device_asset_version_resource_app_review",
+      title: "TerminalDeviceAssetVersionDeviceAssetVersionResourceAppReview",
+      description: "",
+    }),
+  );
+export type Stripeterminal_device_asset_version_device_asset_version_resource_app_review =
+  typeof Stripeterminal_device_asset_version_device_asset_version_resource_app_review.Type;
 export const Stripethree_d_secure_standalone_resource_browser_details =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -10025,7 +10994,7 @@ export const Stripereceived_payment_method_details_financial_account =
         }).check(Schema.isMaxCodePoints(5000)),
         network: Schema.Literal("stripe").annotate({
           description:
-            "The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.",
+            "The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.",
         }),
       }),
       [
@@ -10287,7 +11256,7 @@ export const Striperadar_value_list: Schema.Codec<Striperadar_value_list> =
           }),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -10800,7 +11769,7 @@ export const Stripeapps_install: Schema.Codec<Stripeapps_install> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("apps.install").annotate({
             description:
@@ -10927,7 +11896,7 @@ export const Stripecoupon: Schema.Codec<Stripecoupon> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           max_redemptions: Schema.optionalKey(
             Schema.Union([
@@ -11001,7 +11970,7 @@ export const Stripecoupon: Schema.Codec<Stripecoupon> =
         identifier: "Stripecoupon",
         title: "Coupon",
         description:
-          "A coupon contains information about a percent-off or amount-off discount you\nmight want to apply to a customer. Coupons may be applied to [subscriptions](https://docs.stripe.com/api#subscriptions), [invoices](https://docs.stripe.com/api#invoices),\n[checkout sessions](https://docs.stripe.com/api/checkout/sessions), [quotes](https://docs.stripe.com/api#quotes), and more. Coupons do not work with conventional one-off [charges](/api/charges/create) or [payment intents](https://docs.stripe.com/api/payment_intents).",
+          "A coupon defines a fixed or custom discount. Fixed discounts take a percentage or amount off, while\n[custom coupons](https://docs.stripe.com/billing/subscriptions/script-coupons) use scripts to calculate discounts dynamically for subscriptions and invoices.\nYou can apply coupons to customers' [subscriptions](https://docs.stripe.com/api#subscriptions), [invoices](https://docs.stripe.com/api#invoices),\n[Checkout Sessions](https://docs.stripe.com/api/checkout/sessions), [quotes](https://docs.stripe.com/api#quotes), and other supported billing objects.\nThe optional [applies_to.products](/api/coupons/object#coupon_object-applies_to-products) property limits which product line items are eligible for the discount, independently of where you apply the coupon.\nCoupons don't work with conventional one-off [charges](/api/charges/create) or [payment intents](https://docs.stripe.com/api/payment_intents).",
       }),
   );
 export type Stripecoupon = {
@@ -11043,7 +12012,7 @@ export const Stripecash_balance: Schema.Codec<Stripecash_balance> =
                 Schema.Number.check(Schema.isInt()),
               ).annotate({
                 description:
-                  "A hash of all cash balances available to this customer. You cannot delete a customer with any cash balances, even if the balance is 0. Amounts are represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).",
+                  "A hash of all cash balances available to this customer. You can't delete a customer that has a positive cash balance in any currency. You can delete it after all of its cash balances are 0. Amounts are represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).",
               }),
               Schema.Null,
             ]),
@@ -11063,7 +12032,7 @@ export const Stripecash_balance: Schema.Codec<Stripecash_balance> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("cash_balance").annotate({
             description:
@@ -11305,7 +12274,7 @@ export const Stripecurrency_option: Schema.Codec<Stripecurrency_option> =
                 Schema.Literal("unspecified"),
               ]).annotate({
                 description:
-                  "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+                  "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
               }),
               Schema.Null,
             ]),
@@ -11361,6 +12330,64 @@ export type Stripecurrency_option = {
     | typeof Schema.String.Type
     | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_device_asset: Schema.Codec<Stripeterminal_device_asset> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_device_asset> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          android_apk: Schema.optionalKey(
+            Stripeterminal_device_asset_device_asset_resource_android_apk,
+          ),
+          created: Schema.Number.annotate({
+            description:
+              "Time at which the object was created. Measured in seconds since the Unix epoch.",
+            format: "unix-time",
+          }).check(Schema.isInt()),
+          id: Schema.String.annotate({
+            description: "Unique identifier for the object.",
+          }).check(Schema.isMaxCodePoints(5000)),
+          livemode: Schema.Boolean.annotate({
+            description:
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
+          }),
+          name: Schema.String.annotate({
+            description: "Name of this device asset",
+          }).check(Schema.isMaxCodePoints(5000)),
+          object: Schema.Literal("terminal.device_asset").annotate({
+            description:
+              "String representing the object's type. Objects of the same type share the same value.",
+          }),
+          status: Schema.Union([
+            Schema.Literal("active"),
+            Schema.Literal("archived"),
+          ]).annotate({ description: "Status of this device asset" }),
+          type: Schema.Literal("android_apk").annotate({
+            description: "Type of this device asset",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripeterminal.device_asset",
+        title: "DeviceAsset",
+        description:
+          "A DeviceAsset includes metadata to define an asset class for a device.",
+      }),
+  );
+export type Stripeterminal_device_asset = {
+  readonly android_apk?: Stripeterminal_device_asset_device_asset_resource_android_apk;
+  readonly created: typeof Schema.Number.Type;
+  readonly id: typeof Schema.String.Type;
+  readonly livemode: typeof Schema.Boolean.Type;
+  readonly name: typeof Schema.String.Type;
+  readonly object: "terminal.device_asset";
+  readonly status: "active" | "archived";
+  readonly type: "android_apk";
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripeterminal_location: Schema.Codec<Stripeterminal_location> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripeterminal_location> =>
@@ -11374,6 +12401,20 @@ export const Stripeterminal_location: Schema.Codec<Stripeterminal_location> =
               description:
                 "The ID of a configuration that will be used to customize all readers in this location.",
             }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          device_deploy_group_details: Schema.optionalKey(
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ).annotate({
+              description:
+                "A hash with key as device_type, value as ID of a device deploy group.",
+            }),
+          ),
+          device_deploy_groups: Schema.optionalKey(
+            Schema.Array(
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+            ).annotate({ description: "An array of device deploy groups." }),
           ),
           display_name: Schema.String.annotate({
             description: "The display name of the location.",
@@ -11395,7 +12436,7 @@ export const Stripeterminal_location: Schema.Codec<Stripeterminal_location> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -11432,6 +12473,10 @@ export type Stripeterminal_location = {
   readonly address_kana?: Stripelegal_entity_japan_address;
   readonly address_kanji?: Stripelegal_entity_japan_address;
   readonly configuration_overrides?: typeof Schema.String.Type;
+  readonly device_deploy_group_details?: Readonly<
+    Record<typeof Schema.String.Type, typeof Schema.Json.Type>
+  >;
+  readonly device_deploy_groups?: ReadonlyArray<typeof Schema.String.Type>;
   readonly display_name: typeof Schema.String.Type;
   readonly display_name_kana?: typeof Schema.String.Type;
   readonly display_name_kanji?: typeof Schema.String.Type;
@@ -11867,7 +12912,7 @@ export const Stripereview: Schema.Codec<Stripereview> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("review").annotate({
             description:
@@ -12601,6 +13646,189 @@ export type Stripeterminal_configuration_configuration_resource_wifi_config = {
   readonly personal_psk?: Stripeterminal_configuration_configuration_resource_personal_psk_wifi;
   readonly type: "enterprise_eap_peap" | "enterprise_eap_tls" | "personal_psk";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_installation_status: Schema.Codec<Stripeterminal_deploy_plan_deploy_plan_resource_installation_status> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_deploy_plan_deploy_plan_resource_installation_status> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          device_asset_version: Schema.String.annotate({
+            description: "Device asset version id this status associated to",
+          }).check(Schema.isMaxCodePoints(5000)),
+          progress: Stripeterminal_deploy_plan_deploy_plan_resource_progress,
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripeterminal_deploy_plan_deploy_plan_resource_installation_status",
+        title: "InstallationStatus",
+        description:
+          "Installation status for an asset version in the deploy plan.",
+      }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_installation_status =
+  {
+    readonly device_asset_version: typeof Schema.String.Type;
+    readonly progress: Stripeterminal_deploy_plan_deploy_plan_resource_progress;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2: Schema.Codec<Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          deferred: Schema.optionalKey(
+            Stripeterminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration,
+          ),
+          immediate: Schema.optionalKey(
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ).annotate({
+              description:
+                "Configuration for updates that become mandatory immediately.",
+            }),
+          ),
+          never: Schema.optionalKey(
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ).annotate({
+              description:
+                "Configuration for updates that never become mandatory.",
+            }),
+          ),
+          type: Schema.Union([
+            Schema.Literal("deferred"),
+            Schema.Literal("immediate"),
+            Schema.Literal("never"),
+          ]).annotate({
+            description: "The type of mandatory update configuration.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2",
+        title: "MandatoryUpdateConfigurationV2",
+        description: "Mandatory update configuration for a deploy plan.",
+      }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2 =
+  {
+    readonly deferred?: Stripeterminal_deploy_plan_deploy_plan_resource_deferred_mandatory_update_configuration;
+    readonly immediate?: Readonly<
+      Record<typeof Schema.String.Type, typeof Schema.Json.Type>
+    >;
+    readonly never?: Readonly<
+      Record<typeof Schema.String.Type, typeof Schema.Json.Type>
+    >;
+    readonly type: "deferred" | "immediate" | "never";
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_preferred_device_assets_v2: Schema.Codec<Stripeterminal_preferred_device_assets_v2> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_preferred_device_assets_v2> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          android_apk:
+            Stripeterminal_preferred_device_assets_v2_resource_android_apk,
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripeterminal_preferred_device_assets_v2",
+        title: "PreferredDeviceAsset",
+        description: "Preferred device assets to use for the deployment",
+      }),
+  );
+export type Stripeterminal_preferred_device_assets_v2 = {
+  readonly android_apk: Stripeterminal_preferred_device_assets_v2_resource_android_apk;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status: Schema.Codec<Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          device_asset: Schema.String.annotate({
+            description: "Device asset id this status associated to",
+          }).check(Schema.isMaxCodePoints(5000)),
+          progress:
+            Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress,
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status",
+        title: "UninstallationStatus",
+        description: "Uninstallation status for an asset in the deploy plan.",
+      }),
+  );
+export type Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status =
+  {
+    readonly device_asset: typeof Schema.String.Type;
+    readonly progress: Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status_progress;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_device_asset_version_device_asset_version_resource_android_apk: Schema.Codec<Stripeterminal_device_asset_version_device_asset_version_resource_android_apk> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_device_asset_version_device_asset_version_resource_android_apk> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          app_review:
+            Stripeterminal_device_asset_version_device_asset_version_resource_app_review,
+          version_code: Schema.optionalKey(
+            Schema.Union([
+              Schema.Number.annotate({
+                description:
+                  "Positive integer used to determine whether one version is more recent than another, with higher numbers indicating more recent versions",
+              }).check(Schema.isInt()),
+              Schema.Null,
+            ]),
+          ),
+          version_name: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "String version number shown to users",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripeterminal_device_asset_version_device_asset_version_resource_android_apk",
+        title: "TerminalDeviceAssetVersionDeviceAssetVersionResourceAndroidApk",
+        description: "",
+      }),
+  );
+export type Stripeterminal_device_asset_version_device_asset_version_resource_android_apk =
+  {
+    readonly app_review: Stripeterminal_device_asset_version_device_asset_version_resource_app_review;
+    readonly version_code?: typeof Schema.Number.Type | typeof Schema.Null.Type;
+    readonly version_name?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripethree_d_secure_standalone_resource_channel: Schema.Codec<Stripethree_d_secure_standalone_resource_channel> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripethree_d_secure_standalone_resource_channel> =>
@@ -14270,7 +15498,7 @@ export const Stripereporting_report_run: Schema.Codec<Stripereporting_report_run
         identifier: "Stripereporting.report_run",
         title: "Report Run",
         description:
-          "The Report Run object represents an instance of a report type generated with\nspecific run parameters. Once the object is created, Stripe begins processing the report.\nWhen the report has finished running, it will give you a reference to a file\nwhere you can retrieve your results. For an overview, see\n[API Access to Reports](https://docs.stripe.com/reporting/statements/api).\n\nNote that certain report types can only be run based on your live-mode data (not test-mode\ndata), and will error when queried without a [live-mode API key](https://docs.stripe.com/keys#test-live-modes).",
+          "The Report Run object represents an instance of a report type generated with\nspecific run parameters. Once the object is created, Stripe begins processing the report.\nWhen the report has finished running, it will give you a reference to a file\nwhere you can retrieve your results. For an overview, see\n[API Access to Reports](https://docs.stripe.com/reporting/statements/api).\n\nCertain report types can only be run based on your live-mode data (not sandbox\ndata), and will error when queried without a [live-mode API key](https://docs.stripe.com/keys#test-live-modes).",
       }),
   );
 export type Stripereporting_report_run = {
@@ -15011,7 +16239,7 @@ export const Stripeforwarding_request: Schema.Codec<Stripeforwarding_request> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -15160,7 +16388,7 @@ export const Stripeshipping_rate: Schema.Codec<Stripeshipping_rate> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -15237,6 +16465,230 @@ export type Stripeshipping_rate = {
     | typeof Schema.Null.Type;
   readonly type: "fixed_amount";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_deploy_plan: Schema.Codec<Stripeterminal_deploy_plan> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_deploy_plan> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          activated_rollout_stages: Schema.Array(
+            Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info,
+          ).annotate({
+            description:
+              "List of activated rollout stages and device counts. For non-progressive plans, `rollout_percent` defaults to `100` and device counts default to `0`. `0` means the count is unavailable, not that no devices checked for or received updates. To see device counts by stage for your next deployment, create a new plan with progressive rollout.",
+          }),
+          created: Schema.Number.annotate({
+            description:
+              "Time at which the object was created. Measured in seconds since the Unix epoch.",
+            format: "unix-time",
+          }).check(Schema.isInt()),
+          current_rollout_stage:
+            Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info,
+          description: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Detailed explanation about changes brought by this deploy plan",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          device_asset_versions_to_install: Schema.Array(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ).annotate({
+            description:
+              "A list of IDs of DeviceAssetVersion objects to install.",
+          }),
+          device_assets_to_uninstall: Schema.Array(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ).annotate({
+            description:
+              "A list of IDs of DeviceAsset objects to uninstall. Any version of this asset will be uninstalled.",
+          }),
+          device_deploy_group: Schema.String.annotate({
+            description:
+              "The ID of DeviceDeployGroup this deploy plan points to",
+          }).check(Schema.isMaxCodePoints(5000)),
+          id: Schema.String.annotate({
+            description: "Unique identifier for the object.",
+          }).check(Schema.isMaxCodePoints(5000)),
+          install_deploy_statuses: Schema.Array(
+            Stripeterminal_deploy_plan_deploy_plan_resource_installation_status,
+          ).annotate({
+            description:
+              "Aggregate installation status for each DeviceAssetVersion in this deploy plan. Defaults to an empty array when stats are unavailable.",
+          }),
+          livemode: Schema.Boolean.annotate({
+            description:
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
+          }),
+          mandatory_update_configuration:
+            Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2,
+          name: Schema.String.annotate({
+            description:
+              "Brief explanation about changes brought by this deploy plan",
+          }).check(Schema.isMaxCodePoints(5000)),
+          object: Schema.Literal("terminal.deploy_plan").annotate({
+            description:
+              "String representing the object's type. Objects of the same type share the same value.",
+          }),
+          preferred_device_assets: Stripeterminal_preferred_device_assets_v2,
+          rollout_percentages: Schema.Array(
+            Schema.Number.check(Schema.isInt()),
+          ).annotate({
+            description:
+              "List of stages in percentages which deploy plan should follow",
+          }),
+          status: Schema.Union([
+            Schema.Literal("active"),
+            Schema.Literal("canceled"),
+            Schema.Literal("completed"),
+            Schema.Literal("paused"),
+            Schema.Literal("submitted"),
+          ]).annotate({
+            description: "The current status of the deploy plan.",
+          }),
+          total_device_count: Schema.Number.annotate({
+            description:
+              "Total device count affected by this deploy plan. Defaults to 0 when stats are unavailable.",
+          }).check(Schema.isInt()),
+          uninstall_deploy_statuses: Schema.Array(
+            Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status,
+          ).annotate({
+            description:
+              "Aggregate uninstallation status for each DeviceAsset in this deploy plan. Defaults to an empty array when stats are unavailable.",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripeterminal.deploy_plan",
+        title: "DeployPlan",
+        description:
+          "A DeployPlan includes deployment instructions and to-be-deployed assets for a given deploy group.",
+      }),
+  );
+export type Stripeterminal_deploy_plan = {
+  readonly activated_rollout_stages: ReadonlyArray<Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info>;
+  readonly created: typeof Schema.Number.Type;
+  readonly current_rollout_stage: Stripeterminal_deploy_plan_deploy_plan_resource_rollout_stage_info;
+  readonly description?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  readonly device_asset_versions_to_install: ReadonlyArray<
+    typeof Schema.String.Type
+  >;
+  readonly device_assets_to_uninstall: ReadonlyArray<typeof Schema.String.Type>;
+  readonly device_deploy_group: typeof Schema.String.Type;
+  readonly id: typeof Schema.String.Type;
+  readonly install_deploy_statuses: ReadonlyArray<Stripeterminal_deploy_plan_deploy_plan_resource_installation_status>;
+  readonly livemode: typeof Schema.Boolean.Type;
+  readonly mandatory_update_configuration: Stripeterminal_deploy_plan_deploy_plan_resource_mandatory_update_configuration_v2;
+  readonly name: typeof Schema.String.Type;
+  readonly object: "terminal.deploy_plan";
+  readonly preferred_device_assets: Stripeterminal_preferred_device_assets_v2;
+  readonly rollout_percentages: ReadonlyArray<typeof Schema.Number.Type>;
+  readonly status: "active" | "canceled" | "completed" | "paused" | "submitted";
+  readonly total_device_count: typeof Schema.Number.Type;
+  readonly uninstall_deploy_statuses: ReadonlyArray<Stripeterminal_deploy_plan_deploy_plan_resource_uninstallation_status>;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_device_asset_version: Schema.Codec<Stripeterminal_device_asset_version> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_device_asset_version> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          android_apk: Schema.optionalKey(
+            Stripeterminal_device_asset_version_device_asset_version_resource_android_apk,
+          ),
+          compatible_device_types: Schema.Array(
+            Schema.Union([
+              Schema.Literal("stripe_s700"),
+              Schema.Literal("stripe_s700_devkit"),
+              Schema.Literal("stripe_s710"),
+              Schema.Literal("stripe_s710_devkit"),
+              Schema.Literal("stripe_t600"),
+              Schema.Literal("stripe_t600_devkit"),
+              Schema.Literal("verifone_ux700"),
+              Schema.Literal("verifone_ux700_devkit"),
+              Schema.Literal("verifone_v660p"),
+              Schema.Literal("verifone_v660p_devkit"),
+            ]),
+          ).annotate({
+            description: "List of compatible device types for this object",
+          }),
+          created: Schema.Number.annotate({
+            description:
+              "Time at which the object was created. Measured in seconds since the Unix epoch.",
+            format: "unix-time",
+          }).check(Schema.isInt()),
+          device_asset: Schema.String.annotate({
+            description: "ID of this object's DeviceAsset",
+          }).check(Schema.isMaxCodePoints(5000)),
+          file: Schema.String.annotate({
+            description:
+              "ID of the File containing the APK used to create this DeviceAssetVersion.",
+          }).check(Schema.isMaxCodePoints(5000)),
+          id: Schema.String.annotate({
+            description: "Unique identifier for the object.",
+          }).check(Schema.isMaxCodePoints(5000)),
+          livemode: Schema.Boolean.annotate({
+            description:
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
+          }),
+          object: Schema.Literal("terminal.device_asset_version").annotate({
+            description:
+              "String representing the object's type. Objects of the same type share the same value.",
+          }),
+          status: Schema.Union([
+            Schema.Literal("approved"),
+            Schema.Literal("archived"),
+            Schema.Literal("awaiting_review"),
+            Schema.Literal("rejected"),
+          ]).annotate({
+            description: "The status of this device asset version.",
+          }),
+          type: Schema.Literal("android_apk").annotate({
+            description:
+              "The asset type of the File object used when creating this object",
+          }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripeterminal.device_asset_version",
+        title: "DeviceAssetVersion",
+        description:
+          "A DeviceAssetVersion defines a unique version of a DeviceAsset.",
+      }),
+  );
+export type Stripeterminal_device_asset_version = {
+  readonly android_apk?: Stripeterminal_device_asset_version_device_asset_version_resource_android_apk;
+  readonly compatible_device_types: ReadonlyArray<
+    | "stripe_s700"
+    | "stripe_s700_devkit"
+    | "stripe_s710"
+    | "stripe_s710_devkit"
+    | "stripe_t600"
+    | "stripe_t600_devkit"
+    | "verifone_ux700"
+    | "verifone_ux700_devkit"
+    | "verifone_v660p"
+    | "verifone_v660p_devkit"
+  >;
+  readonly created: typeof Schema.Number.Type;
+  readonly device_asset: typeof Schema.String.Type;
+  readonly file: typeof Schema.String.Type;
+  readonly id: typeof Schema.String.Type;
+  readonly livemode: typeof Schema.Boolean.Type;
+  readonly object: "terminal.device_asset_version";
+  readonly status: "approved" | "archived" | "awaiting_review" | "rejected";
+  readonly type: "android_apk";
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetest_helpers_test_clock: Schema.Codec<Stripetest_helpers_test_clock> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripetest_helpers_test_clock> =>
@@ -15262,7 +16714,7 @@ export const Stripetest_helpers_test_clock: Schema.Codec<Stripetest_helpers_test
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           name: Schema.optionalKey(
             Schema.Union([
@@ -15294,7 +16746,7 @@ export const Stripetest_helpers_test_clock: Schema.Codec<Stripetest_helpers_test
         identifier: "Stripetest_helpers.test_clock",
         title: "Test Clock",
         description:
-          "A test clock enables deterministic control over objects in testmode. With a test clock, you can create\nobjects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,\nyou can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.",
+          "A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create\nobjects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,\nyou can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.",
       }),
   );
 export type Stripetest_helpers_test_clock = {
@@ -15335,7 +16787,7 @@ export const Stripeidentity_verification_report: Schema.Codec<Stripeidentity_ver
           id_number: Schema.optionalKey(Stripegelato_id_number_report),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("identity.verification_report").annotate({
             description:
@@ -15504,7 +16956,7 @@ export const Stripethree_d_secure_standalone_resource_outcome_details: Schema.Co
               Schema.Literal("06"),
             ]).annotate({
               description:
-                "The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons for example).",
+                "The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example).",
             }),
           ),
           rreq: Schema.optionalKey(
@@ -15910,7 +17362,7 @@ export const Stripeterminal_configuration: Schema.Codec<Stripeterminal_configura
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           name: Schema.optionalKey(
             Schema.Union([
@@ -16104,7 +17556,10 @@ export const Stripefunding_instructions_bank_transfer: Schema.Codec<Stripefundin
           }),
           type: Schema.Union([
             Schema.Literal("eu_bank_transfer"),
+            Schema.Literal("gb_bank_transfer"),
             Schema.Literal("jp_bank_transfer"),
+            Schema.Literal("mx_bank_transfer"),
+            Schema.Literal("us_bank_transfer"),
           ]).annotate({ description: "The bank_transfer type" }),
         }),
         [
@@ -16122,7 +17577,12 @@ export const Stripefunding_instructions_bank_transfer: Schema.Codec<Stripefundin
 export type Stripefunding_instructions_bank_transfer = {
   readonly country: typeof Schema.String.Type;
   readonly financial_addresses: ReadonlyArray<Stripefunding_instructions_bank_transfer_financial_address>;
-  readonly type: "eu_bank_transfer" | "jp_bank_transfer";
+  readonly type:
+    | "eu_bank_transfer"
+    | "gb_bank_transfer"
+    | "jp_bank_transfer"
+    | "mx_bank_transfer"
+    | "us_bank_transfer";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepromotion_code: Schema.Codec<Stripepromotion_code> =
   /* @__PURE__ */ Schema.suspend(
@@ -16135,7 +17595,7 @@ export const Stripepromotion_code: Schema.Codec<Stripepromotion_code> =
           }),
           code: Schema.String.annotate({
             description:
-              "The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).",
+              "The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).",
           }).check(Schema.isMaxCodePoints(5000)),
           created: Schema.Number.annotate({
             description:
@@ -16180,7 +17640,7 @@ export const Stripepromotion_code: Schema.Codec<Stripepromotion_code> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           max_redemptions: Schema.optionalKey(
             Schema.Union([
@@ -16444,6 +17904,147 @@ export type Stripeclimate_order = {
     | "delivered"
     | "open";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_device_deploy_group: Schema.Codec<Stripeterminal_device_deploy_group> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_device_deploy_group> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          compatible_device_types: Schema.Array(
+            Schema.Union([
+              Schema.Literal("stripe_s700"),
+              Schema.Literal("stripe_s700_devkit"),
+              Schema.Literal("stripe_s710"),
+              Schema.Literal("stripe_s710_devkit"),
+              Schema.Literal("stripe_t600"),
+              Schema.Literal("stripe_t600_devkit"),
+              Schema.Literal("verifone_ux700"),
+              Schema.Literal("verifone_ux700_devkit"),
+              Schema.Literal("verifone_v660p"),
+              Schema.Literal("verifone_v660p_devkit"),
+            ]),
+          ).annotate({
+            description:
+              "List of compatible device types for this deploy group",
+          }),
+          connected_devices_last_24_hours_count: Schema.Number.annotate({
+            description:
+              "Number of devices served assets from this device deploy group within the last 24 hours.",
+          }).check(Schema.isInt()),
+          created: Schema.Number.annotate({
+            description:
+              "Time at which the object was created. Measured in seconds since the Unix epoch.",
+            format: "unix-time",
+          }).check(Schema.isInt()),
+          current_device_asset_versions: Schema.Array(
+            Schema.Union([
+              Schema.String.check(Schema.isMaxCodePoints(5000)),
+              Stripeterminal_device_asset_version,
+            ]),
+          ).annotate({
+            description:
+              "A list of device asset versions currently in this device deploy group",
+          }),
+          id: Schema.String.annotate({
+            description: "Unique identifier for the object.",
+          }).check(Schema.isMaxCodePoints(5000)),
+          is_default: Schema.Boolean.annotate({
+            description:
+              "Whether or not this is the default device deploy group",
+          }),
+          livemode: Schema.Boolean.annotate({
+            description:
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
+          }),
+          name: Schema.String.annotate({
+            description: "Name of this device deploy group",
+          }).check(Schema.isMaxCodePoints(5000)),
+          object: Schema.Literal("terminal.device_deploy_group").annotate({
+            description:
+              "String representing the object's type. Objects of the same type share the same value.",
+          }),
+          preferred_device_assets: Stripeterminal_preferred_device_assets_v2,
+          total_device_count: Schema.Number.annotate({
+            description:
+              "Number of devices assigned to this device deploy group.",
+          }).check(Schema.isInt()),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripeterminal.device_deploy_group",
+        title: "DeviceDeployGroup",
+        description:
+          "A device deploy group represents the deployable device assets for a set of readers with the same device type at a particular location.",
+      }),
+  );
+export type Stripeterminal_device_deploy_group = {
+  readonly compatible_device_types: ReadonlyArray<
+    | "stripe_s700"
+    | "stripe_s700_devkit"
+    | "stripe_s710"
+    | "stripe_s710_devkit"
+    | "stripe_t600"
+    | "stripe_t600_devkit"
+    | "verifone_ux700"
+    | "verifone_ux700_devkit"
+    | "verifone_v660p"
+    | "verifone_v660p_devkit"
+  >;
+  readonly connected_devices_last_24_hours_count: typeof Schema.Number.Type;
+  readonly created: typeof Schema.Number.Type;
+  readonly current_device_asset_versions: ReadonlyArray<
+    typeof Schema.String.Type | Stripeterminal_device_asset_version
+  >;
+  readonly id: typeof Schema.String.Type;
+  readonly is_default: typeof Schema.Boolean.Type;
+  readonly livemode: typeof Schema.Boolean.Type;
+  readonly name: typeof Schema.String.Type;
+  readonly object: "terminal.device_deploy_group";
+  readonly preferred_device_assets: Stripeterminal_preferred_device_assets_v2;
+  readonly total_device_count: typeof Schema.Number.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripeterminal_reader_reader_resource_software: Schema.Codec<Stripeterminal_reader_reader_resource_software> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripeterminal_reader_reader_resource_software> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          device_asset_versions: Schema.optionalKey(
+            Schema.Array(
+              Schema.Union([
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+                Stripeterminal_device_asset_version,
+              ]),
+            ).annotate({
+              description: "list of installed android apks on this reader",
+            }),
+          ),
+          version: Schema.String.annotate({
+            description: "A description of software versions on this reader",
+          }).check(Schema.isMaxCodePoints(5000)),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripeterminal_reader_reader_resource_software",
+        title: "SoftwareResource",
+        description:
+          "Represents an upstream software bundle installed on this reader",
+      }),
+  );
+export type Stripeterminal_reader_reader_resource_software = {
+  readonly device_asset_versions?: ReadonlyArray<
+    typeof Schema.String.Type | Stripeterminal_device_asset_version
+  >;
+  readonly version: typeof Schema.String.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripeidentity_verification_session: Schema.Codec<Stripeidentity_verification_session> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripeidentity_verification_session> =>
@@ -16498,7 +18099,7 @@ export const Stripeidentity_verification_session: Schema.Codec<Stripeidentity_ve
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -16854,7 +18455,7 @@ export const Stripemandate: Schema.Codec<Stripemandate> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           multi_use: Schema.optionalKey(Stripemandate_multi_use),
           object: Schema.Literal("mandate").annotate({
@@ -17585,7 +19186,7 @@ export const Stripetopup: Schema.Codec<Stripetopup> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -17725,7 +19326,7 @@ export const Stripefunding_instructions: Schema.Codec<Stripefunding_instructions
           }),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("funding_instructions").annotate({
             description:
@@ -19090,7 +20691,7 @@ export const Stripecredit_note_line_item: Schema.Codec<Stripecredit_note_line_it
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -19255,14 +20856,14 @@ export const Stripeline_item: Schema.Codec<Stripeline_item> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
             Schema.String.check(Schema.isMaxCodePoints(500)),
           ).annotate({
             description:
-              "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items with `type=subscription`, `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.",
+              "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items whose `parent.type` is `subscription_item_details` and that weren't generated from an invoice item (`parent.subscription_item_details.invoice_item` is null), `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.",
           }),
           object: Schema.Literal("line_item").annotate({
             description:
@@ -19651,7 +21252,7 @@ export const Stripeapplication_fee: Schema.Codec<Stripeapplication_fee> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("application_fee").annotate({
             description:
@@ -20160,7 +21761,7 @@ export const Stripethree_d_secure_authentication: Schema.Codec<Stripethree_d_sec
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           message_category: Schema.Union([
             Schema.Literal("non_payment_authentication"),
@@ -20464,6 +22065,29 @@ export const Stripeterminal_reader: Schema.Codec<Stripeterminal_reader> =
               Schema.Null,
             ]),
           ),
+          deployment_details: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripeterminal_reader_reader_resource_deployment_details,
+              ]).annotate({
+                description:
+                  "Details about the last deployment for this Reader.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          device_deploy_group: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+                Stripeterminal_device_deploy_group,
+              ]).annotate({
+                description:
+                  "The DeviceDeployGroup which this reader belongs to.",
+              }),
+              Schema.Null,
+            ]),
+          ),
           device_sw_version: Schema.optionalKey(
             Schema.Union([
               Schema.String.annotate({
@@ -20487,13 +22111,18 @@ export const Stripeterminal_reader: Schema.Codec<Stripeterminal_reader> =
             Schema.Literal("simulated_wisepos_e"),
             Schema.Literal("stripe_m2"),
             Schema.Literal("stripe_s700"),
+            Schema.Literal("stripe_s700_devkit"),
             Schema.Literal("stripe_s710"),
+            Schema.Literal("stripe_s710_devkit"),
             Schema.Literal("stripe_t600"),
+            Schema.Literal("stripe_t600_devkit"),
             Schema.Literal("verifone_P400"),
             Schema.Literal("verifone_m425"),
             Schema.Literal("verifone_p630"),
             Schema.Literal("verifone_ux700"),
+            Schema.Literal("verifone_ux700_devkit"),
             Schema.Literal("verifone_v660p"),
+            Schema.Literal("verifone_v660p_devkit"),
           ]).annotate({ description: "Device type of the reader." }),
           id: Schema.String.annotate({
             description: "Unique identifier for the object.",
@@ -20510,6 +22139,16 @@ export const Stripeterminal_reader: Schema.Codec<Stripeterminal_reader> =
             description:
               "Custom label given to the reader for easier identification.",
           }).check(Schema.isMaxCodePoints(5000)),
+          last_reported_at: Schema.optionalKey(
+            Schema.Union([
+              Schema.Number.annotate({
+                description:
+                  "The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.",
+                format: "unix-time",
+              }).check(Schema.isInt()),
+              Schema.Null,
+            ]),
+          ),
           last_seen_at: Schema.optionalKey(
             Schema.Union([
               Schema.Number.annotate({
@@ -20522,7 +22161,7 @@ export const Stripeterminal_reader: Schema.Codec<Stripeterminal_reader> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           location: Schema.optionalKey(
             Schema.Union([
@@ -20549,6 +22188,17 @@ export const Stripeterminal_reader: Schema.Codec<Stripeterminal_reader> =
           serial_number: Schema.String.annotate({
             description: "Serial number of the reader.",
           }).check(Schema.isMaxCodePoints(5000)),
+          software: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripeterminal_reader_reader_resource_software,
+              ]).annotate({
+                description:
+                  "A description of software versions on this reader.",
+              }),
+              Schema.Null,
+            ]),
+          ),
           status: Schema.optionalKey(
             Schema.Union([
               Schema.Union([
@@ -20579,6 +22229,12 @@ export type Stripeterminal_reader = {
   readonly action?:
     | Stripeterminal_reader_reader_resource_reader_action
     | typeof Schema.Null.Type;
+  readonly deployment_details?:
+    | Stripeterminal_reader_reader_resource_deployment_details
+    | typeof Schema.Null.Type;
+  readonly device_deploy_group?:
+    | (typeof Schema.String.Type | Stripeterminal_device_deploy_group)
+    | typeof Schema.Null.Type;
   readonly device_sw_version?:
     | typeof Schema.String.Type
     | typeof Schema.Null.Type;
@@ -20597,16 +22253,24 @@ export type Stripeterminal_reader = {
     | "simulated_wisepos_e"
     | "stripe_m2"
     | "stripe_s700"
+    | "stripe_s700_devkit"
     | "stripe_s710"
+    | "stripe_s710_devkit"
     | "stripe_t600"
+    | "stripe_t600_devkit"
     | "verifone_P400"
     | "verifone_m425"
     | "verifone_p630"
     | "verifone_ux700"
-    | "verifone_v660p";
+    | "verifone_ux700_devkit"
+    | "verifone_v660p"
+    | "verifone_v660p_devkit";
   readonly id: typeof Schema.String.Type;
   readonly ip_address?: typeof Schema.String.Type | typeof Schema.Null.Type;
   readonly label: typeof Schema.String.Type;
+  readonly last_reported_at?:
+    | typeof Schema.Number.Type
+    | typeof Schema.Null.Type;
   readonly last_seen_at?: typeof Schema.Number.Type | typeof Schema.Null.Type;
   readonly livemode: typeof Schema.Boolean.Type;
   readonly location?:
@@ -20617,6 +22281,9 @@ export type Stripeterminal_reader = {
   >;
   readonly object: "terminal.reader";
   readonly serial_number: typeof Schema.String.Type;
+  readonly software?:
+    | Stripeterminal_reader_reader_resource_software
+    | typeof Schema.Null.Type;
   readonly status?: ("offline" | "online") | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripethresholds_resource_usage_alert_filter: Schema.Codec<Stripethresholds_resource_usage_alert_filter> =
@@ -20914,7 +22581,7 @@ export const Stripefinancial_connections_account: Schema.Codec<Stripefinancial_c
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("financial_connections.account").annotate({
             description:
@@ -21265,7 +22932,7 @@ export const Stripequote: Schema.Codec<Stripequote> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -21473,7 +23140,7 @@ export const Stripefinancial_connections_session: Schema.Codec<Stripefinancial_c
               }),
               url: Schema.String.annotate({
                 description: "The URL where this list can be accessed.",
-              }).check(Schema.isMaxCodePoints(5000), schemaPattern_54),
+              }).check(Schema.isMaxCodePoints(5000), schemaPattern_58),
             }),
             [
               Schema.Record(
@@ -21507,7 +23174,7 @@ export const Stripefinancial_connections_session: Schema.Codec<Stripefinancial_c
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           manual_entry: Schema.optionalKey(
             Stripebank_connections_resource_link_account_session_manual_entry,
@@ -21904,11 +23571,12 @@ export const Stripecheckout_session: Schema.Codec<Stripecheckout_session> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           locale: Schema.optionalKey(
             Schema.Union([
               Schema.Union([
+                Schema.Literal("ar"),
                 Schema.Literal("auto"),
                 Schema.Literal("bg"),
                 Schema.Literal("cs"),
@@ -21924,6 +23592,7 @@ export const Stripecheckout_session: Schema.Codec<Stripecheckout_session> =
                 Schema.Literal("fil"),
                 Schema.Literal("fr"),
                 Schema.Literal("fr-CA"),
+                Schema.Literal("he"),
                 Schema.Literal("hi-IN"),
                 Schema.Literal("hr"),
                 Schema.Literal("hu"),
@@ -22203,7 +23872,7 @@ export const Stripecheckout_session: Schema.Codec<Stripecheckout_session> =
                 Schema.Literal("subscribe"),
               ]).annotate({
                 description:
-                  "Describes the type of transaction being performed by Checkout in order to customize\nrelevant text on the page, such as the submit button. `submit_type` can only be\nspecified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.",
+                  "Describes the type of transaction being performed by Checkout in order to customize\nrelevant text on the page, such as the submit button. `submit_type` can only be\nspecified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,\n`pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.",
               }),
               Schema.Null,
             ]),
@@ -22371,6 +24040,7 @@ export type Stripecheckout_session = {
   readonly livemode: typeof Schema.Boolean.Type;
   readonly locale?:
     | (
+        | "ar"
         | "auto"
         | "bg"
         | "cs"
@@ -22386,6 +24056,7 @@ export type Stripecheckout_session = {
         | "fil"
         | "fr"
         | "fr-CA"
+        | "he"
         | "hi-IN"
         | "hr"
         | "hu"
@@ -22589,7 +24260,7 @@ export const Stripecredit_note: Schema.Codec<Stripecredit_note> =
           }),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           memo: Schema.optionalKey(
             Schema.Union([

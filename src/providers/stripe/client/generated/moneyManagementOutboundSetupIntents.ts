@@ -11,6 +11,10 @@ import {
   Stripev2_error_apple_pay_no_signing_key,
   Stripev2_error_apple_pay_payment_decryption,
   Stripev2_error_apple_pay_pk_token_required,
+  Stripev2_error_approval_required,
+  Stripev2_error_approvals_cannot_be_only_approver_of_own_request,
+  Stripev2_error_approvals_conflicting_approval_request_exists,
+  Stripev2_error_approvals_request_blocked,
   Stripev2_error_archived_payout_method,
   Stripev2_error_blocked_payout_method,
   Stripev2_error_cannot_cancel_terminal_outbound_setup_intent,
@@ -69,7 +73,7 @@ export const PostV2MoneyManagementOutboundSetupIntentsInput =
                       Schema.Literal("toza"),
                     ]).annotate({
                       description:
-                        "Closed Enum. The type of the bank account (checking or savings).",
+                        "Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.",
                     }),
                   ),
                   branch_number: Schema.optionalKey(
@@ -106,6 +110,33 @@ export const PostV2MoneyManagementOutboundSetupIntentsInput =
               ).annotate({
                 description:
                   "The type specific details of the bank account payout method.",
+              }),
+            ),
+            card: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  currency: Schema.String.annotate({
+                    description: "The currency of the card.",
+                  }),
+                  exp_month: Schema.String.annotate({
+                    description: "The expiration month of the card.",
+                  }),
+                  exp_year: Schema.String.annotate({
+                    description: "The expiration year of the card.",
+                  }),
+                  number: Schema.String.annotate({
+                    description: "The card number.",
+                  }),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description:
+                  "The type specific details of the card payout method.",
               }),
             ),
             type: Schema.Union([
@@ -175,7 +206,7 @@ export const PostV2MoneyManagementOutboundSetupIntentsIdInput =
                       Schema.Literal("toza"),
                     ]).annotate({
                       description:
-                        "Closed Enum. The type of the bank account (checking or savings).",
+                        "Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.",
                     }),
                   ),
                   branch_number: Schema.optionalKey(
@@ -212,6 +243,42 @@ export const PostV2MoneyManagementOutboundSetupIntentsIdInput =
               ).annotate({
                 description:
                   "The type specific details of the bank account payout method.",
+              }),
+            ),
+            card: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  currency: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description: "The currency of the card.",
+                    }),
+                  ),
+                  exp_month: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description: "The expiration month of the card.",
+                    }),
+                  ),
+                  exp_year: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description: "The expiration year of the card.",
+                    }),
+                  ),
+                  number: Schema.optionalKey(
+                    Schema.String.annotate({
+                      description:
+                        "The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state.",
+                    }),
+                  ),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description:
+                  "The type specific details of the card payout method.",
               }),
             ),
             type: Schema.Union([
@@ -267,6 +334,10 @@ export const PostV2MoneyManagementOutboundSetupIntentsError =
         Stripev2_error_apple_pay_no_signing_key,
         Stripev2_error_apple_pay_payment_decryption,
         Stripev2_error_apple_pay_pk_token_required,
+        Stripev2_error_approval_required,
+        Stripev2_error_approvals_cannot_be_only_approver_of_own_request,
+        Stripev2_error_approvals_conflicting_approval_request_exists,
+        Stripev2_error_approvals_request_blocked,
         Stripev2_error_archived_payout_method,
         Stripev2_error_blocked_payout_method,
         Stripev2_error_idempotency_error,
@@ -296,6 +367,10 @@ export const PostV2MoneyManagementOutboundSetupIntentsIdError =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Union(
       [
+        Stripev2_error_approval_required,
+        Stripev2_error_approvals_cannot_be_only_approver_of_own_request,
+        Stripev2_error_approvals_conflicting_approval_request_exists,
+        Stripev2_error_approvals_request_blocked,
         Stripev2_error_archived_payout_method,
         Stripev2_error_blocked_payout_method,
         Stripev2_error_cannot_update_terminal_outbound_setup_intent,

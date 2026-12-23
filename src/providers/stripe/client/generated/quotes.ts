@@ -43,7 +43,12 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     application_fee_amount: Schema.optionalKey(
       Schema.Union([
-        Schema.Number.check(Schema.isInt()),
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -52,7 +57,15 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     application_fee_percent: Schema.optionalKey(
       Schema.Union([
-        Schema.Number.check(Schema.isFinite()),
+        Schema.Number.check(
+          Schema.isFinite(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -154,7 +167,7 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
-        ),
+        ).check(Schema.isMaxLength(20)),
         Schema.Literal(""),
       ]).annotate({ description: "The discounts applied to the quote." }),
     ),
@@ -169,7 +182,12 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch. If no value is passed, the default expiration date configured in your [quote template settings](https://dashboard.stripe.com/settings/billing/quote) will be used.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     footer: Schema.optionalKey(
       Schema.Union([
@@ -225,12 +243,20 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
                     ),
                   ],
                 ).annotate({ title: "custom_field_params" }),
-              ),
+              ).check(Schema.isMaxLength(4)),
               Schema.Literal(""),
             ]),
           ),
           days_until_due: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(1826).annotate({
+                expected: "a value less than or equal to 1826",
+              }),
+            ),
           ),
           description: Schema.optionalKey(
             Schema.Union([
@@ -300,7 +326,7 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
                       ),
                     ],
                   ).annotate({ title: "discounts_data_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -322,7 +348,12 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.Literal("year"),
                         ]),
                         interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -341,7 +372,16 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
                     ]),
                   ),
                   unit_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                        expected:
+                          "a value less than or equal to 99999999999999",
+                      }),
+                    ),
                   ),
                   unit_amount_decimal: Schema.optionalKey(
                     Schema.String.annotate({ format: "decimal" }),
@@ -355,7 +395,14 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
                 ],
               ).annotate({ title: "price_data" }),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ),
+            ),
             tax_rates: Schema.optionalKey(
               Schema.Union([
                 Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
@@ -376,7 +423,10 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -431,12 +481,18 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Literal("current_period_end"),
               Schema.Number.annotate({ format: "unix-time" }).check(
                 Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
               ),
               Schema.Literal(""),
             ]),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           trial_period_days: Schema.optionalKey(
             Schema.Union([
@@ -466,9 +522,27 @@ export const PostQuotesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Union([
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            amount: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
             amount_percent: Schema.optionalKey(
-              Schema.Number.check(Schema.isFinite()),
+              Schema.Number.check(
+                Schema.isFinite(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
             ),
             destination: Schema.String,
           }),
@@ -501,7 +575,12 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
     application_fee_amount: Schema.optionalKey(
       Schema.Union([
-        Schema.Number.check(Schema.isInt()),
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -510,7 +589,15 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     application_fee_percent: Schema.optionalKey(
       Schema.Union([
-        Schema.Number.check(Schema.isFinite()),
+        Schema.Number.check(
+          Schema.isFinite(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -611,7 +698,7 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
-        ),
+        ).check(Schema.isMaxLength(20)),
         Schema.Literal(""),
       ]).annotate({ description: "The discounts applied to the quote." }),
     ),
@@ -626,7 +713,12 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
         description:
           "A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     footer: Schema.optionalKey(
       Schema.Union([
@@ -662,12 +754,20 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
                     ),
                   ],
                 ).annotate({ title: "custom_field_params" }),
-              ),
+              ).check(Schema.isMaxLength(4)),
               Schema.Literal(""),
             ]),
           ),
           days_until_due: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(1826).annotate({
+                expected: "a value less than or equal to 1826",
+              }),
+            ),
           ),
           description: Schema.optionalKey(
             Schema.Union([
@@ -737,7 +837,7 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
                       ),
                     ],
                   ).annotate({ title: "discounts_data_param" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
                 Schema.Literal(""),
               ]),
             ),
@@ -762,7 +862,12 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.Literal("year"),
                         ]),
                         interval_count: Schema.optionalKey(
-                          Schema.Number.check(Schema.isInt()),
+                          Schema.Number.check(
+                            Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                         ),
                       }),
                       [
@@ -781,7 +886,16 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
                     ]),
                   ),
                   unit_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                        expected:
+                          "a value less than or equal to 99999999999999",
+                      }),
+                    ),
                   ),
                   unit_amount_decimal: Schema.optionalKey(
                     Schema.String.annotate({ format: "decimal" }),
@@ -795,7 +909,14 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
                 ],
               ).annotate({ title: "price_data" }),
             ),
-            quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            quantity: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ),
+            ),
             tax_rates: Schema.optionalKey(
               Schema.Union([
                 Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
@@ -816,7 +937,10 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -840,12 +964,18 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Literal("current_period_end"),
               Schema.Number.annotate({ format: "unix-time" }).check(
                 Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
               ),
               Schema.Literal(""),
             ]),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           trial_period_days: Schema.optionalKey(
             Schema.Union([
@@ -870,9 +1000,27 @@ export const PostQuotesQuoteInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Union([
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            amount: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
             amount_percent: Schema.optionalKey(
-              Schema.Number.check(Schema.isFinite()),
+              Schema.Number.check(
+                Schema.isFinite(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
             ),
             destination: Schema.String,
           }),
@@ -941,7 +1089,12 @@ export const PostQuotesQuoteFinalizeInput = /* @__PURE__ */ initializeSchema(
           description:
             "A future timestamp on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch.",
           format: "unix-time",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       quote: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),

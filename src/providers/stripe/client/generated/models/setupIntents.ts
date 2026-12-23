@@ -115,7 +115,7 @@ export const Stripesetup_intent_next_action_verify_with_microdeposits =
       Schema.Struct({
         arrival_date: Schema.Number.annotate({
           description:
-            "The timestamp when the microdeposits are expected to land.",
+            "The timestamp when the microdeposits are expected to land. Null for instant microdeposits.",
           format: "unix-time",
         }).check(Schema.isInt()),
         hosted_verification_url: Schema.String.annotate({
@@ -941,7 +941,7 @@ export const Stripesetup_attempt_payment_method_details_card_checks =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "If a address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -950,7 +950,7 @@ export const Stripesetup_attempt_payment_method_details_card_checks =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "If a address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If an address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -2052,6 +2052,7 @@ export const Stripesetup_intent: Schema.Codec<Stripesetup_intent> =
                   Schema.Literal("upi"),
                   Schema.Literal("us_bank_account"),
                   Schema.Literal("wechat_pay"),
+                  Schema.Literal("wero"),
                   Schema.Literal("zip"),
                 ]),
               ).annotate({
@@ -2107,7 +2108,7 @@ export const Stripesetup_intent: Schema.Codec<Stripesetup_intent> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           managed_payments: Schema.optionalKey(
             Schema.Union([
@@ -2230,7 +2231,7 @@ export const Stripesetup_intent: Schema.Codec<Stripesetup_intent> =
             Schema.Literal("succeeded"),
           ]).annotate({
             description:
-              "[Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.",
+              "[Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.",
           }),
           usage: Schema.String.annotate({
             description:
@@ -2247,7 +2248,7 @@ export const Stripesetup_intent: Schema.Codec<Stripesetup_intent> =
         identifier: "Stripesetup_intent",
         title: "SetupIntent",
         description:
-          "A SetupIntent guides you through the process of setting up and saving a customer's payment credentials for future payments.\nFor example, you can use a SetupIntent to set up and save your customer's card without immediately collecting a payment.\nLater, you can use [PaymentIntents](https://docs.stripe.com/api#payment_intents) to drive the payment flow.\n\nCreate a SetupIntent when you're ready to collect your customer's payment credentials.\nDon't maintain long-lived, unconfirmed SetupIntents because they might not be valid.\nThe SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides\nyou through the setup process.\n\nSuccessful SetupIntents result in payment credentials that are optimized for future payments.\nFor example, cardholders in [certain regions](https://stripe.com/guides/strong-customer-authentication) might need to be run through\n[Strong Customer Authentication](https://docs.stripe.com/strong-customer-authentication) during payment method collection\nto streamline later [off-session payments](https://docs.stripe.com/payments/setup-intents).\nIf you use the SetupIntent with a [Customer](https://docs.stripe.com/api#setup_intent_object-customer),\nit automatically attaches the resulting payment method to that Customer after successful setup.\nWe recommend using SetupIntents or [setup_future_usage](https://docs.stripe.com/api#payment_intent_object-setup_future_usage) on\nPaymentIntents to save payment methods to prevent saving invalid or unoptimized payment methods.\n\nBy using SetupIntents, you can reduce friction for your customers, even as regulations change over time.\n\nRelated guide: [Setup Intents API](https://docs.stripe.com/payments/setup-intents)",
+          "A SetupIntent guides you through the process of setting up and saving a customer's payment credentials for future payments.\nFor example, you can use a SetupIntent to set up and save your customer's card without immediately collecting a payment.\nLater, you can use [PaymentIntents](https://docs.stripe.com/api#payment_intents) to drive the payment flow.\n\nCreate a SetupIntent when you're ready to collect your customer's payment credentials.\nDon't maintain long-lived, unconfirmed SetupIntents because they might not be valid.\nThe SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides\nyou through the setup process.\n\nSuccessful SetupIntents result in payment credentials that are optimized for future payments.\nFor example, cardholders in [certain regions](https://stripe.com/guides/strong-customer-authentication) might need to be run through\n[Strong Customer Authentication](https://docs.stripe.com/strong-customer-authentication) during payment method collection\nto streamline later [off-session payments](https://docs.stripe.com/payments/setup-intents).\nIf you use the SetupIntent with a [Customer](https://docs.stripe.com/api#setup_intent_object-customer),\nit automatically attaches the resulting payment method to that Customer after successful setup.\nWe recommend using SetupIntents or [setup_future_usage](https://docs.stripe.com/api#payment_intent_object-setup_future_usage) on\nPaymentIntents to save payment methods to prevent saving invalid or unoptimized payment methods.\n\nBy using SetupIntents, you can reduce friction for your customers, even as regulations change over time.\n\nRelated guide: [Setup Intents API](https://docs.stripe.com/payments/setup-intents)",
       }),
   );
 export type Stripesetup_intent = {
@@ -2429,6 +2430,7 @@ export type Stripesetup_intent = {
         | "upi"
         | "us_bank_account"
         | "wechat_pay"
+        | "wero"
         | "zip"
       >
     | typeof Schema.Null.Type;
@@ -3102,7 +3104,7 @@ export const Stripesetup_attempt: Schema.Codec<Stripesetup_attempt> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("setup_attempt").annotate({
             description:

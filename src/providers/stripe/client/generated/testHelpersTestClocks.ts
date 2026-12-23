@@ -8,7 +8,7 @@ import {
   Stripeerror,
   Stripetest_helpers_test_clock,
 } from "./models/common.js";
-import { schemaPattern_47 } from "./schemaPatterns.js";
+import { schemaPattern_51 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTestHelpersTestClocksInput = /* @__PURE__ */ initializeSchema(
@@ -48,7 +48,12 @@ export const PostTestHelpersTestClocksInput = /* @__PURE__ */ initializeSchema(
       frozen_time: Schema.Number.annotate({
         description: "The initial frozen time for this test clock.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
       name: Schema.optionalKey(
         Schema.String.annotate({
           description: "The name for this test clock.",
@@ -90,9 +95,14 @@ export const PostTestHelpersTestClocksTestClockAdvanceInput =
       ),
       frozen_time: Schema.Number.annotate({
         description:
-          "The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.",
+          "The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If the test clock has no subscriptions, subscription schedules or other objects that bill on a recurring interval, it cannot be more than six years (72 months) in the future.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
       test_clock: Schema.String.check(Schema.isMaxCodePoints(5000)),
     }),
   );
@@ -117,7 +127,7 @@ export const GetTestHelpersTestClocksOutput = /* @__PURE__ */ initializeSchema(
         }),
         url: Schema.String.annotate({
           description: "The URL where this list can be accessed.",
-        }).check(Schema.isMaxCodePoints(5000), schemaPattern_47),
+        }).check(Schema.isMaxCodePoints(5000), schemaPattern_51),
       }),
       [
         Schema.Record(

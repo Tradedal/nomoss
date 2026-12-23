@@ -37,7 +37,14 @@ export const GetV2CommerceProductCatalogImportsInput =
           Schema.Literal("promotion"),
         ]),
       ),
-      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      limit: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
       page: Schema.optionalKey(Schema.String),
       status: Schema.optionalKey(
         Schema.Union([

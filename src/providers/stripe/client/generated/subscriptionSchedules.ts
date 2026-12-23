@@ -165,7 +165,15 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
         Schema.StructWithRest(
           Schema.Struct({
             application_fee_percent: Schema.optionalKey(
-              Schema.Number.check(Schema.isFinite()),
+              Schema.Number.check(
+                Schema.isFinite(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
             ),
             automatic_tax: Schema.optionalKey(
               Schema.StructWithRest(
@@ -208,7 +216,16 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount_gte: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(50).annotate({
+                          expected: "a value greater than or equal to 50",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 99999999999999",
+                        }),
+                      ),
                     ),
                     reset_billing_cycle_anchor: Schema.optionalKey(
                       Schema.Boolean,
@@ -246,7 +263,7 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                     Schema.Union([
                       Schema.Array(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
-                      ),
+                      ).check(Schema.isMaxLength(100)),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -269,12 +286,20 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                             ),
                           ],
                         ).annotate({ title: "custom_field_params" }),
-                      ),
+                      ).check(Schema.isMaxLength(4)),
                       Schema.Literal(""),
                     ]),
                   ),
                   days_until_due: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(1826).annotate({
+                        expected: "a value less than or equal to 1826",
+                      }),
+                    ),
                   ),
                   description: Schema.optionalKey(
                     Schema.Union([
@@ -324,7 +349,15 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount_percent: Schema.optionalKey(
-                      Schema.Number.check(Schema.isFinite()),
+                      Schema.Number.check(
+                        Schema.isFinite(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(100).annotate({
+                          expected: "a value less than or equal to 100",
+                        }),
+                      ),
                     ),
                     destination: Schema.String,
                   }),
@@ -378,7 +411,10 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -400,6 +436,9 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                         timestamp: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                         type: Schema.Union([
@@ -524,7 +563,13 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                                 Schema.Literal("year"),
                               ]),
                               interval_count: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                             }),
                             [
@@ -540,6 +585,9 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                         timestamp: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
                         type: Schema.Union([
@@ -603,10 +651,12 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
               ),
             ],
           ).annotate({ title: "pause_schedules_create_params" }),
-        ).annotate({
-          description:
-            "Configures the subscription's pause behavior and, optionally, its resume behavior. Only one entry is supported.",
-        }),
+        )
+          .annotate({
+            description:
+              "Configures the subscription's pause behavior and, optionally, its resume behavior. Only one entry is supported.",
+          })
+          .check(Schema.isMaxLength(1)),
       ),
       phases: Schema.optionalKey(
         Schema.Array(
@@ -646,10 +696,13 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                               ),
                             ],
                           ).annotate({ title: "discounts_data_param" }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                       ),
                       metadata: Schema.optionalKey(
-                        Schema.Record(Schema.String, Schema.String),
+                        Schema.Record(
+                          Schema.String,
+                          Schema.String.check(Schema.isMaxCodePoints(500)),
+                        ),
                       ),
                       period: Schema.optionalKey(
                         Schema.StructWithRest(
@@ -659,7 +712,13 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                                 timestamp: Schema.optionalKey(
                                   Schema.Number.annotate({
                                     format: "unix-time",
-                                  }).check(Schema.isInt()),
+                                  }).check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                  ),
                                 ),
                                 type: Schema.Union([
                                   Schema.Literal("min_item_period_end"),
@@ -681,7 +740,13 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                                 timestamp: Schema.optionalKey(
                                   Schema.Number.annotate({
                                     format: "unix-time",
-                                  }).check(Schema.isInt()),
+                                  }).check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                  ),
                                 ),
                                 type: Schema.Union([
                                   Schema.Literal("max_item_period_start"),
@@ -727,7 +792,15 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                               ]),
                             ),
                             unit_amount: Schema.optionalKey(
-                              Schema.Number.check(Schema.isInt()),
+                              Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isLessThanOrEqualTo(
+                                  99999999999999,
+                                ).annotate({
+                                  expected:
+                                    "a value less than or equal to 99999999999999",
+                                }),
+                              ),
                             ),
                             unit_amount_decimal: Schema.optionalKey(
                               Schema.String.annotate({ format: "decimal" }),
@@ -744,7 +817,12 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                         }),
                       ),
                       quantity: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
                       ),
                       tax_rates: Schema.optionalKey(
                         Schema.Union([
@@ -762,10 +840,18 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                       ),
                     ],
                   ).annotate({ title: "add_invoice_item_entry" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
               ),
               application_fee_percent: Schema.optionalKey(
-                Schema.Number.check(Schema.isFinite()),
+                Schema.Number.check(
+                  Schema.isFinite(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                  Schema.isLessThanOrEqualTo(100).annotate({
+                    expected: "a value less than or equal to 100",
+                  }),
+                ),
               ),
               automatic_tax: Schema.optionalKey(
                 Schema.StructWithRest(
@@ -808,7 +894,16 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount_gte: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(50).annotate({
+                            expected: "a value greater than or equal to 50",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                            expected:
+                              "a value less than or equal to 99999999999999",
+                          }),
+                        ),
                       ),
                       reset_billing_cycle_anchor: Schema.optionalKey(
                         Schema.Boolean,
@@ -872,7 +967,7 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                         ),
                       ],
                     ).annotate({ title: "schedule_discounts_data_param" }),
-                  ),
+                  ).check(Schema.isMaxLength(20)),
                   Schema.Literal(""),
                 ]),
               ),
@@ -886,7 +981,12 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                       Schema.Literal("year"),
                     ]),
                     interval_count: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -900,6 +1000,9 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
               end_date: Schema.optionalKey(
                 Schema.Number.annotate({ format: "unix-time" }).check(
                   Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
                 ),
               ),
               invoice_settings: Schema.optionalKey(
@@ -909,7 +1012,7 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                       Schema.Union([
                         Schema.Array(
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
-                        ),
+                        ).check(Schema.isMaxLength(100)),
                         Schema.Literal(""),
                       ]),
                     ),
@@ -934,12 +1037,20 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                               ),
                             ],
                           ).annotate({ title: "custom_field_params" }),
-                        ),
+                        ).check(Schema.isMaxLength(4)),
                         Schema.Literal(""),
                       ]),
                     ),
                     days_until_due: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(1826).annotate({
+                          expected: "a value less than or equal to 1826",
+                        }),
+                      ),
                     ),
                     description: Schema.optionalKey(
                       Schema.Union([
@@ -986,7 +1097,12 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                       Schema.Union([
                         Schema.StructWithRest(
                           Schema.Struct({
-                            usage_gte: Schema.Number.check(Schema.isInt()),
+                            usage_gte: Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           }),
                           [
                             Schema.Record(
@@ -1030,12 +1146,15 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                           ).annotate({
                             title: "schedule_discounts_data_param",
                           }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                         Schema.Literal(""),
                       ]),
                     ),
                     metadata: Schema.optionalKey(
-                      Schema.Record(Schema.String, Schema.String),
+                      Schema.Record(
+                        Schema.String,
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
                     ),
                     price: Schema.optionalKey(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -1058,7 +1177,13 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                                 Schema.Literal("year"),
                               ]),
                               interval_count: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                             }),
                             [
@@ -1078,7 +1203,18 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                             ]),
                           ),
                           unit_amount: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(
+                                99999999999999,
+                              ).annotate({
+                                expected:
+                                  "a value less than or equal to 99999999999999",
+                              }),
+                            ),
                           ),
                           unit_amount_decimal: Schema.optionalKey(
                             Schema.String.annotate({ format: "decimal" }),
@@ -1093,7 +1229,12 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                       ).annotate({ title: "recurring_price_data" }),
                     ),
                     quantity: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
                     ),
                     tax_rates: Schema.optionalKey(
                       Schema.Union([
@@ -1113,7 +1254,10 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                 ).annotate({ title: "configuration_item_params" }),
               ),
               metadata: Schema.optionalKey(
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
               ),
               on_behalf_of: Schema.optionalKey(Schema.String),
               proration_behavior: Schema.optionalKey(
@@ -1127,7 +1271,15 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount_percent: Schema.optionalKey(
-                      Schema.Number.check(Schema.isFinite()),
+                      Schema.Number.check(
+                        Schema.isFinite(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(100).annotate({
+                          expected: "a value less than or equal to 100",
+                        }),
+                      ),
                     ),
                     destination: Schema.String,
                   }),
@@ -1143,6 +1295,9 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
               trial_end: Schema.optionalKey(
                 Schema.Number.annotate({ format: "unix-time" }).check(
                   Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
                 ),
               ),
             }),
@@ -1160,7 +1315,12 @@ export const PostSubscriptionSchedulesInput = /* @__PURE__ */ initializeSchema(
       ),
       start_date: Schema.optionalKey(
         Schema.Union([
-          Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+          Schema.Number.annotate({ format: "unix-time" }).check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           Schema.Literal("now"),
         ]).annotate({
           description:
@@ -1189,7 +1349,15 @@ export const PostSubscriptionSchedulesScheduleInput =
         Schema.StructWithRest(
           Schema.Struct({
             application_fee_percent: Schema.optionalKey(
-              Schema.Number.check(Schema.isFinite()),
+              Schema.Number.check(
+                Schema.isFinite(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
             ),
             automatic_tax: Schema.optionalKey(
               Schema.StructWithRest(
@@ -1232,7 +1400,16 @@ export const PostSubscriptionSchedulesScheduleInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount_gte: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(50).annotate({
+                          expected: "a value greater than or equal to 50",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 99999999999999",
+                        }),
+                      ),
                     ),
                     reset_billing_cycle_anchor: Schema.optionalKey(
                       Schema.Boolean,
@@ -1270,7 +1447,7 @@ export const PostSubscriptionSchedulesScheduleInput =
                     Schema.Union([
                       Schema.Array(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
-                      ),
+                      ).check(Schema.isMaxLength(100)),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -1293,12 +1470,20 @@ export const PostSubscriptionSchedulesScheduleInput =
                             ),
                           ],
                         ).annotate({ title: "custom_field_params" }),
-                      ),
+                      ).check(Schema.isMaxLength(4)),
                       Schema.Literal(""),
                     ]),
                   ),
                   days_until_due: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(1826).annotate({
+                        expected: "a value less than or equal to 1826",
+                      }),
+                    ),
                   ),
                   description: Schema.optionalKey(
                     Schema.Union([
@@ -1348,7 +1533,15 @@ export const PostSubscriptionSchedulesScheduleInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount_percent: Schema.optionalKey(
-                      Schema.Number.check(Schema.isFinite()),
+                      Schema.Number.check(
+                        Schema.isFinite(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(100).annotate({
+                          expected: "a value less than or equal to 100",
+                        }),
+                      ),
                     ),
                     destination: Schema.String,
                   }),
@@ -1396,7 +1589,10 @@ export const PostSubscriptionSchedulesScheduleInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1420,7 +1616,13 @@ export const PostSubscriptionSchedulesScheduleInput =
                             timestamp: Schema.optionalKey(
                               Schema.Number.annotate({
                                 format: "unix-time",
-                              }).check(Schema.isInt()),
+                              }).check(
+                                Schema.isInt(),
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                             ),
                             type: Schema.Union([
                               Schema.Literal("now"),
@@ -1547,7 +1749,15 @@ export const PostSubscriptionSchedulesScheduleInput =
                                       Schema.Literal("year"),
                                     ]),
                                     interval_count: Schema.optionalKey(
-                                      Schema.Number.check(Schema.isInt()),
+                                      Schema.Number.check(
+                                        Schema.isInt(),
+                                        Schema.isGreaterThanOrEqualTo(
+                                          1,
+                                        ).annotate({
+                                          expected:
+                                            "a value greater than or equal to 1",
+                                        }),
+                                      ),
                                     ),
                                   }),
                                   [
@@ -1565,7 +1775,13 @@ export const PostSubscriptionSchedulesScheduleInput =
                               timestamp: Schema.optionalKey(
                                 Schema.Number.annotate({
                                   format: "unix-time",
-                                }).check(Schema.isInt()),
+                                }).check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                               type: Schema.Union([
                                 Schema.Literal("duration"),
@@ -1637,7 +1853,7 @@ export const PostSubscriptionSchedulesScheduleInput =
                 ),
               ],
             ).annotate({ title: "pause_schedules_update_params" }),
-          ),
+          ).check(Schema.isMaxLength(1)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1682,10 +1898,13 @@ export const PostSubscriptionSchedulesScheduleInput =
                               ),
                             ],
                           ).annotate({ title: "discounts_data_param" }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                       ),
                       metadata: Schema.optionalKey(
-                        Schema.Record(Schema.String, Schema.String),
+                        Schema.Record(
+                          Schema.String,
+                          Schema.String.check(Schema.isMaxCodePoints(500)),
+                        ),
                       ),
                       period: Schema.optionalKey(
                         Schema.StructWithRest(
@@ -1695,7 +1914,13 @@ export const PostSubscriptionSchedulesScheduleInput =
                                 timestamp: Schema.optionalKey(
                                   Schema.Number.annotate({
                                     format: "unix-time",
-                                  }).check(Schema.isInt()),
+                                  }).check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                  ),
                                 ),
                                 type: Schema.Union([
                                   Schema.Literal("min_item_period_end"),
@@ -1717,7 +1942,13 @@ export const PostSubscriptionSchedulesScheduleInput =
                                 timestamp: Schema.optionalKey(
                                   Schema.Number.annotate({
                                     format: "unix-time",
-                                  }).check(Schema.isInt()),
+                                  }).check(
+                                    Schema.isInt(),
+                                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                                      expected:
+                                        "a value greater than or equal to 1",
+                                    }),
+                                  ),
                                 ),
                                 type: Schema.Union([
                                   Schema.Literal("max_item_period_start"),
@@ -1763,7 +1994,15 @@ export const PostSubscriptionSchedulesScheduleInput =
                               ]),
                             ),
                             unit_amount: Schema.optionalKey(
-                              Schema.Number.check(Schema.isInt()),
+                              Schema.Number.check(
+                                Schema.isInt(),
+                                Schema.isLessThanOrEqualTo(
+                                  99999999999999,
+                                ).annotate({
+                                  expected:
+                                    "a value less than or equal to 99999999999999",
+                                }),
+                              ),
                             ),
                             unit_amount_decimal: Schema.optionalKey(
                               Schema.String.annotate({ format: "decimal" }),
@@ -1780,7 +2019,12 @@ export const PostSubscriptionSchedulesScheduleInput =
                         }),
                       ),
                       quantity: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
                       ),
                       tax_rates: Schema.optionalKey(
                         Schema.Union([
@@ -1798,10 +2042,18 @@ export const PostSubscriptionSchedulesScheduleInput =
                       ),
                     ],
                   ).annotate({ title: "add_invoice_item_entry" }),
-                ),
+                ).check(Schema.isMaxLength(20)),
               ),
               application_fee_percent: Schema.optionalKey(
-                Schema.Number.check(Schema.isFinite()),
+                Schema.Number.check(
+                  Schema.isFinite(),
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                  Schema.isLessThanOrEqualTo(100).annotate({
+                    expected: "a value less than or equal to 100",
+                  }),
+                ),
               ),
               automatic_tax: Schema.optionalKey(
                 Schema.StructWithRest(
@@ -1844,7 +2096,16 @@ export const PostSubscriptionSchedulesScheduleInput =
                   Schema.StructWithRest(
                     Schema.Struct({
                       amount_gte: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(50).annotate({
+                            expected: "a value greater than or equal to 50",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                            expected:
+                              "a value less than or equal to 99999999999999",
+                          }),
+                        ),
                       ),
                       reset_billing_cycle_anchor: Schema.optionalKey(
                         Schema.Boolean,
@@ -1905,7 +2166,7 @@ export const PostSubscriptionSchedulesScheduleInput =
                         ),
                       ],
                     ).annotate({ title: "schedule_discounts_data_param" }),
-                  ),
+                  ).check(Schema.isMaxLength(20)),
                   Schema.Literal(""),
                 ]),
               ),
@@ -1919,7 +2180,12 @@ export const PostSubscriptionSchedulesScheduleInput =
                       Schema.Literal("year"),
                     ]),
                     interval_count: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1934,6 +2200,9 @@ export const PostSubscriptionSchedulesScheduleInput =
                 Schema.Union([
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                   Schema.Literal("now"),
                 ]),
@@ -1945,7 +2214,7 @@ export const PostSubscriptionSchedulesScheduleInput =
                       Schema.Union([
                         Schema.Array(
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
-                        ),
+                        ).check(Schema.isMaxLength(100)),
                         Schema.Literal(""),
                       ]),
                     ),
@@ -1970,12 +2239,20 @@ export const PostSubscriptionSchedulesScheduleInput =
                               ),
                             ],
                           ).annotate({ title: "custom_field_params" }),
-                        ),
+                        ).check(Schema.isMaxLength(4)),
                         Schema.Literal(""),
                       ]),
                     ),
                     days_until_due: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(1826).annotate({
+                          expected: "a value less than or equal to 1826",
+                        }),
+                      ),
                     ),
                     description: Schema.optionalKey(
                       Schema.Union([
@@ -2022,7 +2299,12 @@ export const PostSubscriptionSchedulesScheduleInput =
                       Schema.Union([
                         Schema.StructWithRest(
                           Schema.Struct({
-                            usage_gte: Schema.Number.check(Schema.isInt()),
+                            usage_gte: Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(1).annotate({
+                                expected: "a value greater than or equal to 1",
+                              }),
+                            ),
                           }),
                           [
                             Schema.Record(
@@ -2066,12 +2348,15 @@ export const PostSubscriptionSchedulesScheduleInput =
                           ).annotate({
                             title: "schedule_discounts_data_param",
                           }),
-                        ),
+                        ).check(Schema.isMaxLength(20)),
                         Schema.Literal(""),
                       ]),
                     ),
                     metadata: Schema.optionalKey(
-                      Schema.Record(Schema.String, Schema.String),
+                      Schema.Record(
+                        Schema.String,
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
                     ),
                     price: Schema.optionalKey(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -2094,7 +2379,13 @@ export const PostSubscriptionSchedulesScheduleInput =
                                 Schema.Literal("year"),
                               ]),
                               interval_count: Schema.optionalKey(
-                                Schema.Number.check(Schema.isInt()),
+                                Schema.Number.check(
+                                  Schema.isInt(),
+                                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                                    expected:
+                                      "a value greater than or equal to 1",
+                                  }),
+                                ),
                               ),
                             }),
                             [
@@ -2114,7 +2405,18 @@ export const PostSubscriptionSchedulesScheduleInput =
                             ]),
                           ),
                           unit_amount: Schema.optionalKey(
-                            Schema.Number.check(Schema.isInt()),
+                            Schema.Number.check(
+                              Schema.isInt(),
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                              Schema.isLessThanOrEqualTo(
+                                99999999999999,
+                              ).annotate({
+                                expected:
+                                  "a value less than or equal to 99999999999999",
+                              }),
+                            ),
                           ),
                           unit_amount_decimal: Schema.optionalKey(
                             Schema.String.annotate({ format: "decimal" }),
@@ -2129,7 +2431,12 @@ export const PostSubscriptionSchedulesScheduleInput =
                       ).annotate({ title: "recurring_price_data" }),
                     ),
                     quantity: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
                     ),
                     tax_rates: Schema.optionalKey(
                       Schema.Union([
@@ -2149,7 +2456,10 @@ export const PostSubscriptionSchedulesScheduleInput =
                 ).annotate({ title: "configuration_item_params" }),
               ),
               metadata: Schema.optionalKey(
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
               ),
               on_behalf_of: Schema.optionalKey(Schema.String),
               proration_behavior: Schema.optionalKey(
@@ -2163,6 +2473,9 @@ export const PostSubscriptionSchedulesScheduleInput =
                 Schema.Union([
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                   Schema.Literal("now"),
                 ]),
@@ -2171,7 +2484,15 @@ export const PostSubscriptionSchedulesScheduleInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount_percent: Schema.optionalKey(
-                      Schema.Number.check(Schema.isFinite()),
+                      Schema.Number.check(
+                        Schema.isFinite(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(100).annotate({
+                          expected: "a value less than or equal to 100",
+                        }),
+                      ),
                     ),
                     destination: Schema.String,
                   }),
@@ -2188,6 +2509,9 @@ export const PostSubscriptionSchedulesScheduleInput =
                 Schema.Union([
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                   Schema.Literal("now"),
                 ]),

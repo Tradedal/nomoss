@@ -14,6 +14,7 @@ import {
   Stripeline_items_tax_amount,
   Stripepromotion_code,
   Stripeshipping_rate,
+  Stripesmor_resource_managed_payments,
 } from "./common.js";
 import {
   Stripeinvoice_setting_checkout_rendering_options,
@@ -80,6 +81,7 @@ import {
   Stripepayment_method_details_payment_record_upi,
   Stripepayment_method_details_payment_record_us_bank_account,
   Stripepayment_method_details_payment_record_wechat_pay,
+  Stripepayment_method_details_payment_record_wero,
   Stripepayment_method_details_payment_record_zip,
   Stripepayment_method_details_paypal,
   Stripepayment_method_details_stripe_account,
@@ -692,43 +694,6 @@ export const Stripepayment_flows_automatic_payment_methods_payment_intent =
   );
 export type Stripepayment_flows_automatic_payment_methods_payment_intent =
   typeof Stripepayment_flows_automatic_payment_methods_payment_intent.Type;
-export const Stripepayment_flows_payment_details =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        customer_reference: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.annotate({
-              description:
-                "A unique value to identify the customer. This field is available only for card payments.\n\nThis field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks.",
-            }).check(Schema.isMaxCodePoints(5000)),
-            Schema.Null,
-          ]),
-        ),
-        order_reference: Schema.optionalKey(
-          Schema.Union([
-            Schema.String.annotate({
-              description:
-                "A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.\n\nFor Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.",
-            }).check(Schema.isMaxCodePoints(5000)),
-            Schema.Null,
-          ]),
-        ),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripepayment_flows_payment_details",
-      title: "PaymentFlowsPaymentDetails",
-      description: "",
-    }),
-  );
-export type Stripepayment_flows_payment_details =
-  typeof Stripepayment_flows_payment_details.Type;
 export const Stripepayment_flows_amount_details_resource_line_items_list_resource_line_item_resource_tax =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -2977,6 +2942,371 @@ export const Stripepayment_flows_payment_intent_async_workflows_resource_inputs_
   );
 export type Stripepayment_flows_payment_intent_async_workflows_resource_inputs_resource_tax =
   typeof Stripepayment_flows_payment_intent_async_workflows_resource_inputs_resource_tax.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        code: Schema.optionalKey(
+          Schema.String.annotate({ description: "Affiliate code." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+        name: Schema.optionalKey(
+          Schema.String.annotate({ description: "Affiliate name." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryAffiliate",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Distance amount." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        unit: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("kilometers"),
+            Schema.Literal("miles"),
+          ]).annotate({ description: "Unit for the distance." }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryDistance",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Amount of the insurance.",
+          }).check(Schema.isInt()),
+        ),
+        currency: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Currency for the insurance price.",
+            format: "currency",
+          }),
+        ),
+        insurance_company_name: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Name of the insurance company.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        insurance_type: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("liability_supplement"),
+            Schema.Literal("loss_damage_waiver"),
+            Schema.Literal("other"),
+            Schema.Literal("partial_damage_waiver"),
+            Schema.Literal("personal_accident"),
+            Schema.Literal("personal_effects"),
+          ]).annotate({ description: "Type of insurance." }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryInsurance",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        make: Schema.optionalKey(
+          Schema.String.annotate({ description: "Make of the vehicle." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+        model: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Model of the vehicle.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        odometer: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Odometer reading." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        type: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("cargo_van"),
+            Schema.Literal("compact"),
+            Schema.Literal("economy"),
+            Schema.Literal("exotic"),
+            Schema.Literal("exotic_suv"),
+            Schema.Literal("fifteen_passenger_van"),
+            Schema.Literal("four_wheel_drive"),
+            Schema.Literal("full_size"),
+            Schema.Literal("intermediate"),
+            Schema.Literal("large_suv"),
+            Schema.Literal("large_truck"),
+            Schema.Literal("luxury"),
+            Schema.Literal("medium_suv"),
+            Schema.Literal("midsize"),
+            Schema.Literal("mini"),
+            Schema.Literal("minivan"),
+            Schema.Literal("miscellaneous"),
+            Schema.Literal("moped"),
+            Schema.Literal("moving_van"),
+            Schema.Literal("premium"),
+            Schema.Literal("regular"),
+            Schema.Literal("small_medium_truck"),
+            Schema.Literal("small_suv"),
+            Schema.Literal("special"),
+            Schema.Literal("standard"),
+            Schema.Literal("stretch"),
+            Schema.Literal("subcompact"),
+            Schema.Literal("taxi"),
+            Schema.Literal("twelve_foot_truck"),
+            Schema.Literal("twelve_passenger_van"),
+            Schema.Literal("twenty_foot_truck"),
+            Schema.Literal("twenty_four_foot_truck"),
+            Schema.Literal("twenty_six_foot_truck"),
+            Schema.Literal("unique"),
+          ]).annotate({ description: "Type of the vehicle." }),
+        ),
+        vehicle_class: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("business"),
+            Schema.Literal("economy"),
+            Schema.Literal("first_class"),
+            Schema.Literal("premium_economy"),
+          ]).annotate({ description: "Class of the vehicle." }),
+        ),
+        vehicle_identification_number: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Vehicle identification number.",
+          }).check(Schema.isMaxCodePoints(20)),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryVehicle",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        accommodation_type: Schema.optionalKey(
+          Schema.Union([
+            Schema.Union([
+              Schema.Literal("apartment"),
+              Schema.Literal("cabana"),
+              Schema.Literal("house"),
+              Schema.Literal("penthouse"),
+              Schema.Literal("room"),
+              Schema.Literal("standard"),
+              Schema.Literal("suite"),
+              Schema.Literal("villa"),
+            ]).annotate({ description: "Type of accommodation." }),
+            Schema.Null,
+          ]),
+        ),
+        bed_type: Schema.optionalKey(
+          Schema.String.annotate({ description: "Bed type." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+        daily_rate_amount: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Daily accommodation rate in cents.",
+          }).check(Schema.isInt()),
+        ),
+        nights: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Number of nights." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        number_of_rooms: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Number of rooms, cabanas, apartments, and so on.",
+          }).check(Schema.isInt()),
+        ),
+        rate_type: Schema.optionalKey(
+          Schema.String.annotate({ description: "Rate type." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+        smoking_indicator: Schema.optionalKey(
+          Schema.Boolean.annotate({
+            description: "Whether smoking is allowed.",
+          }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryAccommodation",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        code: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Affiliate partner code.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        name: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Affiliate partner name.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryAffiliate",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        name: Schema.optionalKey(
+          Schema.String.annotate({ description: "Guest's full name." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryGuest",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Price of the insurance coverage in cents.",
+          }).check(Schema.isInt()),
+        ),
+        currency: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Currency of the insurance amount.",
+            format: "currency",
+          }),
+        ),
+        insurance_company_name: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Name of the insurance company.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        insurance_type: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("bankruptcy"),
+            Schema.Literal("cancelation"),
+            Schema.Literal("emergency"),
+            Schema.Literal("medical"),
+          ]).annotate({ description: "Type of insurance coverage." }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryInsurance",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance.Type;
 export const Stripepayments_primitives_payment_records_resource_payment_method_custom_details =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -3183,6 +3513,185 @@ export const Stripepayment_flows_private_payment_methods_satispay_setup_attempt_
   );
 export type Stripepayment_flows_private_payment_methods_satispay_setup_attempt_details =
   typeof Stripepayment_flows_private_payment_methods_satispay_setup_attempt_details.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        day: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Day of birth." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        month: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Month of birth." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        year: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Year of birth." }).check(
+            Schema.isInt(),
+          ),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryDateOfBirth",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        corporate_client_code: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Corporate client discount code.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        coupon: Schema.optionalKey(
+          Schema.String.annotate({ description: "Coupon code applied." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+        maximum_free_miles_or_kilometers: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Maximum free miles or kilometers included.",
+          }).check(Schema.isInt()),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryDiscounts",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Amount of the extra charge.",
+          }).check(Schema.isInt()),
+        ),
+        type: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("extra_mileage"),
+            Schema.Literal("gas"),
+            Schema.Literal("gps"),
+            Schema.Literal("late_charge"),
+            Schema.Literal("one_way_drop_off"),
+            Schema.Literal("other"),
+            Schema.Literal("parking"),
+            Schema.Literal("phone"),
+            Schema.Literal("regular_mileage"),
+            Schema.Literal("towing"),
+          ]).annotate({ description: "Type of extra charge." }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryExtraCharge",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        corporate_client_code: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "Corporate client discount code.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
+        coupon: Schema.optionalKey(
+          Schema.String.annotate({ description: "Coupon code." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryDiscount",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({
+            description: "Amount of the extra charge in cents.",
+          }).check(Schema.isInt()),
+        ),
+        type: Schema.optionalKey(
+          Schema.Union([
+            Schema.Literal("gift_shop"),
+            Schema.Literal("laundry"),
+            Schema.Literal("mini_bar"),
+            Schema.Literal("other"),
+            Schema.Literal("phone"),
+            Schema.Literal("restaurant"),
+          ]).annotate({ description: "Type of extra charge." }),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryExtraCharge",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge.Type;
 export const Stripepayment_flows_private_payment_methods_billie_payment_method_options_resource_company_details_resource_company_details_registered_address =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -3337,7 +3846,7 @@ export const Stripepayments_primitives_payment_records_resource_payment_method_c
               Schema.Literal("unchecked"),
             ]).annotate({
               description:
-                "If you provide a address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }),
             Schema.Null,
           ]),
@@ -3615,6 +4124,78 @@ export const Stripepayments_primitives_payment_records_resource_payment_method_m
   );
 export type Stripepayments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card =
   typeof Stripepayments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card.Type;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Tax amount." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        rate: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Tax rate." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        type: Schema.optionalKey(
+          Schema.String.annotate({ description: "Type of tax." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item",
+      title:
+        "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryTaxItem",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item =
+  typeof Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item.Type;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        amount: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Tax amount in cents." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        rate: Schema.optionalKey(
+          Schema.Number.annotate({ description: "Tax rate." }).check(
+            Schema.isInt(),
+          ),
+        ),
+        type: Schema.optionalKey(
+          Schema.String.annotate({ description: "Type of tax applied." }).check(
+            Schema.isMaxCodePoints(5000),
+          ),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item",
+      title:
+        "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryTaxItem",
+      description: "",
+    }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item =
+  typeof Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item.Type;
 export const Stripepayments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding_resource_funding_card =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -3778,9 +4359,24 @@ export type Stripepayments_primitives_payment_records_resource_payment_method_ca
   typeof Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_google_pay.Type;
 export const Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Record(
-      Schema.String,
-      Schema.Json.annotate({ expected: "JSON value" }),
+    Schema.StructWithRest(
+      Schema.Struct({
+        funding_source_group: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description:
+                "The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
     ).annotate({
       identifier:
         "Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link",
@@ -3921,11 +4517,132 @@ export type Stripepayment_pages_checkout_session_checkout_address_details = {
   readonly address: Stripeaddress;
   readonly name: typeof Schema.String.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location: Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.optionalKey(Stripeaddress),
+          location_name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Name of the location.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          time: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Time associated with the location.",
+              format: "unix-time",
+            }).check(Schema.isInt()),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location",
+        title:
+          "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryLocation",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location =
+  {
+    readonly address?: Stripeaddress;
+    readonly location_name?: typeof Schema.String.Type;
+    readonly time?: typeof Schema.Number.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host: Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          address: Schema.optionalKey(Stripeaddress),
+          country_of_domicile: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Host's country of domicile.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          host_reference: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Reference number for the host.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          host_type: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("hostel"),
+              Schema.Literal("hotel"),
+              Schema.Literal("owner"),
+              Schema.Literal("rental_agency"),
+            ]).annotate({ description: "Type of host." }),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Name of the lodging property or host.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          number_of_reservations: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Total number of reservations for the host.",
+            }).check(Schema.isInt()),
+          ),
+          property_phone_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Property phone number.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          registered_at: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Host's registration date.",
+              format: "unix-time",
+            }).check(Schema.isInt()),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host",
+        title:
+          "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryHost",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host =
+  {
+    readonly address?: Stripeaddress;
+    readonly country_of_domicile?: typeof Schema.String.Type;
+    readonly host_reference?: typeof Schema.String.Type;
+    readonly host_type?: "hostel" | "hotel" | "owner" | "rental_agency";
+    readonly name?: typeof Schema.String.Type;
+    readonly number_of_reservations?: typeof Schema.Number.Type;
+    readonly property_phone_number?: typeof Schema.String.Type;
+    readonly registered_at?: typeof Schema.Number.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_pages_checkout_session_automatic_tax: Schema.Codec<Stripepayment_pages_checkout_session_automatic_tax> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayment_pages_checkout_session_automatic_tax> =>
       Schema.StructWithRest(
         Schema.Struct({
+          address_collection_precision: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.Literal("full"),
+                Schema.Literal("minimal"),
+              ]).annotate({
+                description:
+                  "Controls how much address information Checkout collects when automatic tax is enabled.",
+              }),
+              Schema.Null,
+            ]),
+          ),
           enabled: Schema.Boolean.annotate({
             description:
               "Indicates whether automatic tax is enabled for the session",
@@ -3974,6 +4691,9 @@ export const Stripepayment_pages_checkout_session_automatic_tax: Schema.Codec<St
       }),
   );
 export type Stripepayment_pages_checkout_session_automatic_tax = {
+  readonly address_collection_precision?:
+    | ("full" | "minimal")
+    | typeof Schema.Null.Type;
   readonly enabled: typeof Schema.Boolean.Type;
   readonly liability?:
     | Stripeconnect_account_reference
@@ -4440,30 +5160,6 @@ export type Stripepayment_pages_checkout_session_optional_item = {
     | typeof Schema.Null.Type;
   readonly price: typeof Schema.String.Type;
   readonly quantity: typeof Schema.Number.Type;
-} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
-export const Stripepayment_flows_amount_details_client: Schema.Codec<Stripepayment_flows_amount_details_client> =
-  /* @__PURE__ */ Schema.suspend(
-    (): Schema.Codec<Stripepayment_flows_amount_details_client> =>
-      Schema.StructWithRest(
-        Schema.Struct({
-          tip: Schema.optionalKey(
-            Stripepayment_flows_amount_details_client_resource_tip,
-          ),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        identifier: "Stripepayment_flows_amount_details_client",
-        title: "PaymentFlowsAmountDetailsClient",
-        description: "",
-      }),
-  );
-export type Stripepayment_flows_amount_details_client = {
-  readonly tip?: Stripepayment_flows_amount_details_client_resource_tip;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_flows_amount_details_resource_line_items_list_resource_line_item_resource_payment_method_options: Schema.Codec<Stripepayment_flows_amount_details_resource_line_items_list_resource_line_item_resource_payment_method_options> =
   /* @__PURE__ */ Schema.suspend(
@@ -5057,6 +5753,51 @@ export type Stripepayment_flows_installment_options = {
   readonly enabled: typeof Schema.Boolean.Type;
   readonly plan?: Stripepayment_method_details_card_installments_plan;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver: Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          date_of_birth: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth,
+          ),
+          driver_identification_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Driver's identification number.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          driver_tax_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Driver's tax number.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Full name of the driver.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver",
+        title:
+          "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryDriver",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver =
+  {
+    readonly date_of_birth?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth;
+    readonly driver_identification_number?: typeof Schema.String.Type;
+    readonly driver_tax_number?: typeof Schema.String.Type;
+    readonly name?: typeof Schema.String.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_flows_private_payment_methods_billie_payment_method_options_resource_company_details: Schema.Codec<Stripepayment_flows_private_payment_methods_billie_payment_method_options_resource_company_details> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayment_flows_private_payment_methods_billie_payment_method_options_resource_company_details> =>
@@ -5151,6 +5892,330 @@ export type Stripepayment_flows_private_payment_methods_billie_payment_method_op
       | "se_pno"
       | "uk_crn";
     readonly vat?: typeof Schema.String.Type | typeof Schema.Null.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card: Schema.Codec<Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          authorization_code: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "The authorization code of the payment.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          brand: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.Literal("amex"),
+                Schema.Literal("cartes_bancaires"),
+                Schema.Literal("diners"),
+                Schema.Literal("discover"),
+                Schema.Literal("eftpos_au"),
+                Schema.Literal("interac"),
+                Schema.Literal("jcb"),
+                Schema.Literal("link"),
+                Schema.Literal("mastercard"),
+                Schema.Literal("unionpay"),
+                Schema.Literal("unknown"),
+                Schema.Literal("visa"),
+              ]).annotate({
+                description:
+                  "Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          checks: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_checks,
+              ]).annotate({
+                description:
+                  "Check results by Card networks on Card address and CVC at time of payment.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          country: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          exp_month: Schema.optionalKey(
+            Schema.Union([
+              Schema.Number.annotate({
+                description:
+                  "Two-digit number representing the card's expiration month.",
+              }).check(Schema.isInt()),
+              Schema.Null,
+            ]),
+          ),
+          exp_year: Schema.optionalKey(
+            Schema.Union([
+              Schema.Number.annotate({
+                description:
+                  "Four-digit number representing the card's expiration year.",
+              }).check(Schema.isInt()),
+              Schema.Null,
+            ]),
+          ),
+          fingerprint: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Uniquely identifies this particular card number. You can use this attribute to check whether two customers who\u2019ve signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.\n\n*As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          funding: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.Literal("credit"),
+                Schema.Literal("debit"),
+                Schema.Literal("prepaid"),
+                Schema.Literal("unknown"),
+              ]).annotate({
+                description:
+                  "Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          last4: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description: "The last four digits of the card.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          network: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.Literal("amex"),
+                Schema.Literal("cartes_bancaires"),
+                Schema.Literal("diners"),
+                Schema.Literal("discover"),
+                Schema.Literal("eftpos_au"),
+                Schema.Literal("interac"),
+                Schema.Literal("jcb"),
+                Schema.Literal("link"),
+                Schema.Literal("mastercard"),
+                Schema.Literal("unionpay"),
+                Schema.Literal("unknown"),
+                Schema.Literal("visa"),
+              ]).annotate({
+                description:
+                  "Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          network_advice_code: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Advice code from the card network for the failed payment.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          network_decline_code: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "Decline code from the card network for the failed payment.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          network_token: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_network_token,
+              ]).annotate({
+                description:
+                  "If this card has network token credentials, this contains the details of the network token credentials.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+          network_transaction_id: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          three_d_secure: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure,
+              ]).annotate({
+                description:
+                  "Populated if this transaction used 3D Secure authentication.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card",
+        title:
+          "PaymentsPrimitivesPaymentRecordsAPIResourcePaymentMethodLinkDetailsResourceFundingSourcesCard",
+        description: "",
+      }),
+  );
+export type Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card =
+  {
+    readonly authorization_code?:
+      | typeof Schema.String.Type
+      | typeof Schema.Null.Type;
+    readonly brand?:
+      | (
+          | "amex"
+          | "cartes_bancaires"
+          | "diners"
+          | "discover"
+          | "eftpos_au"
+          | "interac"
+          | "jcb"
+          | "link"
+          | "mastercard"
+          | "unionpay"
+          | "unknown"
+          | "visa"
+        )
+      | typeof Schema.Null.Type;
+    readonly checks?:
+      | Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_checks
+      | typeof Schema.Null.Type;
+    readonly country?: typeof Schema.String.Type | typeof Schema.Null.Type;
+    readonly exp_month?: typeof Schema.Number.Type | typeof Schema.Null.Type;
+    readonly exp_year?: typeof Schema.Number.Type | typeof Schema.Null.Type;
+    readonly fingerprint?: typeof Schema.String.Type | typeof Schema.Null.Type;
+    readonly funding?:
+      | ("credit" | "debit" | "prepaid" | "unknown")
+      | typeof Schema.Null.Type;
+    readonly last4?: typeof Schema.String.Type | typeof Schema.Null.Type;
+    readonly network?:
+      | (
+          | "amex"
+          | "cartes_bancaires"
+          | "diners"
+          | "discover"
+          | "eftpos_au"
+          | "interac"
+          | "jcb"
+          | "link"
+          | "mastercard"
+          | "unionpay"
+          | "unknown"
+          | "visa"
+        )
+      | typeof Schema.Null.Type;
+    readonly network_advice_code?:
+      | typeof Schema.String.Type
+      | typeof Schema.Null.Type;
+    readonly network_decline_code?:
+      | typeof Schema.String.Type
+      | typeof Schema.Null.Type;
+    readonly network_token?:
+      | Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_network_token
+      | typeof Schema.Null.Type;
+    readonly network_transaction_id?:
+      | typeof Schema.String.Type
+      | typeof Schema.Null.Type;
+    readonly three_d_secure?:
+      | Stripepayments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure
+      | typeof Schema.Null.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax: Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          tax_exempt_indicator: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: "Indicates whether the rental is tax-exempt.",
+            }),
+          ),
+          tax_items: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item,
+            ).annotate({ description: "Tax details." }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax",
+        title:
+          "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryTax",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax =
+  {
+    readonly tax_exempt_indicator?: typeof Schema.Boolean.Type;
+    readonly tax_items?: ReadonlyArray<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item>;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax: Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          tax_exempt_indicator: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: "Indicates whether the transaction is tax exempt.",
+            }),
+          ),
+          tax_items: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item,
+            ).annotate({ description: "Tax details." }),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax",
+        title:
+          "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryTax",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax =
+  {
+    readonly tax_exempt_indicator?: typeof Schema.Boolean.Type;
+    readonly tax_items?: ReadonlyArray<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item>;
   } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding: Schema.Codec<Stripepayments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding> =
   /* @__PURE__ */ Schema.suspend(
@@ -5554,6 +6619,166 @@ export type Stripepayment_links_resource_payment_method_options = {
     | Stripepayment_links_resource_card_payment_method_options
     | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources: Schema.Codec<Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          card: Schema.optionalKey(
+            Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card,
+          ),
+          type: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("card").annotate({
+                description: "The type of the underlying funding source.",
+              }),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources",
+        title:
+          "PaymentsPrimitivesPaymentRecordsAPIResourcePaymentMethodLinkDetailsResourceFundingSources",
+        description: "",
+      }),
+  );
+export type Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources =
+  {
+    readonly card?: Stripepayments_primitives_payment_records_api_resource_payment_method_link_details_resource_funding_sources_card;
+    readonly type?: "card" | typeof Schema.Null.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total: Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          amount: Schema.optionalKey(
+            Schema.Number.annotate({ description: "Total amount." }).check(
+              Schema.isInt(),
+            ),
+          ),
+          currency: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Currency for the total amount.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          discounts: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts,
+          ),
+          extra_charges: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge,
+            ).annotate({ description: "Additional charges for the rental." }),
+          ),
+          rate_per_unit: Schema.optionalKey(
+            Schema.Number.annotate({ description: "Rate per unit." }).check(
+              Schema.isInt(),
+            ),
+          ),
+          rate_unit: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("kilometers"),
+              Schema.Literal("miles"),
+            ]).annotate({ description: "Unit for the rate." }),
+          ),
+          tax: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total",
+        title:
+          "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRentalSupplementaryTotal",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total =
+  {
+    readonly amount?: typeof Schema.Number.Type;
+    readonly currency?: typeof Schema.String.Type;
+    readonly discounts?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts;
+    readonly extra_charges?: ReadonlyArray<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge>;
+    readonly rate_per_unit?: typeof Schema.Number.Type;
+    readonly rate_unit?: "kilometers" | "miles";
+    readonly tax?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total: Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          amount: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Total price of the lodging reservation in cents.",
+            }).check(Schema.isInt()),
+          ),
+          cash_advances: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Cash advances in cents.",
+            }).check(Schema.isInt()),
+          ),
+          currency: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Currency of the total amount.",
+              format: "currency",
+            }),
+          ),
+          discounts: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount,
+          ),
+          extra_charges: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge,
+            ).annotate({ description: "Additional charges for the lodging." }),
+          ),
+          prepaid_amount: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Prepaid amount in cents.",
+            }).check(Schema.isInt()),
+          ),
+          tax: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total",
+        title:
+          "PaymentFlowsIndustryMetadataLodgingDataResourceLodgingSupplementaryTotal",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total =
+  {
+    readonly amount?: typeof Schema.Number.Type;
+    readonly cash_advances?: typeof Schema.Number.Type;
+    readonly currency?: typeof Schema.String.Type;
+    readonly discounts?: Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount;
+    readonly extra_charges?: ReadonlyArray<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge>;
+    readonly prepaid_amount?: typeof Schema.Number.Type;
+    readonly tax?: Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayments_primitives_payment_records_resource_payment_method_card_details: Schema.Codec<Stripepayments_primitives_payment_records_resource_payment_method_card_details> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayments_primitives_payment_records_resource_payment_method_card_details> =>
@@ -5584,7 +6809,7 @@ export const Stripepayments_primitives_payment_records_resource_payment_method_c
                 Schema.Literal("visa"),
               ]).annotate({
                 description:
-                  "Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.",
+                  "Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.",
               }),
               Schema.Null,
             ]),
@@ -5743,7 +6968,7 @@ export const Stripepayments_primitives_payment_records_resource_payment_method_c
                 Schema.Literal("unscheduled"),
               ]).annotate({
                 description:
-                  "The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`.",
+                  "The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`.",
               }),
               Schema.Null,
             ]),
@@ -6226,6 +7451,70 @@ export type Stripepayment_flows_amount_details = {
   readonly tax?: Stripepayment_flows_amount_details_resource_tax;
   readonly tip?: Stripepayment_flows_amount_details_client_resource_tip;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_amount_details_client: Schema.Codec<Stripepayment_flows_amount_details_client> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_amount_details_client> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          error: Schema.optionalKey(
+            Stripepayment_flows_amount_details_resource_error,
+          ),
+          line_items: Schema.optionalKey(
+            Schema.StructWithRest(
+              Schema.Struct({
+                data: Schema.Array(
+                  Stripepayment_intent_amount_details_line_item,
+                ).annotate({ description: "Details about each object." }),
+                has_more: Schema.Boolean.annotate({
+                  description:
+                    "True if this list has another page of items after this one that can be fetched.",
+                }),
+                object: Schema.Literal("list").annotate({
+                  description:
+                    "String representing the object's type. Objects of the same type share the same value. Always has the value `list`.",
+                }),
+                url: Schema.String.annotate({
+                  description: "The URL where this list can be accessed.",
+                }).check(Schema.isMaxCodePoints(5000)),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({
+              title: "PaymentFlowsAmountDetailsResourceLineItemsList",
+              description:
+                "A list of line items, each containing information about a product in the PaymentIntent. There is a maximum of 200 line items.",
+            }),
+          ),
+          tip: Schema.optionalKey(
+            Stripepayment_flows_amount_details_client_resource_tip,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_flows_amount_details_client",
+        title: "PaymentFlowsAmountDetailsClient",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_amount_details_client = {
+  readonly error?: Stripepayment_flows_amount_details_resource_error;
+  readonly line_items?: {
+    readonly data: ReadonlyArray<Stripepayment_intent_amount_details_line_item>;
+    readonly has_more: typeof Schema.Boolean.Type;
+    readonly object: "list";
+    readonly url: typeof Schema.String.Type;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+  readonly tip?: Stripepayment_flows_amount_details_client_resource_tip;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_pages_checkout_session_shipping_cost: Schema.Codec<Stripepayment_pages_checkout_session_shipping_cost> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayment_pages_checkout_session_shipping_cost> =>
@@ -6344,6 +7633,209 @@ export type Stripepayment_links_resource_shipping_option = {
   readonly shipping_amount: typeof Schema.Number.Type;
   readonly shipping_rate: typeof Schema.String.Type | Stripeshipping_rate;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental: Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          affiliate: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate,
+          ),
+          booking_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The booking number associated with the car rental.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          carrier_name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "The name of the car rental company.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          customer_service_phone_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "The customer service phone number of the car rental company.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          days_rented: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Number of days the car is being rented.",
+            }).check(Schema.isInt()),
+          ),
+          distance: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance,
+          ),
+          drivers: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver,
+            ).annotate({
+              description:
+                "The details of the drivers associated with the rental.",
+            }),
+          ),
+          drop_off: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location,
+          ),
+          insurances: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance,
+            ).annotate({
+              description: "Insurance details for the car rental.",
+            }),
+          ),
+          no_show_indicator: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                "Indicates if the customer did not keep nor cancel their booking.",
+            }),
+          ),
+          pickup: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location,
+          ),
+          renter_name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Name of the person renting the vehicle.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          total: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total,
+          ),
+          vehicle: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental",
+        title: "PaymentFlowsIndustryMetadataCarRentalDataResourceCarRental",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental =
+  {
+    readonly affiliate?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate;
+    readonly booking_number?: typeof Schema.String.Type;
+    readonly carrier_name?: typeof Schema.String.Type;
+    readonly customer_service_phone_number?: typeof Schema.String.Type;
+    readonly days_rented?: typeof Schema.Number.Type;
+    readonly distance?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance;
+    readonly drivers?: ReadonlyArray<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver>;
+    readonly drop_off?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location;
+    readonly insurances?: ReadonlyArray<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance>;
+    readonly no_show_indicator?: typeof Schema.Boolean.Type;
+    readonly pickup?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location;
+    readonly renter_name?: typeof Schema.String.Type;
+    readonly total?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total;
+    readonly vehicle?: Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_industry_metadata_lodging_data_resource_lodging: Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          accommodation: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation,
+          ),
+          affiliate: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate,
+          ),
+          booking_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Booking confirmation number for the lodging.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          checkin_at: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Check-in date.",
+              format: "unix-time",
+            }).check(Schema.isInt()),
+          ),
+          checkout_at: Schema.optionalKey(
+            Schema.Number.annotate({
+              description: "Check-out date.",
+              format: "unix-time",
+            }).check(Schema.isInt()),
+          ),
+          customer_service_phone_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description:
+                "Customer service phone number for the lodging company.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          fire_safety_act_compliance_indicator: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description:
+                "Whether the lodging is compliant with any hotel fire safety regulations.",
+            }),
+          ),
+          guests: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest,
+            ).annotate({ description: "List of guests for the lodging." }),
+          ),
+          host: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host,
+          ),
+          insurances: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance,
+            ).annotate({ description: "List of insurances for the lodging." }),
+          ),
+          no_show_indicator: Schema.optionalKey(
+            Schema.Boolean.annotate({
+              description: "Whether the renter is a no-show.",
+            }),
+          ),
+          renter_id_number: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Renter ID number for the lodging.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          renter_name: Schema.optionalKey(
+            Schema.String.annotate({
+              description: "Renter name for the lodging.",
+            }).check(Schema.isMaxCodePoints(5000)),
+          ),
+          total: Schema.optionalKey(
+            Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total,
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripepayment_flows_industry_metadata_lodging_data_resource_lodging",
+        title: "PaymentFlowsIndustryMetadataLodgingDataResourceLodging",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_industry_metadata_lodging_data_resource_lodging =
+  {
+    readonly accommodation?: Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation;
+    readonly affiliate?: Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate;
+    readonly booking_number?: typeof Schema.String.Type;
+    readonly checkin_at?: typeof Schema.Number.Type;
+    readonly checkout_at?: typeof Schema.Number.Type;
+    readonly customer_service_phone_number?: typeof Schema.String.Type;
+    readonly fire_safety_act_compliance_indicator?: typeof Schema.Boolean.Type;
+    readonly guests?: ReadonlyArray<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest>;
+    readonly host?: Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host;
+    readonly insurances?: ReadonlyArray<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance>;
+    readonly no_show_indicator?: typeof Schema.Boolean.Type;
+    readonly renter_id_number?: typeof Schema.String.Type;
+    readonly renter_name?: typeof Schema.String.Type;
+    readonly total?: Stripepayment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total;
+  } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_pages_checkout_session_invoice_creation: Schema.Codec<Stripepayment_pages_checkout_session_invoice_creation> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripepayment_pages_checkout_session_invoice_creation> =>
@@ -6523,6 +8015,62 @@ export type Stripepayment_pages_checkout_session_discount = {
     | typeof Schema.Null.Type;
   readonly promotion_code?:
     | (typeof Schema.String.Type | Stripepromotion_code)
+    | typeof Schema.Null.Type;
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripepayment_flows_payment_details: Schema.Codec<Stripepayment_flows_payment_details> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripepayment_flows_payment_details> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          car_rental_data: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental,
+            ),
+          ),
+          customer_reference: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "A unique value to identify the customer. This field is available only for card payments.\n\nThis field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+          lodging_data: Schema.optionalKey(
+            Schema.Array(
+              Stripepayment_flows_industry_metadata_lodging_data_resource_lodging,
+            ),
+          ),
+          order_reference: Schema.optionalKey(
+            Schema.Union([
+              Schema.String.annotate({
+                description:
+                  "A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.\n\nFor Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.",
+              }).check(Schema.isMaxCodePoints(5000)),
+              Schema.Null,
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier: "Stripepayment_flows_payment_details",
+        title: "PaymentFlowsPaymentDetails",
+        description: "",
+      }),
+  );
+export type Stripepayment_flows_payment_details = {
+  readonly car_rental_data?: ReadonlyArray<Stripepayment_flows_industry_metadata_car_rental_data_resource_car_rental>;
+  readonly customer_reference?:
+    | typeof Schema.String.Type
+    | typeof Schema.Null.Type;
+  readonly lodging_data?: ReadonlyArray<Stripepayment_flows_industry_metadata_lodging_data_resource_lodging>;
+  readonly order_reference?:
+    | typeof Schema.String.Type
     | typeof Schema.Null.Type;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayments_primitives_payment_records_resource_payment_method_details: Schema.Codec<Stripepayments_primitives_payment_records_resource_payment_method_details> =
@@ -6729,6 +8277,9 @@ export const Stripepayments_primitives_payment_records_resource_payment_method_d
           wechat_pay: Schema.optionalKey(
             Stripepayment_method_details_payment_record_wechat_pay,
           ),
+          wero: Schema.optionalKey(
+            Stripepayment_method_details_payment_record_wero,
+          ),
           zip: Schema.optionalKey(
             Stripepayment_method_details_payment_record_zip,
           ),
@@ -6819,6 +8370,7 @@ export type Stripepayments_primitives_payment_records_resource_payment_method_de
     readonly us_bank_account?: Stripepayment_method_details_payment_record_us_bank_account;
     readonly wechat?: Stripepayment_method_details_wechat;
     readonly wechat_pay?: Stripepayment_method_details_payment_record_wechat_pay;
+    readonly wero?: Stripepayment_method_details_payment_record_wero;
     readonly zip?: Stripepayment_method_details_payment_record_zip;
   } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_pages_checkout_session_total_details_resource_breakdown: Schema.Codec<Stripepayment_pages_checkout_session_total_details_resource_breakdown> =
@@ -6928,7 +8480,7 @@ export const Stripepayment_record: Schema.Codec<Stripepayment_record> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -7247,13 +8799,11 @@ export const Stripepayment_link: Schema.Codec<Stripepayment_link> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           managed_payments: Schema.optionalKey(
             Schema.Union([
-              Schema.Union([
-                Stripepayment_pages_checkout_session_managed_payments,
-              ]).annotate({
+              Schema.Union([Stripesmor_resource_managed_payments]).annotate({
                 description:
                   "Settings for Managed Payments for this Payment Link and resulting [CheckoutSessions](/api/checkout/sessions/object), [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).",
               }),
@@ -7373,6 +8923,7 @@ export const Stripepayment_link: Schema.Codec<Stripepayment_link> =
                   Schema.Literal("upi"),
                   Schema.Literal("us_bank_account"),
                   Schema.Literal("wechat_pay"),
+                  Schema.Literal("wero"),
                   Schema.Literal("zip"),
                 ]),
               ).annotate({
@@ -7502,7 +9053,7 @@ export type Stripepayment_link = {
   } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
   readonly livemode: typeof Schema.Boolean.Type;
   readonly managed_payments?:
-    | Stripepayment_pages_checkout_session_managed_payments
+    | Stripesmor_resource_managed_payments
     | typeof Schema.Null.Type;
   readonly metadata: Readonly<
     Record<typeof Schema.String.Type, typeof Schema.String.Type>
@@ -7568,6 +9119,7 @@ export type Stripepayment_link = {
         | "upi"
         | "us_bank_account"
         | "wechat_pay"
+        | "wero"
         | "zip"
       >
     | typeof Schema.Null.Type;

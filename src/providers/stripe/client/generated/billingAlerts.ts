@@ -62,7 +62,12 @@ export const PostBillingAlertsInput = /* @__PURE__ */ initializeSchema(() =>
               ).annotate({ title: "usage_alert_filter" }),
             ),
           ),
-          gte: Schema.Number.check(Schema.isInt()),
+          gte: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           meter: Schema.String.check(Schema.isMaxCodePoints(5000)),
           recurrence: Schema.Literal("one_time"),
         }),

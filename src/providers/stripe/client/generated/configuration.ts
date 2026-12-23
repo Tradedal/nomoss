@@ -1,3 +1,3 @@
-export const stripeOpenApiRevision = "51610f5f061c9723730582a7638b8cc0e646640d";
-export const stripeApiVersion = "2026-10-28.endive";
+export const stripeOpenApiRevision = "0cb23994ec6ceaa168df39e38d4662153f34c63c";
+export const stripeApiVersion = "2026-12-16.endive";
 export const stripeApiBaseUrl = "https://api.stripe.com/";

@@ -82,7 +82,7 @@ export const PostV2MoneyManagementInboundTransfersInput =
           }),
           value: Schema.Number.annotate({
             description:
-              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+              "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
           }).check(Schema.isInt()),
         }),
         [
@@ -124,6 +124,12 @@ export const PostV2MoneyManagementInboundTransfersInput =
         description:
           "The verified bank account credential to debit for this InboundTransfer.",
       }),
+      metadata: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.String).annotate({
+          description:
+            "Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.",
+        }),
+      ),
       to: Schema.StructWithRest(
         Schema.Struct({
           currency: Schema.String.annotate({

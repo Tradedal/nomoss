@@ -23,7 +23,14 @@ const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetV2CoreVaultGbBankAccountsInput =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.Struct({
-      limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      limit: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
       page: Schema.optionalKey(Schema.String),
     }),
   );

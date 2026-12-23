@@ -50,7 +50,17 @@ export const GetAppsInstallsInput = /* @__PURE__ */ initializeSchema(() =>
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
     ),
-    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    limit: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
     starting_after: Schema.optionalKey(
       Schema.String.check(Schema.isMaxCodePoints(5000)),
     ),

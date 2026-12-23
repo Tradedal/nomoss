@@ -156,9 +156,14 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
@@ -194,9 +199,14 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
@@ -288,9 +298,30 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.StructWithRest(
                       Schema.Struct({
-                        day: Schema.Number.check(Schema.isInt()),
-                        month: Schema.Number.check(Schema.isInt()),
-                        year: Schema.Number.check(Schema.isInt()),
+                        day: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
+                        month: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(12).annotate({
+                            expected: "a value less than or equal to 12",
+                          }),
+                        ),
+                        year: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1000).annotate({
+                            expected: "a value greater than or equal to 1000",
+                          }),
+                        ),
                       }),
                       [
                         Schema.Record(
@@ -311,9 +342,14 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
                       ),
@@ -505,9 +541,30 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.StructWithRest(
                       Schema.Struct({
-                        day: Schema.Number.check(Schema.isInt()),
-                        month: Schema.Number.check(Schema.isInt()),
-                        year: Schema.Number.check(Schema.isInt()),
+                        day: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(31).annotate({
+                            expected: "a value less than or equal to 31",
+                          }),
+                        ),
+                        month: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(12).annotate({
+                            expected: "a value less than or equal to 12",
+                          }),
+                        ),
+                        year: Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1900).annotate({
+                            expected: "a value greater than or equal to 1900",
+                          }),
+                        ),
                       }),
                       [
                         Schema.Record(
@@ -560,7 +617,10 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                 ),
                 metadata: Schema.optionalKey(
                   Schema.Union([
-                    Schema.Record(Schema.String, Schema.String),
+                    Schema.Record(
+                      Schema.String,
+                      Schema.String.check(Schema.isMaxCodePoints(500)),
+                    ),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -609,7 +669,15 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                       owner: Schema.optionalKey(Schema.Boolean),
                       percent_ownership: Schema.optionalKey(
                         Schema.Union([
-                          Schema.Number.check(Schema.isFinite()),
+                          Schema.Number.check(
+                            Schema.isFinite(),
+                            Schema.isGreaterThanOrEqualTo(0).annotate({
+                              expected: "a value greater than or equal to 0",
+                            }),
+                            Schema.isLessThanOrEqualTo(100).annotate({
+                              expected: "a value less than or equal to 100",
+                            }),
+                          ),
                           Schema.Literal(""),
                         ]),
                       ),
@@ -852,9 +920,14 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                       date: Schema.optionalKey(
                         Schema.Number.annotate({ format: "unix-time" }).check(
                           Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
                         ),
                       ),
-                      ip: Schema.optionalKey(Schema.String),
+                      ip: Schema.optionalKey(
+                        Schema.String.check(Schema.isMinCodePoints(2)),
+                      ),
                       user_agent: Schema.optionalKey(
                         Schema.Union([
                           Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -979,9 +1052,30 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.Union([
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1900).annotate({
+                      expected: "a value greater than or equal to 1900",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -1104,7 +1198,10 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
           ),
           metadata: Schema.optionalKey(
             Schema.Union([
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
               Schema.Literal(""),
             ]),
           ),
@@ -1155,7 +1252,15 @@ export const PostTokensInput = /* @__PURE__ */ initializeSchema(() =>
                 owner: Schema.optionalKey(Schema.Boolean),
                 percent_ownership: Schema.optionalKey(
                   Schema.Union([
-                    Schema.Number.check(Schema.isFinite()),
+                    Schema.Number.check(
+                      Schema.isFinite(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(100).annotate({
+                        expected: "a value less than or equal to 100",
+                      }),
+                    ),
                     Schema.Literal(""),
                   ]),
                 ),

@@ -5,7 +5,7 @@ import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeerror } from "./models/common.js";
 import { Stripetransfer, Stripetransfer_reversal } from "./models/transfers.js";
-import { schemaPattern_50 } from "./schemaPatterns.js";
+import { schemaPattern_54 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTransfersInput = /* @__PURE__ */ initializeSchema(() =>
@@ -54,7 +54,15 @@ export const PostTransfersInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "A positive integer in cents (or local equivalent) representing how much to transfer.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(99999999999999).annotate({
+          expected: "a value less than or equal to 99999999999999",
+        }),
+      ),
     ),
     currency: Schema.String.annotate({
       description:
@@ -78,7 +86,10 @@ export const PostTransfersInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -133,7 +144,12 @@ export const PostTransfersIdReversalsInput = /* @__PURE__ */ initializeSchema(
         Schema.Number.annotate({
           description:
             "A positive integer in cents (or local equivalent) representing how much of this transfer to reverse. Can only reverse up to the unreversed amount remaining of the transfer. Partial transfer reversals are only allowed for transfers to Stripe Accounts. Defaults to the entire transfer amount.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       description: Schema.optionalKey(
         Schema.String.annotate({
@@ -151,7 +167,10 @@ export const PostTransfersIdReversalsInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -194,7 +213,10 @@ export const PostTransfersTransferInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -230,7 +252,10 @@ export const PostTransfersTransferReversalsIdInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -259,7 +284,7 @@ export const GetTransfersOutput = /* @__PURE__ */ initializeSchema(() =>
       }),
       url: Schema.String.annotate({
         description: "The URL where this list can be accessed.",
-      }).check(Schema.isMaxCodePoints(5000), schemaPattern_50),
+      }).check(Schema.isMaxCodePoints(5000), schemaPattern_54),
     }),
     [
       Schema.Record(

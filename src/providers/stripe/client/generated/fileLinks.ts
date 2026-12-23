@@ -51,7 +51,12 @@ export const PostFileLinksInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description: "The link isn't usable after this future timestamp.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     file: Schema.String.annotate({
       description:
@@ -59,7 +64,10 @@ export const PostFileLinksInput = /* @__PURE__ */ initializeSchema(() =>
     }).check(Schema.isMaxCodePoints(5000)),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -89,7 +97,12 @@ export const PostFileLinksLinkInput = /* @__PURE__ */ initializeSchema(() =>
     expires_at: Schema.optionalKey(
       Schema.Union([
         Schema.Literal("now"),
-        Schema.Number.annotate({ format: "unix-time" }).check(Schema.isInt()),
+        Schema.Number.annotate({ format: "unix-time" }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -98,7 +111,10 @@ export const PostFileLinksLinkInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:

@@ -112,7 +112,7 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
               ),
             ],
           ).annotate({ title: "discounts_data_param" }),
-        ),
+        ).check(Schema.isMaxLength(20)),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -133,7 +133,10 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -145,9 +148,15 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Struct({
           end: Schema.Number.annotate({ format: "unix-time" }).check(
             Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
           ),
           start: Schema.Number.annotate({ format: "unix-time" }).check(
             Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
           ),
         }),
         [
@@ -174,7 +183,17 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Literal("unspecified"),
             ]),
           ),
-          unit_amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          unit_amount: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                expected: "a value less than or equal to 99999999999999",
+              }),
+            ),
+          ),
           unit_amount_decimal: Schema.optionalKey(
             Schema.String.annotate({ format: "decimal" }),
           ),
@@ -213,7 +232,12 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "Non-negative integer. The quantity of units for the invoice item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
     ),
     quantity_decimal: Schema.optionalKey(
       Schema.String.annotate({
@@ -225,7 +249,7 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
     subscription: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The ID of a subscription to add this invoice item to. When left blank, the invoice item is added to the next upcoming scheduled invoice. When set, scheduled invoices for subscriptions other than the specified subscription will ignore the invoice item. Use this when you want to express that an invoice item has been accrued within the context of a particular subscription.",
+          "The ID of a subscription to add this invoice item to. When left blank, the invoice item is added to the next upcoming scheduled invoice. When set, scheduled invoices for subscriptions other than the specified subscription will ignore the invoice item. Use this when you want to express that an invoice item has been accrued within the context of a particular subscription. You can use this parameter with either `customer` or `customer_account`. The subscription must belong to the customer you specify.",
       }).check(Schema.isMaxCodePoints(5000)),
     ),
     tax_behavior: Schema.optionalKey(
@@ -235,7 +259,7 @@ export const PostInvoiceitemsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("unspecified"),
       ]).annotate({
         description:
-          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+          "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
       }),
     ),
     tax_code: Schema.optionalKey(
@@ -314,7 +338,7 @@ export const PostInvoiceitemsInvoiceitemInput =
                 ),
               ],
             ).annotate({ title: "discounts_data_param" }),
-          ),
+          ).check(Schema.isMaxLength(20)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -337,7 +361,10 @@ export const PostInvoiceitemsInvoiceitemInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -349,9 +376,15 @@ export const PostInvoiceitemsInvoiceitemInput =
           Schema.Struct({
             end: Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
             start: Schema.Number.annotate({ format: "unix-time" }).check(
               Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
             ),
           }),
           [
@@ -379,7 +412,15 @@ export const PostInvoiceitemsInvoiceitemInput =
               ]),
             ),
             unit_amount: Schema.optionalKey(
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                  expected: "a value less than or equal to 99999999999999",
+                }),
+              ),
             ),
             unit_amount_decimal: Schema.optionalKey(
               Schema.String.annotate({ format: "decimal" }),
@@ -419,7 +460,12 @@ export const PostInvoiceitemsInvoiceitemInput =
         Schema.Number.annotate({
           description:
             "Non-negative integer. The quantity of units for the invoice item. Use `quantity_decimal` instead to provide decimal precision. This field will be deprecated in favor of `quantity_decimal` in a future version.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
       ),
       quantity_decimal: Schema.optionalKey(
         Schema.String.annotate({
@@ -435,7 +481,7 @@ export const PostInvoiceitemsInvoiceitemInput =
           Schema.Literal("unspecified"),
         ]).annotate({
           description:
-            "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+            "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
         }),
       ),
       tax_code: Schema.optionalKey(
