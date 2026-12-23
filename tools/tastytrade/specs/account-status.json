@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Account Status",
-    "version": "7.8.5",
+    "version": "7.9.0",
     "description": "tastytrade Account Status API.",
     "contact": {
       "name": "tastytrade API support",

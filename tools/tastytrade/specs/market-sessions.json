@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Market Sessions",
-    "version": "2.3.0",
+    "version": "2.5.0",
     "description": "tastytrade Market Sessions API.",
     "contact": {
       "name": "tastytrade API support",
@@ -28,7 +28,7 @@
             "schema": {
               "type": "string",
               "format": "date",
-              "default": "2026-11-16"
+              "default": "2026-12-17"
             },
             "example": "2024-01-15"
           },
@@ -771,7 +771,7 @@
             "schema": {
               "type": "string",
               "format": "date",
-              "default": "2026-11-16"
+              "default": "2026-12-17"
             },
             "example": "2024-01-15"
           }
@@ -995,7 +995,7 @@
             "schema": {
               "type": "string",
               "format": "date",
-              "default": "2026-11-16"
+              "default": "2026-12-17"
             },
             "example": "2024-01-15"
           }
@@ -1874,7 +1874,7 @@
             "schema": {
               "type": "string",
               "format": "date",
-              "default": "2026-11-16"
+              "default": "2026-12-17"
             },
             "example": "2024-01-15"
           }
@@ -2163,7 +2163,7 @@
             "schema": {
               "type": "string",
               "format": "date",
-              "default": "2026-11-16"
+              "default": "2026-12-17"
             },
             "example": "2024-01-15"
           }

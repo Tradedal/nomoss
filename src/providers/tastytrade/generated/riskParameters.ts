@@ -1101,7 +1101,7 @@ export class TastytradeRiskParametersApi extends HttpApi.make(
   "TastytradeRiskParametersApi",
 )
   .annotate(OpenApi.Title, "Risk Parameters")
-  .annotate(OpenApi.Version, "3.72.1")
+  .annotate(OpenApi.Version, "3.74.2")
   .annotate(OpenApi.Description, "tastytrade Risk Parameters API.")
   .annotate(OpenApi.Servers, [
     { url: "https://api.cert.tastyworks.com", description: "Sandbox" },

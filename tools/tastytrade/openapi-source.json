@@ -3,8 +3,8 @@
     "name": "TastytradeAccountStatusApi",
     "module": "accountStatus",
     "specification": "account-status.json",
-    "revision": "7.8.5",
-    "sha256": "b5873b1318fc0af80fa6e3dcbc05cb0ee51e6a2fb526fbc02ac4a45570fca5ce"
+    "revision": "7.9.0",
+    "sha256": "6b117998bb23f988ebfd7c142c6d78d8eb66d308dd4eaf8d09f713fb14f7f8f0"
   },
   {
     "name": "TastytradeAccountsApi",
@@ -66,8 +66,8 @@
     "name": "TastytradeMarketSessionsApi",
     "module": "marketSessions",
     "specification": "market-sessions.json",
-    "revision": "2.3.0",
-    "sha256": "aa70f11f83430d1ada8f4b5a7ca8aa03ad5576920961bf381a3cf8b064c5319b"
+    "revision": "2.5.0",
+    "sha256": "cf771e33730fdbc4acdfdb92bddd6d21307b6724970f15e0a32e25c68a34dead"
   },
   {
     "name": "TastytradeNetLiquidatingValueHistoryApi",
@@ -81,7 +81,7 @@
     "module": "orders",
     "specification": "orders.json",
     "revision": "0.0.1",
-    "sha256": "17655b092825642e0d60bb38cc484ba2ee7d514d6ca63b8c1607d1b928c0cfb5"
+    "sha256": "05a701cecf2bd9658a82925f43cae425ac60ec57fc36a66e8f508cf2c03f712f"
   },
   {
     "name": "TastytradeQuoteAlertsApi",
@@ -94,8 +94,8 @@
     "name": "TastytradeRiskParametersApi",
     "module": "riskParameters",
     "specification": "risk-parameters.json",
-    "revision": "3.72.1",
-    "sha256": "c54a3fd51e697d6bb319c32c990e4da8600ecdace749d5a2a6adf30411026cc1"
+    "revision": "3.74.2",
+    "sha256": "509cbc6d337e4b0c6c1da825d3b4cc5da67db12d0edd971d359726e0afbb7fbf"
   },
   {
     "name": "TastytradeSymbolSearchApi",
@@ -108,8 +108,8 @@
     "name": "TastytradeTransactionsApi",
     "module": "transactions",
     "specification": "transactions.json",
-    "revision": "11.9.0",
-    "sha256": "b07ba882ea1737dc474d7073e213abd1cadff9d3318c2d375bda81cca2d41d81"
+    "revision": "11.9.1",
+    "sha256": "ca5ae19ead71be4fada7ec2e54b2976ded2d8b0a7e53c11066b3ab5fbdc3d750"
   },
   {
     "name": "TastytradeWatchlistsApi",
